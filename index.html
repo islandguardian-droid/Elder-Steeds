@@ -1093,6 +1093,76 @@ button.rel-chip:active { transform: scale(0.96); }
   margin-top: 3px;
   line-height: 1.35;
 }
+.rel-chip.player-ally {
+  background: rgba(212, 162, 76, 0.22);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.rel-chip.player-enemy {
+  background: rgba(184, 58, 58, 0.28);
+  border-color: #d95353;
+  color: #ff9c9c;
+}
+.dilemma-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--leather);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.intel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: #141414;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  margin: 12px 0 10px;
+}
+.intel-tab {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 7px 4px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.intel-tab.active {
+  background: var(--gold);
+  color: #121212;
+}
+.intel-card {
+  background: var(--leather);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 9px;
+}
+.intel-race-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.intel-race-row:last-child { border-bottom: none; }
+.intel-race-row.hl-player { background: var(--gold-soft); }
+.intel-race-row.hl-involved { background: rgba(184, 58, 58, 0.14); }
 </style>
 </head>
 <body>
@@ -1100,7 +1170,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.2.1</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.2.2</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -1180,7 +1250,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.2.1';
+const APP_VERSION = 'v1.2.2';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -2577,9 +2647,14 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'house') openHouseModal(activeSheet.id);
 }
 
+let dilemmaIntelTab = 'involved';
+
 function openSheet(name) {
   activeSheet = name;
-  if (name === 'dilemma') return openModal(buildDilemmaSheet());
+  if (name === 'dilemma') {
+    dilemmaIntelTab = 'involved';
+    return openModal(buildDilemmaSheet());
+  }
   if (name === 'whisper') {
     if (G && G.agendaFlags) { G.agendaFlags.whisperReviewed = true; saveGame(false); }
     return openModal(buildWhisperSheet());
@@ -2828,28 +2903,243 @@ function renderAgenda() {
 function renderPaddock() { renderAgenda(); }
 
 /* --- IN-SEASON MODAL SHEETS --- */
+function renderHouseRelChips(h, kind, clickable = false) {
+  if (!h) return '<span class="xs muted">None</span>';
+  const ids = ((kind === 'allies' ? h.allies : h.enemies) || []).filter(x => x && x !== 'player');
+  const chips = ids.map(id => {
+    const label = getHouseShortName(id);
+    if (clickable) {
+      return `<button type="button" class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}" onclick="ES.openHouseModal('${id}')">${label} ↗</button>`;
+    }
+    return `<span class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}">${label}</span>`;
+  });
+
+  // Dynamic Standing-driven Red Hollow (You) chip (never stored in persisted arrays)
+  if (kind === 'allies' && h.standing >= 60) {
+    chips.unshift(clickable
+      ? `<button type="button" class="rel-chip player-ally" onclick="closeModal(true); switchTab('stable');">★ Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-ally">★ Red Hollow (You)</span>`
+    );
+  } else if (kind === 'enemies' && h.standing <= -15) {
+    chips.unshift(clickable
+      ? `<button type="button" class="rel-chip player-enemy" onclick="closeModal(true); switchTab('stable');">⚔ Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-enemy">⚔ Red Hollow (You)</span>`
+    );
+  }
+
+  return chips.length ? chips.join('') : '<span class="xs muted">None known</span>';
+}
+
+function setDilemmaIntelTab(tab) {
+  dilemmaIntelTab = tab;
+  const body = document.getElementById('dilemma-intel-body');
+  if (body && G && G.weeklyDilemma) {
+    body.innerHTML = renderDilemmaIntelBody(G.weeklyDilemma);
+  }
+  document.querySelectorAll('.intel-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.intelTab === tab);
+  });
+}
+
+function renderDilemmaIntelBody(d) {
+  const wr = G.weeklyRace;
+  const ranked = getRankedStandings();
+  const favOdds = getFavoriteOdds();
+  const allEntries = getFullRaceEntries();
+
+  const roleMap = {};
+  if (d.houseId) roleMap[d.houseId] = d.type === 'favor_call' ? 'CREDITOR' : (d.type === 'joint_plot' ? 'PITCHER' : 'PROPOSER');
+  if (d.targetId) roleMap[d.targetId] = 'TARGET';
+
+  if (dilemmaIntelTab === 'involved') {
+    const involvedIds = [d.houseId, d.targetId].filter((id, i, arr) => id && arr.indexOf(id) === i);
+    return involvedIds.map(hid => {
+      const h = G.houses.find(x => x.id === hid);
+      if (!h) return '';
+      const role = roleMap[hid] || 'INVOLVED';
+      const st = getStandingLabel(h.standing);
+      const rankIdx = ranked.findIndex(r => r.id === h.id);
+      const rank = rankIdx >= 0 ? rankIdx + 1 : '-';
+      const pts = h.seasonPoints ?? h.points ?? 0;
+      const inCut = rankIdx >= 0 && rank <= 8;
+      const runner = wr && wr.entries ? wr.entries.find(e => e.houseId === h.id) : null;
+      const isFav = runner && favOdds !== null && Math.abs(runner.odds - favOdds) < 0.01;
+      const logs = (h.grudgeLog || []).slice(0, 2);
+
+      return `
+        <div class="intel-card">
+          <div class="house-card-head">
+            ${getHouseCrestSVG(h.id, 42)}
+            <div style="flex:1; min-width:0;">
+              <div class="between">
+                <strong class="serif" style="font-size:14.5px;">${h.name}</strong>
+                <span class="badge ${role === 'TARGET' ? 'badge-crimson' : 'badge-gold'}">${role}</span>
+              </div>
+              <div class="xs muted" style="margin-top:2px;">${h.patriarch ? `${h.patriarch} · ` : ''}${h.ranch}</div>
+              <div class="row wrap" style="gap:5px; margin-top:4px;">
+                <span class="badge ${h.type === 'shadow' ? 'badge-violet' : 'badge-gold'}">${h.patron}</span>
+                <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
+                <span class="badge ${inCut ? 'badge-green' : 'badge-crimson'}">#${rank} · ${pts} pts · ${inCut ? 'DERBY IN' : 'OUT'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid3" style="margin:8px 0 6px;">
+            <div class="stat-box"><div class="k">Owes You</div><div class="v teal">${h.favorsOwedToPlayer}</div></div>
+            <div class="stat-box"><div class="k">You Owe</div><div class="v crimson">${h.favorsOwedByPlayer}</div></div>
+            <div class="stat-box"><div class="k">Threat</div><div class="v gold">${h.threat}%</div></div>
+          </div>
+
+          <div class="rel-row">
+            <span class="rel-lbl">Allies:</span>
+            ${renderHouseRelChips(h, 'allies', false)}
+          </div>
+          <div class="rel-row" style="margin-bottom:7px;">
+            <span class="rel-lbl">Enemies:</span>
+            ${renderHouseRelChips(h, 'enemies', false)}
+          </div>
+
+          <div class="explainer-box xs" style="margin:0 0 6px; padding:7px 9px; background:#181818;">
+            <strong class="gold">This Week’s Runner:</strong>
+            ${runner
+              ? `#${runner.lane} <strong>${runner.horse.name}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${horseOVR(runner.horse)}</span> · <span class="mono gold">${runner.odds.toFixed(1)}x</span>${isFav ? ' <span class="badge badge-teal">★ FAV</span>' : ''}${runner.oddsMoved ? ' <span class="odds-flash">SHARP ↓</span>' : ''}`
+              : '<span class="muted">Not racing this week</span>'}
+          </div>
+
+          <div class="xs muted">
+            <strong style="color:var(--cream);">Recent Grudge Log:</strong>
+            ${logs.length
+              ? logs.map(l => `<div style="margin-top:2px;">• ${l}</div>`).join('')
+              : '<span> No recorded grudges yet.</span>'}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (dilemmaIntelTab === 'race') {
+    const sortedEntries = [...allEntries].sort((a, b) => a.odds - b.odds);
+    return `
+      <div class="intel-card" style="padding:9px 10px;">
+        <div class="between">
+          <div>
+            <strong class="serif gold" style="font-size:14px;">${wr.name}</strong>
+            <div class="xs muted">${wr.distance} · ${wr.weather} · Purse <strong class="gold">${fmt$(wr.purse)}</strong></div>
+          </div>
+          <span class="badge ${wr.isDerby ? 'badge-crimson' : 'badge-gold'}">${sortedEntries.length} Runners</span>
+        </div>
+      </div>
+      <div class="intel-card" style="padding:5px 7px;">
+        ${sortedEntries.map(e => {
+          const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
+          const invRole = roleMap[e.houseId] || null;
+          const hlCls = e.isPlayer ? 'hl-player' : (invRole ? 'hl-involved' : '');
+          return `
+            <div class="intel-race-row ${hlCls}">
+              <div class="row" style="gap:6px;">
+                <span class="mono" style="width:20px; font-weight:700; flex-shrink:0;">#${e.lane}</span>
+                <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
+                <div>
+                  <div style="font-size:12.5px; font-weight:700;">
+                    ${e.horse.name}
+                    <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span>
+                    ${e.isPlayer ? '<span class="badge badge-gold">YOU</span>' : ''}
+                    ${invRole ? `<span class="badge ${invRole === 'TARGET' ? 'badge-crimson' : 'badge-gold'}">${invRole}</span>` : ''}
+                  </div>
+                  <div class="xs muted">${e.houseName}${isFav ? ' · <strong class="teal">★ FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
+                </div>
+              </div>
+              <span class="tote-odds">${e.odds.toFixed(1)}x</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // 'all' tab — all 10 Great Stables sorted by Season Points (matching Standings)
+  const houseRows = ranked.filter(r => !r.isPlayer).map(r => {
+    const h = G.houses.find(x => x.id === r.id);
+    const overallRank = ranked.findIndex(x => x.id === r.id) + 1;
+    return { h, overallRank, pts: r.seasonPoints, wins: r.seasonWins };
+  }).filter(x => x.h);
+
+  return houseRows.map(({ h, overallRank, pts }) => {
+    const st = getStandingLabel(h.standing);
+    const invRole = roleMap[h.id] || null;
+    const inCut = overallRank <= 8;
+    return `
+      <div class="intel-card" style="padding:9px 10px; ${invRole ? 'border-color:rgba(212,162,76,0.45);' : ''}">
+        <div class="between" style="gap:6px;">
+          <div class="row" style="gap:7px;">
+            <span class="mono xs muted" style="width:20px; flex-shrink:0;">#${overallRank}</span>
+            ${getHouseCrestSVG(h.id, 26)}
+            <div>
+              <div style="font-size:12.5px; font-weight:700;">
+                ${h.name} ${invRole ? `<span class="badge ${invRole === 'TARGET' ? 'badge-crimson' : 'badge-gold'}" style="font-size:9px; padding:1px 6px;">${invRole}</span>` : ''}
+              </div>
+              <div class="xs muted mono">${pts} pts (${inCut ? 'IN' : 'OUT'}) · Favors: <span class="teal">+${h.favorsOwedToPlayer}</span> / <span class="crimson">-${h.favorsOwedByPlayer}</span></div>
+            </div>
+          </div>
+          <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
+        </div>
+        <div class="rel-row" style="margin-top:5px;">
+          <span class="rel-lbl">Allies:</span>
+          ${renderHouseRelChips(h, 'allies', false)}
+        </div>
+        <div class="rel-row" style="margin-top:4px;">
+          <span class="rel-lbl">Enemies:</span>
+          ${renderHouseRelChips(h, 'enemies', false)}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function buildDilemmaSheet() {
   const d = G.weeklyDilemma;
   if (!d || d.resolved) {
     return `${sheetHeader('Backroom Intrigue')}<p class="small muted">This week’s dilemma has been resolved.</p><button class="btn btn-gold btn-block" onclick="closeModal()">Return to Agenda</button>`;
   }
+  const heatCls = G.heat >= 60 ? 'crimson' : (G.heat >= 30 ? 'gold' : 'green');
+  const needsCash = d.type === 'favor_call' ? 800 : 0;
+  const canAfford = needsCash === 0 || G.cash >= needsCash;
+
   return `
-    ${sheetHeader(`⚡ ${d.houseName}`, 'Backroom Intrigue — Decision Required')}
-    <div class="card card-crimson" style="margin-bottom:12px;">
+    ${sheetHeader(`⚡ ${d.houseName}`, 'Backroom Intrigue — Close (✕) anytime to inspect tabs')}
+
+    <div class="dilemma-status-strip">
+      <span>Cash: <strong class="gold mono">${fmt$(G.cash)}</strong></span>
+      <span>Heat: <strong class="${heatCls} mono">${G.heat}%</strong></span>
+      ${needsCash > 0 ? `<span class="badge ${canAfford ? 'badge-green' : 'badge-crimson'}">${canAfford ? `Can Afford ${fmt$(needsCash)}` : `Short ${fmt$(needsCash - G.cash)}`}</span>` : ''}
+    </div>
+
+    <div class="card card-crimson" style="margin-bottom:10px; padding:11px 12px;">
       <p class="small" style="margin:0;">${d.desc}</p>
     </div>
+
     ${d.type === 'favor_call' ? `
       <div class="grid2">
-        <button class="btn btn-sm btn-gold" onclick="resolveDilemma('pay')">Pay $800 (Clear Favor)</button>
+        <button class="btn btn-sm btn-gold" ${!canAfford ? 'disabled' : ''} onclick="resolveDilemma('pay')">Pay $800 (Clear Favor)</button>
         <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('refuse')">Refuse (Blood Feud!)</button>
       </div>
     ` : `
       <div class="grid3">
         <button class="btn btn-sm btn-teal" onclick="resolveDilemma('join')">Join Plot</button>
-        <button class="btn btn-sm" onclick="resolveDilemma('decline')">Decline</button>
+        <button class="btn btn-sm" onclick="resolveDilemma('decline')">Stay Out</button>
         <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('betray')">Sell Out (+$1.4k)</button>
       </div>
     `}
+
+    <div class="intel-tabs" role="tablist" aria-label="Dilemma Intel Desk">
+      <button type="button" class="intel-tab ${dilemmaIntelTab === 'involved' ? 'active' : ''}" data-intel-tab="involved" onclick="setDilemmaIntelTab('involved')">Involved</button>
+      <button type="button" class="intel-tab ${dilemmaIntelTab === 'race' ? 'active' : ''}" data-intel-tab="race" onclick="setDilemmaIntelTab('race')">This Race</button>
+      <button type="button" class="intel-tab ${dilemmaIntelTab === 'all' ? 'active' : ''}" data-intel-tab="all" onclick="setDilemmaIntelTab('all')">All Houses</button>
+    </div>
+
+    <div id="dilemma-intel-body">
+      ${renderDilemmaIntelBody(d)}
+    </div>
   `;
 }
 
@@ -3809,8 +4099,6 @@ function renderHouses() {
   let html = `<div class="section-title"><span>The Ten Great Stables</span><span class="xs muted">Tap any House for Dossier</span></div>`;
   G.houses.forEach(h => {
     const st = getStandingLabel(h.standing);
-    const allies = (h.allies || []).map(id => `<span class="rel-chip ally">${getHouseShortName(id)}</span>`).join('');
-    const enemies = (h.enemies || []).map(id => `<span class="rel-chip enemy">${getHouseShortName(id)}</span>`).join('');
     html += `
       <div class="card house-card-clickable" onclick="ES.openHouseModal('${h.id}')">
         <div class="house-card-head">
@@ -3831,11 +4119,11 @@ function renderHouses() {
         </div>
         <div class="rel-row">
           <span class="rel-lbl">Allies:</span>
-          ${allies || '<span class="xs muted">None known</span>'}
+          ${renderHouseRelChips(h, 'allies', false)}
         </div>
         <div class="rel-row">
           <span class="rel-lbl">Enemies:</span>
-          ${enemies || '<span class="xs muted">None known</span>'}
+          ${renderHouseRelChips(h, 'enemies', false)}
         </div>
       </div>
     `;
@@ -3888,12 +4176,6 @@ function openHouseModal(id) {
   if (!h) return;
   activeSheet = { type: 'house', id };
   const st = getStandingLabel(h.standing);
-  const allyChips = (h.allies || []).map(aid =>
-    `<button class="rel-chip ally" onclick="ES.openHouseModal('${aid}')">${getHouseShortName(aid)} ↗</button>`
-  ).join('');
-  const enemyChips = (h.enemies || []).map(eid =>
-    `<button class="rel-chip enemy" onclick="ES.openHouseModal('${eid}')">${getHouseShortName(eid)} ↗</button>`
-  ).join('');
 
   openModal(`
     ${sheetHeader(h.name, `${h.ranch} · ${h.patron}`)}
@@ -3918,11 +4200,11 @@ function openHouseModal(id) {
     <div class="explainer-box" style="margin:0 0 10px;">
       <div class="rel-row" style="margin-top:0;">
         <span class="rel-lbl">Known Allies:</span>
-        ${allyChips || '<span class="xs muted">None</span>'}
+        ${renderHouseRelChips(h, 'allies', true)}
       </div>
       <div class="rel-row">
         <span class="rel-lbl">Known Enemies:</span>
-        ${enemyChips || '<span class="xs muted">None</span>'}
+        ${renderHouseRelChips(h, 'enemies', true)}
       </div>
     </div>
 
