@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
 <title>Elder Steeds — Occult Ranching &amp; Racing Dynasty</title>
 <style>
 /* ==========================================================================
@@ -767,6 +773,19 @@ select:disabled { opacity: 0.45; }
   .btn { padding: 9px 12px; font-size: 12.5px; }
   .btn-sm { padding: 7px 10px; font-size: 11.5px; }
 }
+.hud-ver {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  opacity: 0.78;
+}
+.sfx-btn {
+  min-width: 30px;
+  padding: 5px 8px;
+  line-height: 1;
+}
 </style>
 </head>
 <body>
@@ -774,8 +793,9 @@ select:disabled { opacity: 0.45; }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.1.0</span></div>
       <div class="row" style="gap:4px;">
+        <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
         <button class="btn btn-xs btn-crimson" onclick="confirmReset()">Reset</button>
       </div>
@@ -811,6 +831,7 @@ select:disabled { opacity: 0.45; }
       </div>
       <div class="row" style="gap:5px;">
         <span id="rb-clock" class="mono badge badge-gold">0:00 / 1:00</span>
+        <button id="rb-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
         <button id="rb-speed" class="btn btn-xs" onclick="toggleRaceSpeed()">1x</button>
         <button id="rb-cam" class="btn btn-xs" onclick="cycleRaceCam()">Auto</button>
       </div>
@@ -853,7 +874,277 @@ select:disabled { opacity: 0.45; }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
+const APP_VERSION = 'v1.1.0';
 const SAVE_KEY = 'elder_steeds_v1_save';
+
+/* ==========================================================================
+   1B. INLINE WEB AUDIO SFX MODULE (ZERO EXTERNAL ASSETS)
+   ========================================================================== */
+const SFX = (() => {
+  const MUTE_KEY = 'elder_steeds_sfx_muted';
+  let ctx = null;
+  let noiseBuf = null;
+  let muted = false;
+  let hoofTimer = null;
+  let hoofStep = 0;
+  let hoofRate = 1;
+
+  try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
+
+  function ensureCtx() {
+    if (muted) return null;
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (!noiseBuf && ctx) {
+        const len = Math.floor(ctx.sampleRate * 0.25);
+        noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function syncButtons() {
+    const icon = muted ? '🔇' : '🔊';
+    const b1 = document.getElementById('hud-sfx');
+    const b2 = document.getElementById('rb-sfx');
+    if (b1) b1.textContent = icon;
+    if (b2) b2.textContent = icon;
+  }
+
+  function unlock() {
+    if (!muted) ensureCtx();
+  }
+
+  function toggle() {
+    muted = !muted;
+    try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
+    syncButtons();
+    if (muted) {
+      stopHoofLoop();
+    } else {
+      ensureCtx();
+      ticketPunch();
+      if (typeof raceEngine !== 'undefined' && raceEngine && !raceEngine.finished) {
+        startHoofLoop(raceEngine.speedMult || 1);
+      }
+    }
+  }
+
+  // Crisp metallic starting-gate post bell
+  function postBell() {
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    [0, 0.14].forEach((offset, hit) => {
+      const t = now + offset;
+      [1046, 1568, 2349].forEach((freq, i) => {
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        const amp = (hit === 0 ? 0.11 : 0.085) / (i + 1);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(amp, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55 - i * 0.1);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + 0.58);
+      });
+    });
+  }
+
+  // Soft low-volume rhythmic dirt hoofbeat pulse
+  function playHoofBeat(accent) {
+    const c = ensureCtx();
+    if (!c || !noiseBuf) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(accent ? 92 : 76, t);
+    osc.frequency.exponentialRampToValueAtTime(42, t + 0.065);
+    const vol = accent ? 0.048 : 0.028;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start(t);
+    osc.stop(t + 0.08);
+
+    const src = c.createBufferSource();
+    src.buffer = noiseBuf;
+    const flt = c.createBiquadFilter();
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(accent ? 520 : 380, t);
+    const ng = c.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(accent ? 0.022 : 0.013, t + 0.006);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    src.connect(flt);
+    flt.connect(ng);
+    ng.connect(c.destination);
+    src.start(t);
+    src.stop(t + 0.06);
+  }
+
+  function scheduleHoof() {
+    if (muted || !hoofTimer) return;
+    // 3-beat gallop cadence: da-da-DUM + short stride gap
+    const pattern = [120, 125, 225];
+    const isAccent = (hoofStep % 3) === 2;
+    playHoofBeat(isAccent);
+    const delay = Math.max(55, Math.round(pattern[hoofStep % 3] / Math.max(0.5, hoofRate)));
+    hoofStep++;
+    hoofTimer = setTimeout(scheduleHoof, delay);
+  }
+
+  function startHoofLoop(speedMult = 1) {
+    stopHoofLoop();
+    hoofRate = speedMult || 1;
+    if (muted) return;
+    hoofStep = 0;
+    hoofTimer = setTimeout(scheduleHoof, 240);
+  }
+
+  function updateHoofRate(speedMult = 1) {
+    hoofRate = speedMult || 1;
+  }
+
+  function stopHoofLoop() {
+    if (hoofTimer) {
+      clearTimeout(hoofTimer);
+      hoofTimer = null;
+    }
+  }
+
+  // Crisp mechanical ticket punch click
+  function ticketPunch() {
+    const c = ensureCtx();
+    if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(640, t);
+    osc.frequency.exponentialRampToValueAtTime(190, t + 0.045);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start(t);
+    osc.stop(t + 0.06);
+  }
+
+  // Heavy dull thud for sabotage / rail-pinch
+  function sabotageThud() {
+    const c = ensureCtx();
+    if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(125, t);
+    osc.frequency.exponentialRampToValueAtTime(38, t + 0.19);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.18, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    osc.connect(g);
+    g.connect(c.destination);
+    osc.start(t);
+    osc.stop(t + 0.24);
+  }
+
+  // Restrained low dissonant chime for Mythos / Taint surges
+  function mythosChime() {
+    const c = ensureCtx();
+    if (!c) return;
+    const t = c.currentTime;
+    [185, 261.6, 370].forEach((freq, i) => {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.96, t + 0.95);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.055 / (i * 0.4 + 1), t + 0.09);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.05);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 1.1);
+    });
+  }
+
+  // Tense double-tone buzzer for Steward's Inquiry
+  function inquiryBuzzer() {
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    [0, 0.24].forEach(offset => {
+      const t = now + offset;
+      [311, 440].forEach(freq => {
+        const osc = c.createOscillator();
+        const flt = c.createBiquadFilter();
+        const g = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, t);
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(860, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.055, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+        osc.connect(flt);
+        flt.connect(g);
+        g.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      });
+    });
+  }
+
+  // Warm burnished brass/coin arpeggio on winning payouts
+  function payoutChime() {
+    const c = ensureCtx();
+    if (!c) return;
+    const now = c.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const t = now + i * 0.075;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.085, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(t);
+      osc.stop(t + 0.45);
+    });
+  }
+
+  ['pointerdown', 'touchstart', 'keydown'].forEach(ev =>
+    window.addEventListener(ev, unlock, { once: true, passive: true })
+  );
+
+  return {
+    toggle, syncButtons, unlock,
+    postBell, startHoofLoop, updateHoofRate, stopHoofLoop,
+    ticketPunch, sabotageThud, mythosChime, inquiryBuzzer, payoutChime
+  };
+})();
 
 const HOUSES_DEF = [
   { id:'whateley', name:'House Whateley', ranch:'Whateley Ridge Farms', type:'shadow', patron:'Yog-Sothoth',
@@ -1742,6 +2033,7 @@ function executeSabotage() {
   G.cash -= cost; G.ap--;
   target.sabotaged = 'feed';
   G.heat = clamp(G.heat + (frameId ? 5 : 12), 0, 100);
+  SFX.sabotageThud();
   if (frameId && frameId !== target.houseId) {
     const victimH = G.houses.find(h => h.id === target.houseId);
     const framedH = G.houses.find(h => h.id === frameId);
@@ -1843,6 +2135,7 @@ function placeBet(cost) {
     stake: betDraft.stake, box: betDraft.box, cost
   });
   betDraft.picks = [];
+  SFX.ticketPunch();
   saveGame(false); renderAll();
   toast('Ticket punched at the window.');
 }
@@ -2003,6 +2296,7 @@ function applyGraft(tincId) {
     else h.deepTrait = t.trait;
     h.grafted = t.trait;
     G.heat = clamp(G.heat + 5, 0, 100);
+    SFX.mythosChime();
   }
   closeModal(); saveGame(false); renderAll();
   toast(`${h.name} absorbed ${t.name}!`);
@@ -2243,8 +2537,14 @@ function startRaceBroadcast() {
   addHarlan(`"Gates are loaded at Caldera Downs under ${wr.weather.toLowerCase()} skies... AND THEY'RE OFF!"`, 'gold');
 
   const canvas = document.getElementById('race-canvas');
-  canvas.width = canvas.clientWidth || 500;
-  canvas.height = canvas.clientHeight || 215;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = canvas.clientWidth || 500;
+  const cssH = canvas.clientHeight || 215;
+  canvas.width = Math.round(cssW * dpr);
+  canvas.height = Math.round(cssH * dpr);
+
+  SFX.postBell();
+  SFX.startHoofLoop(1);
 
   raceEngine.lastTs = performance.now();
   raceEngine.rafId = requestAnimationFrame(raceLoop);
@@ -2254,6 +2554,7 @@ function toggleRaceSpeed() {
   if (!raceEngine) return;
   raceEngine.speedMult = raceEngine.speedMult === 1 ? 2 : 1;
   document.getElementById('rb-speed').textContent = raceEngine.speedMult + 'x';
+  SFX.updateHoofRate(raceEngine.photoSlowMo ? 0.35 : raceEngine.speedMult);
 }
 
 function cycleRaceCam() {
@@ -2341,8 +2642,9 @@ function updateRacePhysics(dt) {
       r.crampFired = true;
       r.stamina = Math.max(5, r.stamina - 32);
       r.spooked = 5;
-      r.badgeText = '!GUT CRAMP'; r.badgeColor = '#c93b3b'; r.badgeTimer = 4;
+      r.badgeText = '!GUT CRAMP'; r.badgeColor = '#b83a3a'; r.badgeTimer = 4;
       r.status = 'SABOTAGED';
+      SFX.sabotageThud();
       addHarlan(`"Whoa! #${r.lane} ${r.horse.name} just pulled up clutching air on the backstretch! Somebody got into that feed bin!"`, 'crimson');
     }
 
@@ -2352,8 +2654,9 @@ function updateRacePhysics(dt) {
       const target = re.runners.find(x => x.lane === r.dirtyTarget);
       if (target && !target.finished) {
         target.spooked = 4.5;
-        target.badgeText = '!RAIL-PINCHED'; target.badgeColor = '#c93b3b'; target.badgeTimer = 4;
+        target.badgeText = '!RAIL-PINCH'; target.badgeColor = '#b83a3a'; target.badgeTimer = 4;
         r.flaggedDirty = true;
+        SFX.sabotageThud();
         addHarlan(`"Sharp elbow on Turn 3! #${r.lane} pinched #${target.lane} ${target.horse.name} right into the inner rail!"`, 'crimson');
       }
     }
@@ -2364,8 +2667,9 @@ function updateRacePhysics(dt) {
       r.stamina = Math.min(100, r.stamina + 35);
       r.pos += 18;
       r.flaggedDirty = true;
-      r.badgeText = '!STIM KICK'; r.badgeColor = '#c93b3b'; r.badgeTimer = 4;
+      r.badgeText = '!STIM KICK'; r.badgeColor = '#b83a3a'; r.badgeTimer = 4;
       r.status = 'JUICED';
+      SFX.sabotageThud();
       addHarlan(`"#${r.lane} ${r.horse.name} just exploded out of nowhere at the 42-second mark—Stewards are squinting hard!"`, 'crimson');
     }
 
@@ -2384,14 +2688,15 @@ function updateRacePhysics(dt) {
     if (r.horse.taint >= 50 && !r.mythosFired && t > 28 + (r.lane * 1.6)) {
       r.mythosFired = true;
       re.floodlightDip = 0.8;
+      SFX.mythosChime();
       if (Math.random() < 0.72 || r.jockey.ability.name === 'Whisper-Deaf') {
         r.pos += 22;
-        r.badgeText = `⚡${r.horse.brand.toUpperCase()}`; r.badgeColor = '#8a5cf6'; r.badgeTimer = 4;
+        r.badgeText = `⚡${r.horse.brand.toUpperCase()}`; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
         r.status = 'SURGING';
         addHarlan(`"Floodlights just flickered—#${r.lane} ${r.horse.name} warped clean past two lengths! Folks, I don't ask questions!"`, 'violet');
       } else {
         r.spooked = 4;
-        r.badgeText = '!ELDRITCH SPOOK'; r.badgeColor = '#8a5cf6'; r.badgeTimer = 4;
+        r.badgeText = '!ELDRITCH SPOOK'; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
         addHarlan(`"#${r.lane} ${r.horse.name}’s eyes just flared yellow and he's drifting wide!"`, 'violet');
       }
     }
@@ -2417,9 +2722,13 @@ function updateRacePhysics(dt) {
   if (!re.photoSlowMo && sorted[0].pos > 955 && sorted[0].pos < 999 && (sorted[0].pos - sorted[1].pos) < 14) {
     re.photoSlowMo = true;
     re.photoFlash = 1.0;
+    SFX.updateHoofRate(0.35);
     addHarlan(`"NECK AND NECK AT THE WIRE! PHOTO FINISH — HOLD YOUR BREATH!"`, 'gold');
   }
-  if (re.photoSlowMo && sorted[0].finished) re.photoSlowMo = false;
+  if (re.photoSlowMo && sorted[0].finished) {
+    re.photoSlowMo = false;
+    SFX.updateHoofRate(re.speedMult);
+  }
 
   re.particles.forEach(p => { p.x += p.vx * dt; p.life -= dt; });
   re.particles = re.particles.filter(p => p.life > 0);
@@ -2429,7 +2738,16 @@ function drawRaceCanvas() {
   const re = raceEngine;
   const canvas = document.getElementById('race-canvas');
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = canvas.clientWidth || 500;
+  const H = canvas.clientHeight || 215;
+  const targetW = Math.round(W * dpr);
+  const targetH = Math.round(H * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   // Camera target
   const sorted = [...re.runners].sort((a, b) => b.pos - a.pos);
@@ -2444,98 +2762,469 @@ function drawRaceCanvas() {
   }
   re.camX += (targetPos - re.camX) * 0.12;
 
-  // Sky & twilight floodlights
-  ctx.fillStyle = re.floodlightDip > 0 ? '#0c0912' : '#151210';
-  ctx.fillRect(0, 0, W, 38);
-
-  // Dirt Track Surface
-  const isMud = G.weeklyRace.weather === 'Muddy' || G.weeklyRace.weather === 'Driving Rain';
-  ctx.fillStyle = isMud ? '#261c16' : '#33261d';
-  ctx.fillRect(0, 38, W, H - 38);
-
-  // Top & Bottom White/Brass Rails
-  ctx.fillStyle = '#d4a44a';
-  ctx.fillRect(0, 36, W, 3);
-  ctx.fillRect(0, H - 5, W, 3);
-
+  const weather = (G.weeklyRace.weather || '').toLowerCase();
+  const isRain = weather.includes('rain');
+  const isMud = isRain || weather.includes('mud');
+  const isFog = weather.includes('fog') || weather.includes('mist') || weather.includes('overcast');
+  const dip = clamp(re.floodlightDip, 0, 1);
+  const trackTop = 52;
+  const trackBot = H - 8;
+  const trackH = trackBot - trackTop;
   const pxPerUnit = 3.2;
   const worldToScreen = wx => (wx - re.camX) * pxPerUnit + W * 0.68;
 
-  // Distance Poles & Finish Wire
-  ctx.strokeStyle = 'rgba(239,230,213,0.16)';
-  ctx.fillStyle = 'rgba(239,230,213,0.45)';
-  ctx.font = '10px monospace';
+  // 1. Deep Twilight Sky Gradient
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, trackTop);
+  skyGrad.addColorStop(0, dip > 0 ? '#09080f' : '#0e1017');
+  skyGrad.addColorStop(0.6, dip > 0 ? '#120f19' : '#1b171b');
+  skyGrad.addColorStop(1, dip > 0 ? '#181318' : '#2c201b');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, trackTop);
+
+  // 2. Parallax Distant Desert / Mesa Silhouettes
+  const drawMesaLayer = (scrollRate, baseH, color, seed) => {
+    const span = 180;
+    const offset = ((re.camX * pxPerUnit * scrollRate) % span + span) % span;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, trackTop);
+    for (let x = -offset - span; x <= W + span; x += span) {
+      const h1 = baseH + ((seed * 13) % 7);
+      ctx.lineTo(x, trackTop - 7);
+      ctx.lineTo(x + 26, trackTop - h1);
+      ctx.lineTo(x + 74, trackTop - h1);
+      ctx.lineTo(x + 98, trackTop - 10);
+      ctx.lineTo(x + 122, trackTop - (h1 - 5));
+      ctx.lineTo(x + 154, trackTop - (h1 - 5));
+      ctx.lineTo(x + span, trackTop - 6);
+    }
+    ctx.lineTo(W, trackTop);
+    ctx.closePath();
+    ctx.fill();
+  };
+  drawMesaLayer(0.14, 24, '#151214', 1);
+  drawMesaLayer(0.28, 17, '#1d1816', 2);
+
+  // 3. Distant Floodlight Towers + Soft Warm Light Cones
+  const towerSpan = 165;
+  const towerOff = ((re.camX * pxPerUnit * 0.52) % towerSpan + towerSpan) % towerSpan;
+  const coneAlpha = Math.max(0.03, 0.14 * (1 - dip * 0.72));
+  for (let tx = -towerOff; tx <= W + towerSpan; tx += towerSpan) {
+    // Steel pole
+    ctx.strokeStyle = 'rgba(130, 124, 118, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(tx, trackTop - 2);
+    ctx.lineTo(tx, 10);
+    ctx.stroke();
+    // Lamp crossarm
+    ctx.fillStyle = dip > 0 ? '#7b6c5a' : '#f3d79c';
+    ctx.fillRect(tx - 6, 9, 12, 3);
+    // Warm downward cone
+    const coneGrad = ctx.createLinearGradient(tx, 12, tx, trackTop + 56);
+    coneGrad.addColorStop(0, `rgba(244, 212, 148, ${coneAlpha * 1.4})`);
+    coneGrad.addColorStop(0.55, `rgba(218, 176, 104, ${coneAlpha * 0.65})`);
+    coneGrad.addColorStop(1, 'rgba(218, 176, 104, 0)');
+    ctx.fillStyle = coneGrad;
+    ctx.beginPath();
+    ctx.moveTo(tx - 5, 12);
+    ctx.lineTo(tx + 5, 12);
+    ctx.lineTo(tx + 54, trackTop + 56);
+    ctx.lineTo(tx - 54, trackTop + 56);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // 4. Rich Dirt / Mud Track Surface & Scrolling Grain Texture
+  const dirtGrad = ctx.createLinearGradient(0, trackTop, 0, trackBot);
+  if (isMud) {
+    dirtGrad.addColorStop(0, '#221a15');
+    dirtGrad.addColorStop(0.5, '#1d1612');
+    dirtGrad.addColorStop(1, '#16110e');
+  } else {
+    dirtGrad.addColorStop(0, '#36271d');
+    dirtGrad.addColorStop(0.5, '#2d2018');
+    dirtGrad.addColorStop(1, '#231912');
+  }
+  ctx.fillStyle = dirtGrad;
+  ctx.fillRect(0, trackTop, W, H - trackTop);
+
+  // Subtle harrowed track grooves
+  const runnerCount = Math.max(1, re.runners.length);
+  const laneH = (trackH - 8) / runnerCount;
+  ctx.strokeStyle = isMud ? 'rgba(0,0,0,0.22)' : 'rgba(255,230,195,0.045)';
+  ctx.lineWidth = 1;
+  for (let i = 1; i < runnerCount; i++) {
+    const ly = trackTop + 4 + i * laneH;
+    ctx.beginPath();
+    ctx.moveTo(0, ly);
+    ctx.lineTo(W, ly);
+    ctx.stroke();
+  }
+
+  // Deterministic scrolling pebbles / mud ruts
+  const grainSpan = 32;
+  const firstGrain = Math.floor((re.camX * pxPerUnit - W) / grainSpan);
+  const lastGrain = Math.ceil((re.camX * pxPerUnit + W) / grainSpan);
+  ctx.fillStyle = isMud ? 'rgba(10, 8, 6, 0.35)' : 'rgba(218, 186, 142, 0.08)';
+  for (let g = firstGrain; g <= lastGrain; g++) {
+    const gx = g * grainSpan - re.camX * pxPerUnit + W * 0.68;
+    if (gx < -10 || gx > W + 10) continue;
+    const hVal = Math.abs(Math.sin(g * 12.9898) * 43758.5453) % 1;
+    const gy = trackTop + 8 + hVal * (trackH - 16);
+    ctx.fillRect(gx, gy, isMud ? 7 : 3, 1.5);
+  }
+
+  // 5. Furlong Distance Markers & Checkered Finish Wire
+  ctx.font = '600 9px ui-monospace, Menlo, monospace';
   for (let d = 0; d <= 1000; d += 100) {
     const sx = worldToScreen(d);
-    if (sx < -20 || sx > W + 20) continue;
-    ctx.beginPath(); ctx.moveTo(sx, 39); ctx.lineTo(sx, H - 5); ctx.stroke();
-    ctx.fillText(d === 1000 ? 'WIRE' : `${d}m`, sx + 3, 50);
+    if (sx < -24 || sx > W + 24) continue;
+    ctx.strokeStyle = 'rgba(242, 237, 228, 0.1)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(sx, trackTop + 2);
+    ctx.lineTo(sx, trackBot - 2);
+    ctx.stroke();
+
+    // Furlong pole above inner rail
+    const isWire = d === 1000;
+    ctx.fillStyle = isWire ? '#b83a3a' : '#e6dfd3';
+    ctx.fillRect(sx - 1.5, trackTop - 13, 3, 14);
+    ctx.fillStyle = isWire ? '#d4a24c' : '#b83a3a';
+    ctx.beginPath();
+    ctx.arc(sx, trackTop - 13, 2.6, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = isWire ? '#d4a24c' : 'rgba(242, 237, 228, 0.6)';
+    const lbl = d === 0 ? 'START' : (isWire ? 'WIRE' : `${d / 100}F`);
+    ctx.fillText(lbl, sx + 4, trackTop - 5);
   }
+
+  // Checkered Finish Wire at pos = 1000
   const wireX = worldToScreen(1000);
-  if (wireX >= -10 && wireX <= W + 10) {
-    ctx.fillStyle = '#c93b3b';
-    ctx.fillRect(wireX - 2, 36, 4, H - 38);
+  if (wireX >= -14 && wireX <= W + 14) {
+    const sq = 5;
+    for (let cy = trackTop; cy < trackBot; cy += sq) {
+      const row = Math.floor((cy - trackTop) / sq);
+      ctx.fillStyle = row % 2 === 0 ? '#f2ede4' : '#161616';
+      ctx.fillRect(wireX - sq, cy, sq, Math.min(sq, trackBot - cy));
+      ctx.fillStyle = row % 2 === 0 ? '#161616' : '#f2ede4';
+      ctx.fillRect(wireX, cy, sq, Math.min(sq, trackBot - cy));
+    }
+    ctx.strokeStyle = 'rgba(184, 58, 58, 0.85)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(wireX, trackTop - 14);
+    ctx.lineTo(wireX, trackBot);
+    ctx.stroke();
   }
 
-  // Lanes & Runners
-  const laneH = (H - 50) / Math.max(1, re.runners.length);
-  re.runners.forEach((r, idx) => {
-    const y = 48 + idx * laneH + laneH * 0.5;
-    const x = worldToScreen(r.pos);
-    const bob = Math.sin(re.elapsed * 16 + idx) * 2.2;
+  // 6. Scrolling Inner White Rail (behind runners)
+  const postSpan = 34;
+  const postOff = ((re.camX * pxPerUnit) % postSpan + postSpan) % postSpan;
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.fillRect(0, trackTop + 2, W, 2.5);
+  ctx.fillStyle = '#ddd6ca';
+  for (let px = -postOff; px <= W + postSpan; px += postSpan) {
+    ctx.fillRect(px, trackTop - 4, 2, 7);
+  }
+  ctx.fillStyle = '#f2ede4';
+  ctx.fillRect(0, trackTop - 2, W, 2.6);
 
-    // Subtle Mythos mist for high-Taint
-    if (r.horse.taint >= 60) {
-      ctx.fillStyle = 'rgba(138,92,246,0.22)';
-      ctx.beginPath(); ctx.arc(x - 10, y, 11, 0, Math.PI * 2); ctx.fill();
+  // Helper: safe rounded pill path
+  const drawPill = (px, py, pw, ph, rad) => {
+    const r = Math.min(rad, pw / 2, ph / 2);
+    ctx.beginPath();
+    ctx.moveTo(px + r, py);
+    ctx.lineTo(px + pw - r, py);
+    ctx.quadraticCurveTo(px + pw, py, px + pw, py + r);
+    ctx.lineTo(px + pw, py + ph - r);
+    ctx.quadraticCurveTo(px + pw, py + ph, px + pw - r, py + ph);
+    ctx.lineTo(px + r, py + ph);
+    ctx.quadraticCurveTo(px, py + ph, px, py + ph - r);
+    ctx.lineTo(px, py + r);
+    ctx.quadraticCurveTo(px, py, px + r, py);
+    ctx.closePath();
+  };
+
+  // Helper: draw procedural side-profile galloping horse + jockey
+  const coats = ['#7a4b2b', '#5b3421', '#4b4d52', '#8c6b43', '#362c27', '#6d4430', '#54463a', '#73583c'];
+  const drawRunnerSilhouette = (r, x, y, phase, fatigueWobble, isGhost) => {
+    const coat = r.isPlayer ? '#d8c29d' : coats[r.lane % coats.length];
+    const darkCoat = r.isPlayer ? '#a88d63' : '#251a14';
+    const bob = Math.sin(phase) * 1.9 + fatigueWobble;
+    const f1 = Math.sin(phase);
+    const f2 = Math.sin(phase + 1.35);
+    const h1 = Math.sin(phase + 2.9);
+    const h2 = Math.sin(phase + 4.1);
+    const headDrop = (r.stamina <= 20 || r.status === 'TIRED') ? 1.8 : 0;
+
+    ctx.save();
+    if (isGhost) ctx.globalAlpha = 0.24;
+
+    // Ground shadow
+    if (!isGhost) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+      ctx.beginPath();
+      ctx.ellipse(x, y + 7.5, 13, 3.2, 0, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    // Horse silhouette
-    ctx.fillStyle = r.isPlayer ? '#efe6d5' : '#8c6a4a';
+    // Back-side legs (darker for depth)
+    ctx.strokeStyle = darkCoat;
+    ctx.lineWidth = 2.1;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.ellipse(x, y + bob, 11, 5.5, 0, 0, Math.PI * 2);
-    ctx.fill();
-    // Neck & Head
+    // Back hind leg
+    ctx.moveTo(x - 8, y + bob + 1);
+    ctx.lineTo(x - 10 + h2 * 4, y + bob + 5);
+    ctx.lineTo(x - 11 + h2 * 7, y + 8);
+    // Back foreleg
+    ctx.moveTo(x + 7, y + bob + 1);
+    ctx.lineTo(x + 9 + f2 * 4.5, y + bob + 5);
+    ctx.lineTo(x + 11 + f2 * 7, y + 8);
+    ctx.stroke();
+
+    // Flowing tail
+    ctx.strokeStyle = darkCoat;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(x + 7, y + bob - 2);
-    ctx.lineTo(x + 15, y + bob - 7);
-    ctx.lineTo(x + 17, y + bob - 3);
-    ctx.lineTo(x + 10, y + bob + 1);
+    ctx.moveTo(x - 10.5, y + bob - 1.5);
+    ctx.quadraticCurveTo(x - 16, y + bob - 2 + Math.cos(phase) * 1.6, x - 18.5, y + bob + 1.5);
+    ctx.stroke();
+
+    // Horse barrel / torso
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.ellipse(x, y + bob, 11.5, 5, -0.05, 0, Math.PI * 2);
     ctx.fill();
 
-    // Jockey in House Silks
+    // Near-side legs
+    ctx.strokeStyle = coat;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    // Near hind leg
+    ctx.moveTo(x - 7, y + bob + 1.5);
+    ctx.lineTo(x - 9 + h1 * 4.5, y + bob + 5.2);
+    ctx.lineTo(x - 10 + h1 * 7.5, y + 8.2);
+    // Near foreleg
+    ctx.moveTo(x + 6.5, y + bob + 1.5);
+    ctx.lineTo(x + 8.5 + f1 * 5, y + bob + 5);
+    ctx.lineTo(x + 11 + f1 * 7.5, y + 8.2);
+    ctx.stroke();
+
+    // Neck & extended galloping head
+    const headBob = Math.sin(phase - 0.6) * 1.4 + headDrop;
+    ctx.fillStyle = coat;
+    ctx.beginPath();
+    ctx.moveTo(x + 6, y + bob - 2.5);
+    ctx.lineTo(x + 13.5, y + bob - 8 + headBob);
+    ctx.lineTo(x + 18.5, y + bob - 5.2 + headBob);
+    ctx.lineTo(x + 17.5, y + bob - 3 + headBob);
+    ctx.lineTo(x + 13, y + bob - 3.6 + headBob);
+    ctx.lineTo(x + 10, y + bob + 1.8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Saddle cloth + post number
+    if (!isGhost) {
+      ctx.fillStyle = r.isPlayer ? '#f2ede4' : '#e6dfd2';
+      ctx.fillRect(x - 5.5, y + bob - 4.6, 8.5, 6.2);
+      ctx.strokeStyle = r.isPlayer ? '#d4a24c' : 'rgba(18,18,18,0.65)';
+      ctx.lineWidth = r.isPlayer ? 1.2 : 0.7;
+      ctx.strokeRect(x - 5.5, y + bob - 4.6, 8.5, 6.2);
+      ctx.fillStyle = '#121212';
+      ctx.font = 'bold 7.5px ui-monospace, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(r.lane), x - 1.2, y + bob + 0.9);
+      ctx.textAlign = 'left';
+    }
+
+    // Jockey crouched in racing irons (House silks)
+    const jx = x + 1.5;
+    const jy = y + bob - 7.5;
+    // Boots/breeches
+    ctx.strokeStyle = '#efe6d5';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(jx - 3.5, jy + 3);
+    ctx.lineTo(jx - 1, jy + 5.5);
+    ctx.stroke();
+    // Silk torso
     ctx.fillStyle = r.c1;
-    ctx.fillRect(x - 4, y + bob - 11, 8, 6);
+    ctx.beginPath();
+    ctx.ellipse(jx, jy, 5.2, 2.9, -0.35, 0, Math.PI * 2);
+    ctx.fill();
+    // Helmet in secondary silk color
     ctx.fillStyle = r.c2;
-    ctx.beginPath(); ctx.arc(x + 1, y + bob - 13, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(jx + 4.4, jy - 2.3, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Rein line
+    ctx.strokeStyle = 'rgba(235, 224, 205, 0.45)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(jx + 4, jy + 0.5);
+    ctx.lineTo(x + 15.5, y + bob - 4.5 + headBob);
+    ctx.stroke();
 
-    // Lane number
-    ctx.fillStyle = r.isPlayer ? '#d4a44a' : '#efe6d5';
-    ctx.font = 'bold 10px monospace';
-    ctx.fillText(`#${r.lane}`, x - 26, y + 3);
-
-    // Floating trigger badge
-    if (r.badgeTimer > 0 && r.badgeText) {
-      ctx.fillStyle = r.badgeColor;
-      ctx.fillRect(x - 32, y - 28, 74, 13);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 9px monospace';
-      ctx.fillText(r.badgeText, x - 29, y - 18);
+    // High-Taint eye glint (grounded, restrained)
+    if (!isGhost && r.horse.taint >= 60) {
+      ctx.fillStyle = r.horse.taint >= 85 ? '#d4a24c' : '#a78be8';
+      ctx.beginPath();
+      ctx.arc(x + 14.8, y + bob - 6.1 + headBob, 1.2, 0, Math.PI * 2);
+      ctx.fill();
     }
-  });
 
-  // Dirt particles
-  ctx.fillStyle = 'rgba(20,14,10,0.6)';
+    ctx.restore();
+  };
+
+  // 7. Trailing Hoof Dust / Mud Spray Particles
   re.particles.forEach(p => {
     const sx = worldToScreen(p.x);
-    const sy = 50 + p.y * laneH + laneH * 0.5;
-    ctx.fillRect(sx, sy, 3, 2);
+    if (sx < -10 || sx > W + 10) return;
+    const sy = trackTop + 4 + p.y * laneH + laneH * 0.5 + 6;
+    const alpha = clamp(p.life / 0.45, 0, 1);
+    ctx.fillStyle = isMud
+      ? `rgba(18, 13, 10, ${alpha * 0.72})`
+      : `rgba(196, 168, 132, ${alpha * 0.42})`;
+    ctx.beginPath();
+    ctx.arc(sx, sy + (p.vy || 0) * 0.4, isMud ? 1.8 : 2.3, 0, Math.PI * 2);
+    ctx.fill();
   });
 
-  // Sepia Photo Finish Flash
-  if (re.photoFlash > 0) {
-    ctx.fillStyle = `rgba(255,240,210,${re.photoFlash * 0.7})`;
+  // 8. Draw Runners & Grounded Visual Tells
+  re.runners.forEach((r, idx) => {
+    const y = trackTop + 4 + idx * laneH + laneH * 0.5;
+    const x = worldToScreen(r.pos);
+    if (x < -45 || x > W + 45) return;
+
+    const phase = r.pos * 0.42 + idx * 1.15;
+    const isTired = r.stamina <= 20 || r.status === 'TIRED';
+    const fatigueWobble = isTired ? Math.sin(re.elapsed * 22 + idx) * 1.1 : 0;
+
+    // Restrained Marsh river-mist trail
+    if (r.houseId === 'marsh' || r.horse.brand === 'Dread Aura') {
+      const mistGrad = ctx.createRadialGradient(x - 10, y + 5, 1, x - 12, y + 5, 18);
+      mistGrad.addColorStop(0, 'rgba(47, 143, 131, 0.28)');
+      mistGrad.addColorStop(1, 'rgba(47, 143, 131, 0)');
+      ctx.fillStyle = mistGrad;
+      ctx.beginPath();
+      ctx.ellipse(x - 12, y + 5, 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (r.horse.taint >= 60) {
+      // Restrained dark Mythos haze for high-Taint runners
+      const haze = ctx.createRadialGradient(x - 8, y + 1, 1, x - 8, y + 1, 15);
+      haze.addColorStop(0, 'rgba(124, 92, 191, 0.22)');
+      haze.addColorStop(1, 'rgba(124, 92, 191, 0)');
+      ctx.fillStyle = haze;
+      ctx.beginPath();
+      ctx.arc(x - 8, y + 1, 15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Restrained Whateley double-exposure phase flicker
+    if (r.houseId === 'whateley' || r.horse.brand === 'Phase-Step') {
+      const ghostLag = 7 + Math.sin(re.elapsed * 9 + idx) * 2;
+      drawRunnerSilhouette(r, x - ghostLag, y, phase - 0.5, 0, true);
+    }
+
+    // Main horse + jockey silhouette
+    drawRunnerSilhouette(r, x, y, phase, fatigueWobble, false);
+
+    // Subtle stamina-wall sweat flecks
+    if (isTired) {
+      ctx.fillStyle = 'rgba(235, 240, 245, 0.65)';
+      const sw = (re.elapsed * 28 + idx * 7) % 10;
+      ctx.fillRect(x + 8 - sw, y - 5 + sw * 0.4, 1.5, 1.5);
+      ctx.fillRect(x + 2 - sw * 0.8, y - 2 + sw * 0.3, 1.5, 1.5);
+    }
+
+    // Player subtle gold lane marker dot
+    if (r.isPlayer) {
+      ctx.fillStyle = '#d4a24c';
+      ctx.beginPath();
+      ctx.arc(x - 21, y, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Crisp rounded floating callout pill for sabotage / dirty / Mythos tells
+    if (r.badgeTimer > 0 && r.badgeText) {
+      ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      const tw = ctx.measureText(r.badgeText).width;
+      const pw = Math.max(54, tw + 12);
+      const ph = 14;
+      const px = clamp(x - pw / 2, 4, W - pw - 4);
+      const py = Math.max(4, y - 26);
+
+      drawPill(px, py, pw, ph, 7);
+      ctx.fillStyle = 'rgba(18, 18, 18, 0.9)';
+      ctx.fill();
+      ctx.strokeStyle = r.badgeColor || '#b83a3a';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#f2ede4';
+      ctx.fillText(r.badgeText, px + (pw - tw) / 2, py + 10);
+    }
+  });
+
+  // 9. Scrolling Outer Foreground White Rail
+  ctx.fillStyle = '#d4cdc0';
+  for (let px = -postOff; px <= W + postSpan; px += postSpan) {
+    ctx.fillRect(px, trackBot - 2, 2.2, 8);
+  }
+  ctx.fillStyle = '#f2ede4';
+  ctx.fillRect(0, trackBot, W, 3);
+
+  // 10. Dynamic Weather Overlays (Rain Streaks / Drifting Fog Bands)
+  if (isRain) {
+    ctx.strokeStyle = 'rgba(205, 222, 236, 0.24)';
+    ctx.lineWidth = 1;
+    const tRain = re.elapsed * 420;
+    ctx.beginPath();
+    for (let i = 0; i < 34; i++) {
+      const rx = ((i * 37 + tRain * 0.45) % (W + 40)) - 20;
+      const ry = ((i * 29 + tRain) % (H + 20)) - 10;
+      ctx.moveTo(rx, ry);
+      ctx.lineTo(rx - 5, ry + 13);
+    }
+    ctx.stroke();
+  }
+  if (isFog || isMud) {
+    const fogAlpha = isFog ? 0.16 : 0.07;
+    const fogShift = (re.elapsed * 18) % W;
+    for (let f = 0; f < 2; f++) {
+      const fx = ((f * W * 0.55 - fogShift) % W + W) % W;
+      const fg = ctx.createRadialGradient(fx, trackTop + 26 + f * 70, 8, fx, trackTop + 26 + f * 70, 130);
+      fg.addColorStop(0, `rgba(216, 212, 205, ${fogAlpha})`);
+      fg.addColorStop(1, 'rgba(216, 212, 205, 0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(0, trackTop - 10, W, trackH + 15);
+    }
+  }
+
+  // 11. Sepia Photo Finish Flash & Freeze-Frame Framing
+  if (re.photoFlash > 0 || re.photoSlowMo) {
+    if (re.photoFlash > 0) {
+      ctx.fillStyle = `rgba(236, 204, 152, ${re.photoFlash * 0.62})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    // Subtle vintage sepia tint + framing brackets during photo slow-mo
+    ctx.fillStyle = 'rgba(138, 98, 48, 0.14)';
     ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(212, 162, 76, 0.75)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(10, 22); ctx.lineTo(10, 10); ctx.lineTo(22, 10);
+    ctx.moveTo(W - 22, 10); ctx.lineTo(W - 10, 10); ctx.lineTo(W - 10, 22);
+    ctx.moveTo(10, H - 22); ctx.lineTo(10, H - 10); ctx.lineTo(22, H - 10);
+    ctx.moveTo(W - 22, H - 10); ctx.lineTo(W - 10, H - 10); ctx.lineTo(W - 10, H - 22);
+    ctx.stroke();
+    ctx.fillStyle = '#d4a24c';
+    ctx.font = 'bold 9.5px ui-monospace, Menlo, monospace';
+    ctx.fillText('PHOTO FINISH', 18, 22);
   }
 }
 
@@ -2576,6 +3265,7 @@ function updateRaceHUD() {
 }
 
 function triggerPostRaceInquiry() {
+  SFX.stopHoofLoop();
   const re = raceEngine;
   const sorted = [...re.runners].sort((a, b) => a.finishTime - b.finishTime);
   const top3 = sorted.slice(0, 3);
@@ -2587,6 +3277,7 @@ function triggerPostRaceInquiry() {
   const btn = document.getElementById('inq-btn');
 
   if (suspect) {
+    SFX.inquiryBuzzer();
     banner.classList.add('show');
     lamp.textContent = 'INQUIRY — HOLD ALL TICKETS';
     lamp.style.background = 'var(--crimson)';
@@ -2702,10 +3393,12 @@ function settleRaceResults(sorted) {
     G.heat = clamp(G.heat + 18, 0, 100);
   }
   document.getElementById('rb-payout').textContent = `${fmt$(betWin + playerPurse)} WON`;
+  if (betWin + playerPurse > 0) SFX.payoutChime();
   checkSovereignCrown();
 }
 
 function closeRaceOverlay() {
+  SFX.stopHoofLoop();
   if (raceEngine && raceEngine.rafId) cancelAnimationFrame(raceEngine.rafId);
   raceEngine = null;
   document.getElementById('race-overlay').classList.remove('open');
@@ -2955,8 +3648,14 @@ function toast(msg) {
 
 // Boot
 window.onload = function() {
+  const verEl = document.getElementById('hud-ver');
+  if (verEl) verEl.textContent = APP_VERSION;
+  SFX.syncButtons();
   loadGame();
   renderAll();
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 };
 </script>
 </body>

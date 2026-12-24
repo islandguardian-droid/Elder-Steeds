@@ -1,0 +1,19 @@
+{
+  "name": "Elder Steeds",
+  "short_name": "Elder Steeds",
+  "description": "Occult Neo-Western horse ranching, breeding, and racing dynasty.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
