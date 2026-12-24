@@ -1019,6 +1019,80 @@ button.rel-chip:active { transform: scale(0.96); }
   line-height: 1.38;
 }
 .guide-item:last-child { border-bottom: none; padding-bottom: 0; }
+.pace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+.pace-btn {
+  background: var(--leather);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.pace-btn.active {
+  background: var(--gold);
+  color: #121212;
+  border-color: transparent;
+}
+.dirty-card {
+  background: var(--leather);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--crimson);
+  border-radius: 11px;
+  padding: 9px 11px;
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.dirty-card.clean-mode { border-left-color: var(--green); }
+.dirty-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.payout-preview {
+  background: linear-gradient(160deg, rgba(212, 162, 76, 0.1) 0%, var(--leather) 65%);
+  border: 1px solid rgba(212, 162, 76, 0.34);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin: 9px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.payout-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.payout-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 7px 0 5px;
+}
+.payout-tier {
+  background: rgba(18, 18, 18, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 4px;
+  text-align: center;
+}
+.ticket-picks {
+  font-size: 12px;
+  color: var(--cream);
+  margin-top: 3px;
+  line-height: 1.35;
+}
 </style>
 </head>
 <body>
@@ -1026,7 +1100,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.2.0</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.2.1</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -1106,7 +1180,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.2.0';
+const APP_VERSION = 'v1.2.1';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -1618,6 +1692,168 @@ const BET_TYPE_INFO = {
   SUP: { lbl:'Superfecta', n:4, desc:'Pick 1st through 4th in exact order (or Box for 24x cost).', example:'e.g. #2-#5-#1-#8 Superfecta is a jackpot exotic.' },
   DD: { lbl:'Daily Double', n:1, desc:'Pick this week’s Win horse; if it wins, odds carry into next week’s Win bet!', example:'e.g. Win Leg 1 today, then cash multiplied odds on Leg 2 next week.' }
 };
+
+const PACING_INFO = {
+  'Burn Early': {
+    tag: 'Early Surge · High Drain',
+    desc: 'Pushes +1.6 speed through the opening 15s, burning extra stamina early (2.1/s gate, 1.8/s mid) and risking a late stamina wall (≤12%). Best for high-Burst/Stamina front-runners and Sprints.'
+  },
+  'Stalk & Draft': {
+    tag: 'Balanced · Steady Drive',
+    desc: 'Even pace across all 60 seconds (1.4/s early, 1.45/s mid, 1.6/s stretch) with no early speed penalty or stamina spike. Best for all-rounders and the Mile.'
+  },
+  'Save for the Wire': {
+    tag: 'Conserve Early · Late Kick',
+    desc: 'Holds back early (-1.0 speed, only 0.9/s stamina drain through 15s), then unleashes a +1.9 closing kick down the final 18s stretch (42s–60s). Best for high-Grit Closers, Stayers, and Endurance races.'
+  }
+};
+
+const DIRTY_ORDER_INFO = {
+  'None': {
+    req: 'Any Morality',
+    trigger: 'No dirty trigger',
+    effect: 'Clean ride with standard pacing and zero Steward dirty flag.',
+    heat: '+0 Heat',
+    risk: 'No DQ risk (unless horse Taint ≥ 60)'
+  },
+  'Rail-Pinch': {
+    req: 'Pragmatic or Crooked',
+    trigger: 'Turn 3 (~34s)',
+    effect: 'Elbows target runner into the inner rail, spooking them (-3.2 speed for 4.5s) with !RAIL-PINCH.',
+    heat: '+0 direct (+20 if DQ’d)',
+    risk: 'Flags runner dirty (52%+ Steward Inquiry DQ risk if Top 3)'
+  },
+  'Track Escort': {
+    req: 'Pragmatic or Crooked',
+    trigger: 'Backstretch / Turn 3',
+    effect: 'Shadows and crowds the chosen target runner to keep them off the clean inside rail.',
+    heat: '+0 Heat',
+    risk: 'Low Steward scrutiny; Clean jockeys refuse'
+  },
+  'Cut the Line': {
+    req: 'Pragmatic or Crooked',
+    trigger: 'Mid-race pack traffic',
+    effect: 'Forces an aggressive rail cut across traffic lanes to hold inside ground.',
+    heat: '+0 Heat',
+    risk: 'Low Steward scrutiny; Clean jockeys refuse'
+  },
+  'Pocket Stim': {
+    req: 'Crooked Only',
+    trigger: 'Final Turn (~42s)',
+    effect: 'Restores +35 Stamina and fires an instant +18 length surge (!STIM KICK).',
+    heat: '+0 direct (+20 if DQ’d)',
+    risk: 'Flags runner dirty (52%+ Steward Inquiry DQ risk if Top 3)'
+  },
+  'Hex the Gate': {
+    req: 'Crooked Only',
+    trigger: 'Gate Break (0s)',
+    effect: 'Whispers an illicit cellar hex at the starting stall to unsettle rival breaks.',
+    heat: '+0 Heat',
+    risk: 'Occult track whisper; Clean & Pragmatic riders refuse'
+  },
+  'Take the Dive': {
+    req: 'Crooked Only',
+    trigger: 'Home Stretch (~45s)',
+    effect: 'Pulls rein hard (-4.2 speed) to throw the race so your exotic bets on rivals cash.',
+    heat: '+18 Heat if bet payout ≥ $1,500',
+    risk: 'Flags dirty if jockey Hands < 60 (Steward DQ risk)'
+  }
+};
+
+function getFavoriteOdds() {
+  const all = getFullRaceEntries();
+  if (!all.length) return null;
+  return Math.min(...all.map(e => e.odds));
+}
+
+function formatTargetRunnerOptions(selectedLane = null, excludeHouseId = null) {
+  const wr = G.weeklyRace;
+  if (!wr || !wr.entries) return '';
+  const favOdds = getFavoriteOdds();
+  const list = [...wr.entries]
+    .filter(e => !excludeHouseId || e.houseId !== excludeHouseId)
+    .sort((a, b) => a.odds - b.odds);
+  return list.map(e => {
+    const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
+    const favTag = isFav ? ' ★ FAV' : '';
+    const sharpTag = e.oddsMoved ? ' • SHARP ↓' : '';
+    const sel = selectedLane !== null && Number(selectedLane) === e.lane ? 'selected' : '';
+    return `<option value="${e.lane}" ${sel}>#${e.lane} ${e.horse.name} (${e.houseName}) — ${e.odds.toFixed(1)}x${favTag}${sharpTag}</option>`;
+  }).join('');
+}
+
+function estimateBetPayout(bet) {
+  const entries = getFullRaceEntries();
+  const getOdds = lane => (entries.find(e => e.lane === lane)?.odds || 3.0);
+  const picks = bet.picks || [];
+  const stake = bet.stake || 0;
+  const type = bet.type || 'WIN';
+  const curInfo = BET_TYPE_INFO[type] || BET_TYPE_INFO.WIN;
+
+  if (new Set(picks).size !== picks.length) {
+    return { duplicate: true, ready: false };
+  }
+  if (picks.length < curInfo.n) {
+    return { duplicate: false, ready: false, needed: curInfo.n - picks.length };
+  }
+
+  const o1 = getOdds(picks[0]);
+  const o2 = picks.length > 1 ? getOdds(picks[1]) : 0;
+
+  if (type === 'WIN') {
+    const pay = Math.round(stake * (o1 + 1));
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} + 1)`, note: 'Full Win odds payout — cashes only if your horse finishes 1st.' };
+  }
+  if (type === 'PLACE') {
+    const pay = Math.round(stake * (o1 * 0.45 + 1));
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × 0.45 + 1)`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
+  }
+  if (type === 'SHOW') {
+    const pay = Math.round(stake * (o1 * 0.25 + 1));
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × 0.25 + 1)`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
+  }
+  if (type === 'ATB') {
+    const p1 = Math.round(stake * (o1 + 1) + stake * (o1 * 0.45 + 1) + stake * (o1 * 0.25 + 1));
+    const p2 = Math.round(stake * (o1 * 0.45 + 1) + stake * (o1 * 0.25 + 1));
+    const p3 = Math.round(stake * (o1 * 0.25 + 1));
+    return { ready: true, pay: p1, tiers: { p1, p2, p3 }, formula: `3x Unit Stake (${fmt$(stake * 3)} total = Win + Place + Show)`, note: 'Costs 3x unit stake to layer all three payout tiers on one runner.' };
+  }
+  if (type === 'QUIN') {
+    const pay = Math.round(stake * (o1 + o2) * 1.4);
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} + ${o2.toFixed(1)}) × 1.4`, note: 'Covers both 1st-2nd orders at 1x ticket cost with a steadier sum multiplier.' };
+  }
+  if (type === 'EXA') {
+    const pay = Math.round(stake * o1 * o2 * 0.75);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 0.75`, note: bet.box ? 'Boxed (2x cost): covers either 1-2 order for the same winning payout.' : 'Exact 1st-2nd order multiplies both odds for a sharper return.' };
+  }
+  if (type === 'TRI') {
+    const pay = Math.round(stake * o1 * o2 * 2.2);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 2.2`, note: bet.box ? 'Boxed (6x cost): covers all 6 orders of your Top-3 picks.' : 'Exact Top-3 order scales your top-two odds by 2.2x.' };
+  }
+  if (type === 'SUP') {
+    const pay = Math.round(stake * o1 * o2 * 6.5);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 6.5`, note: bet.box ? 'Boxed (24x cost): covers all 24 permutations of your Top-4 picks.' : 'Jackpot exact Top-4 order scales your top-two odds by 6.5x.' };
+  }
+  if (type === 'DD') {
+    if (G.dailyDoubleCarry) {
+      const pay = Math.round(G.dailyDoubleCarry.stake * G.dailyDoubleCarry.leg1Odds * o1);
+      return { ready: true, pay, isDDLeg2: true, formula: `${fmt$(G.dailyDoubleCarry.stake)} × ${G.dailyDoubleCarry.leg1Odds.toFixed(1)}x (Leg 1) × ${o1.toFixed(1)}x`, note: 'Leg 2 active: a Win today multiplies your carried Leg 1 odds!' };
+    }
+    const ex4 = Math.round(stake * o1 * 4.0);
+    return { ready: true, pay: ex4, isDDLeg1: true, leg1Odds: o1, formula: `${fmt$(stake)} × ${o1.toFixed(1)}x × [Next Week Leg 2 Odds]`, note: `Win today to carry ${o1.toFixed(1)}x into next week (e.g. ~${fmt$(ex4)} if Leg 2 wins at 4.0x).` };
+  }
+  return { ready: false };
+}
+
+function formatTicketPicks(b) {
+  const entries = getFullRaceEntries();
+  return (b.picks || []).map((lane, i) => {
+    const savedName = b.pickNames && b.pickNames[i];
+    const liveName = entries.find(e => e.lane === lane)?.horse?.name;
+    const name = savedName || liveName;
+    return name ? `#${lane} ${name}` : `#${lane}`;
+  }).join(' · ');
+}
 
 function getBrandDesc(brand) {
   return BRAND_DESCS[brand] || 'Distinct bloodline trait inherited from ranch stock.';
@@ -2639,6 +2875,8 @@ function buildEntrySheet() {
   const isCleanJockey = pj && pj.morality === 'Clean';
   const isCrookedJockey = pj && pj.morality === 'Crooked';
   const syn = computePairingSynergy(ph, pj, wr.distance, wr.weather);
+  const paceInfo = PACING_INFO[wr.pace] || PACING_INFO['Stalk & Draft'];
+  const dirtyInfo = DIRTY_ORDER_INFO[wr.dirtyOrder] || DIRTY_ORDER_INFO['None'];
 
   return `
     ${sheetHeader('Entry & Jockey Orders', `${wr.distance} · ${wr.weather} · Hands-Off 60s Race`)}
@@ -2650,7 +2888,7 @@ function buildEntrySheet() {
     </div>
     <div style="margin-bottom:9px;">
       <label class="xs muted">Assign Jockey</label>
-      <select onchange="G.weeklyRace.playerJockeyId=this.value; if(G.jockeys.find(j=>j.id===this.value)?.morality==='Clean') G.weeklyRace.dirtyOrder='None'; recalcOdds(); saveGame(false); refreshActiveSheet(); renderAgenda();">
+      <select onchange="G.weeklyRace.playerJockeyId=this.value; const nj=G.jockeys.find(j=>j.id===this.value); if(nj?.morality==='Clean' || (nj?.morality==='Pragmatic' && ['Pocket Stim','Hex the Gate','Take the Dive'].includes(G.weeklyRace.dirtyOrder))) G.weeklyRace.dirtyOrder='None'; recalcOdds(); saveGame(false); refreshActiveSheet(); renderAgenda();">
         ${G.jockeys.map(j => `<option value="${j.id}" ${j.id===wr.playerJockeyId?'selected':''}>${j.name} · OVR ${jockeyOVR(j)} (${j.discipline} · ${j.morality})</option>`).join('')}
       </select>
     </div>
@@ -2671,33 +2909,54 @@ function buildEntrySheet() {
       </div>
     ` : ''}
 
-    <div class="grid2" style="margin-top:8px;">
-      <div>
+    <div style="margin-top:10px;">
+      <div class="between">
         <label class="xs muted">Clean Pacing Plan</label>
-        <select onchange="G.weeklyRace.pace=this.value; saveGame(false); renderAgenda();">
-          ${['Burn Early','Stalk & Draft','Save for the Wire'].map(p => `<option ${wr.pace===p?'selected':''}>${p}</option>`).join('')}
-        </select>
+        <span class="xs gold">${paceInfo.tag}</span>
       </div>
-      <div>
-        <label class="xs muted">Optional Dirty Order</label>
-        <select ${isCleanJockey?'disabled':''} onchange="G.weeklyRace.dirtyOrder=this.value; saveGame(false); refreshActiveSheet(); renderAgenda();">
-          <option value="None" ${wr.dirtyOrder==='None'?'selected':''}>None (Ride Clean)</option>
-          <option value="Rail-Pinch" ${wr.dirtyOrder==='Rail-Pinch'?'selected':''}>Rail-Pinch (Pragmatic+)</option>
-          <option value="Track Escort" ${wr.dirtyOrder==='Track Escort'?'selected':''}>Track Escort (Pragmatic+)</option>
-          <option value="Cut the Line" ${wr.dirtyOrder==='Cut the Line'?'selected':''}>Cut the Line (Pragmatic+)</option>
-          ${isCrookedJockey ? `
-            <option value="Pocket Stim" ${wr.dirtyOrder==='Pocket Stim'?'selected':''}>Pocket Stim (Crooked)</option>
-            <option value="Hex the Gate" ${wr.dirtyOrder==='Hex the Gate'?'selected':''}>Hex the Gate (Crooked)</option>
-            <option value="Take the Dive" ${wr.dirtyOrder==='Take the Dive'?'selected':''}>Take the Dive (Crooked)</option>
-          ` : ''}
-        </select>
+      <div class="pace-grid">
+        ${['Burn Early','Stalk & Draft','Save for the Wire'].map(p => `
+          <button type="button" class="pace-btn ${wr.pace===p?'active':''}" onclick="G.weeklyRace.pace='${p}'; saveGame(false); refreshActiveSheet(); renderAgenda();">${p}</button>
+        `).join('')}
+      </div>
+      <div class="explainer-box xs" style="margin:6px 0 10px;">
+        <strong class="gold">${wr.pace}:</strong> ${paceInfo.desc}
       </div>
     </div>
+
+    <div>
+      <div class="between">
+        <label class="xs muted">Optional Dirty Order</label>
+        <span class="xs ${isCleanJockey?'crimson':'muted'}">${isCleanJockey ? 'Clean jockey refuses dirty orders' : (isCrookedJockey ? 'Crooked jockey: all orders unlocked' : 'Pragmatic jockey: standard dirty ops')}</span>
+      </div>
+      <select ${isCleanJockey?'disabled':''} onchange="G.weeklyRace.dirtyOrder=this.value; saveGame(false); refreshActiveSheet(); renderAgenda();">
+        <option value="None" ${wr.dirtyOrder==='None'?'selected':''}>None (Ride Clean)</option>
+        <option value="Rail-Pinch" ${wr.dirtyOrder==='Rail-Pinch'?'selected':''}>Rail-Pinch</option>
+        <option value="Track Escort" ${wr.dirtyOrder==='Track Escort'?'selected':''}>Track Escort</option>
+        <option value="Cut the Line" ${wr.dirtyOrder==='Cut the Line'?'selected':''}>Cut the Line</option>
+        <option value="Pocket Stim" ${wr.dirtyOrder==='Pocket Stim'?'selected':''} ${!isCrookedJockey?'disabled':''}>Pocket Stim${!isCrookedJockey?' (Crooked only)':''}</option>
+        <option value="Hex the Gate" ${wr.dirtyOrder==='Hex the Gate'?'selected':''} ${!isCrookedJockey?'disabled':''}>Hex the Gate${!isCrookedJockey?' (Crooked only)':''}</option>
+        <option value="Take the Dive" ${wr.dirtyOrder==='Take the Dive'?'selected':''} ${!isCrookedJockey?'disabled':''}>Take the Dive${!isCrookedJockey?' (Crooked only)':''}</option>
+      </select>
+      <div class="dirty-card ${wr.dirtyOrder==='None'?'clean-mode':''}">
+        <div class="between">
+          <strong class="${wr.dirtyOrder==='None'?'green':'crimson'}">${wr.dirtyOrder === 'None' ? 'Ride Clean' : wr.dirtyOrder}</strong>
+          <span class="xs muted">${dirtyInfo.trigger}</span>
+        </div>
+        <div class="xs" style="margin-top:3px;">${dirtyInfo.effect}</div>
+        <div class="dirty-meta">
+          <span class="badge ${isCleanJockey && wr.dirtyOrder==='None' ? 'badge-green' : (wr.dirtyOrder==='None' ? '' : 'badge-gold')}">Req: ${dirtyInfo.req}</span>
+          <span class="badge ${dirtyInfo.heat.includes('+18') || dirtyInfo.heat.includes('+20') ? 'badge-crimson' : ''}">${dirtyInfo.heat}</span>
+          <span class="badge ${wr.dirtyOrder==='None' ? 'badge-green' : 'badge-crimson'}">${dirtyInfo.risk}</span>
+        </div>
+      </div>
+    </div>
+
     ${(wr.dirtyOrder === 'Rail-Pinch' || wr.dirtyOrder === 'Track Escort') ? `
-      <div style="margin-top:8px;">
-        <label class="xs muted">Target Runner for ${wr.dirtyOrder}</label>
+      <div style="margin-top:9px;">
+        <label class="xs muted">Target Runner for ${wr.dirtyOrder} (Sorted by Odds — Favorites First)</label>
         <select onchange="G.weeklyRace.dirtyTarget=Number(this.value); saveGame(false);">
-          ${wr.entries.map(e => `<option value="${e.lane}" ${wr.dirtyTarget===e.lane?'selected':''}>#${e.lane} ${e.horse.name} (${e.houseName})</option>`).join('')}
+          ${formatTargetRunnerOptions(wr.dirtyTarget)}
         </select>
       </div>
     ` : ''}
@@ -2709,6 +2968,7 @@ function buildOpsSheet() {
   const wr = G.weeklyRace;
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
+  const targetOptions = formatTargetRunnerOptions();
   return `
     ${sheetHeader('Weekly Ops', `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
 
@@ -2723,9 +2983,9 @@ function buildOpsSheet() {
     <div class="section-title"><span>Shadow Sabotage &amp; Framing (1 AP)</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
       <p class="xs muted" style="margin:0 0 8px;">Lace a rival’s oats ($600), or pay $950 to plant a third House’s calling card and ignite a Blood Feud between them.</p>
-      <label class="xs muted">Target Runner</label>
+      <label class="xs muted">Target Runner (Favorites First)</label>
       <select id="sab-target" style="margin-bottom:7px;">
-        ${wr.entries.map(e => `<option value="${e.lane}">#${e.lane} ${e.horse.name} (${e.houseName})</option>`).join('')}
+        ${targetOptions}
       </select>
       <label class="xs muted">Optional: Frame a Third House (+$350)</label>
       <select id="sab-frame" style="margin-bottom:9px;">
@@ -2737,7 +2997,7 @@ function buildOpsSheet() {
 
     <div class="section-title"><span>Ally Ops (1 AP)</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
-      <div style="margin-bottom:9px;">
+      <div style="margin-bottom:10px;">
         <label class="xs muted">Borrow Ally Stall Guards (Cordial +20 · You owe 1 Favor)</label>
         <div class="row" style="margin-top:4px;">
           <select id="ops-guard-house" style="margin-top:0;" ${!cordialHouses.length?'disabled':''}>
@@ -2748,12 +3008,16 @@ function buildOpsSheet() {
       </div>
       <div>
         <label class="xs muted">Ally Pincer / Cut-Out Sabotage (Favor Owed or +35 Standing)</label>
-        <div class="row" style="margin-top:4px;">
+        <div class="row" style="margin-top:4px; margin-bottom:6px;">
           <select id="ops-pincer-house" style="margin-top:0;" ${!pincerHouses.length?'disabled':''}>
             ${pincerHouses.length ? pincerHouses.map(h => `<option value="${h.id}">${h.name} (${h.favorsOwedToPlayer} Favors · St:${h.standing})</option>`).join('') : '<option value="">Need Favor owed or +35 Standing</option>'}
           </select>
           <button class="btn btn-xs btn-violet" ${G.ap<1 || !pincerHouses.length?'disabled':''} onclick="doAllyOp('cutout')">Launch</button>
         </div>
+        <label class="xs muted">Ally Pincer Target Runner (Favorites First)</label>
+        <select id="ops-pincer-target" ${!pincerHouses.length?'disabled':''}>
+          ${targetOptions}
+        </select>
       </div>
     </div>
 
@@ -2764,12 +3028,17 @@ function buildOpsSheet() {
 function buildBettingSheet() {
   const wr = G.weeklyRace;
   const entries = getFullRaceEntries();
+  const favOdds = getFavoriteOdds();
   const typeKeys = ['WIN','PLACE','SHOW','ATB','QUIN','EXA','TRI','SUP','DD'];
   const curInfo = BET_TYPE_INFO[betDraft.type] || BET_TYPE_INFO.WIN;
   const canBox = ['EXA','TRI','SUP'].includes(betDraft.type);
   const boxMult = betDraft.type === 'EXA' ? 2 : betDraft.type === 'TRI' ? 6 : 24;
   const mult = betDraft.type === 'ATB' ? 3 : (betDraft.box && canBox ? boxMult : 1);
   const totalCost = betDraft.stake * mult;
+  const est = estimateBetPayout(betDraft);
+  const costNote = betDraft.type === 'ATB'
+    ? `3x Unit Stake (${fmt$(betDraft.stake)} × 3)`
+    : (betDraft.box && canBox ? `Box Exotic ${boxMult}x (${fmt$(betDraft.stake)} × ${boxMult})` : `1x Unit Stake`);
 
   return `
     ${sheetHeader('Betting Window', `${wr.name} · Cash ${fmt$(G.cash)}`)}
@@ -2780,13 +3049,14 @@ function buildBettingSheet() {
       ${entries.map(e => {
         const pickedIdx = betDraft.picks.indexOf(e.lane);
         const tt = getTaintTier(e.horse.taint);
+        const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
         return `
           <div class="tote-row ${pickedIdx>=0?'picked':''}" onclick="toggleBetPick(${e.lane}, ${curInfo.n})">
             <div class="row">
               <span class="mono" style="width:22px; font-weight:700; flex-shrink:0;">#${e.lane}</span>
               <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
               <div>
-                <div style="font-weight:700; font-size:13px;">${e.horse.name} <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span> ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''}</div>
+                <div style="font-weight:700; font-size:13px;">${e.horse.name} <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span> ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''} ${isFav?'<span class="badge badge-teal">★ FAV</span>':''}</div>
                 <div class="xs muted">${e.houseName} · <span style="color:${tt.color};">${tt.label}</span> ${e.oddsMoved?'<span class="odds-flash">▼ SHARP MONEY</span>':''}</div>
               </div>
             </div>
@@ -2821,20 +3091,77 @@ function buildBettingSheet() {
           ${canBox ? `<button class="btn btn-sm ${betDraft.box?'btn-teal':''}" onclick="betDraft.box=!betDraft.box; refreshActiveSheet();">Box Exotic: ${betDraft.box?'ON ('+boxMult+'x)':'OFF'}</button>` : `<div class="xs muted" style="padding:8px;">Pick ${curInfo.n} runner(s) above</div>`}
         </div>
       </div>
-      <div class="between small" style="margin-bottom:10px;">
-        <span>Selected: <strong class="gold mono">${betDraft.picks.length ? betDraft.picks.map(p=>'#'+p).join(' - ') : 'None'}</strong></span>
-        <span>Total Cost: <strong class="mono">${fmt$(totalCost)}</strong></span>
+
+      <div class="payout-preview">
+        <div class="between">
+          <div>
+            <div class="xs muted">TICKET COST</div>
+            <div class="mono" style="font-size:14px; font-weight:800;">${fmt$(totalCost)} <span class="xs muted" style="font-weight:500;">· ${costNote}</span></div>
+          </div>
+          ${est.ready && !est.tiers && !est.isDDLeg1 ? `
+            <div style="text-align:right;">
+              <div class="xs muted">PROJECTED PAYOUT</div>
+              <div class="payout-val">${fmt$(est.pay)}</div>
+            </div>
+          ` : ''}
+        </div>
+
+        ${est.duplicate ? `
+          <div class="xs crimson" style="margin-top:6px;">⚠ Pick distinct horses to calculate payout.</div>
+        ` : !est.ready ? `
+          <div class="xs muted" style="margin-top:6px;">Select ${est.needed} more runner${est.needed===1?'':'s'} above to preview exact payout.</div>
+        ` : est.tiers ? `
+          <div class="payout-tiers">
+            <div class="payout-tier"><div class="xs muted">If 1st</div><div class="mono gold" style="font-weight:800;">${fmt$(est.tiers.p1)}</div></div>
+            <div class="payout-tier"><div class="xs muted">If 2nd</div><div class="mono teal" style="font-weight:800;">${fmt$(est.tiers.p2)}</div></div>
+            <div class="payout-tier"><div class="xs muted">If 3rd</div><div class="mono" style="font-weight:700;">${fmt$(est.tiers.p3)}</div></div>
+          </div>
+          <div class="xs muted">Formula: ${est.formula}</div>
+          <div class="xs" style="margin-top:3px; color:var(--cream);">${est.note}</div>
+        ` : est.isDDLeg1 ? `
+          <div style="margin-top:6px;">
+            <div class="xs gold"><strong>Formula:</strong> ${est.formula}</div>
+            <div class="xs" style="margin-top:3px;">Example (at 4.0x Leg 2 winner): <strong class="mono gold">${fmt$(est.pay)}</strong></div>
+            <div class="xs muted" style="margin-top:2px;">${est.note}</div>
+          </div>
+        ` : `
+          <div class="xs muted" style="margin-top:5px;">Formula: <span class="mono" style="color:var(--cream);">${est.formula}</span></div>
+          <div class="xs" style="margin-top:3px; color:var(--cream);">${est.note}</div>
+        `}
       </div>
-      <button class="btn btn-gold btn-block" ${betDraft.picks.length < curInfo.n ? 'disabled' : ''} onclick="placeBet(${totalCost})">Place Ticket (${fmt$(totalCost)})</button>
+
+      <div class="xs muted" style="margin-bottom:9px;">
+        Selected: <strong class="gold">${betDraft.picks.length ? formatTicketPicks({ picks: betDraft.picks }) : 'None'}</strong>
+      </div>
+      <button class="btn btn-gold btn-block" ${(!est.ready || est.duplicate) ? 'disabled' : ''} onclick="placeBet(${totalCost})">Place Ticket (${fmt$(totalCost)})</button>
     </div>
 
     <div class="section-title"><span>Active Tickets (${wr.bets.length})</span></div>
-    ${wr.bets.length ? wr.bets.map(b => `
-      <div class="ticket-row between small">
-        <span><strong class="gold">${b.type}${b.box?' BOX':''}</strong> · ${b.picks.map(p=>'#'+p).join('-')}</span>
-        <span class="mono" style="font-weight:700;">${fmt$(b.cost)}</span>
-      </div>
-    `).join('') : '<div class="xs muted" style="margin-bottom:10px;">No tickets placed for this race yet.</div>'}
+    ${wr.bets.length ? wr.bets.map(b => {
+      const bEst = estimateBetPayout(b);
+      const bLbl = BET_TYPE_INFO[b.type]?.lbl || b.type;
+      let payoutLine = '';
+      if (bEst.tiers) {
+        payoutLine = `1st: <strong class="gold">${fmt$(bEst.tiers.p1)}</strong> · 2nd: <strong>${fmt$(bEst.tiers.p2)}</strong> · 3rd: <strong>${fmt$(bEst.tiers.p3)}</strong>`;
+      } else if (bEst.isDDLeg1) {
+        const leg1House = entries.find(e => e.lane === b.picks[0])?.houseName || 'Leg 1';
+        payoutLine = `Carries <strong class="gold">${bEst.leg1Odds.toFixed(1)}x</strong> (${leg1House}) · ~${fmt$(bEst.pay)} @ 4.0x Leg 2`;
+      } else if (bEst.ready) {
+        payoutLine = `Est. Payout: <strong class="gold">${fmt$(bEst.pay)}</strong>`;
+      } else if (b.estPayout) {
+        payoutLine = `Est. Payout: <strong class="gold">${fmt$(b.estPayout)}</strong>`;
+      }
+      return `
+        <div class="ticket-row">
+          <div class="between small">
+            <span class="row" style="gap:6px;"><strong class="gold">${bLbl}</strong>${b.box ? '<span class="badge badge-teal">BOX</span>' : ''}</span>
+            <span class="mono" style="font-weight:700;">Cost ${fmt$(b.cost)}</span>
+          </div>
+          <div class="ticket-picks">${formatTicketPicks(b)}</div>
+          ${payoutLine ? `<div class="xs muted mono" style="margin-top:3px;">${payoutLine}</div>` : ''}
+        </div>
+      `;
+    }).join('') : '<div class="xs muted" style="margin-bottom:10px;">No tickets placed for this race yet.</div>'}
 
     <button class="btn btn-block" style="margin-top:6px;" onclick="closeModal()">Done — Back to Agenda</button>
   `;
@@ -2986,7 +3313,9 @@ function doAllyOp(kind) {
   const selId = kind === 'guard' ? 'ops-guard-house' : 'ops-pincer-house';
   const el = document.getElementById(selId);
   if (!el || !el.value) return toast('No eligible allied House available.');
-  const ok = houseAction(el.value, kind, true);
+  const targetEl = kind === 'cutout' ? document.getElementById('ops-pincer-target') : null;
+  const targetLane = targetEl && targetEl.value ? Number(targetEl.value) : null;
+  const ok = houseAction(el.value, kind, true, targetLane);
   if (ok) {
     G.ap--;
     saveGame(false);
@@ -3032,9 +3361,17 @@ function toggleBetPick(lane, maxN) {
 
 function placeBet(cost) {
   if (G.cash < cost) return toast('Not enough cash for this ticket.');
+  if (new Set(betDraft.picks).size !== betDraft.picks.length) {
+    return toast('Pick distinct horses to place this ticket.');
+  }
+  const entries = getFullRaceEntries();
+  const pickNames = betDraft.picks.map(lane => entries.find(e => e.lane === lane)?.horse?.name || `Lane #${lane}`);
+  const est = estimateBetPayout(betDraft);
   G.cash -= cost;
   G.weeklyRace.bets.push({
     id: uid(), type: betDraft.type, picks: [...betDraft.picks],
+    pickNames,
+    estPayout: est.ready ? est.pay : null,
     stake: betDraft.stake, box: betDraft.box, cost
   });
   betDraft.picks = [];
@@ -3506,7 +3843,7 @@ function renderHouses() {
   document.getElementById('main').innerHTML = html;
 }
 
-function houseAction(id, act, silentRender = false) {
+function houseAction(id, act, silentRender = false, targetLane = null) {
   const h = G.houses.find(x => x.id === id);
   if (!h) return false;
   if (act === 'pact') {
@@ -3524,7 +3861,12 @@ function houseAction(id, act, silentRender = false) {
   } else if (act === 'cutout') {
     if (h.favorsOwedToPlayer < 1 && h.standing < 35) { toast('Need a Favor owed or +35 Standing for a Cut-Out Op.'); return false; }
     const candidates = G.weeklyRace.entries.filter(e => e.houseId !== h.id);
-    const target = pick(candidates);
+    const chosen = targetLane !== null ? candidates.find(e => e.lane === targetLane) : null;
+    if (targetLane !== null && !chosen) {
+      toast(`${h.name} won’t sabotage their own runner — pick a different target.`);
+      return false;
+    }
+    const target = chosen || pick(candidates);
     if (!target) { toast('No rival target on the card.'); return false; }
     target.sabotaged = 'feed';
     addHouseEnemy(h.id, target.houseId);
