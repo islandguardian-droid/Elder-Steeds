@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Elder Steeds App Icon">
+  <defs>
+    <radialGradient id="es-bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#221e1a"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </radialGradient>
+    <linearGradient id="es-brass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e7be70"/>
+      <stop offset="55%" stop-color="#d4a24c"/>
+      <stop offset="100%" stop-color="#9e742b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#es-bg)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#d4a24c" stroke-width="5" opacity="0.28"/>
+  <!-- Burnished Brass Horseshoe (safe-zone friendly for maskable icons) -->
+  <path d="M148 332 V216 C148 148 196 106 256 106 C316 106 364 148 364 216 V332"
+        fill="none" stroke="url(#es-brass)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M132 332 H166 M346 332 H380"
+        fill="none" stroke="url(#es-brass)" stroke-width="18" stroke-linecap="round"/>
+  <!-- Forged Nail Marks -->
+  <path d="M148 258 V276 M158 188 L166 172 M364 258 V276 M354 188 L346 172"
+        stroke="#121212" stroke-width="10" stroke-linecap="round"/>
+  <!-- Eldritch Triple-Ring Brand Mark -->
+  <circle cx="228" cy="238" r="46" fill="none" stroke="#d4a24c" stroke-width="11" opacity="0.92"/>
+  <circle cx="284" cy="238" r="46" fill="none" stroke="#d4a24c" stroke-width="11" opacity="0.92"/>
+  <circle cx="256" cy="288" r="46" fill="none" stroke="#d4a24c" stroke-width="11" opacity="0.92"/>
+  <!-- Restrained Oxblood & Violet Center Brand Point -->
+  <circle cx="256" cy="256" r="14" fill="#b83a3a" stroke="#e7be70" stroke-width="4"/>
+</svg>
