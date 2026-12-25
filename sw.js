@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elder-steeds-v1.3.0';
+const CACHE_NAME = 'elder-steeds-v1.4.0';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with cache fallback; runtime-caches 200 OK responses (including ./assets/patrons/*.png)
+  // Network-first with cache fallback; runtime-caches 200 OK responses (including ./assets/patrons/*.jpg)
   // without caching 404s or failing SW install when optional patron art is not yet uploaded.
   const isPatronAsset = url.pathname.includes('/assets/patrons/');
 
