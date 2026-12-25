@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elder-steeds-v1.5.0';
+const CACHE_NAME = 'elder-steeds-v1.5.5';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -31,9 +31,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with cache fallback; runtime-caches 200 OK responses (including ./assets/patrons/*.jpg)
-  // without caching 404s or failing SW install when optional patron art is not yet uploaded.
-  const isPatronAsset = url.pathname.includes('/assets/patrons/');
+  // Network-first with cache fallback; runtime-caches 200 OK responses (including ./assets/patrons/*.jpg
+  // and ./assets/portraits/*.jpg) without caching 404s or failing SW install when optional art is not yet uploaded.
+  const isOptionalArtAsset = url.pathname.includes('/assets/patrons/') || url.pathname.includes('/assets/portraits/');
 
   event.respondWith(
     fetch(req)
@@ -47,7 +47,7 @@ self.addEventListener('fetch', event => {
       .catch(() =>
         caches.match(req).then(cached => {
           if (cached) return cached;
-          if (!isPatronAsset && req.mode === 'navigate') return caches.match('./index.html');
+          if (!isOptionalArtAsset && req.mode === 'navigate') return caches.match('./index.html');
           return Response.error();
         })
       )
