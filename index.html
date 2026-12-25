@@ -1419,6 +1419,308 @@ button.rel-chip:active { transform: scale(0.96); }
   padding: 10px 11px;
   margin-bottom: 8px;
 }
+
+/* v1.5.0 Bespoke SVG Icons, Procedural Portraits, Matchup Card & Post Badges */
+.es-ico {
+  width: 1.08em;
+  height: 1.08em;
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+.es-ico-nav {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.es-ico-hud {
+  width: 11px;
+  height: 11px;
+  vertical-align: -0.14em;
+  opacity: 0.82;
+  margin-right: 2px;
+}
+.nav-btn .ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 19px;
+  line-height: 1;
+}
+.check-num .es-ico {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+.sfx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 25px;
+  padding: 0 7px;
+}
+.sfx-btn .es-ico {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+
+.portrait-svg {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.52);
+}
+.entity-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.entity-card-head > .entity-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 1px 2px rgba(0, 0, 0, 0.48);
+  vertical-align: middle;
+}
+.post-badge.sm {
+  min-width: 21px;
+  height: 17px;
+  padding: 0 4px;
+  font-size: 9.5px;
+  border-radius: 4px;
+}
+.ticket-pick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 6px;
+  margin-bottom: 2px;
+  vertical-align: middle;
+}
+
+.matchup-card {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 78px;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.11) 0%, #191716 52%, rgba(124, 92, 191, 0.09) 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 10px 9px;
+  margin-bottom: 10px;
+}
+.matchup-card.blocked {
+  border-color: rgba(184, 58, 58, 0.58);
+  background: linear-gradient(155deg, rgba(184, 58, 58, 0.16) 0%, #191516 58%, rgba(124, 92, 191, 0.1) 100%);
+}
+.matchup-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.matchup-name {
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 4px;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.matchup-sub {
+  font-size: 9.5px;
+  color: var(--muted);
+  line-height: 1.2;
+  margin-top: 1px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.matchup-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 0 2px;
+  min-width: 0;
+}
+.matchup-reason {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.matchup-meta {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 380px) {
+  .matchup-card {
+    grid-template-columns: 68px minmax(0, 1fr) 68px;
+    gap: 6px;
+    padding: 8px 7px;
+  }
+}
+
+.jockey-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.jockey-pick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  background: var(--leather);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.jockey-pick-item:hover {
+  background: var(--leather-light);
+  border-color: var(--border-strong);
+}
+.jockey-pick-item.selected {
+  background: var(--gold-soft);
+  border-color: rgba(212, 162, 76, 0.58);
+}
+.jockey-pick-item.refused {
+  border-color: rgba(184, 58, 58, 0.45);
+}
+
+.target-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 8px;
+  max-height: 185px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.target-pick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 6px 8px;
+  background: #1a1918;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.target-pick-item:hover {
+  background: var(--leather-light);
+}
+.target-pick-item.selected {
+  background: var(--crimson-soft);
+  border-color: rgba(184, 58, 58, 0.62);
+}
+.target-pick-item.selected-ally {
+  background: var(--violet-soft);
+  border-color: rgba(124, 92, 191, 0.62);
+}
+
+.breeding-trio {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 7px 6px;
+  background: rgba(14, 14, 14, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.breeding-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.breeding-node-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.breeding-node-name {
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 3px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.breeding-op {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+.rb-row {
+  grid-template-columns: 24px 26px minmax(0, 1fr) 48px 64px;
+}
+.box-score-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(212, 162, 76, 0.32);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
 </style>
 </head>
 <body>
@@ -1426,18 +1728,18 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.4.0</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.5.0</span></div>
       <div class="row" style="gap:4px;">
-        <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
         <button class="btn btn-xs btn-crimson" onclick="confirmReset()">Reset</button>
       </div>
     </div>
     <div class="hud-stats">
-      <div class="hud-pill"><div class="lbl">Cash</div><div id="hud-cash" class="val gold">$0</div></div>
-      <div class="hud-pill"><div class="lbl">Land Note</div><div id="hud-debt" class="val">$25,000</div></div>
-      <div class="hud-pill"><div class="lbl">Comm. Heat</div><div id="hud-heat" class="val">0%</div></div>
-      <div class="hud-pill"><div class="lbl">Action Pts</div><div id="hud-ap" class="val teal">2 / 2</div></div>
+      <div class="hud-pill"><div class="lbl"><svg class="es-ico es-ico-hud gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/><line x1="12" y1="6" x2="12" y2="18"/></svg>Cash</div><div id="hud-cash" class="val gold">$0</div></div>
+      <div class="hud-pill"><div class="lbl"><svg class="es-ico es-ico-hud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M18 17h2v3H7"/><line x1="9" y1="8.5" x2="14.5" y2="8.5"/><line x1="9" y1="12" x2="14.5" y2="12"/><line x1="9" y1="15.5" x2="12.5" y2="15.5"/></svg>Land Note</div><div id="hud-debt" class="val">$25,000</div></div>
+      <div class="hud-pill"><div class="lbl"><svg class="es-ico es-ico-hud crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Comm. Heat</div><div id="hud-heat" class="val">0%</div></div>
+      <div class="hud-pill"><div class="lbl"><svg class="es-ico es-ico-hud teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h6"/><path d="M8 9h8l1 8H7l1-8z"/><path d="M10 5l-1 4m5-4l1 4"/><line x1="12" y1="12" x2="12" y2="14.5"/><path d="M6 20h12"/></svg>Action Pts</div><div id="hud-ap" class="val teal">2 / 2</div></div>
     </div>
   </header>
 
@@ -1446,10 +1748,10 @@ button.rel-chip:active { transform: scale(0.96); }
 
   <!-- BOTTOM 4-TAB NAVIGATION (ACTIONS vs INFO) -->
   <nav id="nav" style="display:none;">
-    <button class="nav-btn active" data-tab="agenda" onclick="switchTab('agenda')"><span class="ico">📋</span>Agenda</button>
-    <button class="nav-btn" data-tab="stable" onclick="switchTab('stable')"><span class="ico">🐎</span>Stable</button>
-    <button class="nav-btn" data-tab="houses" onclick="switchTab('houses')"><span class="ico">🏛️</span>Houses</button>
-    <button class="nav-btn" data-tab="standings" onclick="switchTab('standings')"><span class="ico">🏆</span>Standings</button>
+    <button class="nav-btn active" data-tab="agenda" onclick="switchTab('agenda')"><span class="ico"><svg class="es-ico es-ico-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M18 17h2v3H7"/><line x1="9" y1="8.5" x2="14.5" y2="8.5"/><line x1="9" y1="12" x2="14.5" y2="12"/><line x1="9" y1="15.5" x2="12.5" y2="15.5"/></svg></span>Agenda</button>
+    <button class="nav-btn" data-tab="stable" onclick="switchTab('stable')"><span class="ico"><svg class="es-ico es-ico-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 19V11a5.5 5.5 0 0 1 11 0v8"/><path d="M9.5 19v-7.5a2.5 2.5 0 0 1 5 0V19"/><path d="M5.5 19h5m3 0h5"/><circle cx="7.8" cy="11.5" r="0.6" fill="currentColor"/><circle cx="16.2" cy="11.5" r="0.6" fill="currentColor"/></svg></span>Stable</button>
+    <button class="nav-btn" data-tab="houses" onclick="switchTab('houses')"><span class="ico"><svg class="es-ico es-ico-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 3 8 21 8 12 3"/><line x1="5" y1="19" x2="19" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="6.5" y1="8" x2="6.5" y2="19"/><line x1="10.2" y1="8" x2="10.2" y2="19"/><line x1="13.8" y1="8" x2="13.8" y2="19"/><line x1="17.5" y1="8" x2="17.5" y2="19"/></svg></span>Houses</button>
+    <button class="nav-btn" data-tab="standings" onclick="switchTab('standings')"><span class="ico"><svg class="es-ico es-ico-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="13" x2="12" y2="18"/><path d="M8 20h8l-1-2H9l-1 2z"/></svg></span>Standings</button>
   </nav>
 </div>
 
@@ -1463,7 +1765,7 @@ button.rel-chip:active { transform: scale(0.96); }
       </div>
       <div class="row" style="gap:5px;">
         <span id="rb-clock" class="mono badge badge-gold">0:00 / 1:00</span>
-        <button id="rb-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+        <button id="rb-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button id="rb-speed" class="btn btn-xs" onclick="toggleRaceSpeed()">1x</button>
         <button id="rb-cam" class="btn btn-xs" onclick="cycleRaceCam()">Auto</button>
       </div>
@@ -1506,8 +1808,384 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.4.0';
+const APP_VERSION = 'v1.5.0';
 const SAVE_KEY = 'elder_steeds_v1_save';
+
+/* ==========================================================================
+   1A. BESPOKE NEO-WESTERN SVG ICON SET, POST BADGES & PROCEDURAL PORTRAITS
+   ========================================================================== */
+let _esSvgUid = 0;
+
+function esHash(str) {
+  let h = 2166136261;
+  const s = String(str || 'elder_steeds');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+const ES_ICONS = {
+  horseshoe: '<path d="M6.5 19V11a5.5 5.5 0 0 1 11 0v8"/><path d="M9.5 19v-7.5a2.5 2.5 0 0 1 5 0V19"/><path d="M5.5 19h5m3 0h5"/><circle cx="7.8" cy="11.5" r="0.6" fill="currentColor"/><circle cx="16.2" cy="11.5" r="0.6" fill="currentColor"/>',
+  crop: '<line x1="5" y1="19" x2="17" y2="7"/><path d="M17 7l2.5-2.5 1 1L18 8z"/><path d="M4.5 19.5c-1-1.3-.8-3 .5-4l1.5 1.5"/><path d="M13 11l1.5 1.5"/>',
+  ledger: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4z"/><path d="M18 17h2v3H7"/><line x1="9" y1="8.5" x2="14.5" y2="8.5"/><line x1="9" y1="12" x2="14.5" y2="12"/><line x1="9" y1="15.5" x2="12.5" y2="15.5"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"/><line x1="12" y1="6" x2="12" y2="18"/>',
+  ticket: '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><line x1="9.5" y1="6.5" x2="9.5" y2="17.5" stroke-dasharray="2 2"/>',
+  vial: '<path d="M9 3h6"/><path d="M10 3v5.2L5.6 16.5A2.5 2.5 0 0 0 7.8 20h8.4a2.5 2.5 0 0 0 2.2-3.5L14 8.2V3"/><path d="M7.5 15h9"/>',
+  eye: '<path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M12 7.5v8.5"/>',
+  gavel: '<path d="M14 4l6 6-2.5 2.5-6-6L14 4z"/><path d="M11.5 9.5l-7 7 2 2 7-7"/><line x1="3" y1="20" x2="14" y2="20"/>',
+  crown: '<path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/><line x1="4" y1="20.5" x2="20" y2="20.5"/>',
+  waxSeal: '<circle cx="12" cy="10.5" r="5.5"/><path d="M9.2 15.2L7.5 21l4.5-2.2 4.5 2.2-1.7-5.8"/><circle cx="12" cy="10.5" r="2"/>',
+  swords: '<path d="M5 19l14-14"/><path d="M15 5h4v4"/><path d="M5 15l4 4"/><path d="M19 19L5 5"/><path d="M9 5H5v4"/><path d="M19 15l-4 4"/>',
+  skull: '<path d="M6 11a6 6 0 1 1 12 0c0 2.5-1.4 4.3-2.5 5.2V19H8.5v-2.8C7.4 15.3 6 13.5 6 11z"/><circle cx="9.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="14.5" cy="11.5" r="1.2" fill="currentColor"/><line x1="10.5" y1="16.5" x2="10.5" y2="19"/><line x1="13.5" y1="16.5" x2="13.5" y2="19"/>',
+  lantern: '<path d="M9 5h6"/><path d="M8 9h8l1 8H7l1-8z"/><path d="M10 5l-1 4m5-4l1 4"/><line x1="12" y1="12" x2="12" y2="14.5"/><path d="M6 20h12"/>',
+  temple: '<polygon points="12 3 3 8 21 8 12 3"/><line x1="5" y1="19" x2="19" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="6.5" y1="8" x2="6.5" y2="19"/><line x1="10.2" y1="8" x2="10.2" y2="19"/><line x1="13.8" y1="8" x2="13.8" y2="19"/><line x1="17.5" y1="8" x2="17.5" y2="19"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="13" x2="12" y2="18"/><path d="M8 20h8l-1-2H9l-1 2z"/>',
+  weather: '<path d="M6.5 15a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 16.8 6a3.8 3.8 0 0 1 .7 7.5H6.5z"/><line x1="8.5" y1="18" x2="7.5" y2="20.5"/><line x1="12.5" y1="18" x2="11.5" y2="20.5"/><line x1="16.5" y1="18" x2="15.5" y2="20.5"/>',
+  soundOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>',
+  soundOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  alert: '<path d="M12 3L2.8 19.5h18.4L12 3z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/>'
+};
+
+function esIcon(name, cls = '') {
+  const body = ES_ICONS[name] || ES_ICONS.alert;
+  const fullCls = cls ? `es-ico ${cls}` : 'es-ico';
+  return `<svg class="${fullCls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+// Canonical Turf Saddle-Cloth Post Colors (#1-#8) shared 1-to-1 with drawRaceCanvas()
+const POST_COLORS = [
+  '#b83a3a', // #1 Red
+  '#f2ede4', // #2 White
+  '#2c5da9', // #3 Blue
+  '#d4a24c', // #4 Gold
+  '#387d52', // #5 Pine Green
+  '#232126', // #6 Obsidian
+  '#c96432', // #7 Copper Orange
+  '#9e4e73'  // #8 Dusty Rose
+];
+
+function getPostColor(postNum) {
+  const n = Math.max(1, Number(postNum) || 1);
+  return POST_COLORS[(n - 1) % POST_COLORS.length];
+}
+
+function getContrastTextColor(hex) {
+  const clean = String(hex || '#181818').replace('#', '');
+  if (clean.length !== 6) return '#f2ede4';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.58 ? '#121212' : '#f6f2ea';
+}
+
+function renderPostBadge(postNum, color, small = false) {
+  const n = Math.max(1, Number(postNum) || 1);
+  const bg = color || getPostColor(n);
+  const fg = getContrastTextColor(bg);
+  const borderCol = fg === '#121212' ? 'rgba(18,18,18,0.45)' : 'rgba(255,255,255,0.28)';
+  return `<span class="post-badge${small ? ' sm' : ''}" style="background:${bg}; color:${fg}; border-color:${borderCol};" title="Post #${n}">#${n}</span>`;
+}
+
+const HORSE_COATS = [
+  { name: 'Bay', base: '#6f3e24', mid: '#502a17', dark: '#29140b', mane: '#18110d', hi: '#9c5d3a' },
+  { name: 'Dark Bay', base: '#462a1d', mid: '#2f1b12', dark: '#180d08', mane: '#110c0a', hi: '#6e4532' },
+  { name: 'Chestnut', base: '#8c4726', mid: '#683219', dark: '#391a0d', mane: '#592914', hi: '#b66942' },
+  { name: 'Dapple Gray', base: '#7f8185', mid: '#5c5e63', dark: '#2f3136', mane: '#3b3d42', hi: '#b1b4ba', dapple: true },
+  { name: 'Obsidian Black', base: '#2c2b30', mid: '#1c1b1f', dark: '#0e0d10', mane: '#100f12', hi: '#4c4a52' },
+  { name: 'Strawberry Roan', base: '#86584b', mid: '#633d34', dark: '#351f19', mane: '#40221b', hi: '#b28577', roan: true },
+  { name: 'Palomino', base: '#b58d50', mid: '#8c6936', dark: '#4a361a', mane: '#dfd3b7', hi: '#d9b77c' }
+];
+
+const HOUSE_BRAND_MARKS = {
+  player: { code: 'RH', rim: '#d4a24c' },
+  whateley: { code: 'W', rim: '#c49445' },
+  delapore: { code: 'D', rim: '#4e8260' },
+  marsh: { code: 'M', rim: '#3da398' },
+  blake: { code: 'B', rim: '#8f6fd4' },
+  castaigne: { code: 'C', rim: '#d9a726' },
+  danforth: { code: 'DF', rim: '#7b99b2' },
+  zamacona: { code: 'Z', rim: '#c9623e' },
+  callahan: { code: 'CL', rim: '#b8532c' },
+  vance: { code: 'V', rim: '#9eb2c9' },
+  mcallister: { code: 'MC', rim: '#b84242' }
+};
+
+function renderHorsePortraitSVG(horse, size = 64) {
+  const h = horse || { id: 'horse', name: 'Unnamed Steed', taint: 0, houseId: 'player' };
+  const seed = esHash(`${h.id || ''}:${h.name || ''}`);
+  const coat = HORSE_COATS[seed % HORSE_COATS.length];
+  const markType = (seed >>> 4) % 5; // 0:blaze, 1:star, 2:snip, 3:stripe, 4:none
+  const taintVal = typeof h.taint === 'number'
+    ? h.taint
+    : (h.peakTaintTier === 3 ? 90 : h.peakTaintTier === 2 ? 70 : h.peakTaintTier === 1 ? 35 : 0);
+  const stage = taintVal >= 85 ? 3 : taintVal >= 60 ? 2 : taintVal >= 25 ? 1 : 0;
+
+  const originHouseId = (h.houseId && h.houseId !== 'player')
+    ? h.houseId
+    : (h.pedigree?.sireHouseId || h.houseId || 'player');
+  const brandStamp = HOUSE_BRAND_MARKS[originHouseId] || HOUSE_BRAND_MARKS.player;
+  const uidNum = ++_esSvgUid;
+  const bgId = `hbg-${uidNum}`;
+  const clipId = `hcl-${uidNum}`;
+  const vigId = `hvg-${uidNum}`;
+
+  const plateStops = [
+    ['#26201a', '#110f0d'],
+    ['#241f22', '#100d11'],
+    ['#221a29', '#0e0b13'],
+    ['#26132b', '#09060c']
+  ][stage];
+
+  const isTC = Boolean(h.tripleCrown);
+  const frameStroke = isTC ? '#d4a24c' : (stage === 3 ? '#734a8f' : stage === 2 ? '#614b80' : '#4a3f34');
+  const innerStroke = isTC ? '#f0cb78' : (stage >= 2 ? 'rgba(155,123,214,0.34)' : 'rgba(212,162,76,0.28)');
+
+  const headPath = 'M14 77 L17 44 C19 32 25 23 32 19 L30 11 L35 17 L37 9 L41 18 C46 19 52 24 58 31 L67 41 C69 44 68 48 64 50 L58 51 C54 51 50 50 47 50 C43 52 41 55 42 62 L44 77 Z';
+  const manePath = 'M14 77 C12 63 12 49 16 37 C19 27 25 20 32 18 C27 25 24 33 23 44 C22 55 21 66 22 77 Z';
+
+  // Coat texture (dapples / roan woodcut marks)
+  let coatDetail = '';
+  if (coat.dapple) {
+    coatDetail = `<g fill="${coat.hi}" opacity="0.32"><ellipse cx="26" cy="54" rx="4.2" ry="2.8"/><ellipse cx="34" cy="61" rx="4.6" ry="3"/><ellipse cx="23" cy="66" rx="3.8" ry="2.5"/><ellipse cx="37" cy="48" rx="3.2" ry="2.2"/><ellipse cx="30" cy="70" rx="4" ry="2.5"/></g>`;
+  } else if (coat.roan) {
+    coatDetail = `<g stroke="${coat.hi}" stroke-width="0.85" opacity="0.38" stroke-linecap="round"><line x1="23" y1="50" x2="26" y2="52"/><line x1="31" y1="54" x2="34" y2="57"/><line x1="25" y1="62" x2="29" y2="64"/><line x1="34" y1="65" x2="38" y2="68"/><line x1="28" y1="44" x2="31" y2="46"/></g>`;
+  }
+
+  // Deterministic face markings
+  let faceMark = '';
+  if (markType === 0) { // Blaze
+    faceMark = `<path d="M43 21 L54 31 L64 42 L61 45 L51 34 L41 24 Z" fill="#eae1d1" opacity="0.82"/>`;
+  } else if (markType === 1) { // Star
+    faceMark = `<polygon points="44,23 47,26 44,29 41,26" fill="#eae1d1" opacity="0.85"/>`;
+  } else if (markType === 2) { // Snip
+    faceMark = `<ellipse cx="64.5" cy="44" rx="2.4" ry="3.2" transform="rotate(-24 64.5 44)" fill="#eae1d1" opacity="0.8"/>`;
+  } else if (markType === 3) { // Narrow stripe
+    faceMark = `<path d="M44 23 L60 40" stroke="#eae1d1" stroke-width="1.9" stroke-linecap="round" opacity="0.78"/>`;
+  }
+
+  // Stage-specific occult background / wisps / mutations
+  let bgMutation = '';
+  if (stage >= 2) {
+    bgMutation += `<g stroke="#8e71c7" fill="none" opacity="${stage === 3 ? 0.34 : 0.24}">
+      <circle cx="44" cy="36" r="24" stroke-width="0.7" stroke-dasharray="3 2.5"/>
+      <polygon points="44,12 65,48 23,48" stroke-width="0.65"/>
+      <line x1="20" y1="36" x2="68" y2="36" stroke-width="0.5"/>
+    </g>`;
+  }
+  if (stage >= 1) {
+    // Faint dark smoke wisps drifting off the mane
+    bgMutation += `<g fill="none" stroke-linecap="round">
+      <path d="M23 26 Q14 23 9 15" stroke="#120e16" stroke-width="2.4" opacity="0.75"/>
+      <path d="M23 26 Q14 23 9 15" stroke="#bfb6c7" stroke-width="0.75" opacity="0.28"/>
+      <path d="M18 39 Q10 36 6 28" stroke="#120e16" stroke-width="2.2" opacity="0.7"/>
+      <path d="M18 39 Q10 36 6 28" stroke="#bfb6c7" stroke-width="0.7" opacity="0.24"/>
+      <path d="M17 52 Q10 50 7 44" stroke="#120e16" stroke-width="1.9" opacity="0.62"/>
+    </g>`;
+  }
+  if (stage === 2) {
+    // Warped offset double-exposure shadow silhouette
+    bgMutation += `<path d="${headPath}" transform="translate(-4.2, -1.6)" fill="#3b2857" opacity="0.34" stroke="#997ad4" stroke-width="0.7" stroke-opacity="0.35"/>`;
+  }
+
+  // Eye rendering per Taint stage
+  let eyeSvg = '';
+  if (stage === 0) {
+    eyeSvg = `<ellipse cx="47.2" cy="30.2" rx="2.1" ry="1.6" fill="#120d0a"/><circle cx="47.7" cy="29.8" r="0.6" fill="#f0e6d2"/>`;
+  } else if (stage === 1) {
+    eyeSvg = `<ellipse cx="47.2" cy="30.2" rx="2.3" ry="1.7" fill="#181210"/><circle cx="47.4" cy="30.1" r="1.15" fill="#e8d49b"/><path d="M44.6 30.1 H50.2 M47.4 27.6 V32.6" stroke="#f6e9c4" stroke-width="0.6" opacity="0.75"/>`;
+  } else if (stage === 2) {
+    eyeSvg = `<ellipse cx="47.2" cy="30.2" rx="2.5" ry="1.8" fill="#140d1c"/><circle cx="47.4" cy="30.2" r="1.25" fill="#c7b2f0"/><line x1="47.4" y1="29" x2="47.4" y2="31.4" stroke="#170f21" stroke-width="0.7"/><path d="M44 29 L41.5 28 M45 32.5 L42.8 34" stroke="#8f70c7" stroke-width="0.6" opacity="0.65"/>`;
+  } else {
+    // Abomination hollow pale-ember eye
+    eyeSvg = `<ellipse cx="47.2" cy="30.2" rx="3" ry="2.2" fill="#09060d"/><circle cx="47.3" cy="30.2" r="1.85" fill="none" stroke="#e4a257" stroke-width="1.05"/><circle cx="47.3" cy="30.2" r="0.65" fill="#09060d"/><path d="M43.5 30.2 H51.2" stroke="#f0c482" stroke-width="0.55" opacity="0.7"/>`;
+  }
+
+  // Abomination bridle bone-ridge / tendril haze
+  const abomBridle = stage === 3 ? `
+    <g fill="none" stroke-linecap="round">
+      <path d="M39 40 C44 46 53 46 65 44" stroke="#120917" stroke-width="2.6" opacity="0.85"/>
+      <path d="M41 42 C47 47 54 45 64 47 M46 46 C49 52 54 54 59 53 M52 44 C56 49 62 50 67 48" stroke="#cfc5b2" stroke-width="0.85" opacity="0.52"/>
+      <path d="M43 41 L45 38 M49 44 L51 41 M55 45 L57 42" stroke="#d9ceb8" stroke-width="0.8" opacity="0.55"/>
+    </g>
+  ` : '';
+
+  // Fine frame fracture on Warped / Abomination
+  const fractureSvg = stage >= 2 ? `
+    <path d="M77 20 L71 25 L73 30 L68 34" fill="none" stroke="#08060a" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M77 20 L71 25 L73 30 L68 34" fill="none" stroke="${stage === 3 ? '#c9956b' : '#a78be8'}" stroke-width="0.55" opacity="0.55"/>
+  ` : '';
+
+  // Triple Crown gold laurel trim (pre-wired for Wave 3)
+  const tripleCrownSvg = isTC ? `
+    <rect x="3.5" y="3.5" width="73" height="73" rx="5.5" fill="none" stroke="#f0cb78" stroke-width="0.95" opacity="0.85"/>
+    <g fill="none" stroke="#d4a24c" stroke-width="1.15" stroke-linecap="round">
+      <path d="M55 73 C63 72 70 65 72 56"/>
+      <path d="M59 72 L57 69 M63 70 L61 66 M67 66 L64 63 M70 61 L67 59"/>
+      <path d="M62 72 L65 74 M66 69 L69 70 M70 65 L73 65"/>
+    </g>
+    <circle cx="71.5" cy="54.5" r="1.4" fill="#f0cb78"/>
+  ` : '';
+
+  return `<svg class="portrait-svg" width="${size}" height="${size}" viewBox="0 0 80 80" role="img" aria-label="${h.name || 'Horse'} portrait">
+    <defs>
+      <linearGradient id="${bgId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${plateStops[0]}"/>
+        <stop offset="100%" stop-color="${plateStops[1]}"/>
+      </linearGradient>
+      <clipPath id="${clipId}"><rect x="4" y="4" width="72" height="72" rx="5"/></clipPath>
+      ${stage === 3 ? `<radialGradient id="${vigId}" cx="52%" cy="44%" r="58%"><stop offset="35%" stop-color="#2c1238" stop-opacity="0"/><stop offset="100%" stop-color="#07040a" stop-opacity="0.72"/></radialGradient>` : ''}
+    </defs>
+    <rect x="1" y="1" width="78" height="78" rx="8" fill="url(#${bgId})" stroke="${frameStroke}" stroke-width="${isTC ? 2.2 : 1.5}"/>
+    <rect x="4" y="4" width="72" height="72" rx="5" fill="none" stroke="${innerStroke}" stroke-width="0.75"/>
+    <g clip-path="url(#${clipId})">
+      ${bgMutation}
+      <path d="${manePath}" fill="${coat.mane}"/>
+      <path d="${headPath}" fill="${coat.base}" stroke="${coat.dark}" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M22 76 C21 60 22 44 28 31 C33 23 38 20 43 20 L38 26 C33 34 31 48 33 76 Z" fill="${coat.mid}" opacity="0.62"/>
+      ${coatDetail}
+      ${faceMark}
+      <path d="M35 17 L37.5 11.5 L39.5 17.5" fill="${coat.dark}" opacity="0.65"/>
+      <path d="M27 36 C25 46 25 58 27 72 M32 45 C31 54 32 63 35 72 M42 46 C46 47 50 47 54 45" fill="none" stroke="${coat.dark}" stroke-width="1.1" stroke-linecap="round" opacity="0.68"/>
+      <path d="M40 20 C46 22 52 27 59 35 M20 45 C22 35 26 27 32 21" fill="none" stroke="${coat.hi}" stroke-width="0.95" stroke-linecap="round" opacity="0.5"/>
+      <path d="M62.5 44.5 C63.8 44.2 64.8 45.2 64.2 46.2" fill="none" stroke="${coat.dark}" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M36 22 L47 43 L62 46 M47 43 L40 53" fill="none" stroke="#241710" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="47.2" cy="43" r="1.7" fill="#18120e" stroke="#d4a24c" stroke-width="0.95"/>
+      <circle cx="60.8" cy="46.2" r="1.4" fill="#18120e" stroke="#d4a24c" stroke-width="0.85"/>
+      ${abomBridle}
+      ${eyeSvg}
+      ${stage === 3 ? `<rect x="4" y="4" width="72" height="72" fill="url(#${vigId})"/>` : ''}
+    </g>
+    ${fractureSvg}
+    ${tripleCrownSvg}
+    <g>
+      <rect x="6" y="6" width="${brandStamp.code.length > 1 ? 17 : 13}" height="11.5" rx="2.5" fill="rgba(14,12,11,0.86)" stroke="${brandStamp.rim}" stroke-width="0.85"/>
+      <text x="${brandStamp.code.length > 1 ? 14.5 : 12.5}" y="14.1" text-anchor="middle" fill="${brandStamp.rim}" font-family="ui-monospace, Menlo, monospace" font-size="6.8" font-weight="800" letter-spacing="0.2">${brandStamp.code}</text>
+    </g>
+  </svg>`;
+}
+
+const JOCKEY_SILKS = [
+  { c1: '#8e2d2d', c2: '#e8dec9' }, // Barn Crimson & Bone
+  { c1: '#234a6b', c2: '#d4a24c' }, // Slate Navy & Brass
+  { c1: '#2d5c46', c2: '#e2d7be' }, // Timber Green & Cream
+  { c1: '#b88835', c2: '#1d1b1a' }, // Ochre Gold & Obsidian
+  { c1: '#593d7a', c2: '#d6cbe8' }, // Dusky Plum & Silver
+  { c1: '#9c4c29', c2: '#2e7d75' }, // Mesa Rust & Teal
+  { c1: '#3d454c', c2: '#c94c4c' }, // Iron Slate & Red
+  { c1: '#5e3c2c', c2: '#d4a24c' }  // Saddle Leather & Gold
+];
+
+const JOCKEY_SKINS = ['#d8b292', '#c89b78', '#b07e5d', '#e0c0a2', '#8e6248'];
+
+function renderJockeyPortraitSVG(jockey, size = 56) {
+  const j = jockey || { id: 'jockey', name: 'Unnamed Rider', morality: 'Pragmatic' };
+  const seed = esHash(`${j.id || ''}:${j.name || ''}`);
+  const silk = JOCKEY_SILKS[seed % JOCKEY_SILKS.length];
+  const skin = JOCKEY_SKINS[(seed >>> 3) % JOCKEY_SKINS.length];
+  const patternIdx = (seed >>> 6) % 5; // 0:chevrons, 1:stripes, 2:diamonds, 3:halves, 4:sash
+  const morality = j.morality || 'Pragmatic';
+
+  const uidNum = ++_esSvgUid;
+  const bgId = `jbg-${uidNum}`;
+  const clipId = `jcl-${uidNum}`;
+  const torsoClipId = `jtc-${uidNum}`;
+
+  const frameStroke = morality === 'Clean' ? '#587860' : (morality === 'Crooked' ? '#853939' : '#63533d');
+  const innerStroke = morality === 'Clean' ? 'rgba(120,196,145,0.28)' : (morality === 'Crooked' ? 'rgba(226,120,120,0.32)' : 'rgba(212,162,76,0.28)');
+
+  const torsoPath = 'M11 77 C13 60 22 53 34 52 L46 52 C58 53 67 60 69 77 Z';
+  let silkPattern = '';
+  if (patternIdx === 0) { // Chevrons
+    silkPattern = `<path d="M12 58 L40 68 L68 58 M12 67 L40 77 L68 67" fill="none" stroke="${silk.c2}" stroke-width="5.2" stroke-linejoin="miter"/>`;
+  } else if (patternIdx === 1) { // Stripes
+    silkPattern = `<g fill="${silk.c2}"><rect x="20" y="51" width="6" height="27"/><rect x="37" y="51" width="6" height="27"/><rect x="54" y="51" width="6" height="27"/></g>`;
+  } else if (patternIdx === 2) { // Diamonds
+    silkPattern = `<g fill="${silk.c2}"><polygon points="40,56 46,63 40,70 34,63"/><polygon points="24,61 29,67 24,73 19,67"/><polygon points="56,61 61,67 56,73 51,67"/></g>`;
+  } else if (patternIdx === 3) { // Halves
+    silkPattern = `<rect x="40" y="51" width="32" height="27" fill="${silk.c2}"/>`;
+  } else { // Sash
+    silkPattern = `<path d="M18 51 L30 51 L62 77 L50 77 Z" fill="${silk.c2}"/>`;
+  }
+
+  // Morality-specific collar / neckerchief / bandana & goggles / brim tells
+  let collarSvg = '';
+  let faceOverlay = '';
+  let gogglesSvg = '';
+  const brimY = morality === 'Crooked' ? 33.5 : 30.5;
+
+  if (morality === 'Clean') {
+    collarSvg = `<path d="M33 52 L40 59 L47 52 L45 50 L40 55 L35 50 Z" fill="#f0e8d8" stroke="#1a1715" stroke-width="0.9" stroke-linejoin="round"/>`;
+    gogglesSvg = `<g>
+      <rect x="28.5" y="19.5" width="9.5" height="5.5" rx="2.2" fill="rgba(235,240,245,0.22)" stroke="#e4dccb" stroke-width="1.2"/>
+      <rect x="42" y="19.5" width="9.5" height="5.5" rx="2.2" fill="rgba(235,240,245,0.22)" stroke="#e4dccb" stroke-width="1.2"/>
+      <line x1="38" y1="22.2" x2="42" y2="22.2" stroke="#e4dccb" stroke-width="1.2"/>
+    </g>`;
+    faceOverlay = `<circle cx="35.2" cy="36.5" r="1.15" fill="#181412"/><circle cx="44.8" cy="36.5" r="1.15" fill="#181412"/>
+      <path d="M36.5 43.2 Q40 45 43.5 43.2" fill="none" stroke="#422a1e" stroke-width="1.1" stroke-linecap="round"/>`;
+  } else if (morality === 'Pragmatic') {
+    // Raised collar / knotted neckerchief + brow shadow + tinted goggles low on brim
+    collarSvg = `<path d="M31 50 L40 60 L49 50 L47 56 L40 64 L33 56 Z" fill="#2a2420" stroke="${silk.c2}" stroke-width="0.9" stroke-linejoin="round"/>
+      <circle cx="40" cy="56.5" r="2.2" fill="${silk.c2}" stroke="#171412" stroke-width="0.8"/>`;
+    gogglesSvg = `<g>
+      <rect x="28" y="23.5" width="10" height="5.4" rx="2" fill="#16161a" stroke="#a69a88" stroke-width="1.2"/>
+      <rect x="42" y="23.5" width="10" height="5.4" rx="2" fill="#16161a" stroke="#a69a88" stroke-width="1.2"/>
+      <line x1="38" y1="26.2" x2="42" y2="26.2" stroke="#a69a88" stroke-width="1.2"/>
+      <line x1="30" y1="25.2" x2="34" y2="25.2" stroke="#d4a24c" stroke-width="0.6" opacity="0.55"/>
+    </g>`;
+    faceOverlay = `<path d="M29 33.5 H51 V36.5 Q40 38 29 36.5 Z" fill="#141110" opacity="0.45"/>
+      <line x1="33.5" y1="36.8" x2="36.8" y2="36.8" stroke="#181412" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="43.2" y1="36.8" x2="46.5" y2="36.8" stroke="#181412" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="37" y1="43.5" x2="43" y2="43.2" stroke="#3b261c" stroke-width="1.15" stroke-linecap="round"/>`;
+  } else {
+    // Crooked: lowered shadowed brim + dark bandana pulled up near chin
+    collarSvg = `<path d="M28 50 L40 59 L52 50 L49 59 L40 65 L31 59 Z" fill="#19161a" stroke="#4f3e44" stroke-width="0.9"/>`;
+    gogglesSvg = `<g>
+      <rect x="28" y="24.5" width="10" height="5.2" rx="1.8" fill="#121115" stroke="#7d6e66" stroke-width="1.15"/>
+      <rect x="42" y="24.5" width="10" height="5.2" rx="1.8" fill="#121115" stroke="#7d6e66" stroke-width="1.15"/>
+      <line x1="38" y1="27.1" x2="42" y2="27.1" stroke="#7d6e66" stroke-width="1.15"/>
+    </g>`;
+    faceOverlay = `<path d="M28 34 H52 V39.5 Q40 41 28 39.5 Z" fill="#0d0b0e" opacity="0.72"/>
+      <circle cx="35.3" cy="37.4" r="0.95" fill="#d4c7b4" opacity="0.72"/>
+      <circle cx="44.7" cy="37.4" r="0.95" fill="#d4c7b4" opacity="0.72"/>
+      <path d="M28.5 41.2 Q40 39.2 51.5 41.2 L49.5 51.5 L40 56.5 L30.5 51.5 Z" fill="#1e191e" stroke="#4c3e47" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M32 45 Q40 47.5 48 45 M34 49 Q40 51.2 46 49" fill="none" stroke="#856e78" stroke-width="0.7" opacity="0.5"/>`;
+  }
+
+  return `<svg class="portrait-svg" width="${size}" height="${size}" viewBox="0 0 80 80" role="img" aria-label="${j.name || 'Jockey'} portrait">
+    <defs>
+      <linearGradient id="${bgId}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#24211e"/>
+        <stop offset="100%" stop-color="#111010"/>
+      </linearGradient>
+      <clipPath id="${clipId}"><rect x="4" y="4" width="72" height="72" rx="5"/></clipPath>
+      <clipPath id="${torsoClipId}"><path d="${torsoPath}"/></clipPath>
+    </defs>
+    <rect x="1" y="1" width="78" height="78" rx="8" fill="url(#${bgId})" stroke="${frameStroke}" stroke-width="1.5"/>
+    <rect x="4" y="4" width="72" height="72" rx="5" fill="none" stroke="${innerStroke}" stroke-width="0.75"/>
+    <g clip-path="url(#${clipId})">
+      <path d="${torsoPath}" fill="${silk.c1}"/>
+      <g clip-path="url(#${torsoClipId})">${silkPattern}</g>
+      <path d="${torsoPath}" fill="none" stroke="#110f0e" stroke-width="1.3"/>
+      <path d="M21 57 C19 63 18 69 18 76 M59 57 C61 63 62 69 62 76" fill="none" stroke="rgba(0,0,0,0.42)" stroke-width="1.1"/>
+      <rect x="35" y="45" width="10" height="9" rx="3" fill="${skin}" stroke="#231914" stroke-width="1"/>
+      ${collarSvg}
+      <path d="M29 33 C29 44 33.5 49.5 40 49.5 C46.5 49.5 51 44 51 33 C51 25 29 25 29 33 Z" fill="${skin}" stroke="#231914" stroke-width="1.15"/>
+      <path d="M40 36 L39.2 40.5 L41.2 40.8" fill="none" stroke="rgba(45,28,18,0.55)" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M29.5 34 L31 45 M50.5 34 L49 45" stroke="#1c1816" stroke-width="1.15" opacity="0.75"/>
+      ${faceOverlay}
+      <path d="M24 31 C24 15.5 56 15.5 56 31 Z" fill="${silk.c1}" stroke="#141211" stroke-width="1.25"/>
+      <path d="M36 17.5 C38 16.5 42 16.5 44 17.5 L45 30.5 H35 Z" fill="${silk.c2}" opacity="0.9"/>
+      <circle cx="40" cy="17" r="2" fill="${silk.c2}" stroke="#141211" stroke-width="0.9"/>
+      ${gogglesSvg}
+      <path d="M20 ${brimY} Q40 ${brimY - 4.2} 60 ${brimY} Q40 ${brimY + 3.4} 20 ${brimY} Z" fill="#181617" stroke="${silk.c2}" stroke-width="0.75" stroke-opacity="0.55"/>
+    </g>
+  </svg>`;
+}
 
 /* ==========================================================================
    1B. INLINE WEB AUDIO SFX MODULE (ZERO EXTERNAL ASSETS)
@@ -1545,11 +2223,11 @@ const SFX = (() => {
   }
 
   function syncButtons() {
-    const icon = muted ? '🔇' : '🔊';
+    const iconHtml = esIcon(muted ? 'soundOff' : 'soundOn');
     const b1 = document.getElementById('hud-sfx');
     const b2 = document.getElementById('rb-sfx');
-    if (b1) b1.textContent = icon;
-    if (b2) b2.textContent = icon;
+    if (b1) b1.innerHTML = iconHtml;
+    if (b2) b2.innerHTML = iconHtml;
   }
 
   function unlock() {
@@ -2583,14 +3261,59 @@ function estimateBetPayout(bet) {
   return { ready: false };
 }
 
+function renderTargetRunnerPicker(inputId, selectedLane = null, excludeHouseId = null, selectedCls = 'selected') {
+  const wr = G.weeklyRace;
+  if (!wr || !wr.entries) return `<input type="hidden" id="${inputId}" value="">`;
+  const favOdds = getFavoriteOdds();
+  const list = [...wr.entries]
+    .filter(e => !excludeHouseId || e.houseId !== excludeHouseId)
+    .sort((a, b) => a.odds - b.odds);
+  if (!list.length) return `<input type="hidden" id="${inputId}" value=""><div class="xs muted">No rival runners on card.</div>`;
+  const activeLane = (selectedLane !== null && list.some(e => e.lane === Number(selectedLane)))
+    ? Number(selectedLane)
+    : list[0].lane;
+  return `
+    <input type="hidden" id="${inputId}" value="${activeLane}">
+    <div class="target-pick-list" data-target-group="${inputId}">
+      ${list.map(e => {
+        const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
+        const isSel = e.lane === activeLane;
+        return `
+          <button type="button" class="target-pick-item ${isSel ? selectedCls : ''}" data-lane="${e.lane}" onclick="selectTargetPick('${inputId}', ${e.lane}, '${selectedCls}')">
+            <div class="row" style="gap:6px; min-width:0;">
+              ${renderPostBadge(e.lane, null, true)}
+              <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
+              <div style="min-width:0;">
+                <div style="font-size:12px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${e.horse.name}</div>
+                <div class="xs muted" style="font-size:10px;">${e.houseName}${isFav ? ' · <strong class="teal">FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
+              </div>
+            </div>
+            <span class="tote-odds" style="font-size:11.5px;">${e.odds.toFixed(1)}x</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function selectTargetPick(inputId, lane, selectedCls = 'selected') {
+  const inp = document.getElementById(inputId);
+  if (inp) inp.value = String(lane);
+  if (inputId === 'sab-target') G._opsSabLane = lane;
+  if (inputId === 'ops-pincer-target') G._opsPincerLane = lane;
+  document.querySelectorAll(`[data-target-group="${inputId}"] .target-pick-item`).forEach(btn => {
+    btn.classList.toggle(selectedCls, Number(btn.dataset.lane) === Number(lane));
+  });
+}
+
 function formatTicketPicks(b) {
   const entries = getFullRaceEntries();
   return (b.picks || []).map((lane, i) => {
     const savedName = b.pickNames && b.pickNames[i];
     const liveName = entries.find(e => e.lane === lane)?.horse?.name;
     const name = savedName || liveName;
-    return name ? `#${lane} ${name}` : `#${lane}`;
-  }).join(' · ');
+    return `<span class="ticket-pick-chip">${renderPostBadge(lane, null, true)}<span>${name || 'Lane ' + lane}</span></span>`;
+  }).join('');
 }
 
 function getBrandDesc(brand) {
@@ -2789,7 +3512,7 @@ function renderHorsePedigreeStrip(h, opts = {}) {
   const sireChipCls = ped.sireHouseId === 'player' ? 'is-player' : '';
   const damChipCls = ped.damHouseId === 'player' ? 'is-player' : '';
   const honors = [...(h.honors || [])];
-  if (h.tripleCrown && !honors.includes('Triple Crown')) honors.unshift('👑 Triple Crown');
+  if (h.tripleCrown && !honors.includes('Triple Crown')) honors.unshift('Triple Crown');
   if (h.crownedBlood && !honors.includes('Crowned Blood')) honors.push('Crowned Blood');
   const hideRecord = !!opts.hideRecord;
 
@@ -2809,7 +3532,7 @@ function renderHorsePedigreeStrip(h, opts = {}) {
           <span class="mono xs gold">Earnings: ${fmt$(rec.earnings || 0)}</span>
         </div>
       ` : ''}
-      ${honors.length ? `<div class="row wrap" style="gap:4px; margin-top:5px;">${honors.map(tag => `<span class="honor-pill">🏆 ${tag}</span>`).join('')}</div>` : ''}
+      ${honors.length ? `<div class="row wrap" style="gap:4px; margin-top:5px;">${honors.map(tag => `<span class="honor-pill">${esIcon(tag.includes('Triple Crown') ? 'crown' : 'trophy')} ${tag}</span>`).join('')}</div>` : ''}
     </div>
   `;
 }
@@ -3474,7 +4197,7 @@ function evaluateOffSeasonPantheon() {
         if (nextPid && bindPatron(h.id, nextPid, 60)) {
           const np = PATRONS[nextPid];
           h.grudgeLog.unshift(`S${G.season} Off-Season: BROKE THE PUREBLOOD OATH and secretly pledged to ${np.name}!`);
-          const msg = `🔥 PUREBLOOD FALL: Desperate after season collapse, ${h.name} shattered the Turf Charter and pledged to ${np.name}!`;
+          const msg = `PUREBLOOD FALL: Desperate after season collapse, ${h.name} shattered the Turf Charter and pledged to ${np.name}!`;
           pushPantheonNews(msg);
           summary.push(msg);
           // Trigger immediate Blood Feud from remaining Pureblood Houses (especially Callahan)
@@ -3987,7 +4710,7 @@ function setupRaceWeek() {
       };
       G.whisperWire.unshift({
         id: uid(), verified: true,
-        text: `🚨 CALLAHAN BLOOD FEUD SWEEP: House Callahan triggered a surprise Commission Taint sweep on ${taintSweep.horseName} (Taint ${tVal})! Address it on your Agenda before Post Time.`,
+        text: `CALLAHAN BLOOD FEUD SWEEP: House Callahan triggered a surprise Commission Taint sweep on ${taintSweep.horseName} (Taint ${tVal})! Address it on your Agenda before Post Time.`,
         vague: ''
       });
     }
@@ -3995,7 +4718,7 @@ function setupRaceWeek() {
     if (G.commissionRule.id === 'strict' || (G.horses || []).some(h => (h.taint || 0) >= 40)) {
       G.whisperWire.push({
         id: uid(), verified: true,
-        text: `🛡️ CALLAHAN SWORN WARNING: Commission insiders tipped off Red Hollow — surprise Taint sweeps are elevated this week (${G.commissionRule.name}).`,
+        text: `CALLAHAN SWORN WARNING: Commission insiders tipped off Red Hollow — surprise Taint sweeps are elevated this week (${G.commissionRule.name}).`,
         vague: ''
       });
     }
@@ -4304,14 +5027,14 @@ function renderAgenda() {
           <div class="xs muted">${wr.distance} · ${wr.weather} · Purse <strong class="gold">${fmt$(wr.purse)}</strong>${hasHouseFavor('castaigne') ? ' <span class="teal">(+10% Castaigne Top-3)</span>' : ''}</div>
         </div>
         <div class="row" style="gap:5px; flex-shrink:0;">
-          <button class="btn btn-xs" onclick="openCircuitGuide()">📖 Guide</button>
-          <span class="badge ${wr.isDerby ? 'badge-crimson' : 'badge-gold'}">${wr.isDerby ? 'DERBY' : 'WEEK ' + G.week}</span>
+          <button class="btn btn-xs" onclick="openCircuitGuide()">${esIcon('ledger')} Guide</button>
+          <span class="badge ${wr.isDerby ? 'badge-crimson' : 'badge-gold'}">${wr.isDerby ? `${esIcon('crown')} DERBY` : 'WEEK ' + G.week}</span>
         </div>
       </div>
       <div class="explainer-box" style="margin:8px 0 6px;">
-        <strong class="gold">Conditions Brief:</strong> ${getConditionsBrief(wr.distance, wr.weather)}
+        <strong class="gold">${esIcon('weather')} Conditions Brief:</strong> ${getConditionsBrief(wr.distance, wr.weather)}
       </div>
-      <div class="xs muted">Commission Rule: <strong style="color:var(--cream);">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}</div>
+      <div class="xs muted">${esIcon('gavel')} Commission Rule: <strong style="color:var(--cream);">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}</div>
     </div>
   `;
 
@@ -4329,13 +5052,13 @@ function renderAgenda() {
     `;
   }
 
-  html += `<div class="section-title"><span>Race Week Checklist</span><span class="xs muted">Tap any item to prepare</span></div>`;
+  html += `<div class="section-title"><span>${esIcon('ledger', 'gold')} Race Week Checklist</span><span class="xs muted">Tap any item to prepare</span></div>`;
 
   // Caught Red-Handed Blackmail Choice (top priority alert)
   if (hasCaught) {
     html += `
       <button class="checklist-card required" onclick="ES.openBlackmailModal()">
-        <div class="check-num">🎯</div>
+        <div class="check-num">${esIcon('skull')}</div>
         <div class="check-body">
           <div class="check-title gold">Caught Red-Handed · ${G.caughtSaboteur.culpritName}</div>
           <div class="check-sub">Your ${G.caughtSaboteur.source} caught a rival saboteur! Pocket +1 Blackmail Favor or leak to Commission.</div>
@@ -4352,7 +5075,7 @@ function renderAgenda() {
   if (hasTaintSweep) {
     html += `
       <button class="checklist-card alert" onclick="openSheet('taint-sweep')">
-        <div class="check-num">🧪</div>
+        <div class="check-num">${esIcon('vial')}</div>
         <div class="check-body">
           <div class="check-title crimson">Surprise Taint Sweep · House Callahan</div>
           <div class="check-sub">Blood Feud raid targeting ${wr.taintSweep.horseName} (Taint ${wr.taintSweep.horseTaint}) — pay fine, bribe, or face +${wr.taintSweep.heatRisk}% Heat.</div>
@@ -4369,7 +5092,7 @@ function renderAgenda() {
   if (hasDilemma) {
     html += `
       <button class="checklist-card alert" onclick="openSheet('dilemma')">
-        <div class="check-num">⚡</div>
+        <div class="check-num">${esIcon('alert')}</div>
         <div class="check-body">
           <div class="check-title crimson">Incoming Dilemma · ${G.weeklyDilemma.houseName}</div>
           <div class="check-sub">Backroom proposition requires your decision before Post Time.</div>
@@ -4387,11 +5110,11 @@ function renderAgenda() {
     <button class="checklist-card ${whisperDone ? 'done' : ''}" onclick="openSheet('whisper')">
       <div class="check-num">1</div>
       <div class="check-body">
-        <div class="check-title">Whisper Wire</div>
+        <div class="check-title">${esIcon('eye', 'gold')} Whisper Wire</div>
         <div class="check-sub">${G.whisperWire.length} paddock dispatches${hasHouseFavor('blake') ? ' · Blake Pact Verified' : ''} · Verify rumors &amp; fix tells</div>
       </div>
       <div class="check-right">
-        <span class="badge ${unverifiedTips > 0 ? 'badge-gold' : 'badge-green'}">${unverifiedTips > 0 ? `${unverifiedTips} Unverified` : 'Reviewed ✓'}</span>
+        <span class="badge ${unverifiedTips > 0 ? 'badge-gold' : 'badge-green'}">${unverifiedTips > 0 ? `${unverifiedTips} Unverified` : `${esIcon('check')} Reviewed`}</span>
         <span class="check-chev">›</span>
       </div>
     </button>
@@ -4407,7 +5130,7 @@ function renderAgenda() {
       <button class="checklist-card ${syn && syn.blocked ? 'alert' : ''}" onclick="openSheet('entry')">
         <div class="check-num">2</div>
         <div class="check-body">
-          <div class="check-title">Entry &amp; Jockey Orders</div>
+          <div class="check-title">${esIcon('crop', 'gold')} Entry &amp; Jockey Orders</div>
           <div class="check-sub">${entryTitle} · ${wr.pace}${wr.dirtyOrder !== 'None' ? ` · <span class="crimson">${wr.dirtyOrder}</span>` : ''}</div>
         </div>
         <div class="check-right">
@@ -4421,7 +5144,7 @@ function renderAgenda() {
       <div class="checklist-card disabled-item">
         <div class="check-num">2</div>
         <div class="check-body">
-          <div class="check-title">Entry &amp; Jockey Orders</div>
+          <div class="check-title">${esIcon('crop', 'muted')} Entry &amp; Jockey Orders</div>
           <div class="check-sub">Disabled — Red Hollow missed the Top-8 Derby qualifying cut.</div>
         </div>
         <div class="check-right">
@@ -4441,7 +5164,7 @@ function renderAgenda() {
     <button class="checklist-card ${G.ap === 0 ? 'done' : ''}" onclick="openSheet('ops')">
       <div class="check-num">3</div>
       <div class="check-body">
-        <div class="check-title">Weekly Ops</div>
+        <div class="check-title">${esIcon('shield', 'teal')} Weekly Ops</div>
         <div class="check-sub">${opsSummary}</div>
       </div>
       <div class="check-right">
@@ -4456,8 +5179,8 @@ function renderAgenda() {
     <button class="checklist-card ${wr.bets.length ? 'done' : ''}" onclick="openSheet('betting')">
       <div class="check-num">4</div>
       <div class="check-body">
-        <div class="check-title">Betting Window <span class="xs muted">(Optional)</span></div>
-        <div class="check-sub">${G.dailyDoubleCarry ? '🎟️ Daily Double Leg 2 active! ' : ''}Live toteboard, 9 pari-mutuel wagers &amp; Box exotics</div>
+        <div class="check-title">${esIcon('ticket', 'gold')} Betting Window <span class="xs muted">(Optional)</span></div>
+        <div class="check-sub">${G.dailyDoubleCarry ? `${esIcon('ticket', 'gold')} Daily Double Leg 2 active! ` : ''}Live toteboard, 9 pari-mutuel wagers &amp; Box exotics</div>
       </div>
       <div class="check-right">
         <span class="badge ${wr.bets.length ? 'badge-gold' : ''}">${wr.bets.length ? `${wr.bets.length} Ticket${wr.bets.length>1?'s':''} (${fmt$(totalBetCost)})` : 'No Tickets'}</span>
@@ -4471,7 +5194,7 @@ function renderAgenda() {
     <button class="checklist-card" onclick="openSheet('cellar')">
       <div class="check-num">5</div>
       <div class="check-body">
-        <div class="check-title">Rite Cellar <span class="xs muted">(Optional)</span></div>
+        <div class="check-title">${esIcon('vial', 'violet')} Rite Cellar <span class="xs muted">(Optional)</span></div>
         <div class="check-sub">Graft eldritch tinctures or scrub Taint with Pureblood Liniment${hasHouseFavor('whateley') ? ' · Whateley -25%' : ''}</div>
       </div>
       <div class="check-right">
@@ -4489,9 +5212,9 @@ function renderAgenda() {
 
   html += `
     <div style="margin-top:14px;">
-      ${blockReason ? `<div class="xs crimson" style="text-align:center; margin-bottom:7px;">⚠ ${blockReason}</div>` : ''}
+      ${blockReason ? `<div class="xs crimson" style="text-align:center; margin-bottom:7px;">${esIcon('alert')} ${blockReason}</div>` : ''}
       <button class="btn btn-gold btn-block" style="padding:13px; font-size:15px;" ${(hasDilemma || blockedBySynergy) ? 'disabled' : ''} onclick="startRaceBroadcast()">
-        🎺 CALL TO POST (60s RACE)
+        ${esIcon('horseshoe')} CALL TO POST (60s RACE)
       </button>
       ${(!hasDilemma && !blockedBySynergy && G.ap > 0) ? `<div class="xs muted" style="text-align:center; margin-top:6px;">Note: You still have ${G.ap} AP available in Weekly Ops (optional).</div>` : ''}
     </div>
@@ -4518,13 +5241,13 @@ function renderHouseRelChips(h, kind, clickable = false) {
   // Dynamic Standing-driven Red Hollow (You) chip (never stored in persisted arrays)
   if (kind === 'allies' && h.standing >= 60) {
     chips.unshift(clickable
-      ? `<button type="button" class="rel-chip player-ally" onclick="closeModal(true); switchTab('stable');">★ Red Hollow (You) ↗</button>`
-      : `<span class="rel-chip player-ally">★ Red Hollow (You)</span>`
+      ? `<button type="button" class="rel-chip player-ally" onclick="closeModal(true); switchTab('stable');">${esIcon('waxSeal')} Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-ally">${esIcon('waxSeal')} Red Hollow (You)</span>`
     );
   } else if (kind === 'enemies' && h.standing <= -15) {
     chips.unshift(clickable
-      ? `<button type="button" class="rel-chip player-enemy" onclick="closeModal(true); switchTab('stable');">⚔ Red Hollow (You) ↗</button>`
-      : `<span class="rel-chip player-enemy">⚔ Red Hollow (You)</span>`
+      ? `<button type="button" class="rel-chip player-enemy" onclick="closeModal(true); switchTab('stable');">${esIcon('swords')} Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-enemy">${esIcon('swords')} Red Hollow (You)</span>`
     );
   }
 
@@ -4605,7 +5328,7 @@ function renderDilemmaIntelBody(d) {
           <div class="explainer-box xs" style="margin:0 0 6px; padding:7px 9px; background:#181818;">
             <strong class="gold">This Week’s Runner:</strong>
             ${runner
-              ? `#${runner.lane} <strong>${runner.horse.name}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${horseOVR(runner.horse)}</span> · <span class="mono gold">${runner.odds.toFixed(1)}x</span>${isFav ? ' <span class="badge badge-teal">★ FAV</span>' : ''}${runner.oddsMoved ? ' <span class="odds-flash">SHARP ↓</span>' : ''}`
+              ? `${renderPostBadge(runner.lane, null, true)} <strong>${runner.horse.name}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${horseOVR(runner.horse)}</span> · <span class="mono gold">${runner.odds.toFixed(1)}x</span>${isFav ? ' <span class="badge badge-teal">FAV</span>' : ''}${runner.oddsMoved ? ' <span class="odds-flash">SHARP ↓</span>' : ''}`
               : '<span class="muted">Not racing this week</span>'}
           </div>
 
@@ -4640,7 +5363,7 @@ function renderDilemmaIntelBody(d) {
           return `
             <div class="intel-race-row ${hlCls}">
               <div class="row" style="gap:6px;">
-                <span class="mono" style="width:20px; font-weight:700; flex-shrink:0;">#${e.lane}</span>
+                ${renderPostBadge(e.lane)}
                 <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
                 <div>
                   <div style="font-size:12.5px; font-weight:700;">
@@ -4649,7 +5372,7 @@ function renderDilemmaIntelBody(d) {
                     ${e.isPlayer ? '<span class="badge badge-gold">YOU</span>' : ''}
                     ${invRole ? `<span class="badge ${invRole === 'TARGET' ? 'badge-crimson' : 'badge-gold'}">${invRole}</span>` : ''}
                   </div>
-                  <div class="xs muted">${e.houseName}${isFav ? ' · <strong class="teal">★ FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
+                  <div class="xs muted">${e.houseName}${isFav ? ' · <strong class="teal">FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
                 </div>
               </div>
               <span class="tote-odds">${e.odds.toFixed(1)}x</span>
@@ -4709,11 +5432,11 @@ function buildDilemmaSheet() {
   const canAfford = needsCash === 0 || G.cash >= needsCash;
 
   return `
-    ${sheetHeader(`⚡ ${d.houseName}`, 'Backroom Intrigue — Close (✕) anytime to inspect tabs')}
+    ${sheetHeader(`${esIcon('alert')} ${d.houseName}`, 'Backroom Intrigue — Close (✕) anytime to inspect tabs')}
 
     <div class="dilemma-status-strip">
-      <span>Cash: <strong class="gold mono">${fmt$(G.cash)}</strong></span>
-      <span>Heat: <strong class="${heatCls} mono">${G.heat}%</strong></span>
+      <span>${esIcon('coin', 'gold')} Cash: <strong class="gold mono">${fmt$(G.cash)}</strong></span>
+      <span>${esIcon('eye', heatCls)} Heat: <strong class="${heatCls} mono">${G.heat}%</strong></span>
       ${needsCash > 0 ? `<span class="badge ${canAfford ? 'badge-green' : 'badge-crimson'}">${canAfford ? `Can Afford ${fmt$(needsCash)}` : `Short ${fmt$(needsCash - G.cash)}`}</span>` : ''}
     </div>
 
@@ -4757,7 +5480,7 @@ function openBlackmailModal() {
   const st = h ? getStandingLabel(h.standing) : { label: 'Rival', cls: 'badge-crimson' };
 
   openModal(`
-    ${sheetHeader('🎯 Caught Red-Handed!', `${cs.culpritName} Saboteur Apprehended`)}
+    ${sheetHeader(`${esIcon('skull')} Caught Red-Handed!`, `${cs.culpritName} Saboteur Apprehended`)}
     <div class="card card-gold" style="padding:11px;">
       <div class="house-card-head">
         ${getHouseCrestSVG(cs.culpritId, 46)}
@@ -4781,7 +5504,7 @@ function openBlackmailModal() {
         <span class="badge badge-teal">+1 Blackmail Favor</span>
       </div>
       <p class="xs muted" style="margin:5px 0 8px;">Keep it quiet and force ${cs.culpritName}’s patriarch into your pocket. Adds <strong>+1 Favor owed to you</strong> and logs <code>[Blackmail]</code> in their Grudge Log.</p>
-      <button class="btn btn-sm btn-gold btn-block" onclick="ES.resolveCaughtSaboteur('blackmail')">🤝 Pocket Leverage (+1 Favor)</button>
+      <button class="btn btn-sm btn-gold btn-block" onclick="ES.resolveCaughtSaboteur('blackmail')">${esIcon('waxSeal')} Pocket Leverage (+1 Favor)</button>
     </div>
 
     <div class="card" style="padding:11px; border-left:3px solid var(--crimson);">
@@ -4790,7 +5513,7 @@ function openBlackmailModal() {
         <span class="badge badge-crimson">+25 Heat · Scandal</span>
       </div>
       <p class="xs muted" style="margin:5px 0 8px;">Hand the evidence to the press and stewards. Hits ${cs.culpritName} with <strong>+25 Commission Heat</strong>, <strong>-15 Standing with every Pureblood House</strong>, and broadcasts a Whisper Wire scandal headline.</p>
-      <button class="btn btn-sm btn-crimson btn-block" onclick="ES.resolveCaughtSaboteur('leak')">📰 Leak Scandal to Commission</button>
+      <button class="btn btn-sm btn-crimson btn-block" onclick="ES.resolveCaughtSaboteur('leak')">${esIcon('gavel')} Leak Scandal to Commission</button>
     </div>
   `);
 }
@@ -4821,7 +5544,7 @@ function resolveCaughtSaboteur(choice) {
         }
       });
     }
-    pushPantheonNews(`📰 SCANDAL: Red Hollow leaked caught-red-handed sabotage evidence against ${cs.culpritName}! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
+    pushPantheonNews(`SCANDAL: Red Hollow leaked caught-red-handed sabotage evidence against ${cs.culpritName}! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
     SFX.inquiryBuzzer();
     toast(`Leaked ${cs.culpritName}’s plot! +25 House Heat & Whisper Wire scandal.`);
   }
@@ -4841,7 +5564,7 @@ function buildTaintSweepSheet() {
   const bribeCost = getHeatCoolCost(600);
   const canMitigateClean = (G.upgrades.security >= 2 || G.upgrades.cellar >= 2 || (!getHousePatronId('player') && ts.horseTaint < 40));
   return `
-    ${sheetHeader('🧪 Surprise Commission Taint Sweep', 'House Callahan Blood Feud Retaliation')}
+    ${sheetHeader(`${esIcon('vial')} Surprise Commission Taint Sweep`, 'House Callahan Blood Feud Retaliation')}
     <div class="card card-crimson" style="padding:11px;">
       <div class="house-card-head">
         ${getHouseCrestSVG('callahan', 42)}
@@ -4854,17 +5577,17 @@ function buildTaintSweepSheet() {
 
     <div class="explainer-box xs">
       Current Cash: <strong class="gold mono">${fmt$(G.cash)}</strong> · Commission Heat: <strong class="mono">${G.heat}%</strong>
-      ${canMitigateClean ? `<div class="green" style="margin-top:4px;">✓ Your ${G.upgrades.cellar >= 2 ? 'Lv.'+G.upgrades.cellar+' Cellar' : (G.upgrades.security >= 2 ? 'Lv.'+G.upgrades.security+' Security' : 'Clean Pureblood barn')} can pass inspection cleanly without paying a dime!</div>` : ''}
+      ${canMitigateClean ? `<div class="green" style="margin-top:4px;">${esIcon('check')} Your ${G.upgrades.cellar >= 2 ? 'Lv.'+G.upgrades.cellar+' Cellar' : (G.upgrades.security >= 2 ? 'Lv.'+G.upgrades.security+' Security' : 'Clean Pureblood barn')} can pass inspection cleanly without paying a dime!</div>` : ''}
     </div>
 
     <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
       ${canMitigateClean ? `
-        <button class="btn btn-teal btn-block" onclick="resolveTaintSweep('mitigate')">🛡️ Pass Inspection Cleanly ($0 · +0% Heat)</button>
+        <button class="btn btn-teal btn-block" onclick="resolveTaintSweep('mitigate')">${esIcon('shield')} Pass Inspection Cleanly ($0 · +0% Heat)</button>
       ` : `
         <button class="btn btn-crimson btn-block" onclick="resolveTaintSweep('stonewall')">Stonewall Inspectors ($0 · +${ts.heatRisk}% Heat)</button>
       `}
-      <button class="btn btn-gold btn-block" ${G.cash < ts.fine ? 'disabled' : ''} onclick="resolveTaintSweep('fine')">Pay Compliance Fine (${fmt$(ts.fine)} · +4% Heat)</button>
-      <button class="btn btn-block" ${G.cash < bribeCost ? 'disabled' : ''} onclick="resolveTaintSweep('bribe')">💼 Quietly Bribe Inspector (${fmt$(bribeCost)}${hasHouseFavor('castaigne') ? ' · Castaigne -20%' : ''} · -4% Heat)</button>
+      <button class="btn btn-gold btn-block" ${G.cash < ts.fine ? 'disabled' : ''} onclick="resolveTaintSweep('fine')">${esIcon('coin')} Pay Compliance Fine (${fmt$(ts.fine)} · +4% Heat)</button>
+      <button class="btn btn-block" ${G.cash < bribeCost ? 'disabled' : ''} onclick="resolveTaintSweep('bribe')">${esIcon('gavel')} Quietly Bribe Inspector (${fmt$(bribeCost)}${hasHouseFavor('castaigne') ? ' · Castaigne -20%' : ''} · -4% Heat)</button>
     </div>
   `;
 }
@@ -4898,7 +5621,7 @@ function resolveTaintSweep(choice) {
 function buildWhisperSheet() {
   const blakeActive = hasHouseFavor('blake');
   return `
-    ${sheetHeader('The Whisper Wire', 'Paddock Intel, Fixes & Sabotage Rumors')}
+    ${sheetHeader(`${esIcon('eye')} The Whisper Wire`, 'Paddock Intel, Fixes & Sabotage Rumors')}
     ${blakeActive ? `<div class="explainer-box xs" style="border-color:rgba(124,92,191,0.45); margin-top:0;"><strong class="violet">House Blake Sworn Pact Active:</strong> Your first Whisper Wire tip each week is guaranteed 100% verified (never a decoy rumor).</div>` : ''}
     ${G.whisperWire.map(w => `
       <div class="card" style="padding:10px 11px;">
@@ -4912,6 +5635,19 @@ function buildWhisperSheet() {
   `;
 }
 
+function selectEntryJockey(jockeyId) {
+  if (!G || !G.weeklyRace) return;
+  G.weeklyRace.playerJockeyId = jockeyId;
+  const nj = G.jockeys.find(j => j.id === jockeyId);
+  if (nj?.morality === 'Clean' || (nj?.morality === 'Pragmatic' && ['Pocket Stim', 'Hex the Gate', 'Take the Dive'].includes(G.weeklyRace.dirtyOrder))) {
+    G.weeklyRace.dirtyOrder = 'None';
+  }
+  recalcOdds();
+  saveGame(false);
+  refreshActiveSheet();
+  renderAgenda();
+}
+
 function buildEntrySheet() {
   const wr = G.weeklyRace;
   const ph = G.horses.find(x => x.id === wr.playerHorseId);
@@ -4923,32 +5659,83 @@ function buildEntrySheet() {
   const dirtyInfo = DIRTY_ORDER_INFO[wr.dirtyOrder] || DIRTY_ORDER_INFO['None'];
   const bondRides = (ph && pj) ? getHorseJockeyRides(ph, pj.id) : 0;
   const isBonded = bondRides >= 3;
+  const cleanLimit = getCleanJockeyTaintLimit();
+  const phTaint = ph ? getTaintTier(ph.taint) : null;
+  const readinessPct = ph ? clamp(100 - (ph.fatigue || 0), 0, 100) : 0;
+  const topReason = (syn.reasons && syn.reasons[0]) ? syn.reasons[0] : '';
 
   return `
-    ${sheetHeader('Entry & Jockey Orders', `${wr.distance} · ${wr.weather} · Hands-Off 60s Race`)}
+    ${sheetHeader(`${esIcon('crop')} Entry & Jockey Orders`, `${wr.distance} · ${wr.weather} · Hands-Off 60s Race`)}
+
+    ${ph && pj ? `
+      <div class="matchup-card ${syn.blocked ? 'blocked' : ''}">
+        <div class="matchup-side">
+          ${renderHorsePortraitSVG(ph, 62)}
+          <div class="matchup-name">${ph.name}</div>
+          <div class="matchup-sub">OVR ${horseOVR(ph)} · <span style="color:${phTaint.color};">${phTaint.label}</span></div>
+        </div>
+        <div class="matchup-bridge">
+          <span class="badge ${syn.cls}">${syn.verdict}</span>
+          ${isBonded
+            ? `<span class="bond-badge">${esIcon('waxSeal')} Bonded (${bondRides})</span>`
+            : (bondRides > 0 ? `<span class="xs muted" style="font-size:9.5px;">${bondRides}/3 rides to Bond</span>` : '')}
+          <div class="matchup-reason">${topReason}</div>
+          ${syn.blocked
+            ? `<div class="xs crimson" style="font-size:10px; font-weight:700;">${esIcon('alert')} Clean Rider Refuses (${ph.taint}≥${cleanLimit})</div>`
+            : `<div class="matchup-meta">Ready <strong class="${readinessPct < 55 ? 'crimson' : 'green'}">${readinessPct}%</strong> · Taint <strong style="color:${phTaint.color};">${ph.taint}</strong></div>`}
+        </div>
+        <div class="matchup-side">
+          ${renderJockeyPortraitSVG(pj, 62)}
+          <div class="matchup-name">${pj.name}</div>
+          <div class="matchup-sub">OVR ${jockeyOVR(pj)} · ${pj.morality}</div>
+        </div>
+      </div>
+    ` : ''}
+
     <div style="margin-bottom:9px;">
       <label class="xs muted">Enter Horse</label>
       <select onchange="G.weeklyRace.playerHorseId=this.value; recalcOdds(); saveGame(false); refreshActiveSheet(); renderAgenda();">
         ${G.horses.map(h => `<option value="${h.id}" ${h.id===wr.playerHorseId?'selected':''}>${h.name} · OVR ${horseOVR(h)} (Fat:${h.fatigue}% · Taint:${h.taint})</option>`).join('')}
       </select>
     </div>
+
     <div style="margin-bottom:9px;">
       <label class="xs muted">Assign Jockey</label>
-      <select onchange="G.weeklyRace.playerJockeyId=this.value; const nj=G.jockeys.find(j=>j.id===this.value); if(nj?.morality==='Clean' || (nj?.morality==='Pragmatic' && ['Pocket Stim','Hex the Gate','Take the Dive'].includes(G.weeklyRace.dirtyOrder))) G.weeklyRace.dirtyOrder='None'; recalcOdds(); saveGame(false); refreshActiveSheet(); renderAgenda();">
+      <div class="jockey-pick-list">
         ${G.jockeys.map(j => {
+          const isSel = j.id === wr.playerJockeyId;
           const jr = ph ? getHorseJockeyRides(ph, j.id) : 0;
-          const bTag = jr >= 3 ? ` · ★ Bonded (${jr} rides)` : (jr > 0 ? ` · ${jr}/3 rides` : '');
-          return `<option value="${j.id}" ${j.id===wr.playerJockeyId?'selected':''}>${j.name} · OVR ${jockeyOVR(j)} (${j.discipline} · ${j.morality}${bTag})</option>`;
+          const refused = j.morality === 'Clean' && ph && ph.taint >= cleanLimit;
+          const mCls = j.morality === 'Clean' ? 'badge-green' : (j.morality === 'Pragmatic' ? 'badge-gold' : 'badge-crimson');
+          return `
+            <button type="button" class="jockey-pick-item ${isSel ? 'selected' : ''} ${refused ? 'refused' : ''}" onclick="selectEntryJockey('${j.id}')">
+              ${renderJockeyPortraitSVG(j, 42)}
+              <div style="flex:1; min-width:0;">
+                <div class="between" style="gap:5px;">
+                  <div class="row wrap" style="gap:5px;">
+                    <strong style="font-size:12.5px;">${j.name}</strong>
+                    <span class="ovr-badge" style="padding:1px 6px; font-size:9.5px;">OVR ${jockeyOVR(j)}</span>
+                  </div>
+                  <span class="badge ${mCls}" style="font-size:9px; padding:2px 6px;">${j.morality}</span>
+                </div>
+                <div class="row wrap" style="gap:5px; margin-top:3px;">
+                  <span class="xs muted">${j.discipline} · ${j.ability.name}</span>
+                  ${jr >= 3 ? `<span class="bond-badge" style="padding:1px 6px; font-size:9px;">${esIcon('waxSeal')} Bonded (${jr})</span>` : (jr > 0 ? `<span class="xs muted">· ${jr}/3 Bond</span>` : '')}
+                  ${refused ? `<span class="xs crimson" style="font-weight:700;">${esIcon('alert')} Refuses ${ph.taint} Taint</span>` : ''}
+                </div>
+              </div>
+            </button>
+          `;
         }).join('')}
-      </select>
+      </div>
     </div>
 
     <div class="synergy-box">
       <div class="between">
         <div class="row wrap" style="gap:6px;">
-          <strong class="small">Pairing Synergy</strong>
+          <strong class="small">Pairing Synergy Notes</strong>
           ${isBonded
-            ? `<span class="bond-badge">🤝 Bonded (${bondRides} rides)</span>`
+            ? `<span class="bond-badge">${esIcon('waxSeal')} Bonded (${bondRides} rides)</span>`
             : (bondRides > 0 ? `<span class="xs muted">${bondRides}/3 rides to Bond</span>` : '')}
         </div>
         <span class="badge ${syn.cls}">${syn.verdict}</span>
@@ -5023,7 +5810,6 @@ function buildOpsSheet() {
   const wr = G.weeklyRace;
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
-  const targetOptions = formatTargetRunnerOptions();
   const trainCost = getUpkeepCost(350);
   const guardCost = getUpkeepCost(400);
   const tackCost = getUpkeepCost(300);
@@ -5036,34 +5822,32 @@ function buildOpsSheet() {
   const castaigneActive = hasHouseFavor('castaigne');
 
   return `
-    ${sheetHeader('Weekly Ops', `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
-    ${wr.mcallisterFreeGuard ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">🛡️ House McAllister Sworn Pact:</strong> 1 Free Stall Guard is automatically stationed at Red Hollow this week (blocks 1 rival hit &amp; catches them red-handed).</div>` : ''}
+    ${sheetHeader(`${esIcon('shield')} Weekly Ops`, `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
+    ${wr.mcallisterFreeGuard ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">${esIcon('shield')} House McAllister Sworn Pact:</strong> 1 Free Stall Guard is automatically stationed at Red Hollow this week (blocks 1 rival hit &amp; catches them red-handed).</div>` : ''}
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (1 AP Each)</span></div>
     <div class="grid2" style="margin-bottom:10px;">
-      <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">🏋️ Train Runner (${fmt$(trainCost)})</button>
-      <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">🛡️ Stall Guards (${fmt$(guardCost)})</button>
-      <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">🥾 Weather Tack (${fmt$(tackCost)})</button>
-      <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">💼 Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
+      <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} Train Runner (${fmt$(trainCost)})</button>
+      <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)})</button>
+      <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">${esIcon('weather')} Weather Tack (${fmt$(tackCost)})</button>
+      <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">${esIcon('gavel')} Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
     </div>
     ${castaigneActive ? `<div class="xs teal" style="margin:-4px 0 8px;">* House Castaigne Sworn Pact: 20% off reputation/heat cooling applied.</div>` : ''}
 
-    <div class="section-title"><span>Shadow Sabotage &amp; Framing (1 AP)</span><span class="xs ${zamaActive ? 'teal' : 'muted'}">${sabRelPct}% Reliability${zamaActive ? ' (Zamacona +10%)' : ''}</span></div>
+    <div class="section-title"><span>${esIcon('skull', 'crimson')} Shadow Sabotage &amp; Framing (1 AP)</span><span class="xs ${zamaActive ? 'teal' : 'muted'}">${sabRelPct}% Reliability${zamaActive ? ' (Zamacona +10%)' : ''}</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
       <p class="xs muted" style="margin:0 0 8px;">Lace a rival’s oats (${fmt$(sabBase)}), or pay ${fmt$(frameTotal)} to plant a third House’s calling card and ignite a Blood Feud between them.${zamaActive ? ' <strong class="teal">(Zamacona -25% &amp; +10% reliability)</strong>' : ''}${getHousePatronId('player')==='nyarlathotep' ? ' <strong class="violet">(Nyarlathotep framing discount)</strong>' : ''}</p>
-      <label class="xs muted">Target Runner (Favorites First)</label>
-      <select id="sab-target" style="margin-bottom:7px;">
-        ${targetOptions}
-      </select>
+      <label class="xs muted">Target Runner (Tap Post · Favorites First)</label>
+      ${renderTargetRunnerPicker('sab-target', G._opsSabLane || null, null, 'selected')}
       <label class="xs muted">Optional: Frame a Third House (+${fmt$(frameAdd)})</label>
       <select id="sab-frame" style="margin-bottom:9px;">
         <option value="">No Framing (${fmt$(sabBase)} Standard Op)</option>
         ${G.houses.map(h => `<option value="${h.id}">Plant ${h.name}’s Calling Card (${fmt$(frameTotal)})</option>`).join('')}
       </select>
-      <button class="btn btn-sm btn-crimson btn-block" ${G.ap<1?'disabled':''} onclick="executeSabotage()">☠️ Execute Sabotage (1 AP · ${sabRelPct}%)</button>
+      <button class="btn btn-sm btn-crimson btn-block" ${G.ap<1?'disabled':''} onclick="executeSabotage()">${esIcon('skull')} Execute Sabotage (1 AP · ${sabRelPct}%)</button>
     </div>
 
-    <div class="section-title"><span>Ally Ops (1 AP)</span></div>
+    <div class="section-title"><span>${esIcon('waxSeal', 'teal')} Ally Ops (1 AP)</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
       <div style="margin-bottom:10px;">
         <label class="xs muted">Borrow Ally Stall Guards (Cordial +20 · You owe 1 Favor)</label>
@@ -5083,9 +5867,9 @@ function buildOpsSheet() {
           <button class="btn btn-xs btn-violet" ${G.ap<1 || !pincerHouses.length?'disabled':''} onclick="doAllyOp('cutout')">Launch</button>
         </div>
         <label class="xs muted">Ally Pincer Target Runner (Favorites First)</label>
-        <select id="ops-pincer-target" ${!pincerHouses.length?'disabled':''}>
-          ${targetOptions}
-        </select>
+        ${pincerHouses.length
+          ? renderTargetRunnerPicker('ops-pincer-target', G._opsPincerLane || null, null, 'selected-ally')
+          : `<input type="hidden" id="ops-pincer-target" value=""><div class="xs muted" style="margin-top:4px;">Earn a Favor or +35 Standing with a House to assign an Ally Pincer target.</div>`}
       </div>
     </div>
 
@@ -5109,8 +5893,8 @@ function buildBettingSheet() {
     : (betDraft.box && canBox ? `Box Exotic ${boxMult}x (${fmt$(betDraft.stake)} × ${boxMult})` : `1x Unit Stake`);
 
   return `
-    ${sheetHeader('Betting Window', `${wr.name} · Cash ${fmt$(G.cash)}`)}
-    ${G.dailyDoubleCarry ? `<div class="card card-gold small">🎟️ <strong>Daily Double Leg 2 Active!</strong> Pick a Win horse with <strong>Daily Double</strong> to complete your ${fmt$(G.dailyDoubleCarry.stake)} ticket (${G.dailyDoubleCarry.leg1Odds}x carried).</div>` : ''}
+    ${sheetHeader(`${esIcon('ticket')} Betting Window`, `${wr.name} · Cash ${fmt$(G.cash)}`)}
+    ${G.dailyDoubleCarry ? `<div class="card card-gold small">${esIcon('ticket', 'gold')} <strong>Daily Double Leg 2 Active!</strong> Pick a Win horse with <strong>Daily Double</strong> to complete your ${fmt$(G.dailyDoubleCarry.stake)} ticket (${G.dailyDoubleCarry.leg1Odds}x carried).</div>` : ''}
 
     <div class="section-title" style="margin-top:2px;"><span>Live Toteboard</span><span class="xs muted">Tap runners to pick</span></div>
     <div class="card list-card">
@@ -5121,10 +5905,10 @@ function buildBettingSheet() {
         return `
           <div class="tote-row ${pickedIdx>=0?'picked':''}" onclick="toggleBetPick(${e.lane}, ${curInfo.n})">
             <div class="row">
-              <span class="mono" style="width:22px; font-weight:700; flex-shrink:0;">#${e.lane}</span>
+              ${renderPostBadge(e.lane)}
               <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
               <div>
-                <div style="font-weight:700; font-size:13px;">${e.horse.name} <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span> ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''} ${isFav?'<span class="badge badge-teal">★ FAV</span>':''}</div>
+                <div style="font-weight:700; font-size:13px;">${e.horse.name} <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span> ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''} ${isFav?'<span class="badge badge-teal">FAV</span>':''}</div>
                 <div class="xs muted">${e.houseName} · <span style="color:${tt.color};">${tt.label}</span> ${e.oddsMoved?'<span class="odds-flash">▼ SHARP MONEY</span>':''}</div>
               </div>
             </div>
@@ -5139,7 +5923,7 @@ function buildBettingSheet() {
 
     <div class="section-title">
       <span>Build Ticket</span>
-      <button class="btn btn-xs" onclick="openCircuitGuide()">📖 All Bet Types Guide</button>
+      <button class="btn btn-xs" onclick="openCircuitGuide()">${esIcon('ledger')} All Bet Types Guide</button>
     </div>
     <div class="card">
       <div class="row wrap" style="gap:5px; margin-bottom:8px;">
@@ -5175,7 +5959,7 @@ function buildBettingSheet() {
         </div>
 
         ${est.duplicate ? `
-          <div class="xs crimson" style="margin-top:6px;">⚠ Pick distinct horses to calculate payout.</div>
+          <div class="xs crimson" style="margin-top:6px;">${esIcon('alert')} Pick distinct horses to calculate payout.</div>
         ` : !est.ready ? `
           <div class="xs muted" style="margin-top:6px;">Select ${est.needed} more runner${est.needed===1?'':'s'} above to preview exact payout.</div>
         ` : est.tiers ? `
@@ -5201,7 +5985,7 @@ function buildBettingSheet() {
       <div class="xs muted" style="margin-bottom:9px;">
         Selected: <strong class="gold">${betDraft.picks.length ? formatTicketPicks({ picks: betDraft.picks }) : 'None'}</strong>
       </div>
-      <button class="btn btn-gold btn-block" ${(!est.ready || est.duplicate) ? 'disabled' : ''} onclick="placeBet(${totalCost})">Place Ticket (${fmt$(totalCost)})</button>
+      <button class="btn btn-gold btn-block" ${(!est.ready || est.duplicate) ? 'disabled' : ''} onclick="placeBet(${totalCost})">${esIcon('ticket')} Place Ticket (${fmt$(totalCost)})</button>
     </div>
 
     <div class="section-title"><span>Active Tickets (${wr.bets.length})</span></div>
@@ -5246,9 +6030,9 @@ function buildCellarSheet() {
       : ''))
     + (whateleyActive ? ' <strong class="teal">House Whateley Sworn Pact: -25% all Cellar rites!</strong>' : '');
   return `
-    ${sheetHeader('Clandestine Rite Cellar', `Lv. ${G.upgrades.cellar} (-${G.upgrades.cellar * 4} Taint/Rite) · Cash ${fmt$(G.cash)}`)}
+    ${sheetHeader(`${esIcon('vial')} Clandestine Rite Cellar`, `Lv. ${G.upgrades.cellar} (-${G.upgrades.cellar * 4} Taint/Rite) · Cash ${fmt$(G.cash)}`)}
     <div class="card card-violet" style="padding:11px;">
-      <div class="between"><strong class="violet">🩸 Apothecary &amp; Grafting Bench</strong><span class="badge badge-violet">-${G.upgrades.cellar * 4} Taint</span></div>
+      <div class="between"><strong class="violet">${esIcon('vial')} Apothecary &amp; Grafting Bench</strong><span class="badge badge-violet">-${G.upgrades.cellar * 4} Taint</span></div>
       <p class="xs muted" style="margin:4px 0 0;">Apply forbidden tinctures to unlock the Deep Slot or spike stats (+6 Devotion), or use Pureblood Liniment to scrub Taint (-12 Devotion if pledged).${patronNote}</p>
     </div>
     <div style="margin-bottom:10px;">
@@ -5513,13 +6297,14 @@ function renderOffSeasonAgenda() {
   const totalFavors = G.houses.reduce((s, h) => s + h.favorsOwedToPlayer, 0);
   const hasCaught = !!G.caughtSaboteur;
   const poach = (G.offSeasonPoach && !G.offSeasonPoach.resolved) ? G.offSeasonPoach : null;
+  const poachJockey = poach ? G.jockeys.find(x => x.id === poach.jockeyId) : null;
   const poachBonded = poach ? getJockeyBondedHorses(poach.jockeyId) : [];
 
   let html = `
     <div class="card card-gold">
       <div class="between">
         <div>
-          <div class="serif gold" style="font-size:16px;">Off-Season Ledger</div>
+          <div class="serif gold" style="font-size:16px;">${esIcon('lantern')} Off-Season Ledger</div>
           <div class="xs muted">Season ${G.season} Complete · Handle checklist items in any order</div>
         </div>
         <span class="badge badge-gold">OFF-SEASON</span>
@@ -5529,13 +6314,13 @@ function renderOffSeasonAgenda() {
       </div>
     </div>
 
-    <div class="section-title"><span>Off-Season Checklist</span><span class="xs muted">Non-Linear Hub</span></div>
+    <div class="section-title"><span>${esIcon('ledger', 'gold')} Off-Season Checklist</span><span class="xs muted">Non-Linear Hub</span></div>
   `;
 
   if (hasCaught) {
     html += `
       <button class="checklist-card required" onclick="ES.openBlackmailModal()">
-        <div class="check-num">🎯</div>
+        <div class="check-num">${esIcon('skull')}</div>
         <div class="check-body">
           <div class="check-title gold">Caught Red-Handed · ${G.caughtSaboteur.culpritName}</div>
           <div class="check-sub">Your ${G.caughtSaboteur.source} caught a rival saboteur! Pocket +1 Blackmail Favor or leak to Commission.</div>
@@ -5552,9 +6337,9 @@ function renderOffSeasonAgenda() {
     const vanceWaived = hasHouseFavor('vance');
     html += `
       <button class="checklist-card alert" onclick="openSheet('os-poach')">
-        <div class="check-num">🏇</div>
+        ${poachJockey ? renderJockeyPortraitSVG(poachJockey, 38) : `<div class="check-num">${esIcon('crop')}</div>`}
         <div class="check-body">
-          <div class="check-title crimson">Jockey Poaching Alert · ${poach.houseName}</div>
+          <div class="check-title crimson">${esIcon('crop')} Jockey Poaching Alert · ${poach.houseName}</div>
           <div class="check-sub">${poach.houseName} is trying to poach <strong>${poach.jockeyName}</strong>${poachBonded.length ? ` (<span class="teal">Bonded w/ ${poachBonded.map(b => `${b.horse.name} (${b.rides})`).join(', ')}</span>)` : ''}${vanceWaived ? ' · <strong class="teal">Vance Pact: Fee Waived!</strong>' : ` · Defense fee ${fmt$(poach.fee)}`}</div>
         </div>
         <div class="check-right">
@@ -5569,13 +6354,13 @@ function renderOffSeasonAgenda() {
     <button class="checklist-card ${cl.reckoningDone ? 'done' : (G.cash < due ? 'alert' : 'required')}" onclick="openSheet('os-reckoning')">
       <div class="check-num">1</div>
       <div class="check-body">
-        <div class="check-title">The Reckoning — Land Note Due</div>
+        <div class="check-title">${esIcon('gavel', 'gold')} The Reckoning — Land Note Due</div>
         <div class="check-sub">${cl.reckoningDone
           ? `Note settled · Next Rule: ${G.commissionRule.name}`
-          : (G.cash < due ? `⚠ Short on cash (${fmt$(G.cash)} / ${fmt$(due)}) — Bailout or Foreclosure!` : `${fmt$(due)} due · Ages roster & sets next Commission Rule`)}</div>
+          : (G.cash < due ? `${esIcon('alert', 'crimson')} Short on cash (${fmt$(G.cash)} / ${fmt$(due)}) — Bailout or Foreclosure!` : `${fmt$(due)} due · Ages roster & sets next Commission Rule`)}</div>
       </div>
       <div class="check-right">
-        <span class="badge ${cl.reckoningDone ? 'badge-green' : 'badge-crimson'}">${cl.reckoningDone ? 'PAID ✓' : 'REQUIRED'}</span>
+        <span class="badge ${cl.reckoningDone ? 'badge-green' : 'badge-crimson'}">${cl.reckoningDone ? `${esIcon('check')} PAID` : 'REQUIRED'}</span>
         <span class="check-chev">›</span>
       </div>
     </button>
@@ -5583,7 +6368,7 @@ function renderOffSeasonAgenda() {
     <button class="checklist-card" onclick="openSheet('os-breeding')">
       <div class="check-num">2</div>
       <div class="check-body">
-        <div class="check-title">Breeding Barn &amp; Political Pacts <span class="xs muted">(Optional)</span></div>
+        <div class="check-title">${esIcon('horseshoe', 'violet')} Breeding Barn &amp; Political Pacts <span class="xs muted">(Optional)</span></div>
         <div class="check-sub">${G.horses.length}/${maxStalls} Stalls Used · ${cordialCount} Cordial House pact${cordialCount===1?'':'s'} eligible</div>
       </div>
       <div class="check-right">
@@ -5595,7 +6380,7 @@ function renderOffSeasonAgenda() {
     <button class="checklist-card" onclick="openSheet('os-auction')">
       <div class="check-num">3</div>
       <div class="check-body">
-        <div class="check-title">Rookie &amp; Jockey Auction <span class="xs muted">(Optional)</span></div>
+        <div class="check-title">${esIcon('lantern', 'gold')} Rookie &amp; Jockey Auction <span class="xs muted">(Optional)</span></div>
         <div class="check-sub">Bid on rookie bloodstock or sign free-agent riders${hasHouseFavor('vance') ? ' (Vance -20%)' : ''}</div>
       </div>
       <div class="check-right">
@@ -5607,7 +6392,7 @@ function renderOffSeasonAgenda() {
     <button class="checklist-card" onclick="openSheet('cellar')">
       <div class="check-num">4</div>
       <div class="check-body">
-        <div class="check-title">Rite Cellar Prep <span class="xs muted">(Optional)</span></div>
+        <div class="check-title">${esIcon('vial', 'violet')} Rite Cellar Prep <span class="xs muted">(Optional)</span></div>
         <div class="check-sub">Graft rookies or purge veteran Taint before Week 1${hasHouseFavor('whateley') ? ' · Whateley -25%' : ''}</div>
       </div>
       <div class="check-right">
@@ -5619,11 +6404,11 @@ function renderOffSeasonAgenda() {
     <button class="checklist-card" onclick="openSheet('os-upgrades')">
       <div class="check-num">5</div>
       <div class="check-body">
-        <div class="check-title">Ranch Upgrades &amp; Council Seat <span class="xs muted">(Optional)</span></div>
+        <div class="check-title">${esIcon('temple', 'teal')} Ranch Upgrades &amp; Council Seat <span class="xs muted">(Optional)</span></div>
         <div class="check-sub">Expand Stalls, Security, Cellar, Track or claim Commission Seat</div>
       </div>
       <div class="check-right">
-        <span class="badge ${G.sovereign.commissionSeat ? 'badge-green' : 'badge-teal'}">${G.sovereign.commissionSeat ? 'Seat Won ✓' : `${totalFavors}/5 Favors`}</span>
+        <span class="badge ${G.sovereign.commissionSeat ? 'badge-green' : 'badge-teal'}">${G.sovereign.commissionSeat ? `${esIcon('check')} Seat Won` : `${totalFavors}/5 Favors`}</span>
         <span class="check-chev">›</span>
       </div>
     </button>
@@ -5631,7 +6416,7 @@ function renderOffSeasonAgenda() {
     <div style="margin-top:14px;">
       ${!cl.reckoningDone ? `<div class="xs gold" style="text-align:center; margin-bottom:7px;">Complete Item #1 (Land Note Due) to launch Season ${G.season + 1}.</div>` : ''}
       <button class="btn btn-gold btn-block" style="padding:13px; font-size:15px;" ${!cl.reckoningDone ? 'disabled' : ''} onclick="startNextSeason()">
-        🌅 START SEASON ${G.season + 1} →
+        ${esIcon('lantern')} START SEASON ${G.season + 1} →
       </button>
     </div>
   `;
@@ -5650,7 +6435,7 @@ function buildOffSeasonPoachSheet() {
   const finalFee = vanceWaived ? 0 : poach.fee;
 
   return `
-    ${sheetHeader('🏇 Off-Season Jockey Poaching', `${poach.houseName} Targets Your Tack Room`)}
+    ${sheetHeader(`${esIcon('crop')} Off-Season Jockey Poaching`, `${poach.houseName} Targets Your Tack Room`)}
     <div class="card card-crimson" style="padding:11px;">
       <div class="house-card-head">
         ${getHouseCrestSVG(poach.houseId, 44)}
@@ -5663,19 +6448,24 @@ function buildOffSeasonPoachSheet() {
 
     ${j ? `
       <div class="card" style="padding:11px;">
-        <div class="between">
-          <div class="row wrap" style="gap:6px;">
-            <strong>${j.name}</strong>
-            <span class="ovr-badge">OVR ${jockeyOVR(j)}</span>
-            <span class="xs muted">${j.discipline} · ${j.morality}</span>
+        <div class="entity-card-head">
+          ${renderJockeyPortraitSVG(j, 56)}
+          <div class="entity-info">
+            <div class="between">
+              <div class="row wrap" style="gap:5px;">
+                <strong>${j.name}</strong>
+                <span class="ovr-badge">OVR ${jockeyOVR(j)}</span>
+              </div>
+              <span class="xs muted">Loyalty ${j.loyalty}%</span>
+            </div>
+            <div class="xs muted" style="margin-top:3px;">${j.discipline} · ${j.morality} · ${j.ability.name}</div>
           </div>
-          <span class="xs muted">Loyalty ${j.loyalty}%</span>
         </div>
         ${bondedList.length ? `
           <div class="explainer-box xs" style="border-color:rgba(70,168,155,0.55); margin:8px 0 0;">
-            <strong class="teal">⚠ BONDED RIDER AT RISK!</strong>
+            <strong class="teal">${esIcon('alert')} BONDED RIDER AT RISK!</strong>
             <div class="row wrap" style="gap:5px; margin-top:5px;">
-              ${bondedList.map(b => `<span class="bond-badge">🤝 Bonded (${b.rides} rides) · ${b.horse.name}</span>`).join('')}
+              ${bondedList.map(b => `<span class="bond-badge">${esIcon('waxSeal')} Bonded (${b.rides} rides) · ${b.horse.name}</span>`).join('')}
             </div>
             <div class="muted" style="margin-top:4px;">Losing a Bonded rider forfeits their +3 Hands &amp; Nerve race synergy with these mounts!</div>
           </div>
@@ -5734,15 +6524,15 @@ function buildOffSeasonReckoningSheet() {
   const pantheonEvents = G.lastOffSeasonPantheonSummary || [];
   if (cl.reckoningDone) {
     return `
-      ${sheetHeader('1. The Reckoning', 'Land Note Settled for Season ' + G.season)}
+      ${sheetHeader(`${esIcon('gavel')} 1. The Reckoning`, 'Land Note Settled for Season ' + G.season)}
       <div class="card card-gold small">
-        <strong>Payment Complete ✓</strong><br>
+        <strong>${esIcon('check')} Payment Complete</strong><br>
         Remaining Land Note: <strong class="mono">${fmt$(G.debt)}</strong><br>
         Next Season Commission Rule: <strong class="gold">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}
       </div>
       ${pantheonEvents.length ? `
         <div class="card card-violet xs">
-          <strong class="violet" style="display:block; margin-bottom:4px;">🕯️ Off-Season Pantheon Shifts</strong>
+          <strong class="violet" style="display:block; margin-bottom:4px;">${esIcon('temple')} Off-Season Pantheon Shifts</strong>
           ${pantheonEvents.map(ev => `<div style="margin-top:3px;">• ${ev}</div>`).join('')}
         </div>
       ` : ''}
@@ -5750,7 +6540,7 @@ function buildOffSeasonReckoningSheet() {
     `;
   }
   return `
-    ${sheetHeader('1. The Reckoning — Land Note Due', `Season ${G.season} Settlement · REQUIRED`)}
+    ${sheetHeader(`${esIcon('gavel')} 1. The Reckoning — Land Note Due`, `Season ${G.season} Settlement · REQUIRED`)}
     <div class="card">
       <p class="small" style="margin-top:0;">Seasonal Land Note Due: <strong class="mono gold">${fmt$(due)}</strong> · Current Cash: <strong class="mono">${fmt$(G.cash)}</strong></p>
       <p class="xs muted" style="margin:6px 0 10px;">Resolving the Reckoning ages all active horses by 1 year (Age ${retireAge}+ retire to your Breeding Barn${retireAge > 7 ? ' via Gla’aki' : ''}), evaluates Pantheon Devotion across all Houses, archives Legends &amp; Season Chronicle, and votes in next season’s Racing Commission Rule.</p>
@@ -5805,18 +6595,52 @@ function renderBreedingPreviewHtml(aId, bVal) {
   const estTaint = clamp(Math.round((a.taint + bTaint) / 2) + (!sameBrand ? 12 : 0) + (isShub ? 15 : 0) + (isAbhoth ? 22 : 0), 0, 100);
   const deepGuaranteed = Boolean(a.deepUnlocked || bObj?.deepUnlocked || bBrand === 'Deep Brood' || isShub);
 
+  const partnerPreview = bObj
+    ? bObj
+    : (bHouse
+      ? (bHouse.horses && bHouse.horses[0]
+        ? { ...bHouse.horses[0], houseId: bHouse.id }
+        : { id: `stud-${bHouse.id}`, name: `${getHouseShortName(bHouse.id)} Stud`, houseId: bHouse.id, taint: bTaint })
+      : a);
+  const foalPreview = {
+    id: `foal-${a.id}-${bVal || 'self'}`,
+    name: `${sameBrand ? a.brand : bBrand} Foal`,
+    houseId: 'player',
+    pedigree: { sireHouseId: bHouse ? bHouse.id : (a.houseId || 'player') },
+    taint: estTaint
+  };
+
   return `
     <div class="explainer-box xs" style="margin:8px 0 10px; border-color:${delaporeActive ? 'rgba(78,154,103,0.5)' : 'var(--border)'};">
-      <div class="between" style="margin-bottom:4px;">
-        <strong class="gold">🧬 Foal Preview</strong>
+      <div class="between" style="margin-bottom:6px;">
+        <strong class="gold">${esIcon('vial')} Foal Preview</strong>
         ${pactCost > 0 ? `<span class="mono gold">${fmt$(pactCost)}${bHouse?.id === 'delapore' && delaporeActive ? ' (-15% Delapore)' : ''}</span>` : '<span class="green">Own Stock (Free)</span>'}
+      </div>
+      <div class="breeding-trio">
+        <div class="breeding-node">
+          <div class="breeding-node-lbl">${a.sex === 'Filly' ? 'Dam' : 'Sire'}</div>
+          ${renderHorsePortraitSVG(a, 48)}
+          <div class="breeding-node-name">${a.name}</div>
+        </div>
+        <div class="breeding-op">×</div>
+        <div class="breeding-node">
+          <div class="breeding-node-lbl">${bHouse ? getHouseShortName(bHouse.id) : (partnerPreview.sex === 'Colt' ? 'Sire' : 'Dam')}</div>
+          ${renderHorsePortraitSVG(partnerPreview, 48)}
+          <div class="breeding-node-name">${partnerPreview.name}</div>
+        </div>
+        <div class="breeding-op">→</div>
+        <div class="breeding-node">
+          <div class="breeding-node-lbl gold">Foal Est.</div>
+          ${renderHorsePortraitSVG(foalPreview, 48)}
+          <div class="breeding-node-name gold">Taint ~${estTaint}</div>
+        </div>
       </div>
       <div>Brand: <strong class="gold">${sameBrand ? a.brand : bBrand}</strong> (${sameBrand ? `Tier ${Math.min(3, (a.brandTier || 1) + 1)}` : ((a.taint > 0 || bTaint > 0) ? 'Chimera T1' : 'Tier 1')}) · Est. OVR <strong>${clamp(avgStat - 6, 30, 99)}–${clamp(avgStat + 8, 35, 99)}</strong></div>
       <div style="margin-top:2px;">Est. Taint: <strong class="${estTaint >= 60 ? 'violet' : 'muted'}">${estTaint}</strong> · Deep Slot Potential: ${delaporeActive
         ? (deepGuaranteed ? '<strong class="green">100% PRE-UNLOCKED (Delapore Intel)</strong>' : '<strong class="gold">0% Locked — requires Cellar graft or Deep Brood (Delapore Intel)</strong>')
         : '<span class="muted">Obscured (Unlock Delapore 60+ Pact to reveal exact potential)</span>'}
       </div>
-      ${blockade.blocked ? `<div class="crimson" style="margin-top:4px;">⚠ <strong>Blockade:</strong> ${blockade.pressuringHouses.map(x => x.name).join(' & ')} (Blood Feud) pressuring ${bHouse.name}. ${blockade.canBypassWithFavor ? 'Bypassing will burn 1 Favor owed by ' + bHouse.name + '.' : 'Locked until you earn 1 Favor with ' + bHouse.name + ' or mend Blood Feud.'}</div>` : ''}
+      ${blockade.blocked ? `<div class="crimson" style="margin-top:4px;">${esIcon('alert')} <strong>Blockade:</strong> ${blockade.pressuringHouses.map(x => x.name).join(' & ')} (Blood Feud) pressuring ${bHouse.name}. ${blockade.canBypassWithFavor ? 'Bypassing will burn 1 Favor owed by ' + bHouse.name + '.' : 'Locked until you earn 1 Favor with ' + bHouse.name + ' or mend Blood Feud.'}</div>` : ''}
     </div>
     ${renderHorsePedigreeStrip(a)}
     ${bObj && bObj.id !== a.id ? renderHorsePedigreeStrip(bObj) : ''}
@@ -5854,11 +6678,11 @@ function buildOffSeasonBreedingSheet() {
   const defaultB = allBreeders[1] ? `own:${allBreeders[1].id}` : (cordialHouses[0] ? `house:${cordialHouses[0].id}` : (defaultA ? `own:${defaultA}` : ''));
 
   return `
-    ${sheetHeader('2. Breeding Barn & Political Pacts', `${G.horses.length}/${maxStalls} Stalls · ${G.breedingBarn.length} Retired Stock`)}
+    ${sheetHeader(`${esIcon('horseshoe')} 2. Breeding Barn & Political Pacts`, `${G.horses.length}/${maxStalls} Stalls · ${G.breedingBarn.length} Retired Stock`)}
     ${breedingPatronNote}
     ${blockedNotices.length ? `
       <div class="blockade-box xs">
-        <strong class="crimson">🚫 Blood Feud Breeding Blockade Active</strong>
+        <strong class="crimson">${esIcon('swords')} Blood Feud Breeding Blockade Active</strong>
         ${blockedNotices.map(({ h, block }) => `
           <div style="margin-top:4px;">
             <strong>${h.name}</strong> is refusing normal Breeding Pacts under pressure from their ally <strong>${block.pressuringHouses.map(p => p.name).join(' & ')}</strong> (Blood Feud).
@@ -5889,7 +6713,7 @@ function buildOffSeasonBreedingSheet() {
         }).join('')}
       </select>
       <div id="breeding-preview">${renderBreedingPreviewHtml(defaultA, defaultB)}</div>
-      <button class="btn btn-violet btn-block" style="margin-top:8px;" onclick="breedFoal()">🧬 Breed Foal</button>
+      <button class="btn btn-violet btn-block" style="margin-top:8px;" onclick="breedFoal()">${esIcon('vial')} Breed Foal</button>
     </div>
     <button class="btn btn-block" onclick="closeModal()">Done — Back to Agenda</button>
   `;
@@ -5900,26 +6724,31 @@ function buildOffSeasonAuctionSheet() {
   const delaporeActive = hasHouseFavor('delapore');
   const vanceActive = hasHouseFavor('vance');
   return `
-    ${sheetHeader('3. Rookie & Jockey Auction', `Cash ${fmt$(G.cash)}`)}
+    ${sheetHeader(`${esIcon('lantern')} 3. Rookie & Jockey Auction`, `Cash ${fmt$(G.cash)}`)}
     ${isMord ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.42);"><strong class="crimson">Mordiggian Blight:</strong> Pureblood sales ring pariah — final horse purchase costs are +15% higher.</div>` : ''}
     ${delaporeActive ? `<div class="explainer-box xs" style="border-color:rgba(78,154,103,0.45);"><strong class="teal">House Delapore Sworn Pact:</strong> 15% discount applied automatically on Delapore bloodline lots!</div>` : ''}
     ${vanceActive ? `<div class="explainer-box xs" style="border-color:rgba(70,168,155,0.45);"><strong class="teal">House Vance Sworn Pact:</strong> 20% discount applied to all Free-Agent Jockey contract signings!</div>` : ''}
-    <div class="section-title" style="margin-top:2px;"><span>Rookie Bloodstock Lots</span></div>
+    <div class="section-title" style="margin-top:2px;"><span>${esIcon('horseshoe', 'gold')} Rookie Bloodstock Lots</span></div>
     ${G.auctionLots.map((lot, i) => {
       const claimCost = getAuctionPurchaseCost(lot.bid, lot.horse);
       const isDelaporeLot = lot.horse && (lot.horse.houseId === 'delapore' || lot.horse.pedigree?.sireHouseId === 'delapore' || lot.horse.pedigree?.damHouseId === 'delapore');
       return `
       <div class="card" style="padding:11px;">
-        <div class="between">
-          <div class="row wrap" style="gap:5px;">
-            <strong>${lot.horse.name}</strong>
-            <span class="ovr-badge">OVR ${horseOVR(lot.horse)}</span>
-            ${isDelaporeLot && delaporeActive ? `<span class="badge badge-teal">-15% Delapore</span>` : ''}
+        <div class="entity-card-head">
+          ${renderHorsePortraitSVG(lot.horse, 58)}
+          <div class="entity-info">
+            <div class="between">
+              <div class="row wrap" style="gap:5px;">
+                <strong>${lot.horse.name}</strong>
+                <span class="ovr-badge">OVR ${horseOVR(lot.horse)}</span>
+                ${isDelaporeLot && delaporeActive ? `<span class="badge badge-teal">-15% Delapore</span>` : ''}
+              </div>
+              <span class="badge ${lot.sold ? 'badge-green' : 'badge-gold'}">${lot.sold ? 'SOLD' : fmt$(claimCost)}</span>
+            </div>
+            <div class="xs muted" style="margin-top:4px;">Bst:${lot.horse.burst} · Spd:${lot.horse.speed} · Sta:${lot.horse.stamina} · Grt:${lot.horse.grit} · Taint:${lot.horse.taint}</div>
+            <div class="xs muted" style="margin-top:2px;">Quirk: <strong class="teal">${lot.horse.quirk.name}</strong> · High Bidder: <strong>${lot.bidder}</strong></div>
           </div>
-          <span class="badge ${lot.sold ? 'badge-green' : 'badge-gold'}">${lot.sold ? 'SOLD' : fmt$(claimCost)}</span>
         </div>
-        <div class="xs muted" style="margin-top:4px;">Bst:${lot.horse.burst} · Spd:${lot.horse.speed} · Sta:${lot.horse.stamina} · Grt:${lot.horse.grit} · Taint:${lot.horse.taint}</div>
-        <div class="xs muted" style="margin-top:2px;">Quirk: <strong class="teal">${lot.horse.quirk.name}</strong> (${lot.horse.quirk.desc}) · High Bidder: <strong>${lot.bidder}</strong></div>
         ${renderHorsePedigreeStrip(lot.horse)}
         <div class="grid2" style="margin-top:8px;">
           <button class="btn btn-sm btn-gold" ${lot.sold?'disabled':''} onclick="bidAuction(${i})">Bid +$300</button>
@@ -5929,7 +6758,7 @@ function buildOffSeasonAuctionSheet() {
     `;
     }).join('')}
 
-    <div class="section-title"><span>Free-Agent Jockey Market</span></div>
+    <div class="section-title"><span>${esIcon('crop', 'gold')} Free-Agent Jockey Market</span></div>
     ${G.freeJockeys.slice(0, 6).map(j => renderJockeyCard(j, false)).join('')}
 
     <button class="btn btn-block" onclick="closeModal()">Done — Back to Agenda</button>
@@ -5947,7 +6776,7 @@ function buildOffSeasonUpgradesSheet() {
   const tsathActive = getHousePatronId('player') === 'tsathoggua';
 
   return `
-    ${sheetHeader('5. Ranch Upgrades & Council Seat', `Cash ${fmt$(G.cash)}`)}
+    ${sheetHeader(`${esIcon('temple')} 5. Ranch Upgrades & Council Seat`, `Cash ${fmt$(G.cash)}`)}
     ${tsathActive ? `<div class="explainer-box xs" style="border-color:rgba(138,122,94,0.5);"><strong class="gold">Tsathoggua Boon:</strong> 25% lower barn upkeep discount applied to all Ranch Upgrades.</div>` : ''}
     ${upgs.map(u => `
       <div class="card between" style="padding:11px;">
@@ -5961,8 +6790,8 @@ function buildOffSeasonUpgradesSheet() {
 
     <div class="card card-gold">
       <div class="between">
-        <strong class="serif gold">🏛️ Racing Commission Seat</strong>
-        <span class="badge ${G.sovereign.commissionSeat ? 'badge-green' : 'badge-gold'}">${G.sovereign.commissionSeat ? 'SECURED ✓' : `${totalFavors}/5 Favors`}</span>
+        <strong class="serif gold">${esIcon('gavel')} Racing Commission Seat</strong>
+        <span class="badge ${G.sovereign.commissionSeat ? 'badge-green' : 'badge-gold'}">${G.sovereign.commissionSeat ? `${esIcon('check')} SECURED` : `${totalFavors}/5 Favors`}</span>
       </div>
       <p class="xs muted" style="margin:5px 0 8px;">Pillar 3 of the Sovereign Brand. Cash in 5 total Favors owed to you, or buy a permanent charter for $25,000.</p>
       ${!G.sovereign.commissionSeat ? `<button class="btn btn-sm btn-gold btn-block" onclick="claimCommissionSeat(${totalFavors})">Claim Commission Seat (5 Favors or $25k)</button>` : ''}
@@ -5985,7 +6814,7 @@ function renderStable() {
     <div class="stable-patron-bar">
       <div class="between" style="gap:6px;">
         <div style="min-width:0;">
-          <div class="xs muted" style="text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:4px;">Red Hollow Covenant</div>
+          <div class="xs muted" style="text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:4px;">${esIcon('temple', 'violet')} Red Hollow Covenant</div>
           <div class="row wrap" style="gap:6px;">
             ${pp.patronId
               ? renderPatronPill(pp.patronId, { devotion: pp.devotion })
@@ -5995,16 +6824,16 @@ function renderStable() {
             ${pp.spiteCurseSeasons > 0 ? `<span class="badge badge-crimson">SPITE CURSE (-4 Grit)</span>` : ''}
           </div>
         </div>
-        <button class="btn btn-xs btn-violet" style="flex-shrink:0;" onclick="ES.openPantheonModal()">🕯️ Pantheon (${freeCount})</button>
+        <button class="btn btn-xs btn-violet" style="flex-shrink:0;" onclick="ES.openPantheonModal()">${esIcon('temple')} Pantheon (${freeCount})</button>
       </div>
       ${pp.patronId ? renderDevotionBar(pp.devotion, pObj.accent) : `<div class="xs muted" style="margin-top:5px;">${G.origin === 'cellar' && !pp.firstPledgeDiscountUsed ? '<span class="violet">Inherited Cellar perk: 35% off your first Old One Pledge!</span> ' : ''}<button type="button" class="btn btn-xs" style="padding:2px 8px; font-size:10px; margin-left:2px;" onclick="ES.openPatronModal('pureblood')">Pureblood Folio ↗</button></div>`}
     </div>
 
     <div class="subtabs">
-      <button class="subtab ${stableSubTab==='horses'?'active':''}" onclick="stableSubTab='horses'; renderStable();">Horses (${G.horses.length})</button>
-      <button class="subtab ${stableSubTab==='breeding'?'active':''}" onclick="stableSubTab='breeding'; renderStable();">Stud Barn (${G.breedingBarn.length})</button>
-      <button class="subtab ${stableSubTab==='jockeys'?'active':''}" onclick="stableSubTab='jockeys'; renderStable();">Jockeys (${G.jockeys.length})</button>
-      <button class="subtab ${stableSubTab==='sovereign'?'active':''}" onclick="stableSubTab='sovereign'; renderStable();">👑 Sovereign</button>
+      <button class="subtab ${stableSubTab==='horses'?'active':''}" onclick="stableSubTab='horses'; renderStable();">${esIcon('horseshoe')} Horses (${G.horses.length})</button>
+      <button class="subtab ${stableSubTab==='breeding'?'active':''}" onclick="stableSubTab='breeding'; renderStable();">${esIcon('vial')} Stud Barn (${G.breedingBarn.length})</button>
+      <button class="subtab ${stableSubTab==='jockeys'?'active':''}" onclick="stableSubTab='jockeys'; renderStable();">${esIcon('crop')} Jockeys (${G.jockeys.length})</button>
+      <button class="subtab ${stableSubTab==='sovereign'?'active':''}" onclick="stableSubTab='sovereign'; renderStable();">${esIcon('crown')} Sovereign</button>
     </div>
   `;
 
@@ -6016,19 +6845,19 @@ function renderStable() {
     if (!G.breedingBarn.length) html += `<div class="card xs muted">No retired breeding stock yet. Veterans retire automatically at Age ${retireAge}+, or retire them early below.</div>`;
     G.breedingBarn.forEach(h => html += renderHorseCard(h, true));
   } else if (stableSubTab === 'jockeys') {
-    html += `<div class="section-title"><span>Your Contracted Jockeys</span><span class="xs muted">OVR = avg Hands/Nerve/Whip</span></div>`;
+    html += `<div class="section-title"><span>${esIcon('crop', 'gold')} Your Contracted Jockeys</span><span class="xs muted">OVR = avg Hands/Nerve/Whip</span></div>`;
     G.jockeys.forEach(j => html += renderJockeyCard(j, true));
-    html += `<div class="section-title"><span>Free-Agent Circuit Pool</span><span class="xs muted">Sign here or in Off-Season</span></div>`;
+    html += `<div class="section-title"><span>${esIcon('lantern', 'gold')} Free-Agent Circuit Pool</span><span class="xs muted">Sign here or in Off-Season</span></div>`;
     G.freeJockeys.slice(0, 6).forEach(j => html += renderJockeyCard(j, false));
   } else {
     html += `
       <div class="card card-gold">
-        <div class="between"><strong class="serif gold" style="font-size:16px;">👑 The Sovereign Brand</strong><span class="badge badge-gold">${G.sovereign.crowned?'CROWNED':'ENDGAME GOAL'}</span></div>
+        <div class="between"><strong class="serif gold" style="font-size:16px;">${esIcon('crown')} The Sovereign Brand</strong><span class="badge badge-gold">${G.sovereign.crowned?'CROWNED':'ENDGAME GOAL'}</span></div>
         <p class="xs muted" style="margin:5px 0 9px;">Claim all 3 pillars to rule Caldera Downs—then continue in Endless Sovereign Mode.</p>
         <div class="explainer-box" style="margin:0 0 8px;">
           <div style="margin-bottom:4px;"><strong>1. Own the Track:</strong> <span class="gold">${G.sovereign.derbiesWon} / 3</span> Grand Caldera Derbies</div>
-          <div style="margin-bottom:4px;"><strong>2. Own the Blood:</strong> <span class="${G.sovereign.apexWin?'green':'muted'}">${G.sovereign.apexWin ? 'COMPLETE ✓' : 'Win with Tier-III Brand or 85+ Abomination'}</span></div>
-          <div><strong>3. Own the Council:</strong> <span class="${G.sovereign.commissionSeat?'green':'gold'}">${G.sovereign.commissionSeat ? 'SEAT SECURED ✓' : `Need 5 Favors (${totalFavors}/5) or $25k Buyout`}</span></div>
+          <div style="margin-bottom:4px;"><strong>2. Own the Blood:</strong> <span class="${G.sovereign.apexWin?'green':'muted'}">${G.sovereign.apexWin ? `${esIcon('check')} COMPLETE` : 'Win with Tier-III Brand or 85+ Abomination'}</span></div>
+          <div><strong>3. Own the Council:</strong> <span class="${G.sovereign.commissionSeat?'green':'gold'}">${G.sovereign.commissionSeat ? `${esIcon('check')} SEAT SECURED` : `Need 5 Favors (${totalFavors}/5) or $25k Buyout`}</span></div>
         </div>
         ${!G.sovereign.commissionSeat ? `<button class="btn btn-xs btn-gold" onclick="claimCommissionSeat(${totalFavors})">Claim Commission Seat (5 Favors or $25k)</button>` : ''}
       </div>
@@ -6065,24 +6894,29 @@ function renderHorseCard(h, isRetired) {
   const danforthActive = hasHouseFavor('danforth');
   return `
     <div class="card ${h.taint>=60?'card-violet':''}">
-      <div class="between">
-        <div class="row" style="gap:6px; flex-wrap:wrap;">
-          <strong class="serif" style="font-size:15px;">${h.name}</strong>
-          <span class="ovr-badge">OVR ${ovr}</span>
-          <span class="xs muted">${h.sex} · Age ${h.age}</span>
+      <div class="entity-card-head">
+        ${renderHorsePortraitSVG(h, 62)}
+        <div class="entity-info">
+          <div class="between" style="align-items:flex-start;">
+            <div class="row wrap" style="gap:5px;">
+              <strong class="serif" style="font-size:15px;">${h.name}</strong>
+              <span class="ovr-badge">OVR ${ovr}</span>
+            </div>
+            <span class="badge ${tt.cls}">${tt.label} (${h.taint})</span>
+          </div>
+          <div class="xs muted" style="margin-top:3px;">${h.sex} · Age ${h.age} · <strong class="gold">${h.brand} ${h.chimera?'Chimera':'T'+h.brandTier}</strong></div>
+          <div class="grid4" style="margin-top:6px;">
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Burst</div><div class="v" style="font-size:13px;">${h.burst}</div></div>
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Speed</div><div class="v" style="font-size:13px;">${h.speed}</div></div>
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Stam</div><div class="v" style="font-size:13px;">${h.stamina}</div></div>
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Grit</div><div class="v" style="font-size:13px;">${h.grit}</div></div>
+          </div>
         </div>
-        <span class="badge ${tt.cls}">${tt.label} (${h.taint})</span>
-      </div>
-      <div class="grid4" style="margin-top:8px;">
-        <div class="stat-box"><div class="k">Burst</div><div class="v">${h.burst}</div></div>
-        <div class="stat-box"><div class="k">Speed</div><div class="v">${h.speed}</div></div>
-        <div class="stat-box"><div class="k">Stamina</div><div class="v">${h.stamina}</div></div>
-        <div class="stat-box"><div class="k">Grit</div><div class="v">${h.grit}</div></div>
       </div>
       ${renderHorsePedigreeStrip(h)}
       ${bondedRiders.length ? `
         <div class="row wrap" style="gap:5px; margin-top:7px;">
-          ${bondedRiders.map(b => `<span class="bond-badge">🤝 Bonded (${b.rides} rides) · ${b.jockey.name}</span>`).join('')}
+          ${bondedRiders.map(b => `<span class="bond-badge">${esIcon('waxSeal')} Bonded (${b.rides} rides) · ${b.jockey.name}</span>`).join('')}
         </div>
       ` : ''}
       <div class="trait-grid">
@@ -6120,25 +6954,30 @@ function renderJockeyCard(j, owned) {
   const bondedMounts = owned ? getJockeyBondedHorses(j.id) : [];
   return `
     <div class="card card-leather">
-      <div class="between">
-        <div class="row" style="gap:6px; flex-wrap:wrap;">
-          <strong>${j.name}</strong>
-          <span class="ovr-badge">OVR ${ovr}</span>
-          <span class="xs muted">${j.discipline}</span>
+      <div class="entity-card-head">
+        ${renderJockeyPortraitSVG(j, 58)}
+        <div class="entity-info">
+          <div class="between" style="align-items:flex-start;">
+            <div class="row wrap" style="gap:5px;">
+              <strong>${j.name}</strong>
+              <span class="ovr-badge">OVR ${ovr}</span>
+            </div>
+            <span class="badge ${mCls}">${j.morality}</span>
+          </div>
+          <div class="xs muted" style="margin-top:2px;">${j.discipline} · Age ${j.age || 28}</div>
+          <div class="grid3" style="margin-top:6px;">
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Hands</div><div class="v" style="font-size:13px;">${j.hands}</div></div>
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Nerve</div><div class="v" style="font-size:13px;">${j.nerve}</div></div>
+            <div class="stat-box" style="padding:5px 3px;"><div class="k">Whip</div><div class="v" style="font-size:13px;">${j.whip}</div></div>
+          </div>
         </div>
-        <span class="badge ${mCls}">${j.morality}</span>
       </div>
       ${bondedMounts.length ? `
-        <div class="row wrap" style="gap:5px; margin-top:6px;">
-          ${bondedMounts.map(b => `<span class="bond-badge">🤝 Bonded (${b.rides} rides) · ${b.horse.name}</span>`).join('')}
+        <div class="row wrap" style="gap:5px; margin-top:7px;">
+          ${bondedMounts.map(b => `<span class="bond-badge">${esIcon('waxSeal')} Bonded (${b.rides} rides) · ${b.horse.name}</span>`).join('')}
         </div>
       ` : ''}
-      <div class="grid3" style="margin:7px 0;">
-        <div class="stat-box"><div class="k">Hands</div><div class="v">${j.hands}</div></div>
-        <div class="stat-box"><div class="k">Nerve</div><div class="v">${j.nerve}</div></div>
-        <div class="stat-box"><div class="k">Whip</div><div class="v">${j.whip}</div></div>
-      </div>
-      <div class="explainer-box xs" style="margin:6px 0;">
+      <div class="explainer-box xs" style="margin:7px 0 6px;">
         <div><strong style="color:var(--cream);">Discipline (${j.discipline}):</strong> ${getDisciplineDesc(j.discipline)}</div>
         <div><strong class="gold">Ability (${j.ability.name}):</strong> ${j.ability.desc}</div>
         <div><strong class="crimson">Flaw (${j.quirk.name}):</strong> ${j.quirk.desc}</div>
@@ -6288,7 +7127,7 @@ function openPantheonModal() {
 
   const pb = PATRONS.pureblood;
   openModal(`
-    ${sheetHeader('The Living Pantheon', `${boundIds.length} Bound · ${freeIds.length} Free Agent Old Ones · Strict 1-House Exclusivity`)}
+    ${sheetHeader(`${esIcon('temple')} The Living Pantheon`, `${boundIds.length} Bound · ${freeIds.length} Free Agent Old Ones · Strict 1-House Exclusivity`)}
     <div class="explainer-box xs" style="margin-top:0;">
       Each of the <strong>17 Great Old Ones</strong> binds exclusively to a single House. Tap any deity below to open its full <strong>Patron Folio</strong>, check live Devotion, or pledge/renounce an altar.
     </div>
@@ -6331,7 +7170,7 @@ function openPatronModal(patronId) {
   if (!p.isOldOne) {
     const pureHouses = G.houses.filter(h => !h.patronId);
     const chips = [
-      ...(!playerPatronId ? [`<span class="rel-chip player-ally">★ Red Hollow (You)</span>`] : []),
+      ...(!playerPatronId ? [`<span class="rel-chip player-ally">${esIcon('waxSeal')} Red Hollow (You)</span>`] : []),
       ...pureHouses.map(h => `<button type="button" class="rel-chip ally" onclick="ES.openHouseModal('${h.id}')">${getHouseShortName(h.id)} ↗</button>`)
     ].join('');
     covenantHtml = `
@@ -6346,7 +7185,7 @@ function openPatronModal(patronId) {
     covenantHtml = `
       <div class="between" style="margin-bottom:4px;">
         <strong class="small gold">Chosen House</strong>
-        <span class="badge badge-gold">★ RED HOLLOW (YOU)</span>
+        <span class="badge badge-gold">${esIcon('crown')} RED HOLLOW (YOU)</span>
       </div>
       ${renderDevotionBar(G.playerPatron.devotion, p.accent)}
       <div class="xs muted" style="margin-top:6px;">${p.defaultTieIn}</div>
@@ -6387,7 +7226,7 @@ function openPatronModal(patronId) {
           <div class="card card-violet xs" style="margin-bottom:8px;">
             <strong class="violet">Initiation Price:</strong> <strong class="mono gold">${fmt$(cost)}</strong>${cellarDisc ? ' <span class="badge badge-violet" style="padding:1px 6px; font-size:9px;">-35% CELLAR DISCOUNT</span>' : ''} · <strong>+${p.initiationCost.taint} Taint</strong> pulse to active runner · <strong class="crimson">-12 Standing</strong> with all Pureblood Houses${extraPureNote}.
           </div>
-          <button class="btn btn-violet btn-block" ${G.cash < cost ? 'disabled' : ''} onclick="ES.pledgePatron('${p.id}')">🕯️ Pledge Covenant (${fmt$(cost)})</button>
+          <button class="btn btn-violet btn-block" ${G.cash < cost ? 'disabled' : ''} onclick="ES.pledgePatron('${p.id}')">${esIcon('temple')} Pledge Covenant (${fmt$(cost)})</button>
         `;
       }
     } else if (isHeldByPlayer) {
@@ -6405,7 +7244,7 @@ function openPatronModal(patronId) {
       } else {
         footerHtml = `
           <div class="xs muted" style="margin-bottom:7px;">Walking out returns ${p.name} to Free Agents and inflicts a 1-season <strong>Spite Curse (-4 Grit, +10 Heat)</strong> plus a <strong>3-season lockout</strong>.</div>
-          <button class="btn btn-crimson btn-sm btn-block" onclick="ES.requestRenouncePatron('${p.id}')">⚔ Renounce Altar</button>
+          <button class="btn btn-crimson btn-sm btn-block" onclick="ES.requestRenouncePatron('${p.id}')">${esIcon('swords')} Renounce Altar</button>
         `;
       }
     } else if (!holderId && playerPatronId) {
@@ -6465,12 +7304,12 @@ function renderHouses() {
   let html = `
     <button type="button" class="pantheon-banner-btn" onclick="ES.openPantheonModal()">
       <div>
-        <div class="serif gold" style="font-size:15px;">🕯️ Pantheon • ${freeCount} Free Agent${freeCount === 1 ? '' : 's'}</div>
+        <div class="serif gold" style="font-size:15px;">${esIcon('temple')} Pantheon · ${freeCount} Free Agent${freeCount === 1 ? '' : 's'}</div>
         <div class="xs muted" style="margin-top:2px;">17 Great Old Ones + Pureblood Oath · Inspect Boons, Devotion &amp; Covenants</div>
       </div>
       <span class="badge badge-violet">BROWSE ›</span>
     </button>
-    <div class="section-title" style="margin-top:4px;"><span>The Ten Great Stables</span><span class="xs muted">Tap House or Patron pill</span></div>
+    <div class="section-title" style="margin-top:4px;"><span>${esIcon('temple', 'gold')} The Ten Great Stables</span><span class="xs muted">Tap House or Patron pill</span></div>
   `;
   G.houses.forEach(h => {
     const st = getStandingLabel(h.standing);
@@ -6488,8 +7327,8 @@ function renderHouses() {
             <div class="house-meta-line">${h.ranch}</div>
             <div class="row wrap" style="gap:5px; margin-top:5px;">
               ${renderPatronPill(h.patronId, { devotion: h.devotion, forsaken: h.forsakenSeasons > 0 })}
-              ${favorActive && favor ? `<span class="badge badge-green">★ ${favor.title}</span>` : ''}
-              ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">🔥 Heat ${h.commissionHeat}%</span>` : ''}
+              ${favorActive && favor ? `<span class="badge badge-green">${esIcon('waxSeal')} ${favor.title}</span>` : ''}
+              ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">${esIcon('alert')} Heat ${h.commissionHeat}%</span>` : ''}
             </div>
             <div class="xs" style="margin-top:5px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
           </div>
@@ -6577,7 +7416,7 @@ function openHouseModal(id) {
         <div class="row wrap" style="gap:6px; margin-bottom:5px;">
           <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
           <span class="badge badge-gold">${h.seasonPoints ?? h.points ?? 0} pts · ${h.seasonWins || 0}W</span>
-          ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">🔥 Heat ${h.commissionHeat}%</span>` : ''}
+          ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">${esIcon('alert')} Heat ${h.commissionHeat}%</span>` : ''}
         </div>
         <div class="row wrap" style="gap:5px; margin-bottom:5px;">
           ${renderPatronPill(h.patronId, { forsaken: h.forsakenSeasons > 0 })}
@@ -6591,7 +7430,7 @@ function openHouseModal(id) {
     ${favor ? `
       <div class="favor-card ${favorActive ? '' : 'locked'}">
         <div class="between" style="margin-bottom:4px;">
-          <strong class="small ${favorActive ? 'teal' : 'gold'}">🏛️ Signature House Favor: ${favor.title}</strong>
+          <strong class="small ${favorActive ? 'teal' : 'gold'}">${esIcon('waxSeal')} Signature House Favor: ${favor.title}</strong>
           <span class="badge ${favorActive ? 'badge-green' : 'badge-gold'}">${favorActive ? 'ACTIVE' : 'Unlocks at 60+ Standing'}</span>
         </div>
         <div class="xs ${favorActive ? '' : 'muted'}">${favor.desc}</div>
@@ -6600,7 +7439,7 @@ function openHouseModal(id) {
 
     ${h.standing <= -55 ? `
       <div class="blockade-box xs">
-        <strong class="crimson">⚔ BLOOD FEUD ACTIVE (${h.standing})</strong>
+        <strong class="crimson">${esIcon('swords')} BLOOD FEUD ACTIVE (${h.standing})</strong>
         <div class="muted" style="margin-top:2px;">${h.id === 'callahan'
           ? 'Callahan may trigger surprise Commission Taint sweeps, lobby Inquiries against your Top-3 runs, and blockade their allies from Breeding Pacts.'
           : 'This House may launch retaliatory barn hits, lobby Stewards’ Inquiries against your Top-3 finishes, and pressure their allies to blockade Breeding Pacts.'}</div>
@@ -6627,8 +7466,8 @@ function openHouseModal(id) {
     </div>
 
     <div class="row wrap" style="gap:6px; margin-bottom:10px;">
-      <button class="btn btn-xs btn-teal" onclick="houseAction('${h.id}','pact')">🤝 Send Diplomatic Gift (${fmt$(giftCost)}${hasHouseFavor('castaigne') ? ' · -20%' : ''})</button>
-      ${G.offSeasonPhase === 0 ? `<button class="btn btn-xs" onclick="openSheet('ops')">⚡ Open Weekly Ops</button>` : ''}
+      <button class="btn btn-xs btn-teal" onclick="houseAction('${h.id}','pact')">${esIcon('waxSeal')} Send Diplomatic Gift (${fmt$(giftCost)}${hasHouseFavor('castaigne') ? ' · -20%' : ''})</button>
+      ${G.offSeasonPhase === 0 ? `<button class="btn btn-xs" onclick="openSheet('ops')">${esIcon('shield')} Open Weekly Ops</button>` : ''}
     </div>
 
     <div class="section-title" style="margin-top:6px;"><span>Grudge &amp; Treaty Log (${h.grudgeLog.length})</span></div>
@@ -6660,7 +7499,7 @@ function renderLegendsTabBody(tab) {
                 <div class="row wrap" style="gap:5px;">
                   <span class="badge badge-gold">S${d.season} DERBY</span>
                   <strong class="serif" style="font-size:14px;">${d.horseName}</strong>
-                  ${d.tripleCrown ? `<span class="honor-pill">👑 Triple Crown</span>` : ''}
+                  ${d.tripleCrown ? `<span class="honor-pill">${esIcon('crown')} Triple Crown</span>` : ''}
                   ${d.houseSweep ? `<span class="badge badge-violet">House Sweep</span>` : ''}
                 </div>
                 <div class="xs muted" style="margin-top:2px;">${d.houseName} · Jockey: <strong style="color:var(--cream);">${d.jockeyName || 'Unknown'}</strong></div>
@@ -6685,25 +7524,37 @@ function renderLegendsTabBody(tab) {
     const tierCls = ['badge-green', 'badge-gold', 'badge-violet', 'badge-crimson'];
     return list.map(lg => {
       const tIdx = clamp(lg.peakTaintTier || 0, 0, 3);
+      const lgHorse = {
+        id: lg.id,
+        name: lg.name,
+        houseId: 'player',
+        pedigree: lg.pedigree,
+        record: lg.record,
+        honors: lg.honors,
+        tripleCrown: lg.tripleCrown,
+        crownedBlood: lg.crownedBlood,
+        peakTaintTier: tIdx,
+        taint: tIdx === 3 ? 90 : tIdx === 2 ? 70 : tIdx === 1 ? 35 : 0
+      };
       return `
         <div class="legend-row">
-          <div class="between" style="gap:6px;">
-            <div class="row wrap" style="gap:6px;">
-              <strong class="serif" style="font-size:14.5px;">${lg.name}</strong>
-              <span class="ovr-badge">OVR ${lg.finalOvr}</span>
-              <span class="badge ${tierCls[tIdx]}">Peak: ${tierNames[tIdx]}</span>
+          <div class="entity-card-head">
+            ${renderHorsePortraitSVG(lgHorse, 56)}
+            <div class="entity-info">
+              <div class="between" style="gap:6px;">
+                <div class="row wrap" style="gap:5px;">
+                  <strong class="serif" style="font-size:14.5px;">${lg.name}</strong>
+                  <span class="ovr-badge">OVR ${lg.finalOvr}</span>
+                </div>
+                <span class="xs muted mono">Ret. S${lg.seasonRetired || 1}</span>
+              </div>
+              <div class="row wrap" style="gap:5px; margin-top:4px;">
+                <span class="badge ${tierCls[tIdx]}">Peak: ${tierNames[tIdx]}</span>
+                ${lg.tripleCrown ? `<span class="honor-pill">${esIcon('crown')} Triple Crown</span>` : ''}
+              </div>
             </div>
-            <span class="xs muted mono">Ret. S${lg.seasonRetired || 1}</span>
           </div>
-          ${renderHorsePedigreeStrip({
-            houseId: 'player',
-            pedigree: lg.pedigree,
-            record: lg.record,
-            honors: lg.honors,
-            tripleCrown: lg.tripleCrown,
-            crownedBlood: lg.crownedBlood,
-            taint: tIdx * 30
-          })}
+          ${renderHorsePedigreeStrip(lgHorse)}
         </div>
       `;
     }).join('');
@@ -6727,7 +7578,7 @@ function renderLegendsTabBody(tab) {
         </div>
         ${s.tripleCrownWinner || s.houseSweepHouse ? `
           <div class="row wrap" style="gap:5px; margin-top:4px;">
-            ${s.tripleCrownWinner ? `<span class="honor-pill">👑 Triple Crown: ${s.tripleCrownWinner}</span>` : ''}
+            ${s.tripleCrownWinner ? `<span class="honor-pill">${esIcon('crown')} Triple Crown: ${s.tripleCrownWinner}</span>` : ''}
             ${s.houseSweepHouse ? `<span class="badge badge-violet">House Sweep: ${s.houseSweepHouse}</span>` : ''}
           </div>
         ` : ''}
@@ -6753,11 +7604,11 @@ function openHallOfLegendsModal(tab = 'derby') {
   activeSheet = { type: 'legends', tab: legendsModalTab };
   const ch = G.chronicle || { derbyHistory: [], legends: [], seasons: [] };
   openModal(`
-    ${sheetHeader('🏛️ Hall of Legends', 'Caldera Downs Dynasty Archive & Season Chronicle')}
+    ${sheetHeader(`${esIcon('trophy')} Hall of Legends`, 'Caldera Downs Dynasty Archive & Season Chronicle')}
     <div class="intel-tabs" role="tablist" aria-label="Hall of Legends Tabs" style="margin-top:0;">
-      <button type="button" class="intel-tab ${legendsModalTab === 'derby' ? 'active' : ''}" data-legends-tab="derby" onclick="ES.setLegendsTab('derby')">Derby &amp; Crown (${(ch.derbyHistory || []).length})</button>
-      <button type="button" class="intel-tab ${legendsModalTab === 'legends' ? 'active' : ''}" data-legends-tab="legends" onclick="ES.setLegendsTab('legends')">Red Hollow Greats (${(ch.legends || []).length})</button>
-      <button type="button" class="intel-tab ${legendsModalTab === 'seasons' ? 'active' : ''}" data-legends-tab="seasons" onclick="ES.setLegendsTab('seasons')">Season Chronicle (${(ch.seasons || []).length})</button>
+      <button type="button" class="intel-tab ${legendsModalTab === 'derby' ? 'active' : ''}" data-legends-tab="derby" onclick="ES.setLegendsTab('derby')">${esIcon('crown')} Derby (${(ch.derbyHistory || []).length})</button>
+      <button type="button" class="intel-tab ${legendsModalTab === 'legends' ? 'active' : ''}" data-legends-tab="legends" onclick="ES.setLegendsTab('legends')">${esIcon('horseshoe')} Greats (${(ch.legends || []).length})</button>
+      <button type="button" class="intel-tab ${legendsModalTab === 'seasons' ? 'active' : ''}" data-legends-tab="seasons" onclick="ES.setLegendsTab('seasons')">${esIcon('ledger')} Seasons (${(ch.seasons || []).length})</button>
     </div>
     <div id="legends-tab-body">
       ${renderLegendsTabBody(legendsModalTab)}
@@ -6775,7 +7626,7 @@ function renderStandings() {
     <div class="card card-gold">
       <div class="between">
         <div>
-          <strong class="serif gold" style="font-size:15px;">Grand Caldera Derby Qualification</strong>
+          <strong class="serif gold" style="font-size:15px;">${esIcon('trophy')} Grand Caldera Derby Qualification</strong>
           <div class="xs muted" style="margin-top:2px;">Weeks 1–11 Points: <strong>1st: 10 · 2nd: 6 · 3rd: 4 · 4th: 2 · 5th: 1</strong></div>
         </div>
         <span class="badge ${inDerby ? 'badge-green' : 'badge-crimson'}">${inDerby ? `IN CUT (#${playerRank})` : `OUT (#${playerRank})`}</span>
@@ -6784,16 +7635,16 @@ function renderStandings() {
         Only the <strong>Top 8 ranches</strong> qualify to run in the Week 12 Grand Caldera Derby. Tap any row below to inspect its House dossier or Stable.
       </div>
       <div class="between wrap" style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); gap:6px;">
-        <div class="xs muted">Rule: <strong style="color:var(--cream);">${G.commissionRule.name}</strong></div>
+        <div class="xs muted">${esIcon('gavel')} Rule: <strong style="color:var(--cream);">${G.commissionRule.name}</strong></div>
         <div class="row" style="gap:5px;">
-          <button class="btn btn-xs btn-teal" onclick="ES.openHallOfLegendsModal('derby')">🏛️ Hall of Legends</button>
-          <button class="btn btn-xs btn-gold" onclick="openCircuitGuide()">📖 Guide</button>
+          <button class="btn btn-xs btn-teal" onclick="ES.openHallOfLegendsModal('derby')">${esIcon('trophy')} Hall of Legends</button>
+          <button class="btn btn-xs btn-gold" onclick="openCircuitGuide()">${esIcon('ledger')} Guide</button>
         </div>
       </div>
     </div>
 
     <div class="section-title">
-      <span>Season ${G.season} Championship Standings</span>
+      <span>${esIcon('trophy', 'gold')} Season ${G.season} Championship Standings</span>
       <span class="xs muted">${G.offSeasonPhase > 0 ? 'Season Final' : `Week ${G.week}/12`}</span>
     </div>
     <div class="card list-card">
@@ -6853,7 +7704,7 @@ function checkSovereignCrown() {
     G.houses.forEach(h => { h.threat = clamp(h.threat + 30, 0, 100); });
     activeSheet = null;
     openModal(`
-      <h2 class="gold" style="margin-bottom:8px;">👑 SOVEREIGN OF CALDERA DOWNS</h2>
+      <h2 class="gold" style="margin-bottom:8px;">${esIcon('crown')} SOVEREIGN OF CALDERA DOWNS</h2>
       <p class="small">Red Hollow Ranch has claimed the Sovereign Brand! The valley bows—for now. In Endless Sovereign Mode, the 10 Houses will now form coalitions to topple your dynasty.</p>
       <button class="btn btn-gold btn-block" style="margin-top:12px;" onclick="closeModal()">Rule the Valley</button>
     `);
@@ -6875,7 +7726,11 @@ const ES = {
   handlePatronImgError,
   openSheet,
   openCircuitGuide,
-  switchTab
+  switchTab,
+  esIcon,
+  renderPostBadge,
+  renderHorsePortraitSVG,
+  renderJockeyPortraitSVG
 };
 window.ES = ES;
 
@@ -6919,7 +7774,7 @@ function startRaceBroadcast() {
         source: interceptSource,
         hitType: wr.incomingPlot.hitType || 'feed'
       };
-      toast(`🎯 ${interceptSource} caught ${wr.incomingPlot.culpritName}’s saboteur red-handed! Choose leverage after the race.`);
+      toast(`${interceptSource} caught ${wr.incomingPlot.culpritName}’s saboteur red-handed! Choose leverage after the race.`);
     } else if (pEntry) {
       pEntry.sabotaged = wr.incomingPlot.hitType || 'feed';
     }
@@ -7288,7 +8143,7 @@ function updateRacePhysics(dt) {
       const surgeOdds = pid === 'hastur' ? 0.56 : 0.72;
       if (Math.random() < surgeOdds || r.jockey.ability.name === 'Whisper-Deaf') {
         r.pos += 22;
-        r.badgeText = `⚡${r.horse.brand.toUpperCase()}`; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
+        r.badgeText = `✦ ${r.horse.brand.toUpperCase()}`; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
         r.status = 'SURGING';
         addHarlan(`"Floodlights just flickered—#${r.lane} ${r.horse.name} warped clean past two lengths! Folks, I don't ask questions!"`, 'violet');
         // Hastur stronger rival spook trigger on surge
@@ -7634,17 +8489,19 @@ function drawRaceCanvas() {
     ctx.closePath();
     ctx.fill();
 
-    // Saddle cloth + post number
+    // Saddle cloth + post number (matches POST_COLORS 1-to-1 with renderPostBadge)
     if (!isGhost) {
-      ctx.fillStyle = r.isPlayer ? '#f2ede4' : '#e6dfd2';
-      ctx.fillRect(x - 5.5, y + bob - 4.6, 8.5, 6.2);
-      ctx.strokeStyle = r.isPlayer ? '#d4a24c' : 'rgba(18,18,18,0.65)';
-      ctx.lineWidth = r.isPlayer ? 1.2 : 0.7;
-      ctx.strokeRect(x - 5.5, y + bob - 4.6, 8.5, 6.2);
-      ctx.fillStyle = '#121212';
+      const postBg = getPostColor(r.lane);
+      const postFg = getContrastTextColor(postBg);
+      ctx.fillStyle = postBg;
+      ctx.fillRect(x - 5.5, y + bob - 4.6, 8.8, 6.4);
+      ctx.strokeStyle = r.isPlayer ? '#d4a24c' : (postFg === '#121212' ? 'rgba(18,18,18,0.65)' : 'rgba(255,255,255,0.45)');
+      ctx.lineWidth = r.isPlayer ? 1.3 : 0.75;
+      ctx.strokeRect(x - 5.5, y + bob - 4.6, 8.8, 6.4);
+      ctx.fillStyle = postFg;
       ctx.font = 'bold 7.5px ui-monospace, Menlo, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(String(r.lane), x - 1.2, y + bob + 0.9);
+      ctx.fillText(String(r.lane), x - 1.1, y + bob + 1.0);
       ctx.textAlign = 'left';
     }
 
@@ -7842,10 +8699,10 @@ function updateRaceHUD() {
   document.getElementById('rb-phase').textContent =
     sec < 14 ? 'GATE BREAK' : sec < 38 ? 'BACKSTRETCH' : sec < 50 ? 'FINAL TURN' : 'HOME STRETCH';
 
-  // Progress Strip Pins
+  // Progress Strip Pins (matched to saddle-cloth post colors)
   const strip = document.getElementById('rb-progress');
   strip.innerHTML = re.runners.map(r =>
-    `<div class="progress-pin" style="left:${clamp(r.pos/10, 2, 98)}%; background:${r.c1}; z-index:${r.isPlayer?10:2};"></div>`
+    `<div class="progress-pin" style="left:${clamp(r.pos/10, 2, 98)}%; background:${getPostColor(r.lane)}; border-color:${r.isPlayer ? '#d4a24c' : '#fff'}; z-index:${r.isPlayer?10:2};"></div>`
   ).join('');
 
   // Live Running Order
@@ -7856,9 +8713,11 @@ function updateRaceHUD() {
     return `
       <div class="rb-row ${r.isPlayer?'mine':''}">
         <span class="mono bold">${i+1}</span>
-        <span class="silk" style="background:linear-gradient(135deg,${r.c1} 50%,${r.c2} 50%);"></span>
-        <div>
-          <strong>#${r.lane} ${r.horse.name}</strong> ${hasTicket?'<span class="badge badge-gold">TICKET</span>':''}
+        ${renderPostBadge(r.lane, null, true)}
+        <div class="row" style="gap:5px; min-width:0;">
+          <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg,${r.c1} 50%,${r.c2} 50%);"></span>
+          <strong style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.horse.name}</strong>
+          ${hasTicket?'<span class="badge badge-gold" style="padding:1px 5px; font-size:8.5px;">TICKET</span>':''}
         </div>
         <div class="bar-track"><div class="bar-fill" style="width:${clamp(r.stamina,0,100)}%; background:${r.stamina<25?'var(--crimson)':'var(--green)'};"></div></div>
         <span class="xs mono ${r.status?'crimson':'muted'}" style="text-align:right;">${r.status || r.odds.toFixed(1)+'-1'}</span>
@@ -7936,7 +8795,9 @@ function triggerPostRaceInquiry() {
       dqChance = clamp(dqChance, 0.05, 0.95);
       if (suspect.isPlayer && G.weeklyRace.commissionBribed) dqChance = 0.05;
 
+      let dqLane = null;
       if (Math.random() < dqChance) {
+        dqLane = suspect.lane;
         lamp.textContent = 'DISQUALIFIED — PLACED LAST';
         let dqMsg = `#${suspect.lane} ${suspect.horse.name} FAILED the Commission Inquiry and is placed last!`;
         const idx = sorted.indexOf(suspect);
@@ -7956,11 +8817,11 @@ function triggerPostRaceInquiry() {
         lamp.style.background = 'var(--green)';
         txt.textContent = `#${suspect.lane} ${suspect.horse.name} cleared the test barn! Results are OFFICIAL.`;
       }
-      settleRaceResults(sorted);
+      settleRaceResults(sorted, dqLane);
       btn.style.display = 'inline-flex';
     }, 2600);
   } else {
-    settleRaceResults(sorted);
+    settleRaceResults(sorted, null);
     document.getElementById('rb-finish-btn').style.display = 'inline-flex';
   }
 }
@@ -8005,7 +8866,7 @@ function calcTicketPayout(orderLanes, isPreview) {
   return Math.round(total);
 }
 
-function settleRaceResults(sorted) {
+function settleRaceResults(sorted, dqLane = null) {
   const wr = G.weeklyRace;
   const orderLanes = sorted.map(r => r.lane);
   const betWin = calcTicketPayout(orderLanes, false);
@@ -8051,7 +8912,7 @@ function settleRaceResults(sorted) {
           const nextRides = (realH.jockeyRides[r.jockey.id] || 0) + 1;
           realH.jockeyRides[r.jockey.id] = nextRides;
           if (nextRides === 3) {
-            toast(`🤝 Bond Formed! ${realH.name} & ${r.jockey.name} are now Bonded (+3 Hands & Nerve)!`);
+            toast(`Bond Formed! ${realH.name} & ${r.jockey.name} are now Bonded (+3 Hands & Nerve)!`);
           }
         }
         // Living Pantheon Devotion shifts for Red Hollow
@@ -8086,6 +8947,43 @@ function settleRaceResults(sorted) {
       }
     }
   });
+
+  // Render Official Post-Race Box Score with color-coded saddle-cloth post badges
+  const board = document.getElementById('race-board');
+  if (board) {
+    const ordinals = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+    board.innerHTML = `
+      <div class="box-score-hdr">
+        <span>${esIcon('trophy')} Official Box Score</span>
+        <span class="mono">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}</span>
+      </div>
+      ${sorted.map((r, idx) => {
+        const isDQ = dqLane !== null && r.lane === dqLane;
+        const baseP = idx < 3 ? Math.round(wr.purse * purseSplit[idx]) : 0;
+        const earned = r.isPlayer ? playerPurse : baseP;
+        const earnedPts = awardSeasonPts ? (pts[idx] || 0) : 0;
+        const hasTicket = wr.bets.some(b => b.picks.includes(r.lane));
+        const rightLbl = isDQ
+          ? '<span class="crimson">DQ</span>'
+          : (earned > 0 ? `<span class="gold">${fmt$(earned)}</span>` : (earnedPts > 0 ? `+${earnedPts}pt` : `${r.odds.toFixed(1)}-1`));
+        return `
+          <div class="rb-row ${r.isPlayer ? 'mine' : ''}">
+            <span class="mono ${idx === 0 ? 'gold' : 'muted'}" style="font-weight:800;">${isDQ ? 'DQ' : (ordinals[idx] || (idx + 1))}</span>
+            ${renderPostBadge(r.lane, null, true)}
+            <div class="row" style="gap:5px; min-width:0;">
+              <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg,${r.c1} 50%,${r.c2} 50%);"></span>
+              <div style="min-width:0;">
+                <div style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.horse.name} ${hasTicket ? '<span class="badge badge-gold" style="padding:1px 5px; font-size:8.5px;">TICKET</span>' : ''}</div>
+                <div class="xs muted" style="font-size:10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.houseName}</div>
+              </div>
+            </div>
+            <span class="xs mono muted" style="text-align:right;">${earnedPts > 0 && !isDQ ? `+${earnedPts}pt` : ''}</span>
+            <span class="xs mono" style="text-align:right; font-weight:700;">${rightLbl}</span>
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
 
   // Record Week 12 Grand Caldera Derby Champion in Hall of Legends Chronicle
   if (wr.isDerby && sorted.length) {
