@@ -1163,6 +1163,167 @@ button.rel-chip:active { transform: scale(0.96); }
 .intel-race-row:last-child { border-bottom: none; }
 .intel-race-row.hl-player { background: var(--gold-soft); }
 .intel-race-row.hl-involved { background: rgba(184, 58, 58, 0.14); }
+
+/* v1.3.0 Living Pantheon, Clickable Patron Pills & Grimoire Patron Folio */
+.patron-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  color: var(--cream);
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.14s ease, background 0.14s ease;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.patron-pill:hover {
+  filter: brightness(1.16);
+  background: rgba(255, 255, 255, 0.08);
+}
+.patron-pill:active { transform: scale(0.96); }
+.patron-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px currentColor;
+}
+.patron-pill-arrow {
+  opacity: 0.72;
+  font-size: 9.5px;
+}
+.devotion-wrap {
+  margin-top: 6px;
+}
+.devotion-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  margin-bottom: 3px;
+}
+.pantheon-banner-btn {
+  width: 100%;
+  background: linear-gradient(155deg, rgba(124, 92, 191, 0.2) 0%, rgba(212, 162, 76, 0.1) 60%, var(--panel) 100%);
+  border: 1px solid rgba(183, 162, 232, 0.36);
+  border-radius: var(--radius-card);
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: transform 0.08s ease, border-color 0.15s ease, filter 0.14s ease;
+}
+.pantheon-banner-btn:hover {
+  border-color: rgba(212, 162, 76, 0.55);
+  filter: brightness(1.06);
+}
+.pantheon-banner-btn:active { transform: scale(0.988); }
+.pantheon-dir-card {
+  background: var(--leather);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+}
+.pantheon-dir-card:hover {
+  background: var(--leather-light);
+  border-color: var(--border-strong);
+}
+.pantheon-dir-card:active { transform: scale(0.988); }
+.patron-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, rgba(212, 162, 76, 0.14), #0c0b0e 75%);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72), 0 8px 22px rgba(0, 0, 0, 0.45);
+  margin-bottom: 11px;
+}
+.patron-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.patron-art-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.patron-art-fallback svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.patron-lore-box {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(16, 15, 18, 0.7) 100%);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #e6e0d5;
+  margin-bottom: 10px;
+}
+.patron-bb-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 11px;
+}
+@media (max-width: 360px) {
+  .patron-bb-grid { grid-template-columns: 1fr; }
+}
+.patron-boon-card {
+  background: linear-gradient(160deg, rgba(47, 143, 131, 0.14) 0%, var(--leather) 65%);
+  border: 1px solid rgba(47, 143, 131, 0.36);
+  border-radius: 11px;
+  padding: 9px 10px;
+}
+.patron-blight-card {
+  background: linear-gradient(160deg, rgba(184, 58, 58, 0.16) 0%, var(--leather) 65%);
+  border: 1px solid rgba(184, 58, 58, 0.38);
+  border-radius: 11px;
+  padding: 9px 10px;
+}
+.stable-patron-bar {
+  background: linear-gradient(155deg, rgba(124, 92, 191, 0.14) 0%, var(--panel) 65%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.style-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
 </style>
 </head>
 <body>
@@ -1170,7 +1331,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.2.2</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.3.0</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound">🔊</button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -1250,7 +1411,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.2.2';
+const APP_VERSION = 'v1.3.0';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -1554,6 +1715,375 @@ const HOUSES_DEF = [
     c1:'#616970', c2:'#9c3535', brand:'Rail Brawler', brandDesc:'Tough Grit; cheap Stall Guards & rail-pinchers',
     playbook:'Blue-collar rail-yard brawlers who pinch favorites on Turn 3.' }
 ];
+
+const PATRONS = {
+  // === ORIGINAL 7 (START BOUND TO THEIR STARTING HOUSES) ===
+  yog_sothoth: {
+    id: 'yog_sothoth',
+    name: 'Yog-Sothoth',
+    epithet: 'The Key and the Gate',
+    accent: '#d4a24c',
+    imgPath: './assets/patrons/yog_sothoth.png',
+    isOldOne: true,
+    startingHouse: 'whateley',
+    lore: 'Caldera Downs surveyors have long noted brass-hinged stone cairns buried beneath the old ridge-line paddocks where three county roads cross. Archivists record that colts foaled near those thresholds arrive with strange parallax in their stride, seeming two lengths further along the rail than the stopwatches admit. The Commission officially dismisses the double-exposed photo-finish plates as shutter defects, yet old hill-country trainers still chalk triple rings inside their cellar doors before staking a Derby favorite.',
+    defaultTieIn: 'Manifests as brass threshold rings hammered into the barn lintel; horses slip traffic down the final stretch as though crossing an unseen gate.',
+    boonTitle: 'Threshold Stride & Cellar Key',
+    boonDesc: 'Late-stretch traffic-ignoring surge (+1.55 speed after 42s, ignores stretch spook) & 25% cheaper Rite Cellar tinctures.',
+    blightTitle: 'Delayed Break & Old-Guard Suspicion',
+    blightDesc: '-4 early Burst out of the gate & +12% Steward Inquiry DQ scrutiny from Pureblood Commission inspectors.',
+    initiationCost: { cash: 2400, taint: 12 },
+    favoredStyle: ['Mile (8F)', 'Closer', 'Cellar Rites']
+  },
+  shub_niggurath: {
+    id: 'shub_niggurath',
+    name: 'Shub-Niggurath',
+    epithet: 'The Black Goat of the Woods',
+    accent: '#4e9a67',
+    imgPath: './assets/patrons/shub_niggurath.png',
+    isOldOne: true,
+    startingHouse: 'delapore',
+    lore: 'Out in the timbered creek-bottoms north of the track, cedar roots split stone troughs overnight and mares deliver broad-chested colts with extra ribs and iron lungs. Stable ledgers dating back to the 1920s show timber barons burying salt-cured hooves beneath their breeding sheds to keep their bloodlines fertile through lean winters. Every foal carries the heavy scent of pine resin and wet loam—and an unmistakable mark on the Commission’s blood-work slides.',
+    defaultTieIn: 'Binds into the breeding shed floorboards; foals are dropped heavy-boned with pre-opened Deep Slots and unmistakable cellar Taint.',
+    boonTitle: 'Timber Brood Vitality',
+    boonDesc: '+5 effective Stamina & +5 Grit in races, and newly bred foals arrive with their Deep Slot pre-unlocked.',
+    blightTitle: 'Marked Bloodline',
+    blightDesc: '+15 baseline Taint on newly bred/generated stock & +12% heavier Steward Inquiry scrutiny.',
+    initiationCost: { cash: 2500, taint: 12 },
+    favoredStyle: ['Endurance (12F)', 'Breeding', 'Deep Slot']
+  },
+  cthulhu: {
+    id: 'cthulhu',
+    name: 'Cthulhu',
+    epithet: 'The Sleeper of the Silt',
+    accent: '#2f8f83',
+    imgPath: './assets/patrons/cthulhu.png',
+    isOldOne: true,
+    startingHouse: 'marsh',
+    lore: 'When autumn storms flood the Caldera river flats, track hands swear the standing water in the lower barns smells of cold brine rather than alkali dust. Horses stabled along the levee breathe deeper in driving rain, while rival thoroughbreds boxed beside them pin their ears and balk at the rail for no visible reason. County archivists attribute the unease to sub-audible river tremors, though veteran riders refuse to share a warm-up ring with a Marsh-blessed mount.',
+    defaultTieIn: 'Rises as cold creek-mist under the stall drains; runners dominate mud and radiate a Dread Aura that saps adjacent rivals’ nerve.',
+    boonTitle: 'Levee Tide & Dread Aura',
+    boonDesc: 'Negates Mud/Rain penalties with +1.15 sloppy-track speed, and drains adjacent runners’ pace via Dread Aura.',
+    blightTitle: 'Dry-Dirt Torpor',
+    blightDesc: 'Sluggish on dry Fast Dirt tracks (-5% cruising speed).',
+    initiationCost: { cash: 2400, taint: 12 },
+    favoredStyle: ['Muddy', 'Driving Rain', 'Intimidation']
+  },
+  nyarlathotep: {
+    id: 'nyarlathotep',
+    name: 'Nyarlathotep',
+    epithet: 'The Crawling Broker',
+    accent: '#9b7be6',
+    imgPath: './assets/patrons/nyarlathotep.png',
+    isOldOne: true,
+    startingHouse: 'blake',
+    lore: 'Nobody in Caldera Downs agrees on what the Broker looks like—some clocker notes describe a soft-spoken telegraph clerk, others a silver-tongued pari-mutuel auditor who never signs the visitor book. Wherever a ranch swears his ledger, whispers travel faster than the morning scratch sheet and rival syndicates wake up blaming each other for laced feed bins. Yet the odds under his favor are never honest, swinging wildly from brilliant wire-to-wire upsets to inexplicable mid-pack fades.',
+    defaultTieIn: 'Operates through unmarked paddock telegraph slips; grants sharper Whisper Wire access and cheap framing at the cost of volatile race form.',
+    boonTitle: 'Whisper Wire Syndicate',
+    boonDesc: '+1 free verified Whisper Wire tip every week & Framing ops cost $200 less ($750 instead of $950).',
+    blightTitle: 'Crooked Dice Variance',
+    blightDesc: 'Erratic race pace variance (much wider speed swings both up and down) and unpredictable tote odds.',
+    initiationCost: { cash: 2200, taint: 12 },
+    favoredStyle: ['Whisper Wire', 'Sabotage', 'Betting']
+  },
+  hastur: {
+    id: 'hastur',
+    name: 'Hastur',
+    epithet: 'The King in Tattered Gold',
+    accent: '#e0b13b',
+    imgPath: './assets/patrons/hastur.png',
+    isOldOne: true,
+    startingHouse: 'castaigne',
+    lore: 'Old Caldera theater bills and tattered ochre silks still turn up nailed behind the grandstands before big autumn stakes. Horses conditioned under the Pale Sign break from the iron gates in a feverish, glittering panic that rattles the nerves of every thoroughbred within two lanes. Track veterinarians warn that the brilliance burns through heart and lung twice as fast, leaving warped mounts prone to drifting wide when the floodlights hum.',
+    defaultTieIn: 'Hangs as a faded yellow pennant in the tack room; fuels blistering early-to-mid surges that rattle adjacent horses while scorching stamina.',
+    boonTitle: 'Pale Sign Frenzy',
+    boonDesc: 'Blistering early/mid-race speed (+1.35 speed through 30s) & 35% chance to spook adjacent rivals during surges.',
+    blightTitle: 'Gilded Burnout',
+    blightDesc: '+12% faster stamina drain across the race & higher Warped eldritch drift risk (unless Whisper-Deaf).',
+    initiationCost: { cash: 2400, taint: 12 },
+    favoredStyle: ['Sprint (5F)', 'Burn Early', 'Pacesetter']
+  },
+  ithaqua: {
+    id: 'ithaqua',
+    name: 'Ithaqua',
+    epithet: 'The Wind-Walker of the Pass',
+    accent: '#6fa0c4',
+    imgPath: './assets/patrons/ithaqua.png',
+    isOldOne: true,
+    startingHouse: 'danforth',
+    lore: 'Up above the timberline where winter freezes the water troughs by October, ranchers claim a tall shadow paces their strings along the snow-packed switchbacks. Horses raised in that thin, biting wind seem numb to heavy mud, driving rain, and blinding valley fog, running through exhaustion that breaks lowlands stock. Bring them down into a dry summer sprint, however, and they stride stiffly as if waiting for the storm to turn.',
+    defaultTieIn: 'Chills the barn loft even in August; horses shrug off Mud, Rain, Fog, and cumulative fatigue penalties.',
+    boonTitle: 'High-Pass Lung',
+    boonDesc: 'Thrives in Mud, Driving Rain & Heavy Fog (+0.95 speed, zero weather penalty) & resists barn fatigue penalties.',
+    blightTitle: 'Lowland Heat Lag',
+    blightDesc: '-5% speed penalty in short Fast Dirt Sprints (5F).',
+    initiationCost: { cash: 2300, taint: 12 },
+    favoredStyle: ['Muddy', 'Fog', 'Endurance (12F)']
+  },
+  yig: {
+    id: 'yig',
+    name: 'Yig',
+    epithet: 'Father of Serpents',
+    accent: '#d4663e',
+    imgPath: './assets/patrons/yig.png',
+    isOldOne: true,
+    startingHouse: 'zamacona',
+    lore: 'Out on the red-rock mesas west of Caldera Downs, rattlesnakes sun themselves across the warm paddock rails without ever striking a pledged ranch’s foals. Trainers sworn to the Serpent Father distill pale desert tinctures that make colts uncoil out of the starting gate like struck iron and snap back harder whenever a rival crowds them. Commission chemists know the unmistakable amber trace in a post-race blood sample, making dirty surges perilous under the red Inquiry lamp.',
+    defaultTieIn: 'Coils beneath the warm mesa tack stones; grants violent gate Burst, deadlier Pocket Stims, and vindictive counter-surges.',
+    boonTitle: 'Mesa Strike & Venom Kick',
+    boonDesc: '+6 explosive gate Burst, supercharged Pocket Stim (+50 Sta / +26 surge), and retaliatory surge after sabotage/pinch.',
+    blightTitle: 'Amber Trace Scrutiny',
+    blightDesc: '+18% elevated Steward Inquiry DQ risk whenever flagged for dirty orders.',
+    initiationCost: { cash: 2500, taint: 12 },
+    favoredStyle: ['Sprint (5F)', 'Pocket Stim', 'Crooked Jockey']
+  },
+
+  // === 10 FREE AGENT OLD ONES (START UNBOUND) ===
+  azathoth: {
+    id: 'azathoth',
+    name: 'Azathoth',
+    epithet: 'Nuclear Chaos at the Center',
+    accent: '#d95b7a',
+    imgPath: './assets/patrons/azathoth.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Track chroniclers refuse to name the tuneless piping sometimes heard over the grandstand PA static during dead-heat protests. A ranch that invites the Blind Idiot into its ledger abandons all orderly handicapping: hopeless 10-to-1 longshots suddenly tear across the dirt in impossible mid-race bursts. Yet the same senseless static turns chalk favorites inside out, stalling prized colts mid-backstretch for no earthly reason.',
+    defaultTieIn: 'Hums through the barn radio wires; rewards underdog tickets with monstrous chaos surges while making favorites dangerously erratic.',
+    boonTitle: 'Blind Chaos Upset',
+    boonDesc: 'Longshots (5.0x+ tote odds) trigger an unpredictable massive mid-race surge (+26 lengths & !CHAOS SURGE).',
+    blightTitle: 'Favorite’s Folly',
+    blightDesc: 'Short-priced favorites (≤2.8x or lowest odds) risk randomly drifting or stalling mid-race (-2.8 speed for 3.5s).',
+    initiationCost: { cash: 2600, taint: 12 },
+    favoredStyle: ['Longshots', 'Exotic Bets', 'Chaos']
+  },
+  tsathoggua: {
+    id: 'tsathoggua',
+    name: 'Tsathoggua',
+    epithet: 'The Toad Sleeper of N’kai',
+    accent: '#8a7a5e',
+    imgPath: './assets/patrons/tsathoggua.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Beneath the limestone sinkholes east of Caldera lies a cool, silent cavern where old prospectors left tallow lamps so their mules would never founder. Ranches bound to the Sleeper run quiet, thrifty barns—hay stretches further, handlers ask less, and their mounts loaf effortlessly through the backstretch without wasting a drop of wind. Just never ask a Sleeper-pledged horse to win a five-furlong gate break.',
+    defaultTieIn: 'Settles a heavy hush over the feed loft; slashes barn upkeep costs and preserves Stamina at the expense of sluggish gate breaks.',
+    boonTitle: 'Torpor Conservation',
+    boonDesc: '-22% Stamina drain during races & 25% cheaper barn upkeep (Legal Prep, Ranch Upgrades & Jockey retainers).',
+    blightTitle: 'Lead-Footed Break',
+    blightDesc: '-7 early Burst and -0.8 speed through the opening 15 seconds out of the gate.',
+    initiationCost: { cash: 2000, taint: 12 },
+    favoredStyle: ['Endurance (12F)', 'Save for Wire', 'Economy']
+  },
+  dagon: {
+    id: 'dagon',
+    name: 'Dagon',
+    epithet: 'Father of the Deep Current',
+    accent: '#2c7c8c',
+    imgPath: './assets/patrons/dagon.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Before the irrigation dams dried the lower basin, river-barge captains carved scaly fish-marks on the paddock pilings to guarantee safe crossings in flood season. A barn pledged to Father Dagon thrives when the track turns to soup, and its riders learn ruthless rail-crowding tricks that trap favorites against the inside fence. Under bright dry sun, however, their heavy-footed mounts labor and draw sharp eyes from the Stewards’ stand.',
+    defaultTieIn: 'Leaves damp tide-rings around the water troughs; dominates sloppy tracks and empowers Rail-Pinch & Track Escort tactics.',
+    boonTitle: 'Floodwater Rail-Breaker',
+    boonDesc: '+1.25 speed in Mud/Rain (zero mud penalty) & stronger Rail-Pinch (6s spook) and active Track Escort crowding.',
+    blightTitle: 'Sun-Baked Drag',
+    blightDesc: '-4% speed on dry Fast Dirt & +10% extra Steward Inquiry scrutiny.',
+    initiationCost: { cash: 2200, taint: 12 },
+    favoredStyle: ['Muddy', 'Driving Rain', 'Rail-Pinch']
+  },
+  shudde_mell: {
+    id: 'shudde_mell',
+    name: 'Shudde M’ell',
+    epithet: 'The Burrower Beneath the Rail',
+    accent: '#b57b4a',
+    imgPath: './assets/patrons/shudde_mell.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Miners who dug the abandoned copper shafts beneath Turn 1 still swear the dirt oval vibrates whenever the starting bell rings. Swearing the Burrower’s covenant sends a sharp subterranean jolt straight through the iron gate stalls, unsettling neighboring horses on the break and steeling your own runner’s Grit. The pounding earthwork takes a brutal toll on tendons, leaving your stock noticeably stiffer after every race.',
+    defaultTieIn: 'Cracks the concrete aprons around the starting stalls; jolts adjacent rivals at the break and hardens Grit at a heavy fatigue cost.',
+    boonTitle: 'Gate-Break Tremor',
+    boonDesc: 'Starting-gate tremor rattles adjacent lanes (2.2s early spook unless Iron Will) & grants +4 effective Grit.',
+    blightTitle: 'Cthonic Leg Strain',
+    blightDesc: '+20% heavier post-race leg fatigue after every start.',
+    initiationCost: { cash: 2100, taint: 12 },
+    favoredStyle: ['Gate Break', 'High Grit', 'Disruption']
+  },
+  atlach_nacha: {
+    id: 'atlach_nacha',
+    name: 'Atlach-Nacha',
+    epithet: 'The Spider Weaver of the Chasm',
+    accent: '#8c69b8',
+    imgPath: './assets/patrons/atlach_nacha.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'High in the dark rafters of Caldera’s oldest haylofts, gray filaments bridge beams no ladder can reach, vibrating whenever big money moves at the betting cages. Horses blessed by the Weaver thread cleanly through mid-pack traffic without breaking stride, while their handlers spot rigged syndicate money on the toteboard hours before post time. Yet the Weaver despises impatient front-runners—force her mounts to the lead early and they unravel fast.',
+    defaultTieIn: 'Spins silver cobwebs across the toteboard ledger; excels at stalking traffic and exposes SHARP ↓ syndicate fixes early.',
+    boonTitle: 'Chasm-Thread Stalker',
+    boonDesc: '+0.95 speed when stalking mid-pack (Stalk & Draft or 2nd–6th) & automatically exposes SHARP ↓ syndicate tips on Whisper Wire.',
+    blightTitle: 'Exposed Front-Runner',
+    blightDesc: 'Fades if leading early (1st place before 25s suffers -0.85 speed & +25% stamina burn).',
+    initiationCost: { cash: 2300, taint: 12 },
+    favoredStyle: ['Stalk & Draft', 'Mile (8F)', 'Tote Intel']
+  },
+  chaugnar_faugn: {
+    id: 'chaugnar_faugn',
+    name: 'Chaugnar Faugn',
+    epithet: 'The Feeder on the Stretch',
+    accent: '#a83e54',
+    imgPath: './assets/patrons/chaugnar_faugn.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'A weathered bronze idol pulled from a desert freight derailment sits in a private vault beneath Caldera’s backstretch, its trunk stained dark with dried liniment. Horses bound to the Feeder draft directly off the hindquarters of tiring leaders in the home stretch, seemingly inhaling the wind straight out of their rivals’ lungs. Victory carries a steep price, however: every winner’s-circle wreath deepens the occult Taint pulsing through the victor’s veins.',
+    defaultTieIn: 'Warms the feed iron whenever blood is spilled on the dirt; siphons Stamina from horses ahead in the stretch while tainting victors.',
+    boonTitle: 'Vampiric Draft',
+    boonDesc: 'After 36s, siphons Stamina directly from the horse ahead within 35 lengths while gaining +0.75 stretch speed.',
+    blightTitle: 'Blood-Tithe Victory',
+    blightDesc: 'Winning any race adds +8 permanent Taint to the winning horse.',
+    initiationCost: { cash: 2400, taint: 12 },
+    favoredStyle: ['Closer', 'Save for Wire', 'Endurance (12F)']
+  },
+  abhoth: {
+    id: 'abhoth',
+    name: 'Abhoth',
+    epithet: 'Source of Unclean Spawn',
+    accent: '#6a9e52',
+    imgPath: './assets/patrons/abhoth.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Beneath the limestone seepage pits west of the stud barns, pale pools bubble with mineral silt that veteran breeders quietly bottle by lantern light. Mares watered from that seepage throw oversized, freakishly gifted foals whose speed and grit ceilings dwarf traditional Kentucky pedigrees and always manifest helpful track quirks. Even Commission rookies can spot an Abhoth foal on sight, however—they hit the straw already steeped in heavy Taint.',
+    defaultTieIn: 'Seeps up through the foaling-barn well; supercharges Breeding Barn foals’ stat ceilings and quirks while steeping them in Taint.',
+    boonTitle: 'Prolific Wellspring',
+    boonDesc: 'Breeding Barn foals roll +5 higher stat ceilings, bonus stat spark, and are guaranteed a positive natural quirk.',
+    blightTitle: 'Tainted Womb',
+    blightDesc: 'All newly bred/born foals arrive with +22 extra baseline Taint.',
+    initiationCost: { cash: 2200, taint: 12 },
+    favoredStyle: ['Breeding Barn', 'Dynasty', 'High Taint']
+  },
+  rhan_tegoth: {
+    id: 'rhan_tegoth',
+    name: 'Rhan-Tegoth',
+    epithet: 'The Frost-Stalker of Late Autumn',
+    accent: '#59a6b8',
+    imgPath: './assets/patrons/rhan_tegoth.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Archivists trace the Frost-Stalker’s mark to an arctic expedition trunk auctioned off in Caldera thirty years ago, whose padlock still crusts with rime every November. Ranches pledged to its cold hunger crawl sluggishly through the warm spring openers of Weeks 1 through 4. Yet once autumn chills settle in—Weeks 8 through the Grand Caldera Derby—their mounts become tireless iron machines immune to barn fatigue.',
+    defaultTieIn: 'Frosts the tack-room windowpanes after mid-season; ignores fatigue and peaks fiercely during Weeks 8–12 & the Grand Derby.',
+    boonTitle: 'Autumn Apex & Cold Iron',
+    boonDesc: 'Completely immune to barn fatigue penalties & gains +1.15 cruising speed during Weeks 8–12 and the Derby.',
+    blightTitle: 'Spring Hibernation',
+    blightDesc: 'Sluggish during early-season Weeks 1–4 (-5% cruising speed).',
+    initiationCost: { cash: 2300, taint: 12 },
+    favoredStyle: ['Derby Peak', 'Weeks 8–12', 'No Fatigue']
+  },
+  glaaki: {
+    id: 'glaaki',
+    name: 'Gla’aki',
+    epithet: 'Lord of the Dead Spine',
+    accent: '#5b8a72',
+    imgPath: './assets/patrons/glaaki.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Old lake-bed horsemen whisper of metallic green spines kept in oilskin wraps to ward off age and joint rot in aging stakes champions. Under Gla’aki’s quiet pact, veteran racers refuse to break down at seven years old, holding peak form two full extra seasons without losing a step. The unnatural stillness of those long-lived mounts creeps out honest riders, however: Clean jockeys refuse the stirrups far sooner than usual.',
+    defaultTieIn: 'Preserves aging champions past natural retirement; veterans race in peak prime until Age 9+ while unsettling Clean jockeys.',
+    boonTitle: 'Undying Prime',
+    boonDesc: 'Veteran horses stay in peak prime 2 extra seasons (retire at Age 9+ instead of Age 7+).',
+    blightTitle: 'Uncanny Mounts',
+    blightDesc: 'Clean jockeys refuse to mount horses starting at 55+ Taint (instead of 85+).',
+    initiationCost: { cash: 2100, taint: 12 },
+    favoredStyle: ['Veterans', 'Pragmatic/Crooked', 'Longevity']
+  },
+  mordiggian: {
+    id: 'mordiggian',
+    name: 'Mordiggian',
+    epithet: 'The Charnel God of the Bone Yard',
+    accent: '#9c5a5a',
+    imgPath: './assets/patrons/mordiggian.png',
+    isOldOne: true,
+    startingHouse: null,
+    lore: 'Past the dead-end rail siding behind the grandstand lies the unmarked boneyard where ruined mounts and disgraced stables fade from the record books. Those who pay tribute to the Charnel God turn every ending into coin: retiring a veteran or eating a brutal Steward DQ yields a quiet Bone Tithe that pads the ledger and cools Commission Heat. Pureblood aristocrats recoil in open revulsion, driving up auction room bids whenever your paddle goes up.',
+    defaultTieIn: 'Claims its due from every retirement and disgrace; pays $1,500 & cools Heat on retirements/DQs while alienating Purebloods.',
+    boonTitle: 'The Bone Tithe',
+    boonDesc: 'Retiring a horse or suffering a Steward DQ pays +$1,500 cash and lowers Commission Heat by 12%.',
+    blightTitle: 'Pariah of the Sales Ring',
+    blightDesc: '-15 instant Standing with Pureblood Houses on pledge & +15% higher Off-Season Auction purchase prices.',
+    initiationCost: { cash: 1900, taint: 12 },
+    favoredStyle: ['Risk Hedge', 'Heat Control', 'Economy']
+  },
+
+  // === NON-EXCLUSIVE PATH ===
+  pureblood: {
+    id: 'pureblood',
+    name: 'The Pureblood Oath',
+    epithet: 'Clean Stock · Old Turf Charter',
+    accent: '#c8a96a',
+    imgPath: './assets/patrons/pureblood.png',
+    isOldOne: false,
+    startingHouse: null,
+    lore: 'Sworn on the original 1898 Caldera Downs Turf Charter, the Pureblood Oath binds a ranch to sunlit pastures, honest feed bins, and untainted thoroughbred stock. Houses Callahan, Vance, and McAllister built the Racing Commission around this vow, rewarding clean stables with lighter Steward scrutiny and paddock respect. Holding the Oath leaves your cellar quiet and your Deep Slots harder to force open—but no eldritch patron can ever forsake a ranch that bows to none.',
+    defaultTieIn: 'Non-exclusive turf charter held by Pureblood Houses and unbound ranches; shields against Inquiry heat while foregoing occult boons.',
+    boonTitle: 'Commission Charter Shield',
+    boonDesc: '0 baseline Taint on bred stock, -10% Steward Inquiry DQ risk, -25% penalty Heat, and Pureblood bloc respect.',
+    blightTitle: 'Mortal Limits',
+    blightDesc: 'No occult Patron race boon, and unlocking a locked Deep Slot via Cellar tinctures costs +20% cash.',
+    initiationCost: { cash: 0, taint: 0 },
+    favoredStyle: ['Clean Jockeys', 'Low Heat', 'Commission Favor']
+  }
+};
+
+const OLD_ONE_IDS = Object.keys(PATRONS).filter(id => PATRONS[id].isOldOne);
+const STARTING_PATRON_MAP = {
+  whateley: 'yog_sothoth',
+  delapore: 'shub_niggurath',
+  marsh: 'cthulhu',
+  blake: 'nyarlathotep',
+  castaigne: 'hastur',
+  danforth: 'ithaqua',
+  zamacona: 'yig'
+};
+
+function getPatronFallbackSVG(patron) {
+  const p = patron || PATRONS.pureblood;
+  const a = p.accent || '#d4a24c';
+  const sigils = {
+    yog_sothoth: `<circle cx="160" cy="88" r="34" fill="none" stroke="${a}" stroke-width="2.2"/><circle cx="136" cy="108" r="24" fill="none" stroke="${a}" stroke-width="1.8" opacity="0.85"/><circle cx="184" cy="108" r="24" fill="none" stroke="${a}" stroke-width="1.8" opacity="0.85"/><line x1="160" y1="42" x2="160" y2="148" stroke="#f2ede4" stroke-width="2"/><circle cx="160" cy="88" r="7" fill="${a}"/>`,
+    shub_niggurath: `<path d="M126 62 C110 74 116 96 132 104 M194 62 C210 74 204 96 188 104" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round"/><polygon points="160,52 184,96 160,142 136,96" fill="none" stroke="${a}" stroke-width="2.2"/><circle cx="160" cy="92" r="9" fill="${a}" opacity="0.8"/><path d="M144 128 L160 112 L176 128" fill="none" stroke="#f2ede4" stroke-width="1.8"/>`,
+    cthulhu: `<path d="M114 94 C126 64 146 58 160 58 C174 58 194 64 206 94" fill="none" stroke="${a}" stroke-width="2.6"/><path d="M140 94 C138 118 128 130 120 140 M152 96 C150 120 144 134 140 144 M168 96 C170 120 176 134 180 144 M180 94 C182 118 192 130 200 140" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/><circle cx="148" cy="82" r="4" fill="#f2ede4"/><circle cx="172" cy="82" r="4" fill="#f2ede4"/>`,
+    nyarlathotep: `<polygon points="160,44 196,126 124,126" fill="none" stroke="${a}" stroke-width="2.2"/><polygon points="160,146 196,64 124,64" fill="none" stroke="${a}" stroke-width="1.4" opacity="0.55"/><ellipse cx="160" cy="95" rx="18" ry="9" fill="none" stroke="#f2ede4" stroke-width="2"/><circle cx="160" cy="95" r="4.5" fill="${a}"/>`,
+    hastur: `<circle cx="136" cy="64" r="10" fill="${a}" opacity="0.9"/><circle cx="184" cy="62" r="6" fill="#f2ede4" opacity="0.7"/><path d="M132 104 C146 86 174 86 188 104 M160 76 V142 M138 114 C150 132 170 132 182 114" fill="none" stroke="${a}" stroke-width="2.6" stroke-linecap="round"/><circle cx="160" cy="104" r="11" fill="none" stroke="#f2ede4" stroke-width="1.8"/>`,
+    ithaqua: `<polygon points="104,136 144,62 182,136" fill="none" stroke="${a}" stroke-width="2.2"/><polygon points="142,136 180,58 216,136" fill="none" stroke="#f2ede4" stroke-width="1.8" opacity="0.7"/><circle cx="152" cy="86" r="3.5" fill="#e27878"/><circle cx="168" cy="86" r="3.5" fill="#e27878"/><path d="M112 72 L134 80 M186 74 L210 66" stroke="${a}" stroke-width="1.6" opacity="0.7"/>`,
+    yig: `<path d="M126 134 C114 114 134 98 160 94 C186 90 202 74 184 58 C166 44 138 56 144 74 C150 92 190 102 184 126 C178 142 150 144 138 136" fill="none" stroke="${a}" stroke-width="3.2" stroke-linecap="round"/><circle cx="160" cy="52" r="5" fill="#f2ede4"/>`,
+    azathoth: `<circle cx="160" cy="95" r="40" fill="none" stroke="${a}" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="160" cy="95" r="24" fill="none" stroke="${a}" stroke-width="2.2"/><path d="M160 44 L166 86 L208 95 L166 104 L160 146 L154 104 L112 95 L154 86 Z" fill="${a}" opacity="0.72"/><circle cx="160" cy="95" r="7" fill="#0d0c0f" stroke="#f2ede4" stroke-width="1.6"/>`,
+    tsathoggua: `<ellipse cx="160" cy="108" rx="42" ry="26" fill="none" stroke="${a}" stroke-width="2.6"/><circle cx="138" cy="86" r="10" fill="none" stroke="${a}" stroke-width="2.2"/><circle cx="182" cy="86" r="10" fill="none" stroke="${a}" stroke-width="2.2"/><line x1="133" y1="86" x2="143" y2="86" stroke="#f2ede4" stroke-width="2"/><line x1="177" y1="86" x2="187" y2="86" stroke="#f2ede4" stroke-width="2"/><path d="M140 116 Q160 124 180 116" fill="none" stroke="#f2ede4" stroke-width="1.8"/>`,
+    dagon: `<path d="M116 116 Q138 98 160 116 T204 116" fill="none" stroke="${a}" stroke-width="2.4"/><path d="M116 130 Q138 112 160 130 T204 130" fill="none" stroke="${a}" stroke-width="1.6" opacity="0.65"/><polygon points="160,50 184,84 160,104 136,84" fill="none" stroke="#f2ede4" stroke-width="2"/><circle cx="160" cy="78" r="6" fill="${a}"/>`,
+    shudde_mell: `<path d="M122 134 C122 96 140 60 160 52 C180 60 198 96 198 134" fill="none" stroke="${a}" stroke-width="2.8"/><path d="M134 128 H186 M140 108 H180 M146 88 H174 M152 70 H168" stroke="${a}" stroke-width="2" opacity="0.8"/><path d="M108 138 L128 130 L144 140 L160 128 L176 140 L192 130 L212 138" fill="none" stroke="#f2ede4" stroke-width="1.8"/>`,
+    atlach_nacha: `<circle cx="160" cy="95" r="38" fill="none" stroke="${a}" stroke-width="1.4" opacity="0.55"/><circle cx="160" cy="95" r="22" fill="none" stroke="${a}" stroke-width="1.6" opacity="0.8"/><line x1="114" y1="95" x2="206" y2="95" stroke="${a}" stroke-width="1.4"/><line x1="160" y1="49" x2="160" y2="141" stroke="${a}" stroke-width="1.4"/><line x1="128" y1="63" x2="192" y2="127" stroke="${a}" stroke-width="1.4"/><line x1="192" y1="63" x2="128" y2="127" stroke="${a}" stroke-width="1.4"/><circle cx="160" cy="95" r="9" fill="#141118" stroke="#f2ede4" stroke-width="2"/>`,
+    chaugnar_faugn: `<path d="M126 70 C112 88 122 114 142 116 M194 70 C208 88 198 114 178 116" fill="none" stroke="${a}" stroke-width="2.6"/><path d="M142 66 H178 L170 112 C168 128 162 138 160 144 C158 138 152 128 150 112 Z" fill="none" stroke="#f2ede4" stroke-width="2"/><circle cx="151" cy="84" r="3" fill="${a}"/><circle cx="169" cy="84" r="3" fill="${a}"/>`,
+    abhoth: `<path d="M122 106 C116 74 142 54 166 58 C196 62 204 92 192 116 C180 138 132 140 122 106 Z" fill="none" stroke="${a}" stroke-width="2.4"/><circle cx="146" cy="86" r="8" fill="${a}" opacity="0.75"/><circle cx="174" cy="94" r="6" fill="#f2ede4" opacity="0.85"/><circle cx="158" cy="112" r="10" fill="none" stroke="${a}" stroke-width="2"/><circle cx="136" cy="112" r="4" fill="${a}"/>`,
+    rhan_tegoth: `<polygon points="160,46 190,95 160,144 130,95" fill="none" stroke="${a}" stroke-width="2.2"/><line x1="120" y1="95" x2="200" y2="95" stroke="#f2ede4" stroke-width="1.5" opacity="0.75"/><line x1="160" y1="54" x2="160" y2="136" stroke="#f2ede4" stroke-width="1.5" opacity="0.75"/><circle cx="160" cy="95" r="12" fill="none" stroke="${a}" stroke-width="2.2"/>`,
+    glaaki: `<line x1="160" y1="46" x2="160" y2="144" stroke="#f2ede4" stroke-width="2.4"/><path d="M138 66 L182 66 M132 84 L188 84 M136 102 L184 102 M142 120 L178 120" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/><circle cx="160" cy="54" r="5" fill="${a}"/>`,
+    mordiggian: `<path d="M130 136 V84 A30 30 0 0 1 190 84 V136 Z" fill="none" stroke="${a}" stroke-width="2.4"/><circle cx="160" cy="86" r="13" fill="none" stroke="#f2ede4" stroke-width="2"/><line x1="160" y1="99" x2="160" y2="130" stroke="${a}" stroke-width="2.2"/><line x1="146" y1="114" x2="174" y2="114" stroke="${a}" stroke-width="2.2"/>`,
+    pureblood: `<path d="M126 52 H194 V98 L160 138 L126 98 Z" fill="none" stroke="${a}" stroke-width="2.6" stroke-linejoin="round"/><path d="M134 60 H186 V95 L160 126 L134 95 Z" fill="none" stroke="${a}" stroke-width="1" opacity="0.55"/><path d="M146 92 C146 76 174 76 174 92 M160 66 V112 M146 108 H174" fill="none" stroke="#f2ede4" stroke-width="2.2" stroke-linecap="round"/>`
+  };
+  const art = sigils[p.id] || sigils.pureblood;
+  const gid = `pf-${p.id}`;
+  return `<svg viewBox="0 0 320 200" role="img" aria-label="${p.name} grimoire plate">
+    <defs>
+      <radialGradient id="${gid}" cx="50%" cy="46%" r="58%">
+        <stop offset="0%" stop-color="${a}" stop-opacity="0.34"/>
+        <stop offset="55%" stop-color="${a}" stop-opacity="0.08"/>
+        <stop offset="100%" stop-color="#0b0a0d" stop-opacity="0.96"/>
+      </radialGradient>
+    </defs>
+    <rect width="320" height="200" fill="#0d0c10"/>
+    <rect width="320" height="200" fill="url(#${gid})"/>
+    <rect x="10" y="10" width="300" height="180" rx="6" fill="none" stroke="${a}" stroke-width="1.4" opacity="0.55"/>
+    <rect x="16" y="16" width="288" height="168" rx="4" fill="none" stroke="${a}" stroke-width="0.7" opacity="0.32" stroke-dasharray="4 3"/>
+    <path d="M16 28 L28 16 M292 16 L304 28 M16 172 L28 184 M292 184 L304 172" stroke="${a}" stroke-width="1.4" opacity="0.65"/>
+    ${art}
+    <text x="160" y="169" text-anchor="middle" fill="#f2ede4" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="1.5">${p.name.toUpperCase()}</text>
+    <text x="160" y="182" text-anchor="middle" fill="${a}" font-family="ui-monospace, Menlo, monospace" font-size="8.5" letter-spacing="1.1">${p.epithet.toUpperCase()}</text>
+  </svg>`;
+}
 
 const QUIRKS = [
   { name:'Mudder', desc:'+12% speed on Muddy/Rain tracks', good:true },
@@ -1973,19 +2503,24 @@ function computePairingSynergy(horse, jockey, dist, weather) {
   const reasons = [];
   let score = 0;
 
-  if (jockey.morality === 'Clean' && horse.taint >= 85) {
+  const cleanLimit = getCleanJockeyTaintLimit();
+  if (jockey.morality === 'Clean' && horse.taint >= cleanLimit) {
+    const glaakiActive = cleanLimit < 85;
     return {
       verdict: 'Clash',
       cls: 'badge-crimson',
       blocked: true,
       score: -10,
       reasons: [
-        'Clean jockey refuses to mount an 85+ Taint Abomination — switch horse or hire a Pragmatic/Crooked rider.',
-        `Horse Taint is ${horse.taint} (Abomination tier).`
+        glaakiActive
+          ? `Gla’aki Blight: Clean jockey refuses mounts at ${cleanLimit}+ Taint — switch horse or hire a Pragmatic/Crooked rider.`
+          : 'Clean jockey refuses to mount an 85+ Taint Abomination — switch horse or hire a Pragmatic/Crooked rider.',
+        `Horse Taint is ${horse.taint} (${getTaintTier(horse.taint).label} tier).`
       ]
     };
   }
 
+  const pPatron = getHousePatronId('player');
   const isSprint = (dist || '').includes('Sprint');
   const isMile = (dist || '').includes('Mile');
   const isEndurance = (dist || '').includes('Endurance');
@@ -2017,13 +2552,16 @@ function computePairingSynergy(horse, jockey, dist, weather) {
   }
 
   if (isSloppy) {
-    if (jockey.discipline === 'Mudder' || jockey.ability?.name === 'Mud-Eater' || horse.quirk?.name === 'Mudder' || horse.brand === 'Snow-Lung') {
+    if (jockey.discipline === 'Mudder' || jockey.ability?.name === 'Mud-Eater' || horse.quirk?.name === 'Mudder' || horse.brand === 'Snow-Lung' || ['cthulhu','ithaqua','dagon'].includes(pPatron)) {
       score += 2;
       reasons.push(`Negates ${weather} footing penalty.`);
     } else {
       score -= 1;
       reasons.push(`Neither mount nor rider specializes in ${weather} mud.`);
     }
+  } else if (weather === 'Fast Dirt' && (pPatron === 'cthulhu' || pPatron === 'dagon')) {
+    score -= 1;
+    reasons.push(`${PATRONS[pPatron].name} Blight drags slightly on dry Fast Dirt.`);
   }
 
   if (horse.taint >= 60) {
@@ -2036,7 +2574,7 @@ function computePairingSynergy(horse, jockey, dist, weather) {
     }
   }
 
-  if (horse.fatigue >= 45) {
+  if (horse.fatigue >= 45 && pPatron !== 'ithaqua' && pPatron !== 'rhan_tegoth') {
     score -= 1;
     reasons.push(`Horse carries ${horse.fatigue}% fatigue into post time.`);
   }
@@ -2144,13 +2682,466 @@ function getRankedStandings() {
   );
 }
 
+/* ==========================================================================
+   2B. LIVING PANTHEON ENGINE — EXCLUSIVITY, DEVOTION, COVENANTS & AI
+   ========================================================================== */
+function getPatronObj(patronId) {
+  return PATRONS[patronId || 'pureblood'] || PATRONS.pureblood;
+}
+
+function getHousePatronId(houseOrId) {
+  if (!houseOrId) return null;
+  if (houseOrId === 'player') {
+    return (G && G.playerPatron && G.playerPatron.patronId) ? G.playerPatron.patronId : null;
+  }
+  if (typeof houseOrId === 'object') {
+    if (houseOrId.patronId !== undefined) return houseOrId.patronId;
+    return STARTING_PATRON_MAP[houseOrId.id] || null;
+  }
+  if (G && Array.isArray(G.houses)) {
+    const h = G.houses.find(x => x.id === houseOrId);
+    if (h) return h.patronId || null;
+  }
+  return STARTING_PATRON_MAP[houseOrId] || null;
+}
+
+function getHousePatronState(holderId) {
+  if (!G) return null;
+  if (holderId === 'player') return G.playerPatron;
+  return (G.houses || []).find(h => h.id === holderId) || null;
+}
+
+function getPatronHolder(patronId) {
+  if (!patronId || patronId === 'pureblood' || !G || !G.pantheon) return null;
+  return G.pantheon[patronId]?.holderId || null;
+}
+
+function getFreeAgentOldOnes() {
+  if (!G || !G.pantheon) return OLD_ONE_IDS.filter(id => !PATRONS[id].startingHouse);
+  return OLD_ONE_IDS.filter(id => !G.pantheon[id] || !G.pantheon[id].holderId);
+}
+
+function getPlayerPledgeCost(patronId) {
+  const p = PATRONS[patronId];
+  if (!p || !p.isOldOne) return 0;
+  let cash = p.initiationCost?.cash || 2200;
+  if (G && G.origin === 'cellar' && G.playerPatron && !G.playerPatron.firstPledgeDiscountUsed) {
+    cash = Math.round(cash * 0.65);
+  }
+  return cash;
+}
+
+function getTinctureCost(t, horse = null) {
+  let cost = t.cost;
+  const pid = getHousePatronId('player');
+  if (pid === 'yog_sothoth') cost = Math.round(cost * 0.75);
+  else if (!pid && t.taint > 0 && horse && !horse.deepUnlocked) cost = Math.round(cost * 1.2);
+  return cost;
+}
+
+function getUpkeepCost(base) {
+  const pid = getHousePatronId('player');
+  return pid === 'tsathoggua' ? Math.round(base * 0.75) : base;
+}
+
+function getAuctionPurchaseCost(base) {
+  const pid = getHousePatronId('player');
+  return pid === 'mordiggian' ? Math.round(base * 1.15) : base;
+}
+
+function getFramingAddCost() {
+  return getHousePatronId('player') === 'nyarlathotep' ? 150 : 350;
+}
+
+function getCleanJockeyTaintLimit() {
+  return getHousePatronId('player') === 'glaaki' ? 55 : 85;
+}
+
+function getRetirementAge() {
+  return getHousePatronId('player') === 'glaaki' ? 9 : 7;
+}
+
+function syncHousePatronLabel(h) {
+  if (!h) return;
+  if (h.patronId && PATRONS[h.patronId]) {
+    h.type = 'shadow';
+    h.patron = PATRONS[h.patronId].name;
+  } else {
+    h.type = 'pure';
+    const def = HOUSES_DEF.find(x => x.id === h.id);
+    if (h.forsakenSeasons > 0) h.patron = 'Forsaken (Pureblood)';
+    else h.patron = (def && def.type === 'pure') ? def.patron : 'Pureblood Oath';
+  }
+}
+
+function syncPantheon(st) {
+  if (!st) return;
+  if (!st.pantheon || typeof st.pantheon !== 'object') st.pantheon = {};
+  OLD_ONE_IDS.forEach(id => { st.pantheon[id] = { holderId: null }; });
+
+  if (!st.playerPatron || typeof st.playerPatron !== 'object') {
+    st.playerPatron = {
+      patronId: null,
+      devotion: 0,
+      forsakenSeasons: 0,
+      spiteCurseSeasons: 0,
+      spurnedCooldowns: {},
+      missedDerbyStreak: 0,
+      firstPledgeDiscountUsed: false
+    };
+  }
+  const pp = st.playerPatron;
+  if (pp.patronId && !PATRONS[pp.patronId]?.isOldOne) pp.patronId = null;
+  if (pp.patronId) {
+    st.pantheon[pp.patronId] = { holderId: 'player' };
+    if (typeof pp.devotion !== 'number') pp.devotion = 60;
+  } else {
+    pp.devotion = 0;
+  }
+
+  if (Array.isArray(st.houses)) {
+    st.houses.forEach(h => {
+      if (h.patronId && !PATRONS[h.patronId]?.isOldOne) h.patronId = null;
+      if (h.patronId) {
+        if (st.pantheon[h.patronId].holderId && st.pantheon[h.patronId].holderId !== h.id) {
+          // Enforce strict 1-house-per-Old-One exclusivity
+          h.patronId = null;
+          h.devotion = 0;
+        } else {
+          st.pantheon[h.patronId] = { holderId: h.id };
+          if (typeof h.devotion !== 'number') h.devotion = rand(68, 80);
+        }
+      } else {
+        h.devotion = 0;
+      }
+      syncHousePatronLabel(h);
+    });
+  }
+}
+
+function pushPantheonNews(text) {
+  if (!G) return;
+  G.pendingPantheonNews = G.pendingPantheonNews || [];
+  G.pendingPantheonNews.unshift(text);
+  if (G.pendingPantheonNews.length > 8) G.pendingPantheonNews.pop();
+  if (G.offSeasonPhase === 0 && Array.isArray(G.whisperWire)) {
+    G.whisperWire.unshift({ id: uid(), verified: true, text, vague: '' });
+  }
+}
+
+function bindPatron(holderId, patronId, initialDevotion = 60) {
+  if (!G || !PATRONS[patronId] || !PATRONS[patronId].isOldOne) return false;
+  if (G.pantheon[patronId]?.holderId) return false;
+  const st = getHousePatronState(holderId);
+  if (!st || st.patronId) return false;
+
+  st.patronId = patronId;
+  st.devotion = clamp(initialDevotion, 1, 100);
+  st.forsakenSeasons = 0;
+  G.pantheon[patronId] = { holderId };
+  if (holderId !== 'player') syncHousePatronLabel(st);
+  return true;
+}
+
+function triggerForsaken(holderId, reason = '') {
+  if (!G) return false;
+  const st = getHousePatronState(holderId);
+  if (!st || !st.patronId) return false;
+  const pid = st.patronId;
+  const patron = PATRONS[pid];
+  const holderName = holderId === 'player' ? 'Red Hollow Ranch' : st.name;
+
+  G.pantheon[pid] = { holderId: null };
+  st.patronId = null;
+  st.devotion = 0;
+  st.forsakenSeasons = 1;
+  if (holderId !== 'player') {
+    syncHousePatronLabel(st);
+    st.grudgeLog = st.grudgeLog || [];
+    st.grudgeLog.unshift(`S${G.season} W${G.week}: FORSAKEN by ${patron.name}! ${reason || 'Devotion withered to zero.'}`);
+  }
+
+  const headline = `FORSAKEN: ${patron.name} abandoned ${holderName}! ${patron.name} now walks among the Free Agent Old Ones.`;
+  pushPantheonNews(headline);
+  if (holderId === 'player') {
+    SFX.mythosChime();
+    toast(`FORSAKEN! ${patron.name} abandoned Red Hollow (-5 Grit morale penalty for 1 season).`);
+  }
+  return true;
+}
+
+function shiftDevotion(holderId, delta, reason = '') {
+  if (!G || !delta) return;
+  const st = getHousePatronState(holderId);
+  if (!st || !st.patronId) return;
+  st.devotion = clamp((st.devotion || 0) + delta, 0, 100);
+  if (st.devotion <= 0) {
+    triggerForsaken(holderId, reason || 'Devotion fell to 0.');
+  }
+}
+
+function payBoneTithe(sourceLabel = 'retirement') {
+  if (!G || getHousePatronId('player') !== 'mordiggian') return false;
+  G.cash += 1500;
+  G.heat = Math.max(0, G.heat - 12);
+  toast(`Mordiggian’s Bone Tithe (${sourceLabel}): +$1,500 & -12% Commission Heat!`);
+  return true;
+}
+
+function pledgePatron(patronId) {
+  if (!G) return;
+  const p = PATRONS[patronId];
+  if (!p || !p.isOldOne) return toast('Only Free Agent Great Old Ones can be pledged.');
+  if (G.playerPatron.patronId) return toast(`You are already bound to ${PATRONS[G.playerPatron.patronId].name}. Renounce first.`);
+  if (G.pantheon[patronId]?.holderId) return toast(`${p.name} is already exclusively bound to another House.`);
+  const cd = G.playerPatron.spurnedCooldowns?.[patronId] || 0;
+  if (cd > 0) return toast(`${p.name} spurns Red Hollow for ${cd} more season${cd > 1 ? 's' : ''}.`);
+
+  const cost = getPlayerPledgeCost(patronId);
+  if (G.cash < cost) return toast(`Need ${fmt$(cost)} cash for ${p.name}’s initiation rite.`);
+
+  G.cash -= cost;
+  G.playerPatron.firstPledgeDiscountUsed = true;
+  bindPatron('player', patronId, 60);
+
+  // +12 Taint pulse to active runner
+  const activeHorse = G.horses.find(h => h.id === G.weeklyRace?.playerHorseId) || G.horses[0];
+  if (activeHorse) {
+    activeHorse.taint = clamp(activeHorse.taint + (p.initiationCost?.taint || 12), 0, 100);
+  }
+
+  // -12 Standing with every House currently holding Pureblood Oath (plus Mordiggian extra -15)
+  const purePenalty = 12 + (patronId === 'mordiggian' ? 15 : 0);
+  G.houses.forEach(h => {
+    if (!h.patronId) {
+      h.standing = clamp(h.standing - purePenalty, -100, 100);
+      h.grudgeLog = h.grudgeLog || [];
+      h.grudgeLog.unshift(`S${G.season} W${G.week}: Condemned Red Hollow for pledging an altar to ${p.name} (-${purePenalty} Standing).`);
+    }
+  });
+
+  pushPantheonNews(`COVENANT SWORN: Red Hollow Ranch pledged an altar to ${p.name} (${p.epithet}). Pureblood Houses are furious!`);
+  SFX.mythosChime();
+  recalcOdds();
+  saveGame(false);
+  renderAll();
+  openPatronModal(patronId);
+  toast(`Covenant sealed with ${p.name}! Devotion starts at 60.`);
+}
+
+let renounceConfirmPatronId = null;
+
+function requestRenouncePatron(patronId) {
+  renounceConfirmPatronId = patronId;
+  openPatronModal(patronId);
+}
+
+function cancelRenouncePatron(patronId) {
+  renounceConfirmPatronId = null;
+  openPatronModal(patronId);
+}
+
+function renouncePatron(patronId) {
+  if (!G || G.playerPatron.patronId !== patronId) return;
+  const p = PATRONS[patronId];
+  G.pantheon[patronId] = { holderId: null };
+  G.playerPatron.patronId = null;
+  G.playerPatron.devotion = 0;
+  G.playerPatron.spiteCurseSeasons = 1;
+  G.playerPatron.spurnedCooldowns = G.playerPatron.spurnedCooldowns || {};
+  G.playerPatron.spurnedCooldowns[patronId] = 3;
+  G.heat = clamp(G.heat + 10, 0, 100);
+  renounceConfirmPatronId = null;
+
+  pushPantheonNews(`ALTAR RENOUNCED: Red Hollow walked out on ${p.name}! The Old One returns to Free Agents as a Spite Curse settles over the barn.`);
+  SFX.mythosChime();
+  recalcOdds();
+  saveGame(false);
+  renderAll();
+  openPatronModal(patronId);
+  toast(`Renounced ${p.name}. Spite Curse (-4 Grit, +10 Heat) & 3-season lockout active.`);
+}
+
+function pickFittingFreeAgent(h, excludeIds = []) {
+  const cd = h.spurnedCooldowns || {};
+  const pool = getFreeAgentOldOnes().filter(id => !excludeIds.includes(id) && !(cd[id] > 0));
+  if (!pool.length) return null;
+  // Softly prefer gods matching the House's profile
+  const prefs = {
+    whateley: ['atlach_nacha','rhan_tegoth','azathoth'],
+    delapore: ['abhoth','tsathoggua','glaaki'],
+    marsh: ['dagon','chaugnar_faugn','shudde_mell'],
+    blake: ['atlach_nacha','azathoth','mordiggian'],
+    castaigne: ['azathoth','chaugnar_faugn','shudde_mell'],
+    danforth: ['rhan_tegoth','tsathoggua','dagon'],
+    zamacona: ['shudde_mell','chaugnar_faugn','mordiggian'],
+    callahan: ['glaaki','tsathoggua','rhan_tegoth'],
+    vance: ['atlach_nacha','rhan_tegoth','abhoth'],
+    mcallister: ['shudde_mell','dagon','mordiggian']
+  }[h.id] || [];
+  const preferred = pool.filter(id => prefs.includes(id));
+  return preferred.length && Math.random() < 0.7 ? pick(preferred) : pick(pool);
+}
+
+function evaluateOffSeasonPantheon() {
+  if (!G) return [];
+  const summary = [];
+
+  // 1. Tick down previous curses & spurned cooldowns
+  const tickCurses = st => {
+    if (!st) return;
+    if (st.forsakenSeasons > 0) st.forsakenSeasons = Math.max(0, st.forsakenSeasons - 1);
+    if (st.spiteCurseSeasons > 0) st.spiteCurseSeasons = Math.max(0, st.spiteCurseSeasons - 1);
+    if (st.spurnedCooldowns && typeof st.spurnedCooldowns === 'object') {
+      Object.keys(st.spurnedCooldowns).forEach(pid => {
+        st.spurnedCooldowns[pid] = Math.max(0, (st.spurnedCooldowns[pid] || 0) - 1);
+        if (st.spurnedCooldowns[pid] <= 0) delete st.spurnedCooldowns[pid];
+      });
+    }
+  };
+  tickCurses(G.playerPatron);
+  G.houses.forEach(h => tickCurses(h));
+
+  // 2. Standings & Derby cut evaluation
+  const ranked = getRankedStandings();
+  const rankOf = id => ranked.findIndex(r => r.id === id) + 1;
+
+  // Player Derby-miss Devotion check
+  const pRank = rankOf('player');
+  if (pRank > 8) {
+    G.playerPatron.missedDerbyStreak = (G.playerPatron.missedDerbyStreak || 0) + 1;
+    if (G.playerPatron.patronId) {
+      const oldPid = G.playerPatron.patronId;
+      shiftDevotion('player', -15, 'Missed the Top-8 Grand Caldera Derby.');
+      if (!G.playerPatron.patronId) {
+        summary.push(`${PATRONS[oldPid].name} forsook Red Hollow after missing the Top-8 Derby.`);
+      } else {
+        summary.push(`${PATRONS[oldPid].name} displeasure: -15 Devotion for missing the Derby (${G.playerPatron.devotion}/100).`);
+      }
+    }
+  } else {
+    G.playerPatron.missedDerbyStreak = 0;
+  }
+
+  // 3. Evaluate all 10 AI Houses
+  const pureOriginIds = ['callahan', 'vance', 'mcallister'];
+  G.houses.forEach(h => {
+    const r = rankOf(h.id);
+    const missedDerby = r > 8;
+    h.missedDerbyStreak = missedDerby ? (h.missedDerbyStreak || 0) + 1 : 0;
+
+    if (h.patronId) {
+      const oldPid = h.patronId;
+      const oldPatron = PATRONS[oldPid];
+      let delta = (h.seasonWins || 0) * 4 - (h.seasonWins === 0 ? 5 : 0);
+      if (missedDerby) delta -= 15;
+      h.devotion = clamp((h.devotion || 60) + delta, 0, 100);
+
+      if (h.devotion <= 0) {
+        triggerForsaken(h.id, 'Devotion collapsed at Off-Season Reckoning.');
+        summary.push(`FORSAKEN: ${oldPatron.name} abandoned ${h.name}.`);
+        // 15% chance to stay Pureblood for a season; 85% chance to court a Free Agent
+        if (Math.random() >= 0.15) {
+          const nextPid = pickFittingFreeAgent(h, [oldPid]);
+          if (nextPid && bindPatron(h.id, nextPid, 60)) {
+            const np = PATRONS[nextPid];
+            h.grudgeLog.unshift(`S${G.season} Off-Season: Courted ${np.name} after being forsaken by ${oldPatron.name}.`);
+            const msg = `NEW COVENANT: Forsaken by ${oldPatron.name}, ${h.name} swore a fresh altar to ${np.name}!`;
+            pushPantheonNews(msg);
+            summary.push(msg);
+          }
+        } else {
+          h.grudgeLog.unshift(`S${G.season} Off-Season: Chose to run under the Pureblood Oath after being forsaken.`);
+        }
+      } else if (h.devotion <= 15) {
+        // Struggling Shadow House: either Forsaken or proactive Renounce & Switch
+        const nextPid = pickFittingFreeAgent(h, [oldPid]);
+        if (Math.random() < 0.5 || !nextPid) {
+          triggerForsaken(h.id, 'Wavering devotion finally snapped.');
+          summary.push(`FORSAKEN: ${oldPatron.name} walked away from struggling ${h.name}.`);
+          if (Math.random() >= 0.15) {
+            const replacement = pickFittingFreeAgent(h, [oldPid]);
+            if (replacement && bindPatron(h.id, replacement, 60)) {
+              const np = PATRONS[replacement];
+              h.grudgeLog.unshift(`S${G.season} Off-Season: Re-pledged to ${np.name} after losing ${oldPatron.name}.`);
+              const msg = `PATRON SHIFT: ${h.name} recovered from abandonment by pledging to ${np.name}.`;
+              pushPantheonNews(msg);
+              summary.push(msg);
+            }
+          }
+        } else {
+          // Proactive Renounce & Switch
+          G.pantheon[oldPid] = { holderId: null };
+          h.patronId = null;
+          h.devotion = 0;
+          h.spiteCurseSeasons = 1;
+          h.spurnedCooldowns = h.spurnedCooldowns || {};
+          h.spurnedCooldowns[oldPid] = 3;
+          bindPatron(h.id, nextPid, 60);
+          const np = PATRONS[nextPid];
+          h.grudgeLog.unshift(`S${G.season} Off-Season: Renounced ${oldPatron.name} and switched allegiance to ${np.name}!`);
+          const msg = `ALTAR SWITCH: ${h.name} renounced ${oldPatron.name} (now a Free Agent) and pledged to ${np.name}!`;
+          pushPantheonNews(msg);
+          summary.push(msg);
+        }
+      }
+    } else if (!pureOriginIds.includes(h.id)) {
+      // Previously Forsaken Shadow House running Pureblood: 65% chance to court a Free Agent
+      if (Math.random() < 0.65) {
+        const nextPid = pickFittingFreeAgent(h, []);
+        if (nextPid && bindPatron(h.id, nextPid, 60)) {
+          const np = PATRONS[nextPid];
+          h.grudgeLog.unshift(`S${G.season} Off-Season: Returned to the Shadow fold under ${np.name}.`);
+          const msg = `RETURN TO SHADOW: ${h.name} ended its Pureblood truce and pledged to ${np.name}.`;
+          pushPantheonNews(msg);
+          summary.push(msg);
+        }
+      }
+    } else {
+      // RARE PUREBLOOD FALL (Callahan, Vance, McAllister)
+      const inBloodFeud = h.standing <= -55 || (h.enemies && h.enemies.length >= 2);
+      const desperate = (h.missedDerbyStreak >= 2) || (r >= 10 && inBloodFeud);
+      if (desperate && Math.random() < 0.08) {
+        const nextPid = pickFittingFreeAgent(h, []);
+        if (nextPid && bindPatron(h.id, nextPid, 60)) {
+          const np = PATRONS[nextPid];
+          h.grudgeLog.unshift(`S${G.season} Off-Season: BROKE THE PUREBLOOD OATH and secretly pledged to ${np.name}!`);
+          const msg = `🔥 PUREBLOOD FALL: Desperate after season collapse, ${h.name} shattered the Turf Charter and pledged to ${np.name}!`;
+          pushPantheonNews(msg);
+          summary.push(msg);
+          // Trigger immediate Blood Feud from remaining Pureblood Houses (especially Callahan)
+          G.houses.forEach(other => {
+            if (other.id !== h.id && !other.patronId) {
+              addHouseEnemy(other.id, h.id);
+              other.grudgeLog = other.grudgeLog || [];
+              other.grudgeLog.unshift(`S${G.season} Off-Season: Declared a Blood Feud against apostate ${h.name} for pledging to ${np.name}!`);
+              h.grudgeLog.unshift(`S${G.season} Off-Season: ${other.name} swore a Blood Feud over the broken Pureblood Oath.`);
+            }
+          });
+        }
+      }
+    }
+    syncHousePatronLabel(h);
+  });
+
+  syncPantheon(G);
+  G.lastOffSeasonPantheonSummary = summary;
+  return summary;
+}
+
 function generateHorse(opts = {}) {
   const houseId = opts.houseId || 'player';
   const hDef = HOUSES_DEF.find(x => x.id === houseId);
+  const patronId = opts.patronId !== undefined ? opts.patronId : getHousePatronId(houseId);
   const base = opts.baseStat || rand(44, 66);
-  const isDelapore = houseId === 'delapore';
-  const taint = opts.taint !== undefined ? opts.taint :
-    (hDef && hDef.type === 'shadow' ? rand(18, 52) : 0);
+  const isShub = patronId === 'shub_niggurath' || (!G && houseId === 'delapore');
+  const isAbhoth = patronId === 'abhoth';
+  let taint = opts.taint !== undefined ? opts.taint :
+    (patronId ? rand(18, 48) : 0);
+  if (opts.taint === undefined && isShub) taint += 15;
+  if (opts.taint === undefined && isAbhoth) taint += 22;
+  const statCap = isAbhoth ? 99 : 95;
+  const statBonus = isAbhoth ? 4 : 0;
   return {
     id: uid(),
     name: opts.name || `${pick(HORSE_P1)} ${pick(HORSE_P2)}`,
@@ -2160,17 +3151,17 @@ function generateHorse(opts = {}) {
     fatigue: 0,
     wins: 0,
     races: 0,
-    burst: clamp(base + rand(-10, 12), 25, 95),
-    speed: clamp(base + rand(-10, 12), 25, 95),
-    stamina: clamp(base + rand(-10, 12), 25, 95),
-    grit: clamp(base + rand(-10, 12), 25, 95),
+    burst: clamp(base + statBonus + rand(-10, 12), 25, statCap),
+    speed: clamp(base + statBonus + rand(-10, 12), 25, statCap),
+    stamina: clamp(base + statBonus + rand(-10, 12), 25, statCap),
+    grit: clamp(base + statBonus + rand(-10, 12), 25, statCap),
     taint: clamp(taint, 0, 100),
     brand: opts.brand || (hDef ? hDef.brand : 'Hollow Grit'),
     brandTier: opts.brandTier || 1,
     chimera: !!opts.chimera,
-    quirk: opts.quirk || pick(QUIRKS),
+    quirk: opts.quirk || (isAbhoth ? pick(QUIRKS.filter(q => q.good)) : pick(QUIRKS)),
     grafted: opts.grafted || null,
-    deepUnlocked: opts.deepUnlocked !== undefined ? opts.deepUnlocked : isDelapore,
+    deepUnlocked: opts.deepUnlocked !== undefined ? opts.deepUnlocked : isShub,
     deepTrait: opts.deepTrait || null
   };
 }
@@ -2209,12 +3200,33 @@ function migrateState(st) {
   if (!Array.isArray(st.tinctures)) st.tinctures = [];
   if (!Array.isArray(st.breedingBarn)) st.breedingBarn = [];
   if (!Array.isArray(st.auctionLots)) st.auctionLots = [];
+  if (!Array.isArray(st.pendingPantheonNews)) st.pendingPantheonNews = [];
+  if (!Array.isArray(st.lastOffSeasonPantheonSummary)) st.lastOffSeasonPantheonSummary = [];
   if (!st.agendaFlags) st.agendaFlags = { whisperReviewed: false, entryReviewed: false, opsDone: false };
   if (!st.offSeasonChecklist) {
     st.offSeasonChecklist = {
       reckoningDone: (st.offSeasonPhase || 0) > 1,
       bredCount: 0
     };
+  }
+  if (!st.playerPatron || typeof st.playerPatron !== 'object') {
+    st.playerPatron = {
+      patronId: null,
+      devotion: 0,
+      forsakenSeasons: 0,
+      spiteCurseSeasons: 0,
+      spurnedCooldowns: {},
+      missedDerbyStreak: 0,
+      firstPledgeDiscountUsed: false
+    };
+  } else {
+    if (st.playerPatron.patronId === undefined) st.playerPatron.patronId = null;
+    if (st.playerPatron.devotion === undefined) st.playerPatron.devotion = st.playerPatron.patronId ? 60 : 0;
+    if (st.playerPatron.forsakenSeasons === undefined) st.playerPatron.forsakenSeasons = 0;
+    if (st.playerPatron.spiteCurseSeasons === undefined) st.playerPatron.spiteCurseSeasons = 0;
+    if (!st.playerPatron.spurnedCooldowns) st.playerPatron.spurnedCooldowns = {};
+    if (st.playerPatron.missedDerbyStreak === undefined) st.playerPatron.missedDerbyStreak = 0;
+    if (st.playerPatron.firstPledgeDiscountUsed === undefined) st.playerPatron.firstPledgeDiscountUsed = false;
   }
   if (Array.isArray(st.houses)) {
     let hasAnyRel = false;
@@ -2225,9 +3237,16 @@ function migrateState(st) {
       if (!Array.isArray(h.allies)) h.allies = [];
       if (!Array.isArray(h.enemies)) h.enemies = [];
       if (h.allies.length || h.enemies.length) hasAnyRel = true;
+      if (h.patronId === undefined) h.patronId = STARTING_PATRON_MAP[h.id] || null;
+      if (h.devotion === undefined) h.devotion = h.patronId ? rand(68, 80) : 0;
+      if (h.forsakenSeasons === undefined) h.forsakenSeasons = 0;
+      if (h.spiteCurseSeasons === undefined) h.spiteCurseSeasons = 0;
+      if (!h.spurnedCooldowns) h.spurnedCooldowns = {};
+      if (h.missedDerbyStreak === undefined) h.missedDerbyStreak = 0;
     });
     if (!hasAnyRel) seedHouseRelationships(st.houses);
   }
+  syncPantheon(st);
   if (st.weeklyRace) {
     if (st.weeklyRace.playerQualified === undefined) st.weeklyRace.playerQualified = true;
     if (st.weeklyRace.weatherTack === undefined) st.weeklyRace.weatherTack = false;
@@ -2240,8 +3259,15 @@ function startNewCareer(origin) {
     let standing = rand(-8, 12);
     if (origin === 'homestead' && def.type === 'pure') standing += 15;
     if (origin === 'bookie' && def.type === 'pure') standing -= 16;
+    const startPid = STARTING_PATRON_MAP[def.id] || null;
     return {
       ...def,
+      patronId: startPid,
+      devotion: startPid ? rand(68, 80) : 0,
+      forsakenSeasons: 0,
+      spiteCurseSeasons: 0,
+      spurnedCooldowns: {},
+      missedDerbyStreak: 0,
       standing,
       favorsOwedToPlayer: 0,
       favorsOwedByPlayer: 0,
@@ -2254,8 +3280,8 @@ function startNewCareer(origin) {
       pactActive: false,
       grudgeLog: [],
       horses: [
-        generateHorse({ houseId: def.id, baseStat: rand(54, 70) }),
-        generateHorse({ houseId: def.id, baseStat: rand(48, 64) })
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(54, 70) }),
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(48, 64) })
       ]
     };
   });
@@ -2285,23 +3311,29 @@ function startNewCareer(origin) {
   if (origin === 'homestead') {
     cash = 6000;
     horses = [
-      generateHorse({ baseStat: 56, taint: 0 }),
-      generateHorse({ baseStat: 52, taint: 0 })
+      generateHorse({ baseStat: 56, taint: 0, patronId: null }),
+      generateHorse({ baseStat: 52, taint: 0, patronId: null })
     ];
     jockeys = [generateJockey('player', 'Pragmatic')];
   } else if (origin === 'bookie') {
     cash = 8500;
-    horses = [generateHorse({ baseStat: 55, taint: 8, quirk: QUIRKS[0] })];
+    horses = [generateHorse({ baseStat: 55, taint: 8, quirk: QUIRKS[0], patronId: null })];
     jockeys = [generateJockey('player', 'Crooked')];
   } else {
     cash = 4500; heat = 15; cellar = 1;
-    horses = [generateHorse({ sex: 'Filly', baseStat: 55, taint: 34, deepUnlocked: true })];
+    horses = [generateHorse({ sex: 'Filly', baseStat: 55, taint: 34, deepUnlocked: true, patronId: null })];
     jockeys = [generateJockey('player', 'Pragmatic')];
     tinctures = [TINCTURES[0], TINCTURES[2]];
     const shadow = pick(houses.filter(h => h.type === 'shadow'));
     shadow.standing += 18;
     shadow.grudgeLog.unshift('S1: Recognized the old cellar sigils at Red Hollow Ranch.');
   }
+
+  const pantheon = {};
+  OLD_ONE_IDS.forEach(id => { pantheon[id] = { holderId: null }; });
+  houses.forEach(h => {
+    if (h.patronId) pantheon[h.patronId] = { holderId: h.id };
+  });
 
   G = {
     started: true,
@@ -2325,6 +3357,18 @@ function startNewCareer(origin) {
     houseJockeys,
     tinctures,
     houses,
+    pantheon,
+    playerPatron: {
+      patronId: null,
+      devotion: 0,
+      forsakenSeasons: 0,
+      spiteCurseSeasons: 0,
+      spurnedCooldowns: {},
+      missedDerbyStreak: 0,
+      firstPledgeDiscountUsed: false
+    },
+    pendingPantheonNews: [],
+    lastOffSeasonPantheonSummary: [],
     playerPoints: 0,
     playerSeasonPoints: 0,
     playerSeasonWins: 0,
@@ -2337,6 +3381,7 @@ function startNewCareer(origin) {
     gameOver: false
   };
 
+  syncPantheon(G);
   currentTab = 'agenda';
   setupRaceWeek();
   saveGame(false);
@@ -2494,6 +3539,27 @@ function setupRaceWeek() {
     });
   }
 
+  // Inject pending Off-Season / Pantheon news into this week's Whisper Wire
+  if (Array.isArray(G.pendingPantheonNews) && G.pendingPantheonNews.length) {
+    G.pendingPantheonNews.slice(0, 4).forEach(msg => {
+      G.whisperWire.unshift({ id: uid(), verified: true, text: msg, vague: '' });
+    });
+    G.pendingPantheonNews = [];
+  }
+
+  // Atlach-Nacha Boon: exposes hidden SHARP ↓ syndicate tote moves early
+  const playerPid = getHousePatronId('player');
+  if (playerPid === 'atlach_nacha') {
+    G.whisperWire.forEach(w => {
+      if (!w.verified && w.text && w.text.includes('Sharp late money')) w.verified = true;
+    });
+  }
+  // Nyarlathotep Boon: +1 free verified Whisper Wire tip weekly
+  if (playerPid === 'nyarlathotep') {
+    const firstUnv = G.whisperWire.find(w => !w.verified);
+    if (firstUnv) firstUnv.verified = true;
+  }
+
   // Interactive Weekly Intrigue Dilemma (Favor Demand or Joint Sabotage Pitch)
   G.weeklyDilemma = null;
   const friendlyHouses = G.houses.filter(h => h.standing >= 15);
@@ -2548,7 +3614,10 @@ function getFullRaceEntries() {
     const ph = G.horses.find(x => x.id === wr.playerHorseId);
     const pj = G.jockeys.find(x => x.id === wr.playerJockeyId);
     if (ph && pj) {
-      const power = (ph.burst + ph.speed + ph.stamina + ph.grit) / 4 + (pj.hands + pj.whip) / 14 - ph.fatigue * 0.18 + (wr.weatherTack ? 1.5 : 0);
+      const pPatron = getHousePatronId('player');
+      const fatPen = (pPatron === 'ithaqua' || pPatron === 'rhan_tegoth') ? 0 : ph.fatigue * 0.18;
+      const patronPower = pPatron === 'shub_niggurath' ? 2.5 : (pPatron === 'shudde_mell' ? 1.0 : 0);
+      const power = (ph.burst + ph.speed + ph.stamina + ph.grit) / 4 + (pj.hands + pj.whip) / 14 - fatPen + (wr.weatherTack ? 1.5 : 0) + patronPower;
       list.unshift({
         lane: 1, isPlayer: true, houseId: 'player', houseName: 'Red Hollow Ranch',
         c1: '#d4a44a', c2: '#231d19',
@@ -2566,7 +3635,8 @@ function recalcOdds() {
   const maxP = Math.max(...list.map(e => e.power), 60);
   list.forEach(e => {
     const diff = maxP - e.power;
-    let raw = 2.0 + diff * 0.35 + (e.houseId === 'blake' ? rand(-1, 2) : 0);
+    const pid = getHousePatronId(e.isPlayer ? 'player' : e.houseId);
+    let raw = 2.0 + diff * 0.35 + (pid === 'nyarlathotep' ? rand(-1, 2) : 0);
     if (e.oddsMoved) raw = Math.max(2.4, raw * 0.55); // Sharp money plunge!
     e.odds = Math.round(clamp(raw, 1.8, 28.0) * 10) / 10;
   });
@@ -2645,6 +3715,8 @@ function refreshActiveSheet() {
   if (!activeSheet) return;
   if (typeof activeSheet === 'string') openSheet(activeSheet);
   else if (activeSheet.type === 'house') openHouseModal(activeSheet.id);
+  else if (activeSheet.type === 'patron') openPatronModal(activeSheet.id);
+  else if (activeSheet.type === 'pantheon') openPantheonModal();
 }
 
 let dilemmaIntelTab = 'involved';
@@ -2689,7 +3761,7 @@ function renderTitleScreen() {
     </div>
     ${hasSave ? `<button class="btn btn-gold btn-block" style="margin-bottom:14px;" onclick="loadGame(); currentTab='agenda'; renderAll();">Continue Saved Dynasty</button>` : ''}
     <div class="section-title">Choose Your Red Hollow Ranch Origin</div>
-    <p class="xs muted" style="margin-bottom:10px;">Every ranch starts with a <strong>$25,000 Land Note</strong> ($5,000 due each Off-Season).</p>
+    <p class="xs muted" style="margin-bottom:10px;">Every ranch starts with a <strong>$25,000 Land Note</strong> ($5,000 due each Off-Season) under the Pureblood Oath.</p>
 
     <div class="card card-leather">
       <div class="between"><strong>1. The Foreclosed Homestead</strong><span class="badge badge-green">Balanced / Clean</span></div>
@@ -2705,7 +3777,7 @@ function renderTitleScreen() {
 
     <div class="card card-violet">
       <div class="between"><strong>3. The Inherited Cellar</strong><span class="badge badge-violet">Occult &amp; Breeding</span></div>
-      <p class="xs muted" style="margin:6px 0;">$4,500 cash · 1 Touched mare (Deep Slot unlocked) · Lv.1 Rite Cellar + 2 Tinctures · +15 Shadow Standing · 15 Heat.</p>
+      <p class="xs muted" style="margin:6px 0;">$4,500 cash · 1 Touched mare (Deep Slot unlocked) · Lv.1 Rite Cellar + 2 Tinctures · 35% off first Old One Pledge · +15 Shadow Standing · 15 Heat.</p>
       <button class="btn btn-violet btn-sm btn-block" onclick="startNewCareer('cellar')">Unseal the Cellar</button>
     </div>
   `;
@@ -2882,9 +3954,10 @@ function renderAgenda() {
   `;
 
   const blockedBySynergy = qualified && (!ph || !pj || (syn && syn.blocked));
+  const cleanLimit = getCleanJockeyTaintLimit();
   const blockReason = hasDilemma
     ? 'Resolve the Incoming Dilemma above before Post Time.'
-    : (blockedBySynergy ? 'Clean jockey refuses to ride an 85+ Taint Abomination — adjust Entry & Orders.' : '');
+    : (blockedBySynergy ? `Clean jockey refuses to ride a ${cleanLimit}+ Taint mount${cleanLimit < 85 ? ' (Gla’aki Blight)' : ' Abomination'} — adjust Entry & Orders.` : '');
 
   html += `
     <div style="margin-top:14px;">
@@ -2965,6 +4038,7 @@ function renderDilemmaIntelBody(d) {
       const runner = wr && wr.entries ? wr.entries.find(e => e.houseId === h.id) : null;
       const isFav = runner && favOdds !== null && Math.abs(runner.odds - favOdds) < 0.01;
       const logs = (h.grudgeLog || []).slice(0, 2);
+      const pObj = getPatronObj(h.patronId);
 
       return `
         <div class="intel-card">
@@ -2977,7 +4051,7 @@ function renderDilemmaIntelBody(d) {
               </div>
               <div class="xs muted" style="margin-top:2px;">${h.patriarch ? `${h.patriarch} · ` : ''}${h.ranch}</div>
               <div class="row wrap" style="gap:5px; margin-top:4px;">
-                <span class="badge ${h.type === 'shadow' ? 'badge-violet' : 'badge-gold'}">${h.patron}</span>
+                <span class="badge ${h.patronId ? 'badge-violet' : 'badge-gold'}">${pObj.name}</span>
                 <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
                 <span class="badge ${inCut ? 'badge-green' : 'badge-crimson'}">#${rank} · ${pts} pts · ${inCut ? 'DERBY IN' : 'OUT'}</span>
               </div>
@@ -3259,28 +4333,33 @@ function buildOpsSheet() {
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
   const targetOptions = formatTargetRunnerOptions();
+  const trainCost = getUpkeepCost(350);
+  const guardCost = getUpkeepCost(400);
+  const tackCost = getUpkeepCost(300);
+  const frameAdd = getFramingAddCost();
+  const frameTotal = 600 + frameAdd;
   return `
     ${sheetHeader('Weekly Ops', `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (1 AP Each)</span></div>
     <div class="grid2" style="margin-bottom:10px;">
-      <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">🏋️ Train Runner ($350)</button>
-      <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">🛡️ Stall Guards ($400)</button>
-      <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">🥾 Weather Tack ($300)</button>
+      <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">🏋️ Train Runner (${fmt$(trainCost)})</button>
+      <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">🛡️ Stall Guards (${fmt$(guardCost)})</button>
+      <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">🥾 Weather Tack (${fmt$(tackCost)})</button>
       <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">💼 Bribe Steward ($750)</button>
     </div>
 
     <div class="section-title"><span>Shadow Sabotage &amp; Framing (1 AP)</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
-      <p class="xs muted" style="margin:0 0 8px;">Lace a rival’s oats ($600), or pay $950 to plant a third House’s calling card and ignite a Blood Feud between them.</p>
+      <p class="xs muted" style="margin:0 0 8px;">Lace a rival’s oats ($600), or pay ${fmt$(frameTotal)} to plant a third House’s calling card and ignite a Blood Feud between them.${getHousePatronId('player')==='nyarlathotep' ? ' <strong class="violet">(Nyarlathotep discount active)</strong>' : ''}</p>
       <label class="xs muted">Target Runner (Favorites First)</label>
       <select id="sab-target" style="margin-bottom:7px;">
         ${targetOptions}
       </select>
-      <label class="xs muted">Optional: Frame a Third House (+$350)</label>
+      <label class="xs muted">Optional: Frame a Third House (+${fmt$(frameAdd)})</label>
       <select id="sab-frame" style="margin-bottom:9px;">
         <option value="">No Framing ($600 Standard Op)</option>
-        ${G.houses.map(h => `<option value="${h.id}">Plant ${h.name}’s Calling Card ($950)</option>`).join('')}
+        ${G.houses.map(h => `<option value="${h.id}">Plant ${h.name}’s Calling Card (${fmt$(frameTotal)})</option>`).join('')}
       </select>
       <button class="btn btn-sm btn-crimson btn-block" ${G.ap<1?'disabled':''} onclick="executeSabotage()">☠️ Execute Sabotage (1 AP)</button>
     </div>
@@ -3458,27 +4537,37 @@ function buildBettingSheet() {
 }
 
 function buildCellarSheet() {
+  const pPatron = getHousePatronId('player');
+  const selHorse = G.horses.find(h => h.id === G._cellarHorseId) || G.horses[0] || null;
+  const patronNote = pPatron === 'yog_sothoth'
+    ? ' <strong class="gold">Yog-Sothoth Boon: -25% Cellar rite costs!</strong>'
+    : (!pPatron && selHorse && !selHorse.deepUnlocked
+      ? ' <span class="crimson">Pureblood Oath: +20% cost to force open a locked Deep Slot.</span>'
+      : '');
   return `
     ${sheetHeader('Clandestine Rite Cellar', `Lv. ${G.upgrades.cellar} (-${G.upgrades.cellar * 4} Taint/Rite) · Cash ${fmt$(G.cash)}`)}
     <div class="card card-violet" style="padding:11px;">
       <div class="between"><strong class="violet">🩸 Apothecary &amp; Grafting Bench</strong><span class="badge badge-violet">-${G.upgrades.cellar * 4} Taint</span></div>
-      <p class="xs muted" style="margin:4px 0 0;">Apply forbidden tinctures to unlock the Deep Slot or spike stats, or use Pureblood Liniment to scrub Taint before Commission sweeps.</p>
+      <p class="xs muted" style="margin:4px 0 0;">Apply forbidden tinctures to unlock the Deep Slot or spike stats (+6 Devotion), or use Pureblood Liniment to scrub Taint (-12 Devotion if pledged).${patronNote}</p>
     </div>
     <div style="margin-bottom:10px;">
       <label class="xs muted">Target Horse</label>
-      <select id="graft-horse">
-        ${G.horses.map(h => `<option value="${h.id}">${h.name} · OVR ${horseOVR(h)} (Taint: ${h.taint})</option>`).join('')}
+      <select id="graft-horse" onchange="G._cellarHorseId=this.value; refreshActiveSheet();">
+        ${G.horses.map(h => `<option value="${h.id}" ${selHorse && h.id===selHorse.id?'selected':''}>${h.name} · OVR ${horseOVR(h)} (Taint: ${h.taint}${h.deepUnlocked?' · Deep Open':''})</option>`).join('')}
       </select>
     </div>
-    ${TINCTURES.map(t => `
+    ${TINCTURES.map(t => {
+      const tCost = getTinctureCost(t, selHorse);
+      return `
       <div class="card between" style="padding:10px 12px;">
         <div>
           <div style="font-weight:700;">${t.name} <span class="badge ${t.taint>0?'badge-violet':'badge-green'}">${t.taint>0?'+'+t.taint+' Taint':t.taint+' Taint'}</span></div>
           <div class="xs muted" style="margin-top:2px;">${t.desc}</div>
         </div>
-        <button class="btn btn-xs ${t.taint>0?'btn-violet':'btn-teal'}" onclick="applyGraft('${t.id}')">${fmt$(t.cost)}</button>
+        <button class="btn btn-xs ${t.taint>0?'btn-violet':'btn-teal'}" onclick="applyGraft('${t.id}')">${fmt$(tCost)}</button>
       </div>
-    `).join('')}
+    `;
+    }).join('')}
     <button class="btn btn-block" onclick="closeModal()">Done — Back to Agenda</button>
   `;
 }
@@ -3508,8 +4597,8 @@ function buildCircuitGuideSheet() {
       <h4>3. Traits, Taint Tiers &amp; Jockey Synergy</h4>
       <div class="guide-item"><strong class="green">Clean (0–24)</strong> &amp; <strong class="gold">Touched (25–59):</strong> Safe from Taint Inquiries; Touched hints at latent bloodline power.</div>
       <div class="guide-item"><strong class="violet">Warped (60–84):</strong> Unlocks mid-race Mythos surges (or spooks) and draws Steward’s Inquiry scrutiny in the top 3.</div>
-      <div class="guide-item"><strong class="crimson">Abomination (85–100):</strong> Apex occult power (counts for Sovereign Blood pillar), high Inquiry risk, and <strong>Clean jockeys refuse to mount</strong>.</div>
-      <div class="guide-item"><strong class="gold">Pairing Synergy:</strong> Match Jockey Discipline to horse stats/distance, pack <em>Mudder</em> on sloppy dirt, and pair <em>Whisper-Deaf</em> riders with Warped/Abomination runners.</div>
+      <div class="guide-item"><strong class="crimson">Abomination (85–100):</strong> Apex occult power (counts for Sovereign Blood pillar), high Inquiry risk, and <strong>Clean jockeys refuse to mount</strong> (55+ under Gla’aki).</div>
+      <div class="guide-item"><strong class="gold">Living Pantheon:</strong> 17 exclusive Great Old Ones + Pureblood Oath. Each Patron bestows a Boon &amp; Blight; keep Devotion above 0 or risk being Forsaken.</div>
     </div>
 
     <button class="btn btn-gold btn-block" onclick="closeModal()">Close Guide</button>
@@ -3570,22 +4659,25 @@ function resolveDilemma(choice) {
 function doPaddockOp(op) {
   if (G.ap < 1) return toast('No Action Points left this week.');
   if (op === 'train') {
-    if (G.cash < 350) return toast('Need $350.');
+    const cost = getUpkeepCost(350);
+    if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     const h = G.horses.find(x => x.id === G.weeklyRace.playerHorseId);
     if (!h) return;
-    G.cash -= 350; G.ap--;
+    G.cash -= cost; G.ap--;
     const stat = pick(['burst','speed','stamina','grit']);
     h[stat] = clamp(h[stat] + 3, 1, 99);
     h.fatigue = Math.max(0, h.fatigue - 10);
     toast(`${h.name} gained +3 ${stat.toUpperCase()}!`);
   } else if (op === 'guards') {
-    if (G.cash < 400) return toast('Need $400.');
-    G.cash -= 400; G.ap--;
+    const cost = getUpkeepCost(400);
+    if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
+    G.cash -= cost; G.ap--;
     G.weeklyRace.stallGuards++;
     toast('Armed Stall Guards posted at Red Hollow.');
   } else if (op === 'tack') {
-    if (G.cash < 300) return toast('Need $300.');
-    G.cash -= 300; G.ap--;
+    const cost = getUpkeepCost(300);
+    if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
+    G.cash -= cost; G.ap--;
     G.weeklyRace.weatherTack = true;
     toast('Weather Tack fitted — improved traction in Mud/Rain/Fog.');
   } else if (op === 'bribe') {
@@ -3622,7 +4714,7 @@ function executeSabotage() {
   if (G.ap < 1) return toast('No Action Points left this week.');
   const lane = Number(document.getElementById('sab-target').value);
   const frameId = document.getElementById('sab-frame').value;
-  const cost = frameId ? 950 : 600;
+  const cost = frameId ? (600 + getFramingAddCost()) : 600;
   if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
   const target = G.weeklyRace.entries.find(e => e.lane === lane);
   if (!target) return;
@@ -3676,11 +4768,12 @@ function openGraftModal(tincId) {
 
 function applyGraft(tincId) {
   const t = TINCTURES.find(x => x.id === tincId);
-  if (G.cash < t.cost) return toast('Not enough cash.');
   const sel = document.getElementById('graft-horse');
-  const h = G.horses.find(x => x.id === (sel ? sel.value : G.horses[0]?.id));
-  if (!h) return;
-  G.cash -= t.cost;
+  const h = G.horses.find(x => x.id === (sel ? sel.value : (G._cellarHorseId || G.horses[0]?.id)));
+  if (!h || !t) return;
+  const cost = getTinctureCost(t, h);
+  if (G.cash < cost) return toast(`Not enough cash (${fmt$(cost)} needed).`);
+  G.cash -= cost;
   const taintDelta = t.taint > 0 ? Math.max(4, t.taint - G.upgrades.cellar * 4) : t.taint;
   h.taint = clamp(h.taint + taintDelta, 0, 100);
   h[t.stat] = clamp(h[t.stat] + t.val, 1, 99);
@@ -3690,8 +4783,10 @@ function applyGraft(tincId) {
     h.grafted = t.trait;
     G.heat = clamp(G.heat + 5, 0, 100);
     SFX.mythosChime();
+    shiftDevotion('player', 6, 'Performed Cellar graft rite.');
   } else {
     h.grafted = t.trait;
+    shiftDevotion('player', -12, 'Purged Taint with Pureblood Liniment.');
   }
   saveGame(false); renderAll(); refreshActiveSheet();
   toast(`${h.name} absorbed ${t.name}!`);
@@ -3800,6 +4895,8 @@ function renderOffSeasonAgenda() {
 function buildOffSeasonReckoningSheet() {
   const cl = G.offSeasonChecklist || { reckoningDone: false };
   const due = Math.min(5000, G.debt);
+  const retireAge = getRetirementAge();
+  const pantheonEvents = G.lastOffSeasonPantheonSummary || [];
   if (cl.reckoningDone) {
     return `
       ${sheetHeader('1. The Reckoning', 'Land Note Settled for Season ' + G.season)}
@@ -3808,6 +4905,12 @@ function buildOffSeasonReckoningSheet() {
         Remaining Land Note: <strong class="mono">${fmt$(G.debt)}</strong><br>
         Next Season Commission Rule: <strong class="gold">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}
       </div>
+      ${pantheonEvents.length ? `
+        <div class="card card-violet xs">
+          <strong class="violet" style="display:block; margin-bottom:4px;">🕯️ Off-Season Pantheon Shifts</strong>
+          ${pantheonEvents.map(ev => `<div style="margin-top:3px;">• ${ev}</div>`).join('')}
+        </div>
+      ` : ''}
       <button class="btn btn-gold btn-block" onclick="closeModal()">Return to Off-Season Checklist</button>
     `;
   }
@@ -3815,7 +4918,7 @@ function buildOffSeasonReckoningSheet() {
     ${sheetHeader('1. The Reckoning — Land Note Due', `Season ${G.season} Settlement · REQUIRED`)}
     <div class="card">
       <p class="small" style="margin-top:0;">Seasonal Land Note Due: <strong class="mono gold">${fmt$(due)}</strong> · Current Cash: <strong class="mono">${fmt$(G.cash)}</strong></p>
-      <p class="xs muted" style="margin:6px 0 10px;">Resolving the Reckoning ages all active horses by 1 year (Age 7+ retire to your Breeding Barn) and votes in next season’s Racing Commission Rule.</p>
+      <p class="xs muted" style="margin:6px 0 10px;">Resolving the Reckoning ages all active horses by 1 year (Age ${retireAge}+ retire to your Breeding Barn${retireAge > 7 ? ' via Gla’aki' : ''}), evaluates Pantheon Devotion across all Houses, and votes in next season’s Racing Commission Rule.</p>
       ${G.cash >= due ? `
         <button class="btn btn-gold btn-block" onclick="completeReckoning(false)">Pay ${fmt$(due)} &amp; Settle Note</button>
       ` : `
@@ -3834,8 +4937,15 @@ function buildOffSeasonBreedingSheet() {
   const allBreeders = [...G.horses, ...G.breedingBarn];
   const cordialHouses = G.houses.filter(h => h.standing >= 15);
   const maxStalls = 2 + G.upgrades.stalls;
+  const pPatron = getHousePatronId('player');
+  const breedingPatronNote = pPatron === 'abhoth'
+    ? `<div class="explainer-box xs" style="border-color:rgba(106,158,82,0.45);"><strong class="green">Abhoth Active:</strong> Foals roll +5 higher stat ceilings &amp; guaranteed positive quirks, but arrive with +22 baseline Taint.</div>`
+    : (pPatron === 'shub_niggurath'
+      ? `<div class="explainer-box xs" style="border-color:rgba(78,154,103,0.45);"><strong class="green">Shub-Niggurath Active:</strong> Foals are born with Deep Slot pre-unlocked (+15 baseline Taint).</div>`
+      : '');
   return `
     ${sheetHeader('2. Breeding Barn & Political Pacts', `${G.horses.length}/${maxStalls} Stalls · ${G.breedingBarn.length} Retired Stock`)}
+    ${breedingPatronNote}
     <div class="card">
       <p class="xs muted" style="margin:0 0 9px;">Pair two of your horses for free, or seal a Political Breeding Pact ($1,200) with any Cordial (+15) House to inherit their Patron Bloodline Brand.</p>
       <label class="xs muted">Your Sire / Mare</label>
@@ -3854,26 +4964,31 @@ function buildOffSeasonBreedingSheet() {
 }
 
 function buildOffSeasonAuctionSheet() {
+  const isMord = getHousePatronId('player') === 'mordiggian';
   return `
     ${sheetHeader('3. Rookie & Jockey Auction', `Cash ${fmt$(G.cash)}`)}
+    ${isMord ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.42);"><strong class="crimson">Mordiggian Blight:</strong> Pureblood sales ring pariah — final horse purchase costs are +15% higher.</div>` : ''}
     <div class="section-title" style="margin-top:2px;"><span>Rookie Bloodstock Lots</span></div>
-    ${G.auctionLots.map((lot, i) => `
+    ${G.auctionLots.map((lot, i) => {
+      const claimCost = getAuctionPurchaseCost(lot.bid);
+      return `
       <div class="card" style="padding:11px;">
         <div class="between">
           <div class="row">
             <strong>${lot.horse.name}</strong>
             <span class="ovr-badge">OVR ${horseOVR(lot.horse)}</span>
           </div>
-          <span class="badge ${lot.sold ? 'badge-green' : 'badge-gold'}">${lot.sold ? 'SOLD' : fmt$(lot.bid)}</span>
+          <span class="badge ${lot.sold ? 'badge-green' : 'badge-gold'}">${lot.sold ? 'SOLD' : fmt$(claimCost)}</span>
         </div>
         <div class="xs muted" style="margin-top:4px;">Bst:${lot.horse.burst} · Spd:${lot.horse.speed} · Sta:${lot.horse.stamina} · Grt:${lot.horse.grit} · Taint:${lot.horse.taint}</div>
         <div class="xs muted" style="margin-top:2px;">Quirk: <strong class="teal">${lot.horse.quirk.name}</strong> (${lot.horse.quirk.desc}) · High Bidder: <strong>${lot.bidder}</strong></div>
         <div class="grid2" style="margin-top:8px;">
           <button class="btn btn-sm btn-gold" ${lot.sold?'disabled':''} onclick="bidAuction(${i})">Bid +$300</button>
-          <button class="btn btn-sm btn-teal" ${lot.sold || lot.bidder!=='You'?'disabled':''} onclick="buyAuction(${i})">Claim Horse</button>
+          <button class="btn btn-sm btn-teal" ${lot.sold || lot.bidder!=='You'?'disabled':''} onclick="buyAuction(${i})">Claim (${fmt$(claimCost)})</button>
         </div>
       </div>
-    `).join('')}
+    `;
+    }).join('')}
 
     <div class="section-title"><span>Free-Agent Jockey Market</span></div>
     ${G.freeJockeys.slice(0, 6).map(j => renderJockeyCard(j, false)).join('')}
@@ -3884,15 +4999,17 @@ function buildOffSeasonAuctionSheet() {
 
 function buildOffSeasonUpgradesSheet() {
   const upgs = [
-    { k:'stalls', name:'Barn Stalls', desc:'Increases active roster capacity', cost: 2000 * (G.upgrades.stalls + 1) },
-    { k:'security', name:'Ranch Security', desc:'Stronger defense against rival barn sabotage', cost: 1800 * (G.upgrades.security + 1) },
-    { k:'cellar', name:'Rite Cellar', desc:'Reduces Taint gained from Eldritch Grafting (-4/Lv)', cost: 2200 * (G.upgrades.cellar + 1) },
-    { k:'track', name:'Home Gallop Track', desc:'Sharper conditioning & lower weekly fatigue', cost: 1900 * ((G.upgrades.track || 1) + 1) }
+    { k:'stalls', name:'Barn Stalls', desc:'Increases active roster capacity', cost: getUpkeepCost(2000 * (G.upgrades.stalls + 1)) },
+    { k:'security', name:'Ranch Security', desc:'Stronger defense against rival barn sabotage', cost: getUpkeepCost(1800 * (G.upgrades.security + 1)) },
+    { k:'cellar', name:'Rite Cellar', desc:'Reduces Taint gained from Eldritch Grafting (-4/Lv)', cost: getUpkeepCost(2200 * (G.upgrades.cellar + 1)) },
+    { k:'track', name:'Home Gallop Track', desc:'Sharper conditioning & lower weekly fatigue', cost: getUpkeepCost(1900 * ((G.upgrades.track || 1) + 1)) }
   ];
   const totalFavors = G.houses.reduce((s, h) => s + h.favorsOwedToPlayer, 0);
+  const tsathActive = getHousePatronId('player') === 'tsathoggua';
 
   return `
     ${sheetHeader('5. Ranch Upgrades & Council Seat', `Cash ${fmt$(G.cash)}`)}
+    ${tsathActive ? `<div class="explainer-box xs" style="border-color:rgba(138,122,94,0.5);"><strong class="gold">Tsathoggua Boon:</strong> 25% lower barn upkeep discount applied to all Ranch Upgrades.</div>` : ''}
     ${upgs.map(u => `
       <div class="card between" style="padding:11px;">
         <div>
@@ -3921,7 +5038,29 @@ function buildOffSeasonUpgradesSheet() {
    ========================================================================== */
 function renderStable() {
   const totalFavors = G.houses.reduce((s, h) => s + h.favorsOwedToPlayer, 0);
+  const pp = G.playerPatron || { patronId: null, devotion: 0, forsakenSeasons: 0, spiteCurseSeasons: 0 };
+  const pObj = getPatronObj(pp.patronId);
+  const freeCount = getFreeAgentOldOnes().length;
+
   let html = `
+    <div class="stable-patron-bar">
+      <div class="between" style="gap:6px;">
+        <div style="min-width:0;">
+          <div class="xs muted" style="text-transform:uppercase; letter-spacing:0.06em; font-weight:700; margin-bottom:4px;">Red Hollow Covenant</div>
+          <div class="row wrap" style="gap:6px;">
+            ${pp.patronId
+              ? renderPatronPill(pp.patronId, { devotion: pp.devotion })
+              : `<button type="button" class="patron-pill" style="border-color:${PATRONS.pureblood.accent}88; color:${PATRONS.pureblood.accent};" onclick="ES.openPantheonModal()"><span class="patron-dot" style="background:${PATRONS.pureblood.accent}; color:${PATRONS.pureblood.accent};"></span>Pureblood Oath — Tap to view Pantheon <span class="patron-pill-arrow">↗</span></button>`
+            }
+            ${pp.forsakenSeasons > 0 ? `<span class="badge badge-crimson">FORSAKEN (-5 Grit)</span>` : ''}
+            ${pp.spiteCurseSeasons > 0 ? `<span class="badge badge-crimson">SPITE CURSE (-4 Grit)</span>` : ''}
+          </div>
+        </div>
+        <button class="btn btn-xs btn-violet" style="flex-shrink:0;" onclick="ES.openPantheonModal()">🕯️ Pantheon (${freeCount})</button>
+      </div>
+      ${pp.patronId ? renderDevotionBar(pp.devotion, pObj.accent) : `<div class="xs muted" style="margin-top:5px;">${G.origin === 'cellar' && !pp.firstPledgeDiscountUsed ? '<span class="violet">Inherited Cellar perk: 35% off your first Old One Pledge!</span> ' : ''}<button type="button" class="btn btn-xs" style="padding:2px 8px; font-size:10px; margin-left:2px;" onclick="ES.openPatronModal('pureblood')">Pureblood Folio ↗</button></div>`}
+    </div>
+
     <div class="subtabs">
       <button class="subtab ${stableSubTab==='horses'?'active':''}" onclick="stableSubTab='horses'; renderStable();">Horses (${G.horses.length})</button>
       <button class="subtab ${stableSubTab==='breeding'?'active':''}" onclick="stableSubTab='breeding'; renderStable();">Stud Barn (${G.breedingBarn.length})</button>
@@ -3933,8 +5072,9 @@ function renderStable() {
   if (stableSubTab === 'horses') {
     G.horses.forEach(h => html += renderHorseCard(h, false));
   } else if (stableSubTab === 'breeding') {
+    const retireAge = getRetirementAge();
     html += `<p class="xs muted" style="margin-bottom:8px;">Retired champions &amp; broodmares live here. Breed them from the Off-Season Agenda checklist.</p>`;
-    if (!G.breedingBarn.length) html += `<div class="card xs muted">No retired breeding stock yet. Veterans retire automatically at Age 7+, or retire them early below.</div>`;
+    if (!G.breedingBarn.length) html += `<div class="card xs muted">No retired breeding stock yet. Veterans retire automatically at Age ${retireAge}+, or retire them early below.</div>`;
     G.breedingBarn.forEach(h => html += renderHorseCard(h, true));
   } else if (stableSubTab === 'jockeys') {
     html += `<div class="section-title"><span>Your Contracted Jockeys</span><span class="xs muted">OVR = avg Hands/Nerve/Whip</span></div>`;
@@ -4016,10 +5156,10 @@ function renderHorseCard(h, isRetired) {
         <div class="trait-slot deep">
           <div class="t-lbl">Deep Slot</div>
           <div class="t-name violet">${h.deepUnlocked ? (h.deepTrait || 'Unlocked (Open)') : 'Locked'}</div>
-          <div class="t-desc">${h.deepTrait ? getTraitDesc(h.deepTrait) : (h.deepUnlocked ? 'Ready for a second occult graft.' : 'Unlock via Rite Cellar or Delapore blood.')}</div>
+          <div class="t-desc">${h.deepTrait ? getTraitDesc(h.deepTrait) : (h.deepUnlocked ? 'Ready for a second occult graft.' : 'Unlock via Rite Cellar or Shub-Niggurath blood.')}</div>
         </div>
       </div>
-      ${!isRetired ? `<div class="between xs muted" style="margin-top:9px;"><span>Fatigue: ${h.fatigue}% · Record: ${h.wins}W / ${h.races}R</span><button class="btn btn-xs" onclick="retireHorse('${h.id}')">Retire to Stud</button></div>` : ''}
+      ${!isRetired ? `<div class="between xs muted" style="margin-top:9px;"><span>Fatigue: ${h.fatigue}% · Record: ${h.wins}W / ${h.races}R</span><button class="btn btn-xs" onclick="retireHorse('${h.id}')">Retire to Stud${getHousePatronId('player')==='mordiggian'?' (+$1.5k Tithe)':''}</button></div>` : ''}
     </div>
   `;
 }
@@ -4027,6 +5167,7 @@ function renderHorseCard(h, isRetired) {
 function renderJockeyCard(j, owned) {
   const mCls = j.morality==='Clean'?'badge-green':j.morality==='Pragmatic'?'badge-gold':'badge-crimson';
   const ovr = jockeyOVR(j);
+  const retainerCost = getUpkeepCost(j.salary);
   return `
     <div class="card card-leather">
       <div class="between">
@@ -4048,10 +5189,10 @@ function renderJockeyCard(j, owned) {
         <div><strong class="crimson">Flaw (${j.quirk.name}):</strong> ${j.quirk.desc}</div>
       </div>
       <div class="between" style="margin-top:7px;">
-        <span class="xs muted">Loyalty: ${j.loyalty}% · Retainer: ${fmt$(j.salary)}</span>
+        <span class="xs muted">Loyalty: ${j.loyalty}% · Retainer: ${fmt$(retainerCost)}</span>
         ${owned
           ? (G.jockeys.length > 1 ? `<button class="btn btn-xs btn-crimson" onclick="releaseJockey('${j.id}')">Release</button>` : '')
-          : `<button class="btn btn-xs btn-gold" onclick="signJockey('${j.id}')">Sign (${fmt$(j.salary)})</button>`}
+          : `<button class="btn btn-xs btn-gold" onclick="signJockey('${j.id}')">Sign (${fmt$(retainerCost)})</button>`}
       </div>
     </div>
   `;
@@ -4063,7 +5204,9 @@ function retireHorse(id) {
   if (idx >= 0) {
     G.breedingBarn.push(G.horses.splice(idx, 1)[0]);
     if (G.weeklyRace && G.weeklyRace.playerHorseId === id) G.weeklyRace.playerHorseId = G.horses[0].id;
-    saveGame(false); renderStable(); toast('Retired to the Breeding Barn.');
+    const paidTithe = payBoneTithe('horse retirement');
+    saveGame(false); renderAll();
+    if (!paidTithe) toast('Retired to the Breeding Barn.');
   }
 }
 
@@ -4071,10 +5214,11 @@ function signJockey(id) {
   const idx = G.freeJockeys.findIndex(j => j.id === id);
   if (idx < 0) return;
   const j = G.freeJockeys[idx];
-  if (G.cash < j.salary) return toast('Not enough cash for signing retainer.');
-  G.cash -= j.salary; j.houseId = 'player';
+  const cost = getUpkeepCost(j.salary);
+  if (G.cash < cost) return toast(`Not enough cash for signing retainer (${fmt$(cost)}).`);
+  G.cash -= cost; j.houseId = 'player';
   G.jockeys.push(G.freeJockeys.splice(idx, 1)[0]);
-  saveGame(false); renderAll(); refreshActiveSheet(); toast(`Signed ${j.name}.`);
+  saveGame(false); renderAll(); refreshActiveSheet(); toast(`Signed ${j.name} for ${fmt$(cost)}.`);
 }
 
 function releaseJockey(id) {
@@ -4088,15 +5232,288 @@ function releaseJockey(id) {
 }
 
 /* ==========================================================================
-   9. TAB 3: HOUSES (INFO — ALL 10 GREAT STABLES, ALLIES/ENEMIES & DOSSIERS)
+   9. TAB 3: HOUSES, PANTHEON BROWSER & CLICKABLE PATRON FOLIOS
    ========================================================================== */
 function getHouseShortName(id) {
   const h = G.houses.find(x => x.id === id) || HOUSES_DEF.find(x => x.id === id);
   return h ? h.name.replace(/^House\s+/, '') : id;
 }
 
+function renderPatronPill(patronId, opts = {}) {
+  const p = getPatronObj(patronId);
+  const label = p.isOldOne ? p.name : 'Pureblood Oath';
+  const devTag = (p.isOldOne && opts.devotion !== undefined)
+    ? `<span class="mono" style="opacity:0.82; font-size:9.5px;">· ${opts.devotion}</span>`
+    : '';
+  const forsakenTag = (!p.isOldOne && opts.forsaken)
+    ? `<span class="crimson" style="font-size:9.5px;">· Forsaken</span>`
+    : '';
+  return `<button type="button" class="patron-pill" style="border-color:${p.accent}66; color:${p.isOldOne ? '#f2ede4' : p.accent};" onclick="event.stopPropagation(); ES.openPatronModal('${p.id}')"><span class="patron-dot" style="background:${p.accent}; color:${p.accent};"></span><span>${label}</span>${devTag}${forsakenTag}<span class="patron-pill-arrow">↗</span></button>`;
+}
+
+function renderDevotionBar(devotion, accent = '#7c5cbf') {
+  const val = clamp(Math.round(devotion || 0), 0, 100);
+  const wavering = val <= 30;
+  const fillCol = wavering ? 'var(--crimson)' : (val <= 55 ? 'var(--gold)' : accent);
+  return `
+    <div class="devotion-wrap">
+      <div class="devotion-head">
+        <span class="muted">Devotion</span>
+        <span class="row" style="gap:5px;">
+          ${wavering ? `<span class="badge badge-crimson" style="padding:1px 6px; font-size:9px;">WAVERING</span>` : ''}
+          <strong class="mono ${wavering ? 'crimson' : ''}">${val} / 100</strong>
+        </span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${val}%; background:${fillCol};"></div></div>
+    </div>
+  `;
+}
+
+function handlePatronImgError(imgEl, patronId) {
+  if (!imgEl || !imgEl.parentElement) return;
+  const p = getPatronObj(patronId);
+  imgEl.parentElement.innerHTML = `<div class="patron-art-fallback">${getPatronFallbackSVG(p)}</div>`;
+}
+
+function openPantheonModal() {
+  activeSheet = { type: 'pantheon' };
+  const boundIds = OLD_ONE_IDS.filter(id => getPatronHolder(id));
+  const freeIds = getFreeAgentOldOnes();
+  const pureHolders = G.houses.filter(h => !h.patronId);
+  const playerUnbound = !G.playerPatron?.patronId;
+  const cellarDisc = G.origin === 'cellar' && !G.playerPatron?.firstPledgeDiscountUsed;
+
+  const boundHtml = boundIds.map(id => {
+    const p = PATRONS[id];
+    const hid = getPatronHolder(id);
+    const isPlayer = hid === 'player';
+    const st = getHousePatronState(hid);
+    const dev = st ? (st.devotion || 0) : 0;
+    const holderName = isPlayer ? 'Red Hollow Ranch (You)' : (st ? st.name : hid);
+    return `
+      <div class="pantheon-dir-card" style="border-left:3px solid ${p.accent};" onclick="ES.openPatronModal('${id}')">
+        <div class="between" style="gap:8px;">
+          <div class="row" style="gap:8px;">
+            ${getHouseCrestSVG(hid, 28)}
+            <div>
+              <div style="font-weight:700; font-size:13.5px; color:var(--cream);">${p.name} <span class="xs muted" style="font-weight:500;">· ${p.epithet}</span></div>
+              <div class="xs ${isPlayer ? 'gold' : 'muted'}">Bound to <strong>${holderName}</strong></div>
+            </div>
+          </div>
+          <span class="check-chev">›</span>
+        </div>
+        ${renderDevotionBar(dev, p.accent)}
+      </div>
+    `;
+  }).join('');
+
+  const freeHtml = freeIds.map(id => {
+    const p = PATRONS[id];
+    const cost = getPlayerPledgeCost(id);
+    const cd = G.playerPatron?.spurnedCooldowns?.[id] || 0;
+    return `
+      <div class="pantheon-dir-card" style="border-left:3px solid ${p.accent};" onclick="ES.openPatronModal('${id}')">
+        <div class="between" style="gap:8px;">
+          <div style="min-width:0;">
+            <div style="font-weight:700; font-size:13.5px;">${p.name} <span class="xs muted" style="font-weight:500;">· ${p.epithet}</span></div>
+            <div class="xs teal" style="margin-top:2px;"><strong>${p.boonTitle}:</strong> <span class="muted">${p.boonDesc}</span></div>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            ${cd > 0
+              ? `<span class="badge badge-crimson">Spurned (${cd}S)</span>`
+              : `<span class="badge badge-gold">${fmt$(cost)}${cellarDisc ? ' -35%' : ''}</span>`}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const pb = PATRONS.pureblood;
+  openModal(`
+    ${sheetHeader('The Living Pantheon', `${boundIds.length} Bound · ${freeIds.length} Free Agent Old Ones · Strict 1-House Exclusivity`)}
+    <div class="explainer-box xs" style="margin-top:0;">
+      Each of the <strong>17 Great Old Ones</strong> binds exclusively to a single House. Tap any deity below to open its full <strong>Patron Folio</strong>, check live Devotion, or pledge/renounce an altar.
+    </div>
+
+    <div class="section-title" style="margin-top:8px;"><span>Bound Old Ones (${boundIds.length})</span><span class="xs muted">Wavering ≤ 30</span></div>
+    ${boundHtml || '<div class="xs muted">No Great Old Ones are currently bound.</div>'}
+
+    <div class="section-title"><span>Free Agent Old Ones (${freeIds.length})</span><span class="xs muted">${playerUnbound ? 'Available to Pledge' : 'Unclaimed'}</span></div>
+    ${freeHtml || '<div class="xs muted">All 17 Great Old Ones are currently claimed!</div>'}
+
+    <div class="section-title"><span>Non-Exclusive Turf Charter</span></div>
+    <div class="pantheon-dir-card" style="border-left:3px solid ${pb.accent};" onclick="ES.openPatronModal('pureblood')">
+      <div class="between" style="gap:8px;">
+        <div>
+          <div style="font-weight:700; font-size:13.5px; color:${pb.accent};">${pb.name}</div>
+          <div class="xs muted" style="margin-top:2px;">Held by ${pureHolders.length} Great House${pureHolders.length===1?'':'s'}${playerUnbound ? ' + Red Hollow (You)' : ''} · ${pb.boonTitle}</div>
+        </div>
+        <span class="badge badge-gold">OPEN OATH ›</span>
+      </div>
+    </div>
+
+    <button class="btn btn-gold btn-block" style="margin-top:10px;" onclick="closeModal()">Close Pantheon</button>
+  `);
+}
+
+function openPatronModal(patronId) {
+  const p = getPatronObj(patronId);
+  if (renounceConfirmPatronId && renounceConfirmPatronId !== p.id) renounceConfirmPatronId = null;
+  activeSheet = { type: 'patron', id: p.id };
+
+  const holderId = p.isOldOne ? getPatronHolder(p.id) : null;
+  const holderState = holderId ? getHousePatronState(holderId) : null;
+  const isHeldByPlayer = holderId === 'player';
+  const playerPatronId = getHousePatronId('player');
+  const cd = G.playerPatron?.spurnedCooldowns?.[p.id] || 0;
+  const cost = getPlayerPledgeCost(p.id);
+  const cellarDisc = G.origin === 'cellar' && !G.playerPatron?.firstPledgeDiscountUsed;
+
+  let covenantHtml = '';
+  if (!p.isOldOne) {
+    const pureHouses = G.houses.filter(h => !h.patronId);
+    const chips = [
+      ...(!playerPatronId ? [`<span class="rel-chip player-ally">★ Red Hollow (You)</span>`] : []),
+      ...pureHouses.map(h => `<button type="button" class="rel-chip ally" onclick="ES.openHouseModal('${h.id}')">${getHouseShortName(h.id)} ↗</button>`)
+    ].join('');
+    covenantHtml = `
+      <div class="between" style="margin-bottom:6px;">
+        <strong class="small" style="color:${p.accent};">Current Oath-Holders</strong>
+        <span class="badge badge-gold">NON-EXCLUSIVE</span>
+      </div>
+      <div class="rel-row" style="margin-top:0; margin-bottom:7px;">${chips || '<span class="xs muted">None currently</span>'}</div>
+      <div class="xs muted">${p.defaultTieIn}</div>
+    `;
+  } else if (isHeldByPlayer) {
+    covenantHtml = `
+      <div class="between" style="margin-bottom:4px;">
+        <strong class="small gold">Chosen House</strong>
+        <span class="badge badge-gold">★ RED HOLLOW (YOU)</span>
+      </div>
+      ${renderDevotionBar(G.playerPatron.devotion, p.accent)}
+      <div class="xs muted" style="margin-top:6px;">${p.defaultTieIn}</div>
+      <div class="xs muted" style="margin-top:4px;">Devotion rises from winning races, running Touched+ stock, and Cellar grafts; drops from running Clean stock (-4), purging Taint (-12), or missing Top-8 Derby (-15). At 0, the Patron forsakes you.</div>
+    `;
+  } else if (holderId && holderState) {
+    covenantHtml = `
+      <div class="between" style="margin-bottom:4px;">
+        <strong class="small">Chosen House</strong>
+        <button type="button" class="rel-chip" style="border-color:${p.accent}88;" onclick="ES.openHouseModal('${holderId}')">${holderState.name} ↗</button>
+      </div>
+      ${renderDevotionBar(holderState.devotion, p.accent)}
+      <div class="xs muted" style="margin-top:6px;">${p.defaultTieIn}</div>
+    `;
+  } else {
+    covenantHtml = `
+      <div class="between" style="margin-bottom:5px;">
+        <strong class="small">Covenant Status</strong>
+        <span class="badge badge-teal">FREE AGENT — UNBOUND</span>
+      </div>
+      <div class="xs muted">${p.defaultTieIn}</div>
+    `;
+  }
+
+  let footerHtml = '';
+  if (p.isOldOne) {
+    if (!holderId && !playerPatronId) {
+      if (cd > 0) {
+        footerHtml = `
+          <div class="card card-crimson xs" style="margin-bottom:8px;">
+            <strong>Spurned Altar:</strong> Having renounced ${p.name}, Red Hollow is locked out from re-pledging for <strong>${cd} more season${cd > 1 ? 's' : ''}</strong>.
+          </div>
+          <button class="btn btn-block" disabled>Spurned Cooldown (${cd} Season${cd > 1 ? 's' : ''} Left)</button>
+        `;
+      } else {
+        const extraPureNote = p.id === 'mordiggian' ? ' + Mordiggian -15 extra Pureblood Standing' : '';
+        footerHtml = `
+          <div class="card card-violet xs" style="margin-bottom:8px;">
+            <strong class="violet">Initiation Price:</strong> <strong class="mono gold">${fmt$(cost)}</strong>${cellarDisc ? ' <span class="badge badge-violet" style="padding:1px 6px; font-size:9px;">-35% CELLAR DISCOUNT</span>' : ''} · <strong>+${p.initiationCost.taint} Taint</strong> pulse to active runner · <strong class="crimson">-12 Standing</strong> with all Pureblood Houses${extraPureNote}.
+          </div>
+          <button class="btn btn-violet btn-block" ${G.cash < cost ? 'disabled' : ''} onclick="ES.pledgePatron('${p.id}')">🕯️ Pledge Covenant (${fmt$(cost)})</button>
+        `;
+      }
+    } else if (isHeldByPlayer) {
+      if (renounceConfirmPatronId === p.id) {
+        footerHtml = `
+          <div class="card card-crimson xs" style="margin-bottom:8px;">
+            <strong class="crimson">Confirm Renouncing ${p.name}?</strong><br>
+            ${p.name} immediately enters the Free Agent pool. Red Hollow suffers a <strong>Spite Curse (-4 Grit for 1 season, +10 Commission Heat)</strong> and a <strong>3-season lockout</strong> from re-pledging ${p.name}.
+          </div>
+          <div class="grid2">
+            <button class="btn btn-sm" onclick="ES.cancelRenouncePatron('${p.id}')">Keep Altar</button>
+            <button class="btn btn-sm btn-crimson" onclick="ES.renouncePatron('${p.id}')">Confirm Renounce</button>
+          </div>
+        `;
+      } else {
+        footerHtml = `
+          <div class="xs muted" style="margin-bottom:7px;">Walking out returns ${p.name} to Free Agents and inflicts a 1-season <strong>Spite Curse (-4 Grit, +10 Heat)</strong> plus a <strong>3-season lockout</strong>.</div>
+          <button class="btn btn-crimson btn-sm btn-block" onclick="ES.requestRenouncePatron('${p.id}')">⚔ Renounce Altar</button>
+        `;
+      }
+    } else if (!holderId && playerPatronId) {
+      footerHtml = `
+        <div class="explainer-box xs" style="margin:0;">
+          Red Hollow is currently bound to <strong>${PATRONS[playerPatronId].name}</strong>. Renounce your current altar first to court ${p.name}.
+        </div>
+      `;
+    } else if (holderState) {
+      footerHtml = `
+        <div class="explainer-box xs" style="margin:0;">
+          Exclusively bound to <strong>${holderState.name}</strong>. ${p.name} only enters the Free Agent pool if their Devotion hits 0 or they renounce the altar.
+        </div>
+      `;
+    }
+  }
+
+  openModal(`
+    ${sheetHeader(p.name, p.epithet)}
+    <div class="patron-art-frame" style="border-color:${p.accent}66;">
+      <img src="${p.imgPath}" alt="${p.name}" class="patron-art-img" onerror="ES.handlePatronImgError(this, '${p.id}')">
+    </div>
+
+    <div class="patron-lore-box" style="border-left-color:${p.accent};">${p.lore}</div>
+
+    <div class="card" style="padding:10px 11px; margin-bottom:10px;">
+      ${covenantHtml}
+      <div class="row wrap" style="gap:5px; margin-top:7px;">
+        ${(p.favoredStyle || []).map(tag => `<span class="style-tag">${tag}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="patron-bb-grid">
+      <div class="patron-boon-card">
+        <div class="xs teal" style="font-weight:800; text-transform:uppercase; letter-spacing:0.05em;">Bestowed Boon</div>
+        <div class="small" style="font-weight:700; margin:3px 0 4px;">${p.boonTitle}</div>
+        <div class="xs muted">${p.boonDesc}</div>
+      </div>
+      <div class="patron-blight-card">
+        <div class="xs crimson" style="font-weight:800; text-transform:uppercase; letter-spacing:0.05em;">Imposed Blight</div>
+        <div class="small" style="font-weight:700; margin:3px 0 4px;">${p.blightTitle}</div>
+        <div class="xs muted">${p.blightDesc}</div>
+      </div>
+    </div>
+
+    ${footerHtml ? `<div style="margin-bottom:10px;">${footerHtml}</div>` : ''}
+
+    <div class="grid2">
+      <button class="btn btn-sm" onclick="ES.openPantheonModal()">← Pantheon</button>
+      <button class="btn btn-sm btn-gold" onclick="closeModal()">Close Folio</button>
+    </div>
+  `);
+}
+
 function renderHouses() {
-  let html = `<div class="section-title"><span>The Ten Great Stables</span><span class="xs muted">Tap any House for Dossier</span></div>`;
+  const freeCount = getFreeAgentOldOnes().length;
+  let html = `
+    <button type="button" class="pantheon-banner-btn" onclick="ES.openPantheonModal()">
+      <div>
+        <div class="serif gold" style="font-size:15px;">🕯️ Pantheon • ${freeCount} Free Agent${freeCount === 1 ? '' : 's'}</div>
+        <div class="xs muted" style="margin-top:2px;">17 Great Old Ones + Pureblood Oath · Inspect Boons, Devotion &amp; Covenants</div>
+      </div>
+      <span class="badge badge-violet">BROWSE ›</span>
+    </button>
+    <div class="section-title" style="margin-top:4px;"><span>The Ten Great Stables</span><span class="xs muted">Tap House or Patron pill</span></div>
+  `;
   G.houses.forEach(h => {
     const st = getStandingLabel(h.standing);
     html += `
@@ -4108,8 +5525,11 @@ function renderHouses() {
               <strong class="serif" style="font-size:15px;">${h.name}</strong>
               <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
             </div>
-            <div class="house-meta-line">${h.ranch} · <span class="${h.type==='shadow'?'violet':'gold'}">${h.patron}</span></div>
-            <div class="xs" style="margin-top:4px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
+            <div class="house-meta-line">${h.ranch}</div>
+            <div style="margin-top:5px;">
+              ${renderPatronPill(h.patronId, { devotion: h.devotion, forsaken: h.forsakenSeasons > 0 })}
+            </div>
+            <div class="xs" style="margin-top:5px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
           </div>
         </div>
         <div class="grid3" style="margin:10px 0 6px;">
@@ -4176,20 +5596,27 @@ function openHouseModal(id) {
   if (!h) return;
   activeSheet = { type: 'house', id };
   const st = getStandingLabel(h.standing);
+  const pObj = getPatronObj(h.patronId);
 
   openModal(`
-    ${sheetHeader(h.name, `${h.ranch} · ${h.patron}`)}
+    ${sheetHeader(h.name, `${h.ranch} · ${pObj.name}`)}
     <div class="house-card-head" style="margin-bottom:10px;">
       ${getHouseCrestSVG(h.id, 52)}
       <div style="flex:1; min-width:0;">
-        <div class="row wrap" style="gap:6px; margin-bottom:4px;">
+        <div class="row wrap" style="gap:6px; margin-bottom:5px;">
           <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
           <span class="badge badge-gold">${h.seasonPoints ?? h.points ?? 0} pts · ${h.seasonWins || 0}W</span>
+        </div>
+        <div class="row wrap" style="gap:5px; margin-bottom:5px;">
+          ${renderPatronPill(h.patronId, { forsaken: h.forsakenSeasons > 0 })}
+          ${h.forsakenSeasons > 0 ? `<span class="badge badge-crimson">FORSAKEN</span>` : (!h.patronId ? `<span class="badge badge-gold">PUREBLOOD</span>` : '')}
         </div>
         <div class="xs muted">${h.playbook}</div>
         <div class="xs" style="margin-top:5px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
       </div>
     </div>
+
+    ${h.patronId ? `<div class="card" style="padding:9px 11px; margin-bottom:10px;">${renderDevotionBar(h.devotion, pObj.accent)}<div class="xs muted" style="margin-top:4px;">Boon: <strong class="teal">${pObj.boonTitle}</strong> · Blight: <strong class="crimson">${pObj.blightTitle}</strong></div></div>` : ''}
 
     <div class="grid3" style="margin-bottom:10px;">
       <div class="stat-box"><div class="k">Owed To You</div><div class="v teal">${h.favorsOwedToPlayer}</div></div>
@@ -4317,6 +5744,13 @@ function checkSovereignCrown() {
 
 const ES = {
   openHouseModal,
+  openPatronModal,
+  openPantheonModal,
+  pledgePatron,
+  requestRenouncePatron,
+  cancelRenouncePatron,
+  renouncePatron,
+  handlePatronImgError,
   openSheet,
   openCircuitGuide,
   switchTab
@@ -4341,9 +5775,11 @@ function startRaceBroadcast() {
     }
   }
 
-  // Initialize race runners
+  // Initialize race runners with live dynamic Patron bindings
   const runners = entries.map((e, i) => ({
     ...e,
+    patronId: getHousePatronId(e.isPlayer ? 'player' : e.houseId),
+    patronState: getHousePatronState(e.isPlayer ? 'player' : e.houseId),
     idx: i,
     pos: 0, // 0 to 1000
     vel: 0,
@@ -4359,7 +5795,11 @@ function startRaceBroadcast() {
     crampFired: false,
     stimFired: false,
     pinchFired: false,
-    mythosFired: false
+    mythosFired: false,
+    tremorFired: false,
+    chaosFired: false,
+    hasturSpookFired: false,
+    retaliateTimer: 0
   }));
 
   raceEngine = {
@@ -4452,41 +5892,179 @@ function updateRacePhysics(dt) {
   const wr = G.weeklyRace;
   const t = re.elapsed;
   const isMud = wr.weather === 'Muddy' || wr.weather === 'Driving Rain';
+  const isFog = wr.weather === 'Fog';
+  const isFast = wr.weather === 'Fast Dirt';
+  const isSprint = (wr.distance || '').includes('Sprint');
 
   if (re.floodlightDip > 0) re.floodlightDip = Math.max(0, re.floodlightDip - dt * 1.5);
   if (re.photoFlash > 0) re.photoFlash = Math.max(0, re.photoFlash - dt * 2.5);
+
+  const favOdds = Math.min(...re.runners.map(x => x.odds));
+  const sortedByPos = [...re.runners].sort((a, b) => b.pos - a.pos);
 
   re.runners.forEach(r => {
     if (r.finished) return;
     if (r.badgeTimer > 0) r.badgeTimer -= dt;
     if (r.spooked > 0) r.spooked -= dt;
+    if (r.retaliateTimer > 0) r.retaliateTimer -= dt;
+
+    const pid = r.patronId;
+    const pSt = r.patronState;
+    const myRank = sortedByPos.indexOf(r);
+
+    // Effective Grit & Burst incorporating live Patron Boons/Blights & Forsaken/Spite penalties
+    const effGrit = clamp(
+      r.horse.grit
+      + (pid === 'shub_niggurath' ? 5 : 0)
+      + (pid === 'shudde_mell' ? 4 : 0)
+      - (pSt && pSt.forsakenSeasons > 0 ? 5 : 0)
+      - (pSt && pSt.spiteCurseSeasons > 0 ? 4 : 0),
+      1, 99
+    );
+    const effBurst = clamp(
+      r.horse.burst
+      + (pid === 'yig' ? 6 : 0)
+      - (pid === 'yog_sothoth' ? 4 : 0)
+      - (pid === 'tsathoggua' ? 7 : 0),
+      1, 99
+    );
+
+    // Stamina drain multiplier from active Patron
+    let drainMult = 1.0;
+    if (pid === 'hastur') drainMult *= 1.12;
+    if (pid === 'tsathoggua') drainMult *= 0.78;
+    if (pid === 'shub_niggurath') drainMult *= 0.93;
 
     // Base cruising speed calibrated so 1000 units takes ~60 seconds
     let spd = 14.2 + (r.horse.speed * 0.045) + (r.jockey.hands * 0.012);
+    if (pSt && pSt.forsakenSeasons > 0) spd -= 0.4; // Forsaken morale drag
+    if (r.horse.fatigue >= 45 && pid !== 'ithaqua' && pid !== 'rhan_tegoth') {
+      spd -= (r.horse.fatigue - 40) * 0.012;
+    }
 
     // Pacing plan across the 60s
     if (t < 15) {
-      spd += r.horse.burst * 0.025;
-      if (r.pace === 'Burn Early') { spd += 1.6; r.stamina -= dt * 2.1; }
-      else if (r.pace === 'Save for the Wire') { spd -= 1.0; r.stamina -= dt * 0.9; }
-      else r.stamina -= dt * 1.4;
+      spd += effBurst * 0.025;
+      if (pid === 'yig') spd += 0.85;
+      if (pid === 'tsathoggua') spd -= 0.8;
+      if (r.pace === 'Burn Early') { spd += 1.6; r.stamina -= dt * 2.1 * drainMult; }
+      else if (r.pace === 'Save for the Wire') { spd -= 1.0; r.stamina -= dt * 0.9 * drainMult; }
+      else r.stamina -= dt * 1.4 * drainMult;
     } else if (t < 42) {
-      r.stamina -= dt * (r.pace === 'Burn Early' ? 1.8 : 1.45);
+      r.stamina -= dt * (r.pace === 'Burn Early' ? 1.8 : 1.45) * drainMult;
     } else {
       // Final stretch
       if (r.pace === 'Save for the Wire' || r.horse.quirk.name === 'Deep Closer') spd += 1.9;
-      r.stamina -= dt * 1.6;
+      if (pid === 'yog_sothoth') spd += 1.55; // Late-stretch traffic-ignoring surge
+      r.stamina -= dt * 1.6 * drainMult;
     }
 
-    // Weather & Mudder/Snow-Lung
-    if (isMud && r.horse.quirk.name !== 'Mudder' && r.horse.brand !== 'Snow-Lung' && r.jockey.ability.name !== 'Mud-Eater') {
-      spd -= 0.9;
+    // Hastur early/mid blinding burst
+    if (pid === 'hastur' && t < 30) spd += 1.35;
+
+    // Weather & Mudder/Snow-Lung + Patron weather boons/blights
+    const mudImmune = r.horse.quirk.name === 'Mudder' || r.horse.brand === 'Snow-Lung' || r.jockey.ability.name === 'Mud-Eater' || ['cthulhu','ithaqua','dagon'].includes(pid);
+    if (isMud && !mudImmune) spd -= 0.9;
+    if (pid === 'cthulhu') {
+      if (isMud) spd += 1.15;
+      else if (isFast) spd *= 0.95;
     }
+    if (pid === 'dagon') {
+      if (isMud) spd += 1.25;
+      else if (isFast) spd *= 0.96;
+    }
+    if (pid === 'ithaqua') {
+      if (isMud || isFog) spd += 0.95;
+      else if (isFast && isSprint) spd *= 0.95;
+    }
+
+    // Rhan-Tegoth seasonal curve (sluggish W1-4, peaks W8-12 + Derby)
+    if (pid === 'rhan_tegoth') {
+      if (G.week >= 8) spd += 1.15;
+      else if (G.week <= 4) spd *= 0.95;
+    }
+
+    // Atlach-Nacha stalking weave vs exposed front-runner fade
+    if (pid === 'atlach_nacha') {
+      if (myRank === 0 && t < 25) {
+        spd -= 0.85;
+        r.stamina -= dt * 0.4;
+      } else if (r.pace === 'Stalk & Draft' || (myRank >= 1 && myRank <= 5)) {
+        spd += 0.95;
+      }
+    }
+
+    // Chaugnar Faugn Vampiric Draft in the stretch (after 36s)
+    if (pid === 'chaugnar_faugn' && t >= 36 && myRank > 0) {
+      const ahead = sortedByPos[myRank - 1];
+      if (ahead && !ahead.finished && (ahead.pos - r.pos) <= 35) {
+        const siphon = dt * 4.5;
+        ahead.stamina = Math.max(0, ahead.stamina - siphon);
+        r.stamina = Math.min(100, r.stamina + siphon * 0.9);
+        spd += 0.75;
+      }
+    }
+
+    // Cthulhu Dread Aura draining adjacent runners' Grit/pace
+    if (pid === 'cthulhu' && t > 6) {
+      re.runners.forEach(other => {
+        if (other !== r && !other.finished && Math.abs(other.lane - r.lane) === 1 && Math.abs(other.pos - r.pos) < 35) {
+          if (other.horse.quirk.name !== 'Iron Will') {
+            other.stamina = Math.max(0, other.stamina - dt * 1.1);
+            other.pos -= dt * 0.35;
+          }
+        }
+      });
+    }
+
+    // Shudde M'ell Starting-Gate Tremor (~1.5s)
+    if (pid === 'shudde_mell' && !r.tremorFired && t > 1.5) {
+      r.tremorFired = true;
+      let hitAny = false;
+      re.runners.forEach(other => {
+        if (other !== r && Math.abs(other.lane - r.lane) === 1 && other.horse.quirk.name !== 'Iron Will') {
+          other.spooked = Math.max(other.spooked, 2.2);
+          other.badgeText = '!TREMOR'; other.badgeColor = '#b57b4a'; other.badgeTimer = 3.2;
+          hitAny = true;
+        }
+      });
+      if (hitAny) {
+        SFX.sabotageThud();
+        addHarlan(`"The ground just bucked under the starting gates near #${r.lane} ${r.horse.name}—adjacent mounts broke tangled!"`, 'violet');
+      }
+    }
+
+    // Azathoth Nuclear Chaos (Longshots surge, Favorites risk random drift)
+    if (pid === 'azathoth' && !r.chaosFired && t > 20 + (r.lane % 7) * 2.4) {
+      r.chaosFired = true;
+      if (r.odds >= 5.0) {
+        r.pos += 26;
+        r.badgeText = '!CHAOS SURGE'; r.badgeColor = '#d95b7a'; r.badgeTimer = 4;
+        r.status = 'CHAOS';
+        SFX.mythosChime();
+        addHarlan(`"Unbelievable! Longshot #${r.lane} ${r.horse.name} just tore through the pack in a blind chaos surge!"`, 'violet');
+      } else if ((r.odds <= 2.8 || Math.abs(r.odds - favOdds) < 0.05) && Math.random() < 0.38) {
+        r.spooked = Math.max(r.spooked, 3.5);
+        r.badgeText = '!BLIND DRIFT'; r.badgeColor = '#d95b7a'; r.badgeTimer = 3.8;
+        r.status = 'STALLED';
+        addHarlan(`"What on earth?! Chalk favorite #${r.lane} ${r.horse.name} just stalled mid-stride for no visible reason!"`, 'crimson');
+      }
+    }
+
+    // Dagon boosted Track Escort active crowding (22s-40s)
+    if (r.dirtyOrder === 'Track Escort' && pid === 'dagon' && t > 22 && t < 40) {
+      const target = re.runners.find(x => x.lane === r.dirtyTarget);
+      if (target && !target.finished && Math.abs(target.pos - r.pos) < 55) {
+        target.pos -= dt * 1.25;
+      }
+    }
+
     if (r.fixedBoost) spd += 1.4;
+    if (r.retaliateTimer > 0) spd += 1.2;
 
     // Stamina wall
     if (r.stamina <= 12) {
-      spd -= (2.8 - r.horse.grit * 0.02);
+      spd -= (2.8 - effGrit * 0.02);
       r.status = 'TIRED';
     }
 
@@ -4495,6 +6073,7 @@ function updateRacePhysics(dt) {
       r.crampFired = true;
       r.stamina = Math.max(5, r.stamina - 32);
       r.spooked = 5;
+      if (pid === 'yig') r.retaliateTimer = 8;
       r.badgeText = '!GUT CRAMP'; r.badgeColor = '#b83a3a'; r.badgeTimer = 4;
       r.status = 'SABOTAGED';
       SFX.sabotageThud();
@@ -4506,7 +6085,8 @@ function updateRacePhysics(dt) {
       r.pinchFired = true;
       const target = re.runners.find(x => x.lane === r.dirtyTarget);
       if (target && !target.finished) {
-        target.spooked = 4.5;
+        target.spooked = pid === 'dagon' ? 6.0 : 4.5;
+        if (target.patronId === 'yig') target.retaliateTimer = 7;
         target.badgeText = '!RAIL-PINCH'; target.badgeColor = '#b83a3a'; target.badgeTimer = 4;
         r.flaggedDirty = true;
         SFX.sabotageThud();
@@ -4517,10 +6097,12 @@ function updateRacePhysics(dt) {
     // 3. Dirty Order: Pocket Stim (~42s)
     if (r.dirtyOrder === 'Pocket Stim' && !r.stimFired && t > 42) {
       r.stimFired = true;
-      r.stamina = Math.min(100, r.stamina + 35);
-      r.pos += 18;
+      const staGain = pid === 'yig' ? 50 : 35;
+      const posGain = pid === 'yig' ? 26 : 18;
+      r.stamina = Math.min(100, r.stamina + staGain);
+      r.pos += posGain;
       r.flaggedDirty = true;
-      r.badgeText = '!STIM KICK'; r.badgeColor = '#b83a3a'; r.badgeTimer = 4;
+      r.badgeText = pid === 'yig' ? '!VENOM STIM' : '!STIM KICK'; r.badgeColor = '#b83a3a'; r.badgeTimer = 4;
       r.status = 'JUICED';
       SFX.sabotageThud();
       addHarlan(`"#${r.lane} ${r.horse.name} just exploded out of nowhere at the 42-second mark—Stewards are squinting hard!"`, 'crimson');
@@ -4542,11 +6124,20 @@ function updateRacePhysics(dt) {
       r.mythosFired = true;
       re.floodlightDip = 0.8;
       SFX.mythosChime();
-      if (Math.random() < 0.72 || r.jockey.ability.name === 'Whisper-Deaf') {
+      const surgeOdds = pid === 'hastur' ? 0.56 : 0.72;
+      if (Math.random() < surgeOdds || r.jockey.ability.name === 'Whisper-Deaf') {
         r.pos += 22;
         r.badgeText = `⚡${r.horse.brand.toUpperCase()}`; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
         r.status = 'SURGING';
         addHarlan(`"Floodlights just flickered—#${r.lane} ${r.horse.name} warped clean past two lengths! Folks, I don't ask questions!"`, 'violet');
+        // Hastur stronger rival spook trigger on surge
+        if (pid === 'hastur' && Math.random() < 0.35) {
+          const adj = re.runners.find(o => o !== r && !o.finished && Math.abs(o.lane - r.lane) === 1 && o.horse.quirk.name !== 'Iron Will');
+          if (adj) {
+            adj.spooked = Math.max(adj.spooked, 3.0);
+            adj.badgeText = '!YELLOW SIGN'; adj.badgeColor = '#e0b13b'; adj.badgeTimer = 3.5;
+          }
+        }
       } else {
         r.spooked = 4;
         r.badgeText = '!ELDRITCH SPOOK'; r.badgeColor = '#7c5cbf'; r.badgeTimer = 4;
@@ -4554,8 +6145,10 @@ function updateRacePhysics(dt) {
       }
     }
 
-    if (r.spooked > 0) spd -= 3.2;
-    r.vel = Math.max(6, spd + (Math.random() - 0.5) * 1.4);
+    // Yog-Sothoth ignores traffic/spook penalties in the late stretch (42s+)
+    if (r.spooked > 0 && !(pid === 'yog_sothoth' && t >= 42)) spd -= 3.2;
+    const variance = pid === 'nyarlathotep' ? 3.2 : 1.4;
+    r.vel = Math.max(6, spd + (Math.random() - 0.5) * variance);
     r.pos += r.vel * dt;
 
     // Kick up dirt particles
@@ -5138,17 +6731,32 @@ function triggerPostRaceInquiry() {
     btn.style.display = 'none';
 
     setTimeout(() => {
+      const sPatron = getHousePatronId(suspect.isPlayer ? 'player' : suspect.houseId);
       let dqChance = suspect.horse.taint >= 85 ? 0.72 : (suspect.flaggedDirty ? 0.52 : 0.35);
       if (G.commissionRule.id === 'strict') dqChance += 0.2;
+      if (sPatron === 'yog_sothoth') dqChance += 0.12;
+      if (sPatron === 'shub_niggurath') dqChance += 0.12;
+      if (sPatron === 'dagon') dqChance += 0.10;
+      if (sPatron === 'yig' && suspect.flaggedDirty) dqChance += 0.18;
+      if (!sPatron) dqChance -= 0.10; // Pureblood Oath Commission shield
+      dqChance = clamp(dqChance, 0.05, 0.95);
       if (suspect.isPlayer && G.weeklyRace.commissionBribed) dqChance = 0.05;
 
       if (Math.random() < dqChance) {
         lamp.textContent = 'DISQUALIFIED — PLACED LAST';
-        txt.textContent = `#${suspect.lane} ${suspect.horse.name} FAILED the Commission Inquiry and is placed last!`;
+        let dqMsg = `#${suspect.lane} ${suspect.horse.name} FAILED the Commission Inquiry and is placed last!`;
         const idx = sorted.indexOf(suspect);
         sorted.splice(idx, 1);
         sorted.push(suspect);
-        if (suspect.isPlayer) G.heat = clamp(G.heat + 20, 0, 100);
+        if (suspect.isPlayer) {
+          const heatAdd = !sPatron ? 15 : 20;
+          G.heat = clamp(G.heat + heatAdd, 0, 100);
+          if (sPatron === 'mordiggian') {
+            payBoneTithe('Steward DQ');
+            dqMsg += ' Mordiggian’s Bone Tithe paid +$1,500 & cooled Heat!';
+          }
+        }
+        txt.textContent = dqMsg;
       } else {
         lamp.textContent = 'OFFICIAL — RESULTS STAND';
         lamp.style.background = 'var(--green)';
@@ -5221,17 +6829,28 @@ function settleRaceResults(sorted) {
   sorted.forEach((r, idx) => {
     const p = awardSeasonPts ? (pts[idx] || 0) : 0;
     if (r.isPlayer) {
+      const pPatron = getHousePatronId('player');
       G.playerSeasonPoints = (G.playerSeasonPoints || 0) + p;
       G.playerPoints = G.playerSeasonPoints;
       if (idx === 0) G.playerSeasonWins = (G.playerSeasonWins || 0) + 1;
       const realH = G.horses.find(x => x.id === r.horse.id);
       if (realH) {
         realH.races++;
-        realH.fatigue = clamp(realH.fatigue + 22, 0, 100);
+        const fatAdd = pPatron === 'shudde_mell' ? Math.round(22 * 1.2) : 22;
+        realH.fatigue = clamp(realH.fatigue + fatAdd, 0, 100);
         if (idx === 0) {
           realH.wins++;
+          if (pPatron === 'chaugnar_faugn') {
+            realH.taint = clamp(realH.taint + 8, 0, 100);
+          }
           if (wr.isDerby) G.sovereign.derbiesWon++;
           if (realH.brandTier >= 3 || realH.taint >= 85) G.sovereign.apexWin = true;
+        }
+        // Living Pantheon Devotion shifts for Red Hollow
+        if (pPatron) {
+          let devDelta = realH.taint >= 60 ? 6 : (realH.taint >= 25 ? 4 : -4);
+          if (idx === 0) devDelta += (wr.isDerby ? 10 : 8);
+          shiftDevotion('player', devDelta, realH.taint < 25 ? 'Ran Clean stock.' : 'Post-race reckoning.');
         }
       }
       if (idx < 3) {
@@ -5241,16 +6860,30 @@ function settleRaceResults(sorted) {
     } else {
       const h = G.houses.find(x => x.id === r.houseId);
       if (h) {
+        const aiPatron = getHousePatronId(h);
         h.seasonPoints = (h.seasonPoints || 0) + p;
         h.points = h.seasonPoints;
-        if (idx === 0) h.seasonWins = (h.seasonWins || 0) + 1;
+        if (idx === 0) {
+          h.seasonWins = (h.seasonWins || 0) + 1;
+          if (aiPatron === 'chaugnar_faugn') {
+            const origHorse = (h.horses || []).find(x => x.id === r.horse.id);
+            if (origHorse) origHorse.taint = clamp(origHorse.taint + 8, 0, 100);
+          }
+        }
+        if (aiPatron) {
+          let aiDelta = r.horse.taint >= 25 ? 2 : -4;
+          if (idx === 0) aiDelta += 6;
+          else if (idx >= sorted.length - 2) aiDelta -= 4;
+          shiftDevotion(h.id, aiDelta, 'Weekly circuit form.');
+        }
       }
     }
   });
 
   // Suspicious payout heat if player threw race & won big
   if (wr.dirtyOrder === 'Take the Dive' && betWin >= 1500) {
-    G.heat = clamp(G.heat + 18, 0, 100);
+    const diveHeat = getHousePatronId('player') ? 18 : 14;
+    G.heat = clamp(G.heat + diveHeat, 0, 100);
   }
   document.getElementById('rb-payout').textContent = `${fmt$(betWin + playerPurse)} WON`;
   if (betWin + playerPurse > 0) SFX.payoutChime();
@@ -5309,13 +6942,21 @@ function completeReckoning(bailout) {
     toast('House Vance covered your note. You now owe them 2 Favors.');
   }
 
-  // Age horses & retire Age 7+
+  // Age horses & retire Age 7+ (Age 9+ under Gla'aki Undying Prime)
+  const retireAge = getRetirementAge();
   G.horses.forEach(h => { h.age++; h.fatigue = 0; });
-  const retired = G.horses.filter(h => h.age >= 7);
+  const retired = G.horses.filter(h => h.age >= retireAge);
   if (retired.length && G.horses.length > retired.length) {
     G.breedingBarn.push(...retired);
-    G.horses = G.horses.filter(h => h.age < 7);
+    G.horses = G.horses.filter(h => h.age < retireAge);
+    if (getHousePatronId('player') === 'mordiggian') {
+      retired.forEach(() => payBoneTithe('veteran retirement'));
+    }
   }
+
+  // Evaluate Living Pantheon Off-Season Devotion, Abandonment & AI Switches
+  evaluateOffSeasonPantheon();
+
   G.commissionRule = pick(COMMISSION_RULES);
   G.offSeasonPhase = 1;
   G.offSeasonChecklist = G.offSeasonChecklist || { reckoningDone: false, bredCount: 0 };
@@ -5341,21 +6982,31 @@ function breedFoal() {
     if (G.cash < 1200) return toast('Need $1,200 for Political Breeding Pact.');
     G.cash -= 1200; isPact = true;
     const h = G.houses.find(x => x.id === bVal.slice(6));
-    bBrand = h.brand; bStat = 68; bTaint = h.type === 'shadow' ? 35 : 0;
+    bBrand = h.brand; bStat = 68; bTaint = h.patronId ? 35 : 0;
     h.standing = clamp(h.standing + 12, -100, 100);
     h.grudgeLog.unshift(`S${G.season} Off-Season: Sealed a Political Breeding Pact.`);
   }
 
-  const avgStat = Math.round(((a.burst + a.speed + a.stamina + a.grit) / 4 + bStat) / 2) + 4;
+  const pPatron = getHousePatronId('player');
+  const isAbhoth = pPatron === 'abhoth';
+  const isShub = pPatron === 'shub_niggurath';
+  let avgStat = Math.round(((a.burst + a.speed + a.stamina + a.grit) / 4 + bStat) / 2) + 4;
+  if (isAbhoth) avgStat += 5;
   const sameBrand = a.brand === bBrand;
+  let foalTaint = Math.round((a.taint + bTaint) / 2) + (!sameBrand ? 12 : 0);
+  if (isShub) foalTaint += 15;
+  if (isAbhoth) foalTaint += 22;
+
   const foal = generateHorse({
     age: 2,
+    patronId: pPatron,
     baseStat: avgStat,
     brand: sameBrand ? a.brand : bBrand,
     brandTier: sameBrand ? Math.min(3, a.brandTier + 1) : 1,
     chimera: !sameBrand && (a.taint > 0 || bTaint > 0),
-    taint: clamp(Math.round((a.taint + bTaint) / 2) + (!sameBrand ? 12 : 0), 0, 100),
-    deepUnlocked: a.deepUnlocked || bBrand === 'Deep Brood'
+    taint: clamp(foalTaint, 0, 100),
+    quirk: isAbhoth ? pick(QUIRKS.filter(q => q.good)) : undefined,
+    deepUnlocked: a.deepUnlocked || bBrand === 'Deep Brood' || isShub
   });
   G.horses.push(foal);
   if (G.offSeasonChecklist) G.offSeasonChecklist.bredCount = (G.offSeasonChecklist.bredCount || 0) + 1;
@@ -5366,7 +7017,7 @@ function breedFoal() {
 function bidAuction(i) {
   const lot = G.auctionLots[i];
   const next = lot.bid + 300;
-  if (G.cash < next) return toast('Not enough cash to bid.');
+  if (G.cash < getAuctionPurchaseCost(next)) return toast('Not enough cash to bid.');
   lot.bid = next; lot.bidder = 'You';
   // Rival spite-bid chance
   if (Math.random() < 0.45) {
@@ -5379,11 +7030,12 @@ function bidAuction(i) {
 
 function buyAuction(i) {
   const lot = G.auctionLots[i];
-  if (G.cash < lot.bid) return toast('Not enough cash.');
-  G.cash -= lot.bid; lot.sold = true;
+  const finalCost = getAuctionPurchaseCost(lot.bid);
+  if (G.cash < finalCost) return toast(`Not enough cash (${fmt$(finalCost)} needed).`);
+  G.cash -= finalCost; lot.sold = true;
   G.horses.push(lot.horse);
   saveGame(false); renderAll(); refreshActiveSheet();
-  toast(`Purchased ${lot.horse.name} for ${fmt$(lot.bid)}!`);
+  toast(`Purchased ${lot.horse.name} for ${fmt$(finalCost)}!`);
 }
 
 function buyUpgrade(key, cost) {
