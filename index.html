@@ -1721,6 +1721,174 @@ button.rel-chip:active { transform: scale(0.96); }
   text-transform: uppercase;
   color: var(--gold);
 }
+
+/* v1.5.5 Faces of Caldera — Painted Portraits, Monograms & Owner Picker */
+.person-portrait-frame {
+  position: relative;
+  border-radius: 10px;
+  border: 1.5px solid rgba(212, 162, 76, 0.52);
+  background: #14110f;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.person-portrait-img,
+.person-monogram-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.person-portrait-img {
+  object-fit: cover;
+  object-position: center 18%;
+}
+.portrait-xs { width: 34px; height: 45px; border-radius: 8px; }
+.portrait-sm { width: 46px; height: 61px; border-radius: 9px; }
+.portrait-md { width: 58px; height: 77px; border-radius: 10px; }
+.portrait-lg { width: 72px; height: 96px; border-radius: 11px; }
+.portrait-grid { width: 100%; aspect-ratio: 3 / 4; border-radius: 9px; }
+
+.house-identity-media {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.house-head-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+.dossier-head-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.11) 0%, #191716 64%);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 11px;
+  margin-bottom: 10px;
+}
+.rival-head-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.owner-header-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.13) 0%, var(--panel) 65%);
+  border: 1px solid rgba(212, 162, 76, 0.34);
+  border-radius: var(--radius-card);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.owner-picker-card {
+  padding: 12px;
+  margin-bottom: 14px;
+}
+.owner-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.owner-name-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.owner-filter-pills {
+  display: inline-flex;
+  gap: 4px;
+  background: #141210;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+}
+.owner-filter-pill {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.owner-filter-pill.active {
+  background: var(--gold);
+  color: #121212;
+}
+.owner-portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.owner-portrait-tile {
+  background: var(--leather);
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 5px 5px 6px;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+}
+.owner-portrait-tile:active { transform: scale(0.98); }
+.owner-portrait-tile.selected {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(212, 162, 76, 0.55), 0 4px 14px rgba(212, 162, 76, 0.22);
+}
+.owner-portrait-tile.selected .person-portrait-frame {
+  border-color: var(--gold) !important;
+}
+.owner-tile-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-top: 5px;
+  line-height: 1.2;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.owner-tile-gender {
+  font-size: 9.5px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.sovereign-plaque {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: linear-gradient(150deg, rgba(212, 162, 76, 0.2) 0%, #1a1714 68%);
+  border: 1.5px solid rgba(212, 162, 76, 0.52);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+@media (max-width: 380px) {
+  .owner-portrait-grid { gap: 6px; }
+  .owner-portrait-tile { padding: 4px 4px 5px; }
+  .owner-tile-lbl { font-size: 9.8px; }
+  .portrait-lg { width: 62px; height: 83px; }
+}
 </style>
 </head>
 <body>
@@ -1728,7 +1896,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.5.0</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.5.5</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -1808,7 +1976,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.5.0';
+const APP_VERSION = 'v1.5.5';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -2458,36 +2626,201 @@ const SFX = (() => {
 
 const HOUSES_DEF = [
   { id:'whateley', name:'House Whateley', ranch:'Whateley Ridge Farms', type:'shadow', patron:'Yog-Sothoth',
+    headName:'Silas Whateley', headTitle:'Patriarch of the Ridge', headImg:'./assets/portraits/head_whateley.jpg',
     c1:'#d4a44a', c2:'#2b2927', brand:'Phase-Step', brandDesc:'Slips pack traffic & surges late',
     playbook:'Secretive hill-country breeders trading spatial rites for outside blood.' },
   { id:'delapore', name:'House Delapore', ranch:'Delapore Timber & Stud', type:'shadow', patron:'Shub-Niggurath',
+    headName:'Maren Delapore', headTitle:'Matriarch of Timberline', headImg:'./assets/portraits/head_delapore.jpg',
     c1:'#2d5a3c', c2:'#e8dfd1', brand:'Deep Brood', brandDesc:'Deep Slot unlocked; massive frame & baseline Taint',
     playbook:'Deep-forest breeding barons pushing lopsided Breeding Pacts.' },
   { id:'marsh', name:'House Marsh', ranch:'Marsh Creek Stables', type:'shadow', patron:'Cthulhu',
+    headName:'Obed Marsh Jr.', headTitle:'Master of the Floodplain', headImg:'./assets/portraits/head_marsh.jpg',
     c1:'#23595c', c2:'#b89242', brand:'Dread Aura', brandDesc:'Drains nearby horses’ Grit; thrives in mud',
     playbook:'Patient, vindictive river-bottom barons who intimidate rival jockeys.' },
   { id:'blake', name:'House Blake', ranch:'Blake Basin Syndicate', type:'shadow', patron:'Nyarlathotep',
+    headName:'Victor Blake', headTitle:'Basin Syndicate Broker', headImg:'./assets/portraits/head_blake.jpg',
     c1:'#6f42c1', c2:'#1c1921', brand:'Veiled Odds', brandDesc:'Versatile stats; masks scouting & rigs betting lines',
     playbook:'Masters of the Whisper Wire who frame rival Houses.' },
   { id:'castaigne', name:'House Castaigne', ranch:'Castaigne Manor Turf', type:'shadow', patron:'Hastur',
+    headName:'Evelyn Castaigne', headTitle:'Heiress of the Yellow Manor', headImg:'./assets/portraits/head_castaigne.jpg',
     c1:'#d9a726', c2:'#171512', brand:'Pale Frenzy', brandDesc:'Blistering gate burst; spooks adjacent runners',
     playbook:'Decadent gentry using psychological sabotage & madness tinctures.' },
   { id:'danforth', name:'House Danforth', ranch:'Danforth High-Pass Ranch', type:'shadow', patron:'Ithaqua',
+    headName:'Callum Danforth', headTitle:'Lord of the High Pass', headImg:'./assets/portraits/head_danforth.jpg',
     c1:'#5b768c', c2:'#c93b3b', brand:'Snow-Lung', brandDesc:'Ignores mud/weather penalties; iron stamina',
     playbook:'High-altitude runners who set brutal paces in bad weather.' },
   { id:'zamacona', name:'House Zamacona', ranch:'Zamacona Mesa Ranch', type:'shadow', patron:'Yig',
+    headName:'Mateo Zamacona', headTitle:'Red Mesa Boss', headImg:'./assets/portraits/head_zamacona.jpg',
     c1:'#b85432', c2:'#37a39b', brand:'Venom Strike', brandDesc:'Explosive mid-race strike; deadly pocket stims',
     playbook:'Proud desert barons brewing lethal late-stretch stims.' },
   { id:'callahan', name:'House Callahan', ranch:'Callahan Cross-Bar Ranch', type:'pure', patron:'Pureblood (Old Guard)',
+    headName:'Garrett Callahan', headTitle:'Pureblood Commissioner', headImg:'./assets/portraits/head_callahan.jpg',
     c1:'#9e4422', c2:'#4a3325', brand:'Iron Quarter', brandDesc:'Spotless Grit; controls the Racing Commission',
     playbook:'Traditional cattle & turf titans who weaponize Taint inspections.' },
   { id:'vance', name:'House Vance', ranch:'Vance Valley Thoroughbreds', type:'pure', patron:'Pureblood (Corporate)',
+    headName:'Victoria Vance', headTitle:'Managing Partner, Vance Turf', headImg:'./assets/portraits/head_vance.jpg',
     c1:'#25467a', c2:'#c9d1d9', brand:'Clinic Edge', brandDesc:'Elite speed & nutrition; poaches top jockeys',
     playbook:'Deep-pocketed agro-business buying out debts and star riders.' },
   { id:'mcallister', name:'House McAllister', ranch:'McAllister Iron & Spur', type:'pure', patron:'Pureblood (Bruisers)',
+    headName:'Declan McAllister', headTitle:'Foreman of the Yard', headImg:'./assets/portraits/head_mcallister.jpg',
     c1:'#616970', c2:'#9c3535', brand:'Rail Brawler', brandDesc:'Tough Grit; cheap Stall Guards & rail-pinchers',
     playbook:'Blue-collar rail-yard brawlers who pinch favorites on Turn 3.' }
 ];
+
+const PLAYER_PORTRAITS = [
+  { id: 'owner_1m', label: 'The Rancher', gender: 'M', img: './assets/portraits/owner_1m.jpg' },
+  { id: 'owner_1f', label: 'The Rancher', gender: 'F', img: './assets/portraits/owner_1f.jpg' },
+  { id: 'owner_2m', label: 'The Horseman', gender: 'M', img: './assets/portraits/owner_2m.jpg' },
+  { id: 'owner_2f', label: 'The Horsewoman', gender: 'F', img: './assets/portraits/owner_2f.jpg' },
+  { id: 'owner_3m', label: 'The Turf Gambler', gender: 'M', img: './assets/portraits/owner_3m.jpg' },
+  { id: 'owner_3f', label: 'The Turf Gambler', gender: 'F', img: './assets/portraits/owner_3f.jpg' },
+  { id: 'owner_4m', label: 'The Occult Heir', gender: 'M', img: './assets/portraits/owner_4m.jpg' },
+  { id: 'owner_4f', label: 'The Occult Heir', gender: 'F', img: './assets/portraits/owner_4f.jpg' },
+  { id: 'owner_5m', label: 'The Homestead Boss', gender: 'M', img: './assets/portraits/owner_5m.jpg' },
+  { id: 'owner_5f', label: 'The Homestead Boss', gender: 'F', img: './assets/portraits/owner_5f.jpg' },
+  { id: 'owner_6m', label: 'The Syndicate Fixer', gender: 'M', img: './assets/portraits/owner_6m.jpg' },
+  { id: 'owner_6f', label: 'The Syndicate Fixer', gender: 'F', img: './assets/portraits/owner_6f.jpg' }
+];
+
+const LEGACY_OWNER_PORTRAIT_MAP = {
+  owner_1: 'owner_1m',
+  owner_2: 'owner_2f',
+  owner_3: 'owner_3m',
+  owner_4: 'owner_4m',
+  owner_5: 'owner_5f',
+  owner_6: 'owner_6m'
+};
+
+const OWNER_RANDOM_NAMES = [
+  { name: 'Arthur Boone', gender: 'M' },
+  { name: 'Clara Boone', gender: 'F' },
+  { name: 'Caleb Mercer', gender: 'M' },
+  { name: 'Maeve Holloway', gender: 'F' },
+  { name: 'Jesse Caldwell', gender: 'M' },
+  { name: 'Nora Sterling', gender: 'F' },
+  { name: 'Wyatt Greer', gender: 'M' },
+  { name: 'Sadie Pritchard', gender: 'F' },
+  { name: 'Nathaniel Holt', gender: 'M' },
+  { name: 'Tessa Delgado', gender: 'F' },
+  { name: 'Gideon Cole', gender: 'M' },
+  { name: 'Hannah Kincaid', gender: 'F' },
+  { name: 'Emmett Shaw', gender: 'M' },
+  { name: 'Cora Lennox', gender: 'F' },
+  { name: 'Rowan Ward', gender: 'M' },
+  { name: 'Ruby Whitaker', gender: 'F' },
+  { name: 'Eliot Navarro', gender: 'M' },
+  { name: 'Lydia Cross', gender: 'F' },
+  { name: 'Cole Maddox', gender: 'M' },
+  { name: 'Audrey Hale', gender: 'F' },
+  { name: 'Dante Morales', gender: 'M' },
+  { name: 'Elena Vasquez', gender: 'F' }
+];
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getOwnerPortraitObj(portraitId) {
+  const mapped = LEGACY_OWNER_PORTRAIT_MAP[portraitId] || portraitId;
+  return PLAYER_PORTRAITS.find(p => p.id === mapped) || PLAYER_PORTRAITS[0];
+}
+
+function normalizeOwner(owner) {
+  const rawName = (owner && typeof owner.name === 'string') ? owner.name.trim().slice(0, 24) : '';
+  const safeName = rawName || 'Arthur Boone';
+  const rawId = (owner && typeof owner.portraitId === 'string') ? owner.portraitId.trim() : 'owner_1m';
+  const portrait = getOwnerPortraitObj(rawId);
+  return { name: safeName, portraitId: portrait.id };
+}
+
+function getOwnerState() {
+  if (typeof G !== 'undefined' && G && G.owner) {
+    return normalizeOwner(G.owner);
+  }
+  return { name: 'Arthur Boone', portraitId: 'owner_1m' };
+}
+
+function getHouseHead(houseOrId) {
+  const id = typeof houseOrId === 'string' ? houseOrId : (houseOrId && houseOrId.id);
+  const live = (typeof G !== 'undefined' && G && Array.isArray(G.houses)) ? G.houses.find(x => x.id === id) : null;
+  const def = HOUSES_DEF.find(x => x.id === id) || null;
+  const src = live || (typeof houseOrId === 'object' ? houseOrId : null) || def;
+  return {
+    name: (src && src.headName) || (def && def.headName) || 'House Steward',
+    title: (src && src.headTitle) || (def && def.headTitle) || 'Caldera Great Stable',
+    img: (src && src.headImg) || (def && def.headImg) || '',
+    accent: (src && src.c1) || (def && def.c1) || '#d4a24c',
+    houseName: (src && src.name) || (def && def.name) || 'Rival House'
+  };
+}
+
+function getMonogramInitials(name) {
+  const cleaned = String(name || 'RH')
+    .replace(/\b(Jr\.?|Sr\.?|II|III|IV)\b/gi, '')
+    .replace(/[^a-zA-Z\s'-]/g, ' ')
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+  if (parts.length === 1) {
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+  return 'RH';
+}
+
+function renderPersonMonogramSVG(name, accentColor = '#d4a24c') {
+  const gid = `pmg_${++_esSvgUid}`;
+  const accent = accentColor || '#d4a24c';
+  const initials = escapeHtml(getMonogramInitials(name));
+  return `<svg class="person-monogram-svg" viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(name)}">
+    <defs>
+      <radialGradient id="${gid}_bg" cx="50%" cy="36%" r="72%">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.30"/>
+        <stop offset="58%" stop-color="#1b1815" stop-opacity="0.96"/>
+        <stop offset="100%" stop-color="#0e0c0a" stop-opacity="1"/>
+      </radialGradient>
+      <linearGradient id="${gid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#f2ede4" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="${accent}" stop-opacity="0.72"/>
+      </linearGradient>
+    </defs>
+    <rect width="90" height="120" fill="url(#${gid}_bg)"/>
+    <rect x="4" y="4" width="82" height="112" rx="6" fill="none" stroke="${accent}" stroke-opacity="0.38" stroke-width="1"/>
+    <path d="M9 14 L9 9 L14 9 M76 9 L81 9 L81 14 M9 106 L9 111 L14 111 M76 111 L81 111 L81 106" fill="none" stroke="${accent}" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="45" cy="56" r="30" fill="#14110f" fill-opacity="0.82" stroke="url(#${gid}_rim)" stroke-width="2"/>
+    <circle cx="45" cy="56" r="25.5" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="0.9" stroke-dasharray="2.4 2.2"/>
+    <polygon points="45,21 47.5,24.5 45,28 42.5,24.5" fill="${accent}" fill-opacity="0.85"/>
+    <polygon points="45,84 47.5,87.5 45,91 42.5,87.5" fill="${accent}" fill-opacity="0.65"/>
+    <text x="45" y="64" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" letter-spacing="1.5" fill="#f2ede4">${initials}</text>
+    <line x1="22" y1="101" x2="68" y2="101" stroke="${accent}" stroke-opacity="0.42" stroke-width="1"/>
+    <circle cx="45" cy="101" r="2" fill="${accent}" fill-opacity="0.75"/>
+  </svg>`;
+}
+
+function handlePersonImgError(imgEl) {
+  if (!imgEl || !imgEl.parentElement) return;
+  const name = imgEl.dataset.personName || 'RH';
+  const accent = imgEl.dataset.personAccent || '#d4a24c';
+  imgEl.parentElement.innerHTML = renderPersonMonogramSVG(name, accent);
+}
+
+function renderPersonPortrait(imgPath, name, accentColor = '#d4a24c', sizeClass = 'portrait-sm') {
+  const safeName = escapeHtml(name || 'Caldera Portrait');
+  const safeAccent = escapeHtml(accentColor || '#d4a24c');
+  const safeSize = escapeHtml(sizeClass || 'portrait-sm');
+  const safePath = imgPath ? escapeHtml(imgPath) : '';
+  const inner = safePath
+    ? `<img class="person-portrait-img" src="${safePath}" alt="${safeName}" loading="lazy" data-person-name="${safeName}" data-person-accent="${safeAccent}" onerror="ES.handlePersonImgError(this)">`
+    : renderPersonMonogramSVG(name, accentColor);
+  return `<div class="person-portrait-frame ${safeSize}" style="border-color:${safeAccent}88;">${inner}</div>`;
+}
 
 const HOUSE_FAVORS = {
   whateley: {
@@ -4128,16 +4461,17 @@ function evaluateOffSeasonPantheon() {
       if (missedDerby) delta -= 15;
       h.devotion = clamp((h.devotion || 60) + delta, 0, 100);
 
+      const hHead = getHouseHead(h);
       if (h.devotion <= 0) {
         triggerForsaken(h.id, 'Devotion collapsed at Off-Season Reckoning.');
-        summary.push(`FORSAKEN: ${oldPatron.name} abandoned ${h.name}.`);
+        summary.push(`FORSAKEN: ${oldPatron.name} abandoned ${hHead.name} (${h.name}).`);
         // 15% chance to stay Pureblood for a season; 85% chance to court a Free Agent
         if (Math.random() >= 0.15) {
           const nextPid = pickFittingFreeAgent(h, [oldPid]);
           if (nextPid && bindPatron(h.id, nextPid, 60)) {
             const np = PATRONS[nextPid];
             h.grudgeLog.unshift(`S${G.season} Off-Season: Courted ${np.name} after being forsaken by ${oldPatron.name}.`);
-            const msg = `NEW COVENANT: Forsaken by ${oldPatron.name}, ${h.name} swore a fresh altar to ${np.name}!`;
+            const msg = `NEW COVENANT: Forsaken by ${oldPatron.name}, ${hHead.name} (${h.name}) swore a fresh altar to ${np.name}!`;
             pushPantheonNews(msg);
             summary.push(msg);
           }
@@ -4149,13 +4483,13 @@ function evaluateOffSeasonPantheon() {
         const nextPid = pickFittingFreeAgent(h, [oldPid]);
         if (Math.random() < 0.5 || !nextPid) {
           triggerForsaken(h.id, 'Wavering devotion finally snapped.');
-          summary.push(`FORSAKEN: ${oldPatron.name} walked away from struggling ${h.name}.`);
+          summary.push(`FORSAKEN: ${oldPatron.name} walked away from ${hHead.name} (${h.name}).`);
           if (Math.random() >= 0.15) {
             const replacement = pickFittingFreeAgent(h, [oldPid]);
             if (replacement && bindPatron(h.id, replacement, 60)) {
               const np = PATRONS[replacement];
               h.grudgeLog.unshift(`S${G.season} Off-Season: Re-pledged to ${np.name} after losing ${oldPatron.name}.`);
-              const msg = `PATRON SHIFT: ${h.name} recovered from abandonment by pledging to ${np.name}.`;
+              const msg = `PATRON SHIFT: ${hHead.name} (${h.name}) recovered from abandonment by pledging to ${np.name}.`;
               pushPantheonNews(msg);
               summary.push(msg);
             }
@@ -4171,24 +4505,26 @@ function evaluateOffSeasonPantheon() {
           bindPatron(h.id, nextPid, 60);
           const np = PATRONS[nextPid];
           h.grudgeLog.unshift(`S${G.season} Off-Season: Renounced ${oldPatron.name} and switched allegiance to ${np.name}!`);
-          const msg = `ALTAR SWITCH: ${h.name} renounced ${oldPatron.name} (now a Free Agent) and pledged to ${np.name}!`;
+          const msg = `ALTAR SWITCH: ${hHead.name} (${h.name}) renounced ${oldPatron.name} (now a Free Agent) and pledged to ${np.name}!`;
           pushPantheonNews(msg);
           summary.push(msg);
         }
       }
     } else if (!pureOriginIds.includes(h.id)) {
+      const hHead = getHouseHead(h);
       // Previously Forsaken Shadow House running Pureblood: 65% chance to court a Free Agent
       if (Math.random() < 0.65) {
         const nextPid = pickFittingFreeAgent(h, []);
         if (nextPid && bindPatron(h.id, nextPid, 60)) {
           const np = PATRONS[nextPid];
           h.grudgeLog.unshift(`S${G.season} Off-Season: Returned to the Shadow fold under ${np.name}.`);
-          const msg = `RETURN TO SHADOW: ${h.name} ended its Pureblood truce and pledged to ${np.name}.`;
+          const msg = `RETURN TO SHADOW: ${hHead.name} (${h.name}) ended its Pureblood truce and pledged to ${np.name}.`;
           pushPantheonNews(msg);
           summary.push(msg);
         }
       }
     } else {
+      const hHead = getHouseHead(h);
       // RARE PUREBLOOD FALL (Callahan, Vance, McAllister)
       const inBloodFeud = h.standing <= -55 || (h.enemies && h.enemies.length >= 2);
       const desperate = (h.missedDerbyStreak >= 2) || (r >= 10 && inBloodFeud);
@@ -4197,7 +4533,7 @@ function evaluateOffSeasonPantheon() {
         if (nextPid && bindPatron(h.id, nextPid, 60)) {
           const np = PATRONS[nextPid];
           h.grudgeLog.unshift(`S${G.season} Off-Season: BROKE THE PUREBLOOD OATH and secretly pledged to ${np.name}!`);
-          const msg = `PUREBLOOD FALL: Desperate after season collapse, ${h.name} shattered the Turf Charter and pledged to ${np.name}!`;
+          const msg = `PUREBLOOD FALL: Desperate after season collapse, ${hHead.name} (${h.name}) shattered the Turf Charter and pledged to ${np.name}!`;
           pushPantheonNews(msg);
           summary.push(msg);
           // Trigger immediate Blood Feud from remaining Pureblood Houses (especially Callahan)
@@ -4205,7 +4541,7 @@ function evaluateOffSeasonPantheon() {
             if (other.id !== h.id && !other.patronId) {
               addHouseEnemy(other.id, h.id);
               other.grudgeLog = other.grudgeLog || [];
-              other.grudgeLog.unshift(`S${G.season} Off-Season: Declared a Blood Feud against apostate ${h.name} for pledging to ${np.name}!`);
+              other.grudgeLog.unshift(`S${G.season} Off-Season: Declared a Blood Feud against apostate ${hHead.name} (${h.name}) for pledging to ${np.name}!`);
               h.grudgeLog.unshift(`S${G.season} Off-Season: ${other.name} swore a Blood Feud over the broken Pureblood Oath.`);
             }
           });
@@ -4291,6 +4627,7 @@ function generateJockey(houseId = null, moralityOverride = null) {
    ========================================================================== */
 function migrateState(st) {
   if (!st || typeof st !== 'object') return st;
+  st.owner = normalizeOwner(st.owner);
   if (st.playerSeasonPoints === undefined) st.playerSeasonPoints = st.playerPoints || 0;
   if (st.playerPoints === undefined) st.playerPoints = st.playerSeasonPoints;
   if (st.playerSeasonWins === undefined) st.playerSeasonWins = 0;
@@ -4314,6 +4651,10 @@ function migrateState(st) {
     if (!Array.isArray(st.chronicle.derbyHistory)) st.chronicle.derbyHistory = [];
     if (!Array.isArray(st.chronicle.legends)) st.chronicle.legends = [];
     if (!Array.isArray(st.chronicle.seasons)) st.chronicle.seasons = [];
+  }
+  if (st.sovereign && st.sovereign.crowned && !st.sovereign.crownedOwner) {
+    st.sovereign.crownedOwner = st.owner.name;
+    st.sovereign.crownedPortraitId = st.owner.portraitId;
   }
   if (st.caughtSaboteur === undefined) st.caughtSaboteur = null;
   if (st.offSeasonPoach === undefined) st.offSeasonPoach = null;
@@ -4350,6 +4691,12 @@ function migrateState(st) {
   if (Array.isArray(st.houses)) {
     let hasAnyRel = false;
     st.houses.forEach(h => {
+      const def = HOUSES_DEF.find(d => d.id === h.id);
+      if (def) {
+        if (!h.headName) h.headName = def.headName;
+        if (!h.headTitle) h.headTitle = def.headTitle;
+        if (!h.headImg) h.headImg = def.headImg;
+      }
       if (h.seasonPoints === undefined) h.seasonPoints = h.points || 0;
       if (h.points === undefined) h.points = h.seasonPoints;
       if (h.seasonWins === undefined) h.seasonWins = 0;
@@ -4385,6 +4732,13 @@ function migrateState(st) {
 }
 
 function startNewCareer(origin) {
+  const originNameEl = document.getElementById('owner-name-input-origin');
+  const chosenOwner = normalizeOwner({
+    name: originNameEl ? originNameEl.value : ownerDraft.name,
+    portraitId: ownerDraft.portraitId
+  });
+  ownerDraft = { ...chosenOwner };
+
   const houses = HOUSES_DEF.map(def => {
     let standing = rand(-8, 12);
     if (origin === 'homestead' && def.type === 'pure') standing += 15;
@@ -4425,9 +4779,9 @@ function startNewCareer(origin) {
     if (ha) ha.grudgeLog.unshift(`Pre-S1: ${msg}`);
     if (hb) hb.grudgeLog.unshift(`Pre-S1: ${msg}`);
   };
-  logFeud('callahan', 'whateley', 'Land & Blood War — Callahan demanded Commission sweeps on Whateley Ridge.');
-  logFeud('blake', 'castaigne', 'Shadow Cold War — Rigged odds clash at last winter’s Caldera Cup.');
-  logFeud('mcallister', 'vance', 'Old Dirt vs. New Money — Vance attempted a hostile pasture buyout.');
+  logFeud('callahan', 'whateley', 'Land & Blood War — Garrett Callahan demanded Commission sweeps on Silas Whateley’s Ridge.');
+  logFeud('blake', 'castaigne', 'Shadow Cold War — Victor Blake and Evelyn Castaigne clashed over rigged odds at last winter’s Caldera Cup.');
+  logFeud('mcallister', 'vance', 'Old Dirt vs. New Money — Victoria Vance attempted a hostile buyout of Declan McAllister’s yard.');
 
   // Generate 26 procedural jockeys (10 assigned to houses, 16 free/pool)
   const houseJockeys = {};
@@ -4469,6 +4823,7 @@ function startNewCareer(origin) {
   G = {
     started: true,
     origin,
+    owner: chosenOwner,
     season: 1,
     week: 1,
     offSeasonPhase: 0, // 0 = in-season, 1 = off-season checklist
@@ -4520,7 +4875,7 @@ function startNewCareer(origin) {
   setupRaceWeek();
   saveGame(false);
   renderAll();
-  toast('Welcome to Red Hollow Ranch. Season 1, Week 1 is open.');
+  toast(`Welcome to Red Hollow Ranch, ${chosenOwner.name}. Season 1, Week 1 is open.`);
 }
 
 function saveGame(showMsg) {
@@ -4617,38 +4972,41 @@ function setupRaceWeek() {
   G.whisperWire = [];
   const hA = pick(G.houses);
   const hB = pick(G.houses.filter(x => x.id !== hA.id));
+  const headA = getHouseHead(hA);
+  const headB = getHouseHead(hB);
   const aiRoll = Math.random();
   if (aiRoll < 0.42) {
     const targetEntry = entries.find(e => e.houseId === hB.id);
     if (targetEntry) {
       targetEntry.sabotaged = 'feed';
       addHouseEnemy(hA.id, hB.id);
-      hB.grudgeLog.unshift(`S${G.season} W${G.week}: Suspected ${hA.name} of lacing their oats.`);
+      hB.grudgeLog.unshift(`S${G.season} W${G.week}: Suspected ${headA.name} (${hA.name}) of lacing their oats.`);
       hB.standing = clamp(hB.standing - 6, -100, 100);
       G.whisperWire.push({
         id: uid(), verified: G.origin === 'bookie',
-        text: `Rumors say ${hA.name} slipped laxative tincture into ${hB.name}’s #${targetEntry.lane} (${targetEntry.horse.name}) feed bin.`,
+        text: `Rumors say ${headA.name} (${hA.name}) slipped laxative tincture into ${headB.name}’s #${targetEntry.lane} (${targetEntry.horse.name}) feed bin.`,
         vague: `Unverified tip: A Shadow handler was spotted near ${hB.name}’s barn last night.`
       });
     }
   } else if (aiRoll < 0.62) {
     addHouseAlly(hA.id, hB.id);
-    hA.grudgeLog.unshift(`S${G.season} W${G.week}: Quietly struck a backroom turf alliance with ${hB.name}.`);
-    hB.grudgeLog.unshift(`S${G.season} W${G.week}: Quietly struck a backroom turf alliance with ${hA.name}.`);
+    hA.grudgeLog.unshift(`S${G.season} W${G.week}: Quietly struck a backroom turf alliance with ${headB.name} (${hB.name}).`);
+    hB.grudgeLog.unshift(`S${G.season} W${G.week}: Quietly struck a backroom turf alliance with ${headA.name} (${hA.name}).`);
     G.whisperWire.push({
       id: uid(), verified: G.origin === 'bookie',
-      text: `Backroom Pact: ${hA.name} and ${hB.name} were spotted sharing bourbon in the paddock — they are now Known Allies.`,
+      text: `Backroom Pact: ${headA.name} (${hA.name}) and ${headB.name} (${hB.name}) were spotted sharing bourbon in the paddock — they are now Known Allies.`,
       vague: `Unverified tip: Two Great Stables just closed a quiet paddock alliance.`
     });
   } else {
     // Syndicate fix -> live toteboard odds movement tell!
     const longshot = entries[entries.length - 1];
     if (longshot) {
+      const longshotHead = getHouseHead(longshot.houseId);
       longshot.fixedBoost = true;
       longshot.oddsMoved = true;
       G.whisperWire.push({
         id: uid(), verified: G.origin === 'bookie',
-        text: `Sharp late money is hammering #${longshot.lane} ${longshot.horse.name} (${longshot.houseName}) — smells like a syndicate fix!`,
+        text: `Sharp late money from ${longshotHead.name}’s camp is hammering #${longshot.lane} ${longshot.horse.name} (${longshot.houseName}) — smells like a syndicate fix!`,
         vague: `Unverified tip: Heavy off-track money just hit the betting window on a longshot.`
       });
     }
@@ -4666,6 +5024,7 @@ function setupRaceWeek() {
       const culprit = (zamaFeud && Math.random() < 0.55)
         ? zamaFeud
         : (shadowFeuds.length && Math.random() < 0.75 ? pick(shadowFeuds) : pick(feudHouses));
+      const culpritHead = getHouseHead(culprit);
       const hitType = culprit.id === 'zamacona' ? 'venom_stall' : pick(['feed', 'spook']);
       incomingPlot = {
         culpritId: culprit.id,
@@ -4676,22 +5035,24 @@ function setupRaceWeek() {
       };
       G.whisperWire.push({
         id: uid(), verified: G.origin === 'bookie',
-        text: `BLOOD FEUD RETALIATION: ${culprit.name} dispatched night-men to ${hitType === 'spook' ? 'spook' : 'poison'} Red Hollow’s stall! Post Stall Guards to catch them red-handed.`,
+        text: `BLOOD FEUD RETALIATION: ${culpritHead.name} (${culprit.name}) dispatched night-men to ${hitType === 'spook' ? 'spook' : 'poison'} Red Hollow’s stall! Post Stall Guards to catch them red-handed.`,
         vague: `Unverified tip: Armed riders from a Blood Feud rival were spotted circling Red Hollow’s perimeter.`
       });
     }
   } else if (playerQualified && hostileHouses.length && Math.random() < 0.42) {
     const culprit = pick(hostileHouses);
+    const culpritHead = getHouseHead(culprit);
     incomingPlot = { culpritId: culprit.id, culpritName: culprit.name, countered: false, isBloodFeud: false, hitType: 'feed' };
     G.whisperWire.push({
       id: uid(), verified: G.origin === 'bookie',
-      text: `WARNING: Informants spotted ${culprit.name}’s men prowling Red Hollow’s stalls! Hire Stall Guards or call an ally.`,
+      text: `WARNING: Informants spotted ${culpritHead.name}’s men (${culprit.name}) prowling Red Hollow’s stalls! Hire Stall Guards or call an ally.`,
       vague: `Unverified tip: Someone is asking about your barn’s night-watch schedule.`
     });
   }
 
   // Callahan Blood Feud Surprise Taint Sweep vs Callahan Sworn Pact Advance Warning
   const callahanH = G.houses.find(h => h.id === 'callahan');
+  const calHead = getHouseHead('callahan');
   let taintSweep = null;
   if (callahanH && callahanH.standing <= -55) {
     const targetH = (G.horses || []).reduce((best, h) => (!best || (h.taint || 0) > (best.taint || 0)) ? h : best, null);
@@ -4710,7 +5071,7 @@ function setupRaceWeek() {
       };
       G.whisperWire.unshift({
         id: uid(), verified: true,
-        text: `CALLAHAN BLOOD FEUD SWEEP: House Callahan triggered a surprise Commission Taint sweep on ${taintSweep.horseName} (Taint ${tVal})! Address it on your Agenda before Post Time.`,
+        text: `CALLAHAN BLOOD FEUD SWEEP: ${calHead.name} pushes a surprise Commission Taint sweep on ${taintSweep.horseName} (Taint ${tVal})! Address it on your Agenda before Post Time.`,
         vague: ''
       });
     }
@@ -4718,7 +5079,7 @@ function setupRaceWeek() {
     if (G.commissionRule.id === 'strict' || (G.horses || []).some(h => (h.taint || 0) >= 40)) {
       G.whisperWire.push({
         id: uid(), verified: true,
-        text: `CALLAHAN SWORN WARNING: Commission insiders tipped off Red Hollow — surprise Taint sweeps are elevated this week (${G.commissionRule.name}).`,
+        text: `CALLAHAN SWORN WARNING: ${calHead.name}’s Commission insiders tipped off Red Hollow — surprise Taint sweeps are elevated this week (${G.commissionRule.name}).`,
         vague: ''
       });
     }
@@ -4767,18 +5128,21 @@ function setupRaceWeek() {
   const friendlyHouses = G.houses.filter(h => h.standing >= 15);
   const owedHouse = G.houses.find(h => h.favorsOwedByPlayer > 0);
   if (owedHouse && Math.random() < 0.45) {
+    const owedHead = getHouseHead(owedHouse);
     G.weeklyDilemma = {
       type: 'favor_call', houseId: owedHouse.id, houseName: owedHouse.name,
-      desc: `${owedHouse.name} is calling in a Favor you owe them. They demand you pay $800 in "track tribute" or let their runner take the rail uncontested this week.`,
+      desc: `${owedHead.name} (${owedHouse.name}) is calling in a Favor you owe them. They demand you pay $800 in "track tribute" or let their runner take the rail uncontested this week.`,
       resolved: false
     };
   } else if (friendlyHouses.length && Math.random() < 0.5) {
     const partner = pick(friendlyHouses);
     const target = pick(G.houses.filter(x => x.id !== partner.id));
+    const partnerHead = getHouseHead(partner);
+    const targetHead = getHouseHead(target);
     G.weeklyDilemma = {
       type: 'joint_plot', houseId: partner.id, houseName: partner.name,
       targetId: target.id, targetName: target.name,
-      desc: `${partner.name} secretly invites you to a Joint Sabotage against ${target.name} before post time. You can join them, decline, or Double-Cross them by selling the plot to ${target.name} for $1,400!`,
+      desc: `${partnerHead.name} (${partner.name}) secretly invites you to a Joint Sabotage against ${targetHead.name}’s ${target.name} before post time. You can join them, decline, or Double-Cross them by selling the plot to ${targetHead.name} for $1,400!`,
       resolved: false
     };
   }
@@ -4963,8 +5327,149 @@ function openCircuitGuide() {
   openSheet('guide');
 }
 
+let ownerDraft = { name: 'Arthur Boone', portraitId: 'owner_1m' };
+let ownerPortraitFilter = 'all';
+
+function renderOwnerPortraitGridHTML(mode) {
+  const list = ownerPortraitFilter === 'all'
+    ? PLAYER_PORTRAITS
+    : PLAYER_PORTRAITS.filter(p => p.gender === ownerPortraitFilter);
+  return list.map(p => {
+    const active = ownerDraft.portraitId === p.id;
+    const displayName = (ownerDraft.name && ownerDraft.name.trim()) ? ownerDraft.name.trim() : p.label;
+    return `
+      <button type="button" class="owner-portrait-tile ${active ? 'selected' : ''}" data-portrait-id="${p.id}" onclick="ES.selectOwnerPortrait('${p.id}', '${mode}')">
+        ${renderPersonPortrait(p.img, displayName, active ? '#d4a24c' : '#8b7346', 'portrait-grid')}
+        <div class="owner-tile-lbl">${escapeHtml(p.label)}</div>
+        <div class="owner-tile-gender">${p.gender === 'M' ? 'Male' : 'Female'}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function renderOwnerPickerHTML(mode) {
+  const safeName = escapeHtml(ownerDraft.name || 'Arthur Boone');
+  const activePortrait = getOwnerPortraitObj(ownerDraft.portraitId);
+  return `
+    <div class="owner-preview-row">
+      <div id="owner-preview-frame-${mode}">
+        ${renderPersonPortrait(activePortrait.img, ownerDraft.name || 'Arthur Boone', '#d4a24c', 'portrait-md')}
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div class="xs muted" style="text-transform:uppercase; letter-spacing:0.06em; font-weight:700;">Red Hollow Ranch Proprietor</div>
+        <div id="owner-preview-name-${mode}" class="serif gold" style="font-size:16px; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${safeName}</div>
+        <div id="owner-preview-role-${mode}" class="xs muted" style="margin-top:2px;">${escapeHtml(activePortrait.label)} · ${activePortrait.gender === 'M' ? 'Male' : 'Female'}</div>
+      </div>
+    </div>
+
+    <div class="owner-name-row">
+      <div style="flex:1; min-width:0;">
+        <label class="xs muted" for="owner-name-input-${mode}" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Owner Name</label>
+        <input id="owner-name-input-${mode}" type="text" maxlength="24" value="${safeName}" placeholder="Enter Owner Name" oninput="ES.updateOwnerNameDraft(this.value, '${mode}')">
+      </div>
+      <button type="button" class="btn btn-sm" style="margin-top:18px; flex-shrink:0;" onclick="ES.randomizeOwnerName('${mode}')">Random</button>
+    </div>
+
+    <div class="between" style="margin:10px 0 7px; gap:6px;">
+      <span class="xs muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Select Portrait</span>
+      <div class="owner-filter-pills" role="group" aria-label="Portrait gender filter">
+        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'all' ? 'active' : ''}" data-owner-filter="all" onclick="ES.setOwnerFilter('all', '${mode}')">All (12)</button>
+        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'M' ? 'active' : ''}" data-owner-filter="M" onclick="ES.setOwnerFilter('M', '${mode}')">Male</button>
+        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'F' ? 'active' : ''}" data-owner-filter="F" onclick="ES.setOwnerFilter('F', '${mode}')">Female</button>
+      </div>
+    </div>
+
+    <div id="owner-portrait-grid-${mode}" class="owner-portrait-grid">
+      ${renderOwnerPortraitGridHTML(mode)}
+    </div>
+  `;
+}
+
+function updateOwnerNameDraft(val, mode) {
+  ownerDraft.name = String(val || '').slice(0, 24);
+  const display = ownerDraft.name.trim() || 'Arthur Boone';
+  const nameEl = document.getElementById(`owner-preview-name-${mode}`);
+  if (nameEl) nameEl.textContent = display;
+}
+
+function setOwnerFilter(filter, mode) {
+  ownerPortraitFilter = (filter === 'M' || filter === 'F') ? filter : 'all';
+  const grid = document.getElementById(`owner-portrait-grid-${mode}`);
+  if (grid) grid.innerHTML = renderOwnerPortraitGridHTML(mode);
+  const container = grid ? grid.parentElement : document;
+  container.querySelectorAll('[data-owner-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.ownerFilter === ownerPortraitFilter);
+  });
+}
+
+function selectOwnerPortrait(portraitId, mode) {
+  const p = getOwnerPortraitObj(portraitId);
+  ownerDraft.portraitId = p.id;
+  const frameEl = document.getElementById(`owner-preview-frame-${mode}`);
+  if (frameEl) {
+    frameEl.innerHTML = renderPersonPortrait(p.img, ownerDraft.name.trim() || 'Arthur Boone', '#d4a24c', 'portrait-md');
+  }
+  const roleEl = document.getElementById(`owner-preview-role-${mode}`);
+  if (roleEl) roleEl.textContent = `${p.label} · ${p.gender === 'M' ? 'Male' : 'Female'}`;
+  const grid = document.getElementById(`owner-portrait-grid-${mode}`);
+  if (grid) {
+    grid.querySelectorAll('[data-portrait-id]').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.portraitId === p.id);
+    });
+  }
+}
+
+function randomizeOwnerName(mode) {
+  const pool = ownerPortraitFilter === 'M'
+    ? OWNER_RANDOM_NAMES.filter(n => n.gender === 'M')
+    : (ownerPortraitFilter === 'F' ? OWNER_RANDOM_NAMES.filter(n => n.gender === 'F') : OWNER_RANDOM_NAMES);
+  const cur = (ownerDraft.name || '').trim().toLowerCase();
+  const candidates = pool.filter(n => n.name.toLowerCase() !== cur);
+  const chosen = pick(candidates.length ? candidates : pool);
+  ownerDraft.name = chosen.name;
+  const inp = document.getElementById(`owner-name-input-${mode}`);
+  if (inp) inp.value = chosen.name;
+  const nameEl = document.getElementById(`owner-preview-name-${mode}`);
+  if (nameEl) nameEl.textContent = chosen.name;
+  const p = getOwnerPortraitObj(ownerDraft.portraitId);
+  const frameEl = document.getElementById(`owner-preview-frame-${mode}`);
+  if (frameEl) {
+    frameEl.innerHTML = renderPersonPortrait(p.img, chosen.name, '#d4a24c', 'portrait-md');
+  }
+}
+
+function openEditOwnerModal() {
+  if (!G) return;
+  const cur = getOwnerState();
+  ownerDraft = { name: cur.name, portraitId: cur.portraitId };
+  ownerPortraitFilter = 'all';
+  activeSheet = { type: 'edit-owner' };
+  openModal(`
+    ${sheetHeader('Edit Owner Profile', 'Update your Red Hollow Ranch name & portrait anytime')}
+    ${renderOwnerPickerHTML('modal')}
+    <div class="grid2" style="margin-top:12px;">
+      <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-gold" onclick="ES.saveOwnerProfile()">Save Profile</button>
+    </div>
+  `);
+}
+
+function saveOwnerProfile() {
+  if (!G) return closeModal();
+  const inp = document.getElementById('owner-name-input-modal');
+  const rawName = inp ? inp.value : ownerDraft.name;
+  G.owner = normalizeOwner({ name: rawName, portraitId: ownerDraft.portraitId });
+  ownerDraft = { ...G.owner };
+  SFX.ticketPunch();
+  saveGame(false);
+  closeModal(true);
+  renderAll();
+  toast(`Owner profile updated: ${G.owner.name}`);
+}
+
 function renderTitleScreen() {
   const hasSave = !!localStorage.getItem(SAVE_KEY);
+  ownerDraft = normalizeOwner(ownerDraft);
   document.getElementById('main').innerHTML = `
     <div class="title-hero">
       <div class="badge badge-violet">Neo-Western Occult Racing Dynasty · ${APP_VERSION}</div>
@@ -4974,7 +5479,13 @@ function renderTitleScreen() {
       </p>
     </div>
     ${hasSave ? `<button class="btn btn-gold btn-block" style="margin-bottom:14px;" onclick="loadGame(); currentTab='agenda'; renderAll();">Continue Saved Dynasty</button>` : ''}
-    <div class="section-title">Choose Your Red Hollow Ranch Origin</div>
+
+    <div class="section-title">1. Name Your Red Hollow Proprietor</div>
+    <div class="card card-gold owner-picker-card">
+      ${renderOwnerPickerHTML('origin')}
+    </div>
+
+    <div class="section-title">2. Choose Your Red Hollow Ranch Origin</div>
     <p class="xs muted" style="margin-bottom:10px;">Every ranch starts with a <strong>$25,000 Land Note</strong> ($5,000 due each Off-Season) under the Pureblood Oath.</p>
 
     <div class="card card-leather">
@@ -5056,11 +5567,12 @@ function renderAgenda() {
 
   // Caught Red-Handed Blackmail Choice (top priority alert)
   if (hasCaught) {
+    const csHead = getHouseHead(G.caughtSaboteur.culpritId);
     html += `
       <button class="checklist-card required" onclick="ES.openBlackmailModal()">
-        <div class="check-num">${esIcon('skull')}</div>
+        ${renderPersonPortrait(csHead.img, csHead.name, csHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title gold">Caught Red-Handed · ${G.caughtSaboteur.culpritName}</div>
+          <div class="check-title gold">Caught Red-Handed · ${escapeHtml(csHead.name)} (${G.caughtSaboteur.culpritName})</div>
           <div class="check-sub">Your ${G.caughtSaboteur.source} caught a rival saboteur! Pocket +1 Blackmail Favor or leak to Commission.</div>
         </div>
         <div class="check-right">
@@ -5073,12 +5585,13 @@ function renderAgenda() {
 
   // Callahan Blood Feud Surprise Taint Sweep
   if (hasTaintSweep) {
+    const calHead = getHouseHead('callahan');
     html += `
       <button class="checklist-card alert" onclick="openSheet('taint-sweep')">
-        <div class="check-num">${esIcon('vial')}</div>
+        ${renderPersonPortrait(calHead.img, calHead.name, calHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title crimson">Surprise Taint Sweep · House Callahan</div>
-          <div class="check-sub">Blood Feud raid targeting ${wr.taintSweep.horseName} (Taint ${wr.taintSweep.horseTaint}) — pay fine, bribe, or face +${wr.taintSweep.heatRisk}% Heat.</div>
+          <div class="check-title crimson">Surprise Taint Sweep · ${escapeHtml(calHead.name)}</div>
+          <div class="check-sub">House Callahan Blood Feud raid targeting ${wr.taintSweep.horseName} (Taint ${wr.taintSweep.horseTaint}) — pay fine, bribe, or face +${wr.taintSweep.heatRisk}% Heat.</div>
         </div>
         <div class="check-right">
           <span class="badge badge-crimson">BLOOD FEUD</span>
@@ -5090,12 +5603,13 @@ function renderAgenda() {
 
   // Incoming Dilemma (only when active)
   if (hasDilemma) {
+    const dHead = getHouseHead(G.weeklyDilemma.houseId);
     html += `
       <button class="checklist-card alert" onclick="openSheet('dilemma')">
-        <div class="check-num">${esIcon('alert')}</div>
+        ${renderPersonPortrait(dHead.img, dHead.name, dHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title crimson">Incoming Dilemma · ${G.weeklyDilemma.houseName}</div>
-          <div class="check-sub">Backroom proposition requires your decision before Post Time.</div>
+          <div class="check-title crimson">Incoming Dilemma · ${escapeHtml(dHead.name)}</div>
+          <div class="check-sub">${G.weeklyDilemma.houseName} backroom proposition requires your decision before Post Time.</div>
         </div>
         <div class="check-right">
           <span class="badge badge-crimson">ACTION NEEDED</span>
@@ -5291,17 +5805,21 @@ function renderDilemmaIntelBody(d) {
       const isFav = runner && favOdds !== null && Math.abs(runner.odds - favOdds) < 0.01;
       const logs = (h.grudgeLog || []).slice(0, 2);
       const pObj = getPatronObj(h.patronId);
+      const head = getHouseHead(h);
 
       return `
         <div class="intel-card">
           <div class="house-card-head">
-            ${getHouseCrestSVG(h.id, 42)}
+            <div class="house-identity-media">
+              ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-xs')}
+              ${getHouseCrestSVG(h.id, 30)}
+            </div>
             <div style="flex:1; min-width:0;">
               <div class="between">
                 <strong class="serif" style="font-size:14.5px;">${h.name}</strong>
                 <span class="badge ${role === 'TARGET' ? 'badge-crimson' : 'badge-gold'}">${role}</span>
               </div>
-              <div class="xs muted" style="margin-top:2px;">${h.patriarch ? `${h.patriarch} · ` : ''}${h.ranch}</div>
+              <div class="xs" style="margin-top:2px; color:var(--cream); font-weight:600;">${escapeHtml(head.name)} <span class="muted" style="font-weight:400;">· ${escapeHtml(head.title)}</span></div>
               <div class="row wrap" style="gap:5px; margin-top:4px;">
                 <span class="badge ${h.patronId ? 'badge-violet' : 'badge-gold'}">${pObj.name}</span>
                 <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
@@ -5430,9 +5948,10 @@ function buildDilemmaSheet() {
   const heatCls = G.heat >= 60 ? 'crimson' : (G.heat >= 30 ? 'gold' : 'green');
   const needsCash = d.type === 'favor_call' ? 800 : 0;
   const canAfford = needsCash === 0 || G.cash >= needsCash;
+  const dHead = getHouseHead(d.houseId);
 
   return `
-    ${sheetHeader(`${esIcon('alert')} ${d.houseName}`, 'Backroom Intrigue — Close (✕) anytime to inspect tabs')}
+    ${sheetHeader(`${esIcon('alert')} ${dHead.name}`, `${d.houseName} · Backroom Intrigue`)}
 
     <div class="dilemma-status-strip">
       <span>${esIcon('coin', 'gold')} Cash: <strong class="gold mono">${fmt$(G.cash)}</strong></span>
@@ -5441,6 +5960,19 @@ function buildDilemmaSheet() {
     </div>
 
     <div class="card card-crimson" style="margin-bottom:10px; padding:11px 12px;">
+      <div class="rival-head-banner" style="margin-bottom:8px;">
+        ${renderPersonPortrait(dHead.img, dHead.name, dHead.accent, 'portrait-md')}
+        <div style="flex:1; min-width:0;">
+          <div class="between" style="align-items:flex-start; gap:6px;">
+            <div style="min-width:0;">
+              <strong class="serif" style="font-size:15px; color:var(--cream);">${escapeHtml(dHead.name)}</strong>
+              <div class="xs gold" style="font-style:italic;">${escapeHtml(dHead.title)}</div>
+              <div class="xs muted" style="margin-top:2px;">${d.houseName}</div>
+            </div>
+            ${getHouseCrestSVG(d.houseId, 34)}
+          </div>
+        </div>
+      </div>
       <p class="small" style="margin:0;">${d.desc}</p>
     </div>
 
@@ -5478,24 +6010,32 @@ function openBlackmailModal() {
   const cs = G.caughtSaboteur;
   const h = G.houses.find(x => x.id === cs.culpritId);
   const st = h ? getStandingLabel(h.standing) : { label: 'Rival', cls: 'badge-crimson' };
+  const csHead = getHouseHead(cs.culpritId);
 
   openModal(`
-    ${sheetHeader(`${esIcon('skull')} Caught Red-Handed!`, `${cs.culpritName} Saboteur Apprehended`)}
+    ${sheetHeader(`${esIcon('skull')} Caught Red-Handed!`, `${csHead.name} · ${cs.culpritName}`)}
     <div class="card card-gold" style="padding:11px;">
-      <div class="house-card-head">
-        ${getHouseCrestSVG(cs.culpritId, 46)}
+      <div class="rival-head-banner">
+        ${renderPersonPortrait(csHead.img, csHead.name, csHead.accent, 'portrait-md')}
         <div style="flex:1; min-width:0;">
-          <div class="between">
-            <strong class="serif" style="font-size:15px;">${cs.culpritName}</strong>
-            <span class="badge ${st.cls}">${st.label}${h ? ` (${h.standing})` : ''}</span>
+          <div class="between" style="align-items:flex-start; gap:6px;">
+            <div style="min-width:0;">
+              <strong class="serif" style="font-size:15px; color:var(--cream);">${escapeHtml(csHead.name)}</strong>
+              <div class="xs gold" style="font-style:italic;">${escapeHtml(csHead.title)}</div>
+            </div>
+            ${getHouseCrestSVG(cs.culpritId, 34)}
           </div>
-          <div class="xs muted" style="margin-top:3px;">Intercepted by <strong class="teal">${cs.source}</strong> in S${cs.season} W${cs.week}. Your runner raced unharmed.</div>
+          <div class="row wrap" style="gap:5px; margin-top:5px;">
+            <span class="badge ${st.cls}">${st.label}${h ? ` (${h.standing})` : ''}</span>
+            <span class="xs muted">${cs.culpritName}</span>
+          </div>
+          <div class="xs muted" style="margin-top:4px;">Intercepted by <strong class="teal">${cs.source}</strong> in S${cs.season} W${cs.week}. Your runner raced unharmed.</div>
         </div>
       </div>
     </div>
 
     <p class="small" style="margin:6px 0 10px;">
-      Your guards pinned ${cs.culpritName}’s night-man outside the feed room with incriminating vials and signed tack slips. How do you play this hand?
+      Your guards pinned ${escapeHtml(csHead.name)}’s night-man outside the feed room with incriminating vials and signed ${cs.culpritName} tack slips. How do you play this hand?
     </p>
 
     <div class="card" style="padding:11px; border-left:3px solid var(--gold);">
@@ -5503,7 +6043,7 @@ function openBlackmailModal() {
         <strong class="gold">1. Pocket the Leverage</strong>
         <span class="badge badge-teal">+1 Blackmail Favor</span>
       </div>
-      <p class="xs muted" style="margin:5px 0 8px;">Keep it quiet and force ${cs.culpritName}’s patriarch into your pocket. Adds <strong>+1 Favor owed to you</strong> and logs <code>[Blackmail]</code> in their Grudge Log.</p>
+      <p class="xs muted" style="margin:5px 0 8px;">Keep it quiet and force ${escapeHtml(csHead.name)} into your pocket. Adds <strong>+1 Favor owed to you</strong> and logs <code>[Blackmail]</code> in ${cs.culpritName}’s Grudge Log.</p>
       <button class="btn btn-sm btn-gold btn-block" onclick="ES.resolveCaughtSaboteur('blackmail')">${esIcon('waxSeal')} Pocket Leverage (+1 Favor)</button>
     </div>
 
@@ -5512,7 +6052,7 @@ function openBlackmailModal() {
         <strong class="crimson">2. Leak to the Commission</strong>
         <span class="badge badge-crimson">+25 Heat · Scandal</span>
       </div>
-      <p class="xs muted" style="margin:5px 0 8px;">Hand the evidence to the press and stewards. Hits ${cs.culpritName} with <strong>+25 Commission Heat</strong>, <strong>-15 Standing with every Pureblood House</strong>, and broadcasts a Whisper Wire scandal headline.</p>
+      <p class="xs muted" style="margin:5px 0 8px;">Hand the evidence to the press and stewards. Hits ${escapeHtml(csHead.name)} (${cs.culpritName}) with <strong>+25 Commission Heat</strong>, <strong>-15 Standing with every Pureblood House</strong>, and broadcasts a Whisper Wire scandal headline.</p>
       <button class="btn btn-sm btn-crimson btn-block" onclick="ES.resolveCaughtSaboteur('leak')">${esIcon('gavel')} Leak Scandal to Commission</button>
     </div>
   `);
@@ -5522,15 +6062,16 @@ function resolveCaughtSaboteur(choice) {
   if (!G || !G.caughtSaboteur) return closeModal();
   const cs = G.caughtSaboteur;
   const culprit = G.houses.find(x => x.id === cs.culpritId);
+  const csHead = getHouseHead(cs.culpritId);
 
   if (choice === 'blackmail') {
     if (culprit) {
       culprit.favorsOwedToPlayer = (culprit.favorsOwedToPlayer || 0) + 1;
       culprit.grudgeLog = culprit.grudgeLog || [];
-      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Blackmail] Caught red-handed sabotaging Red Hollow — forced to owe +1 Favor.`);
+      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Blackmail] Caught red-handed sabotaging Red Hollow — ${csHead.name} forced to owe +1 Favor.`);
     }
     SFX.ticketPunch();
-    toast(`Blackmail secured! ${cs.culpritName} now owes you +1 Favor.`);
+    toast(`Blackmail secured! ${csHead.name} (${cs.culpritName}) now owes you +1 Favor.`);
   } else if (choice === 'leak') {
     if (culprit) {
       culprit.commissionHeat = clamp((culprit.commissionHeat || 0) + 25, 0, 100);
@@ -5540,13 +6081,13 @@ function resolveCaughtSaboteur(choice) {
         if (!other.patronId && other.id !== culprit.id) {
           addHouseEnemy(other.id, culprit.id);
           other.grudgeLog = other.grudgeLog || [];
-          other.grudgeLog.unshift(`S${cs.season} W${cs.week}: Condemned ${culprit.name} over exposed barn sabotage (-15 Pureblood Standing).`);
+          other.grudgeLog.unshift(`S${cs.season} W${cs.week}: Condemned ${csHead.name} (${culprit.name}) over exposed barn sabotage (-15 Pureblood Standing).`);
         }
       });
     }
-    pushPantheonNews(`SCANDAL: Red Hollow leaked caught-red-handed sabotage evidence against ${cs.culpritName}! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
+    pushPantheonNews(`SCANDAL: Red Hollow leaked caught-red-handed sabotage evidence against ${csHead.name} (${cs.culpritName})! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
     SFX.inquiryBuzzer();
-    toast(`Leaked ${cs.culpritName}’s plot! +25 House Heat & Whisper Wire scandal.`);
+    toast(`Leaked ${csHead.name}’s plot! +25 House Heat & Whisper Wire scandal.`);
   }
 
   G.caughtSaboteur = null;
@@ -5563,14 +6104,21 @@ function buildTaintSweepSheet() {
   }
   const bribeCost = getHeatCoolCost(600);
   const canMitigateClean = (G.upgrades.security >= 2 || G.upgrades.cellar >= 2 || (!getHousePatronId('player') && ts.horseTaint < 40));
+  const calHead = getHouseHead('callahan');
   return `
-    ${sheetHeader(`${esIcon('vial')} Surprise Commission Taint Sweep`, 'House Callahan Blood Feud Retaliation')}
+    ${sheetHeader(`${esIcon('vial')} Surprise Commission Taint Sweep`, `${calHead.name} · House Callahan Blood Feud`)}
     <div class="card card-crimson" style="padding:11px;">
-      <div class="house-card-head">
-        ${getHouseCrestSVG('callahan', 42)}
+      <div class="rival-head-banner">
+        ${renderPersonPortrait(calHead.img, calHead.name, calHead.accent, 'portrait-md')}
         <div style="flex:1; min-width:0;">
-          <strong class="crimson">Callahan Blood Feud Audit</strong>
-          <div class="xs muted" style="margin-top:3px;">Commission vets arrived unannounced to draw blood from <strong>${ts.horseName}</strong> (Taint <strong>${ts.horseTaint}</strong>).</div>
+          <div class="between" style="align-items:flex-start; gap:6px;">
+            <div style="min-width:0;">
+              <strong class="serif" style="font-size:15px; color:var(--cream);">${escapeHtml(calHead.name)}</strong>
+              <div class="xs gold" style="font-style:italic;">${escapeHtml(calHead.title)}</div>
+            </div>
+            ${getHouseCrestSVG('callahan', 34)}
+          </div>
+          <div class="xs muted" style="margin-top:5px;"><strong class="crimson">Callahan Blood Feud Audit:</strong> Commission vets sent by ${escapeHtml(calHead.name)} arrived unannounced to draw blood from <strong>${ts.horseName}</strong> (Taint <strong>${ts.horseTaint}</strong>).</div>
         </div>
       </div>
     </div>
@@ -6318,11 +6866,12 @@ function renderOffSeasonAgenda() {
   `;
 
   if (hasCaught) {
+    const csHead = getHouseHead(G.caughtSaboteur.culpritId);
     html += `
       <button class="checklist-card required" onclick="ES.openBlackmailModal()">
-        <div class="check-num">${esIcon('skull')}</div>
+        ${renderPersonPortrait(csHead.img, csHead.name, csHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title gold">Caught Red-Handed · ${G.caughtSaboteur.culpritName}</div>
+          <div class="check-title gold">Caught Red-Handed · ${escapeHtml(csHead.name)} (${G.caughtSaboteur.culpritName})</div>
           <div class="check-sub">Your ${G.caughtSaboteur.source} caught a rival saboteur! Pocket +1 Blackmail Favor or leak to Commission.</div>
         </div>
         <div class="check-right">
@@ -6335,12 +6884,13 @@ function renderOffSeasonAgenda() {
 
   if (poach) {
     const vanceWaived = hasHouseFavor('vance');
+    const poachHead = getHouseHead(poach.houseId);
     html += `
       <button class="checklist-card alert" onclick="openSheet('os-poach')">
-        ${poachJockey ? renderJockeyPortraitSVG(poachJockey, 38) : `<div class="check-num">${esIcon('crop')}</div>`}
+        ${renderPersonPortrait(poachHead.img, poachHead.name, poachHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title crimson">${esIcon('crop')} Jockey Poaching Alert · ${poach.houseName}</div>
-          <div class="check-sub">${poach.houseName} is trying to poach <strong>${poach.jockeyName}</strong>${poachBonded.length ? ` (<span class="teal">Bonded w/ ${poachBonded.map(b => `${b.horse.name} (${b.rides})`).join(', ')}</span>)` : ''}${vanceWaived ? ' · <strong class="teal">Vance Pact: Fee Waived!</strong>' : ` · Defense fee ${fmt$(poach.fee)}`}</div>
+          <div class="check-title crimson">${esIcon('crop')} Jockey Poaching Alert · ${escapeHtml(poachHead.name)}</div>
+          <div class="check-sub">${escapeHtml(poachHead.name)} (${poach.houseName}) bids for <strong>${poach.jockeyName}</strong>${poachBonded.length ? ` (<span class="teal">Bonded w/ ${poachBonded.map(b => `${b.horse.name} (${b.rides})`).join(', ')}</span>)` : ''}${vanceWaived ? ' · <strong class="teal">Vance Pact: Fee Waived!</strong>' : ` · Defense fee ${fmt$(poach.fee)}`}</div>
         </div>
         <div class="check-right">
           <span class="badge ${poachBonded.length ? 'badge-teal' : 'badge-crimson'}">${poachBonded.length ? 'BONDED RIDER' : 'POACH BID'}</span>
@@ -6433,15 +6983,22 @@ function buildOffSeasonPoachSheet() {
   const bondedList = j ? getJockeyBondedHorses(j.id) : [];
   const vanceWaived = hasHouseFavor('vance');
   const finalFee = vanceWaived ? 0 : poach.fee;
+  const poachHead = getHouseHead(poach.houseId);
 
   return `
-    ${sheetHeader(`${esIcon('crop')} Off-Season Jockey Poaching`, `${poach.houseName} Targets Your Tack Room`)}
+    ${sheetHeader(`${esIcon('crop')} Off-Season Jockey Poaching`, `${poachHead.name} · ${poach.houseName}`)}
     <div class="card card-crimson" style="padding:11px;">
-      <div class="house-card-head">
-        ${getHouseCrestSVG(poach.houseId, 44)}
+      <div class="rival-head-banner">
+        ${renderPersonPortrait(poachHead.img, poachHead.name, poachHead.accent, 'portrait-md')}
         <div style="flex:1; min-width:0;">
-          <strong class="crimson">${poach.houseName} Contract Raid</strong>
-          <div class="xs muted" style="margin-top:3px;">${poach.houseName} slid a lucrative off-season retainer under <strong>${poach.jockeyName}</strong>’s door.</div>
+          <div class="between" style="align-items:flex-start; gap:6px;">
+            <div style="min-width:0;">
+              <strong class="serif" style="font-size:15px; color:var(--cream);">${escapeHtml(poachHead.name)}</strong>
+              <div class="xs gold" style="font-style:italic;">${escapeHtml(poachHead.title)}</div>
+            </div>
+            ${getHouseCrestSVG(poach.houseId, 34)}
+          </div>
+          <div class="xs muted" style="margin-top:5px;"><strong class="crimson">${poach.houseName} Contract Raid:</strong> ${escapeHtml(poachHead.name)} slid a lucrative off-season retainer under <strong>${poach.jockeyName}</strong>’s door.</div>
         </div>
       </div>
     </div>
@@ -6488,14 +7045,15 @@ function resolveJockeyPoach(choice) {
   const idx = G.jockeys.findIndex(j => j.id === poach.jockeyId);
   const vanceWaived = hasHouseFavor('vance');
   const finalFee = vanceWaived ? 0 : poach.fee;
+  const poachHead = getHouseHead(poach.houseId);
 
   if (choice === 'retain') {
-    if (G.cash < finalFee) return toast(`Need ${fmt$(finalFee)} to match ${poach.houseName}’s offer.`);
+    if (G.cash < finalFee) return toast(`Need ${fmt$(finalFee)} to match ${poachHead.name}’s offer.`);
     G.cash -= finalFee;
     if (idx >= 0) G.jockeys[idx].loyalty = clamp((G.jockeys[idx].loyalty || 60) + 8, 1, 100);
     toast(vanceWaived
       ? `House Vance Sworn Pact waived the defense fee — ${poach.jockeyName} stays at Red Hollow!`
-      : `Matched ${fmt$(finalFee)} — retained ${poach.jockeyName}!`);
+      : `Matched ${fmt$(finalFee)} — retained ${poach.jockeyName} against ${poachHead.name}!`);
   } else {
     if (idx >= 0) {
       const lost = G.jockeys.splice(idx, 1)[0];
@@ -6505,9 +7063,9 @@ function resolveJockeyPoach(choice) {
         const replacement = G.freeJockeys.length ? G.freeJockeys.shift() : generateJockey('player', 'Pragmatic');
         replacement.houseId = 'player';
         G.jockeys.push(replacement);
-        toast(`${poach.jockeyName} signed with ${poach.houseName}. Rookie ${replacement.name} stepped in to ride for Red Hollow.`);
+        toast(`${poach.jockeyName} signed with ${poachHead.name} (${poach.houseName}). Rookie ${replacement.name} stepped in to ride for Red Hollow.`);
       } else {
-        toast(`${poach.jockeyName} left Red Hollow to sign with ${poach.houseName}.`);
+        toast(`${poach.jockeyName} left Red Hollow to sign with ${poachHead.name} (${poach.houseName}).`);
       }
     }
   }
@@ -6809,8 +7367,23 @@ function renderStable() {
   const pp = G.playerPatron || { patronId: null, devotion: 0, forsakenSeasons: 0, spiteCurseSeasons: 0 };
   const pObj = getPatronObj(pp.patronId);
   const freeCount = getFreeAgentOldOnes().length;
+  const owner = getOwnerState();
+  const ownerPortrait = getOwnerPortraitObj(owner.portraitId);
 
   let html = `
+    <div class="owner-header-card">
+      ${renderPersonPortrait(ownerPortrait.img, owner.name, '#d4a24c', 'portrait-sm')}
+      <div style="flex:1; min-width:0;">
+        <div class="between" style="gap:6px;">
+          <div style="min-width:0;">
+            <div class="serif gold" style="font-size:15.5px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(owner.name)}</div>
+            <div class="xs muted" style="margin-top:2px;">Red Hollow Ranch · <span style="color:var(--cream);">${escapeHtml(ownerPortrait.label)}</span></div>
+          </div>
+          <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="ES.openEditOwnerModal()">Edit</button>
+        </div>
+      </div>
+    </div>
+
     <div class="stable-patron-bar">
       <div class="between" style="gap:6px;">
         <div style="min-width:0;">
@@ -6853,7 +7426,7 @@ function renderStable() {
     html += `
       <div class="card card-gold">
         <div class="between"><strong class="serif gold" style="font-size:16px;">${esIcon('crown')} The Sovereign Brand</strong><span class="badge badge-gold">${G.sovereign.crowned?'CROWNED':'ENDGAME GOAL'}</span></div>
-        <p class="xs muted" style="margin:5px 0 9px;">Claim all 3 pillars to rule Caldera Downs—then continue in Endless Sovereign Mode.</p>
+        <p class="xs muted" style="margin:5px 0 9px;">${G.sovereign.crowned ? `Held by <strong class="gold">${escapeHtml(G.sovereign.crownedOwner || owner.name)}</strong> of Red Hollow Ranch — ruling Caldera Downs in Endless Sovereign Mode.` : 'Claim all 3 pillars to rule Caldera Downs—then continue in Endless Sovereign Mode.'}</p>
         <div class="explainer-box" style="margin:0 0 8px;">
           <div style="margin-bottom:4px;"><strong>1. Own the Track:</strong> <span class="gold">${G.sovereign.derbiesWon} / 3</span> Grand Caldera Derbies</div>
           <div style="margin-bottom:4px;"><strong>2. Own the Blood:</strong> <span class="${G.sovereign.apexWin?'green':'muted'}">${G.sovereign.apexWin ? `${esIcon('check')} COMPLETE` : 'Win with Tier-III Brand or 85+ Abomination'}</span></div>
@@ -7315,15 +7888,20 @@ function renderHouses() {
     const st = getStandingLabel(h.standing);
     const favorActive = h.standing >= 60;
     const favor = HOUSE_FAVORS[h.id];
+    const head = getHouseHead(h);
     html += `
       <div class="card house-card-clickable" onclick="ES.openHouseModal('${h.id}')">
         <div class="house-card-head">
-          ${getHouseCrestSVG(h.id, 46)}
+          <div class="house-identity-media">
+            ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-sm')}
+            ${getHouseCrestSVG(h.id, 34)}
+          </div>
           <div style="flex:1; min-width:0;">
             <div class="between">
               <strong class="serif" style="font-size:15px;">${h.name}</strong>
               <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
             </div>
+            <div class="house-head-line">${escapeHtml(head.name)} <span class="muted">· ${escapeHtml(head.title)}</span></div>
             <div class="house-meta-line">${h.ranch}</div>
             <div class="row wrap" style="gap:5px; margin-top:5px;">
               ${renderPatronPill(h.patronId, { devotion: h.devotion, forsaken: h.forsakenSeasons > 0 })}
@@ -7407,24 +7985,34 @@ function openHouseModal(id) {
   const favor = HOUSE_FAVORS[h.id];
   const favorActive = h.standing >= 60;
   const giftCost = getHeatCoolCost(500);
+  const head = getHouseHead(h);
 
   openModal(`
     ${sheetHeader(h.name, `${h.ranch} · ${pObj.name}`)}
-    <div class="house-card-head" style="margin-bottom:10px;">
-      ${getHouseCrestSVG(h.id, 52)}
+    <div class="dossier-head-hero">
+      ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-lg')}
       <div style="flex:1; min-width:0;">
-        <div class="row wrap" style="gap:6px; margin-bottom:5px;">
+        <div class="between" style="align-items:flex-start; gap:8px;">
+          <div style="min-width:0;">
+            <div class="serif" style="font-size:17px; color:var(--cream); line-height:1.2;">${escapeHtml(head.name)}</div>
+            <div class="xs gold" style="font-style:italic; margin-top:2px;">${escapeHtml(head.title)}</div>
+          </div>
+          ${getHouseCrestSVG(h.id, 44)}
+        </div>
+        <div class="row wrap" style="gap:5px; margin-top:7px;">
           <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
           <span class="badge badge-gold">${h.seasonPoints ?? h.points ?? 0} pts · ${h.seasonWins || 0}W</span>
           ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">${esIcon('alert')} Heat ${h.commissionHeat}%</span>` : ''}
         </div>
-        <div class="row wrap" style="gap:5px; margin-bottom:5px;">
+        <div class="row wrap" style="gap:5px; margin-top:6px;">
           ${renderPatronPill(h.patronId, { forsaken: h.forsakenSeasons > 0 })}
           ${h.forsakenSeasons > 0 ? `<span class="badge badge-crimson">FORSAKEN</span>` : (!h.patronId ? `<span class="badge badge-gold">PUREBLOOD</span>` : '')}
         </div>
-        <div class="xs muted">${h.playbook}</div>
-        <div class="xs" style="margin-top:5px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
       </div>
+    </div>
+    <div class="card" style="padding:9px 11px; margin-bottom:10px;">
+      <div class="xs muted">${h.playbook}</div>
+      <div class="xs" style="margin-top:5px;">Brand: <strong class="gold">${h.brand}</strong> — <span class="muted">${h.brandDesc}</span></div>
     </div>
 
     ${favor ? `
@@ -7441,8 +8029,8 @@ function openHouseModal(id) {
       <div class="blockade-box xs">
         <strong class="crimson">${esIcon('swords')} BLOOD FEUD ACTIVE (${h.standing})</strong>
         <div class="muted" style="margin-top:2px;">${h.id === 'callahan'
-          ? 'Callahan may trigger surprise Commission Taint sweeps, lobby Inquiries against your Top-3 runs, and blockade their allies from Breeding Pacts.'
-          : 'This House may launch retaliatory barn hits, lobby Stewards’ Inquiries against your Top-3 finishes, and pressure their allies to blockade Breeding Pacts.'}</div>
+          ? `${escapeHtml(head.name)} may trigger surprise Commission Taint sweeps, lobby Inquiries against your Top-3 runs, and blockade allies from Breeding Pacts.`
+          : `${escapeHtml(head.name)} may launch retaliatory barn hits, lobby Stewards’ Inquiries against your Top-3 finishes, and pressure allies to blockade Breeding Pacts.`}</div>
       </div>
     ` : ''}
 
@@ -7483,6 +8071,7 @@ function openHouseDossier(id) { openHouseModal(id); }
    ========================================================================== */
 function renderLegendsTabBody(tab) {
   const ch = G.chronicle || { derbyHistory: [], legends: [], seasons: [] };
+  const owner = getOwnerState();
   if (tab === 'derby') {
     const list = ch.derbyHistory || [];
     if (!list.length) {
@@ -7490,6 +8079,8 @@ function renderLegendsTabBody(tab) {
     }
     return list.map(d => {
       const pid = d.patronId || 'pureblood';
+      const isPlayerWin = d.houseId === 'player' || d.houseName === 'Red Hollow Ranch';
+      const creditOwner = isPlayerWin ? (d.ownerName || owner.name) : (d.ownerName || getHouseHead(d.houseId).name);
       return `
         <div class="legend-row">
           <div class="between" style="gap:8px;">
@@ -7502,7 +8093,9 @@ function renderLegendsTabBody(tab) {
                   ${d.tripleCrown ? `<span class="honor-pill">${esIcon('crown')} Triple Crown</span>` : ''}
                   ${d.houseSweep ? `<span class="badge badge-violet">House Sweep</span>` : ''}
                 </div>
-                <div class="xs muted" style="margin-top:2px;">${d.houseName} · Jockey: <strong style="color:var(--cream);">${d.jockeyName || 'Unknown'}</strong></div>
+                <div class="xs muted" style="margin-top:2px;">
+                  ${d.houseName} · Owner: <strong class="${isPlayerWin ? 'gold' : ''}" style="${isPlayerWin ? '' : 'color:var(--cream);'}">${escapeHtml(creditOwner)}</strong> · Jockey: <strong style="color:var(--cream);">${d.jockeyName || 'Unknown'}</strong>
+                </div>
               </div>
             </div>
           </div>
@@ -7576,8 +8169,9 @@ function renderLegendsTabBody(tab) {
         <div class="xs" style="margin-top:4px;">
           <span class="muted">Patron:</span> <strong style="color:${pObj.accent};">${pObj.name}</strong> · <span class="muted">Derby:</span> <strong>${s.derbyWinner}</strong>
         </div>
-        ${s.tripleCrownWinner || s.houseSweepHouse ? `
+        ${s.sovereignCrowned || s.tripleCrownWinner || s.houseSweepHouse ? `
           <div class="row wrap" style="gap:5px; margin-top:4px;">
+            ${s.sovereignCrowned ? `<span class="honor-pill">${esIcon('crown')} Sovereign Brand · ${escapeHtml(s.ownerName || owner.name)}</span>` : ''}
             ${s.tripleCrownWinner ? `<span class="honor-pill">${esIcon('crown')} Triple Crown: ${s.tripleCrownWinner}</span>` : ''}
             ${s.houseSweepHouse ? `<span class="badge badge-violet">House Sweep: ${s.houseSweepHouse}</span>` : ''}
           </div>
@@ -7603,8 +8197,26 @@ function openHallOfLegendsModal(tab = 'derby') {
   legendsModalTab = tab || 'derby';
   activeSheet = { type: 'legends', tab: legendsModalTab };
   const ch = G.chronicle || { derbyHistory: [], legends: [], seasons: [] };
+  const owner = getOwnerState();
+  const sovCrowned = Boolean(G.sovereign && G.sovereign.crowned);
+  const sovOwnerName = (G.sovereign && G.sovereign.crownedOwner) || owner.name;
+  const sovPortrait = getOwnerPortraitObj((G.sovereign && G.sovereign.crownedPortraitId) || owner.portraitId);
+
   openModal(`
     ${sheetHeader(`${esIcon('trophy')} Hall of Legends`, 'Caldera Downs Dynasty Archive & Season Chronicle')}
+    ${sovCrowned ? `
+      <div class="sovereign-plaque">
+        ${renderPersonPortrait(sovPortrait.img, sovOwnerName, '#d4a24c', 'portrait-sm')}
+        <div style="flex:1; min-width:0;">
+          <div class="row wrap" style="gap:5px;">
+            <span class="badge badge-gold">${esIcon('crown')} SOVEREIGN BRAND</span>
+            ${G.sovereign.crownedSeason ? `<span class="xs muted mono">Season ${G.sovereign.crownedSeason}</span>` : ''}
+          </div>
+          <div class="serif gold" style="font-size:14.5px; margin-top:3px;">${escapeHtml(sovOwnerName)} · Red Hollow Ranch</div>
+          <div class="xs muted">Crowned Sovereign of Caldera Downs across Track, Blood, and Council.</div>
+        </div>
+      </div>
+    ` : ''}
     <div class="intel-tabs" role="tablist" aria-label="Hall of Legends Tabs" style="margin-top:0;">
       <button type="button" class="intel-tab ${legendsModalTab === 'derby' ? 'active' : ''}" data-legends-tab="derby" onclick="ES.setLegendsTab('derby')">${esIcon('crown')} Derby (${(ch.derbyHistory || []).length})</button>
       <button type="button" class="intel-tab ${legendsModalTab === 'legends' ? 'active' : ''}" data-legends-tab="legends" onclick="ES.setLegendsTab('legends')">${esIcon('horseshoe')} Greats (${(ch.legends || []).length})</button>
@@ -7700,12 +8312,23 @@ function claimCommissionSeat(totalFavors) {
 
 function checkSovereignCrown() {
   if (!G.sovereign.crowned && G.sovereign.derbiesWon >= 3 && G.sovereign.apexWin && G.sovereign.commissionSeat) {
+    const owner = getOwnerState();
+    const op = getOwnerPortraitObj(owner.portraitId);
     G.sovereign.crowned = true;
+    G.sovereign.crownedSeason = G.season;
+    G.sovereign.crownedOwner = owner.name;
+    G.sovereign.crownedPortraitId = owner.portraitId;
     G.houses.forEach(h => { h.threat = clamp(h.threat + 30, 0, 100); });
     activeSheet = null;
     openModal(`
-      <h2 class="gold" style="margin-bottom:8px;">${esIcon('crown')} SOVEREIGN OF CALDERA DOWNS</h2>
-      <p class="small">Red Hollow Ranch has claimed the Sovereign Brand! The valley bows—for now. In Endless Sovereign Mode, the 10 Houses will now form coalitions to topple your dynasty.</p>
+      <div class="row" style="gap:12px; align-items:center; margin-bottom:10px;">
+        ${renderPersonPortrait(op.img, owner.name, '#d4a24c', 'portrait-md')}
+        <div>
+          <h2 class="gold" style="margin-bottom:4px;">${esIcon('crown')} SOVEREIGN OF CALDERA DOWNS</h2>
+          <div class="xs gold" style="font-weight:700;">${escapeHtml(owner.name)} · Red Hollow Ranch (Season ${G.season})</div>
+        </div>
+      </div>
+      <p class="small"><strong>${escapeHtml(owner.name)}</strong> of Red Hollow Ranch has claimed the Sovereign Brand! The valley bows—for now. In Endless Sovereign Mode, the 10 Houses will now form coalitions to topple your dynasty.</p>
       <button class="btn btn-gold btn-block" style="margin-top:12px;" onclick="closeModal()">Rule the Valley</button>
     `);
   }
@@ -7724,6 +8347,16 @@ const ES = {
   cancelRenouncePatron,
   renouncePatron,
   handlePatronImgError,
+  handlePersonImgError,
+  renderPersonPortrait,
+  openEditOwnerModal,
+  saveOwnerProfile,
+  setOwnerFilter,
+  selectOwnerPortrait,
+  randomizeOwnerName,
+  updateOwnerNameDraft,
+  getHouseHead,
+  getOwnerState,
   openSheet,
   openCircuitGuide,
   switchTab,
@@ -8989,11 +9622,13 @@ function settleRaceResults(sorted, dqLane = null) {
   if (wr.isDerby && sorted.length) {
     const w = sorted[0];
     G.chronicle = G.chronicle || { derbyHistory: [], legends: [], seasons: [] };
+    const derbyOwnerName = w.isPlayer ? getOwnerState().name : getHouseHead(w.houseId).name;
     const derbyRec = {
       season: G.season,
       horseName: w.horse.name,
       houseId: w.isPlayer ? 'player' : w.houseId,
       houseName: w.isPlayer ? 'Red Hollow Ranch' : w.houseName,
+      ownerName: derbyOwnerName,
       jockeyName: w.jockey ? w.jockey.name : 'Unknown',
       patronId: w.patronId || 'pureblood',
       tripleCrown: Boolean(w.horse.tripleCrown),
@@ -9076,7 +9711,7 @@ function completeReckoning(bailout) {
     vance.favorsOwedByPlayer += 2;
     G.bailoutHouseId = 'vance';
     G.debt = Math.max(0, G.debt - due);
-    toast('House Vance covered your note. You now owe them 2 Favors.');
+    toast('Victoria Vance (House Vance) covered your note. You now owe them 2 Favors.');
   }
 
   // Age horses & retire Age 7+ (Age 9+ under Gla'aki Undying Prime) + archive Legends
@@ -9109,6 +9744,8 @@ function completeReckoning(bailout) {
   const derbyEntry = (G.chronicle.derbyHistory || []).find(d => d.season === G.season);
   const seasonRec = {
     season: G.season,
+    ownerName: getOwnerState().name,
+    sovereignCrowned: Boolean(G.sovereign && G.sovereign.crowned && G.sovereign.crownedSeason === G.season),
     playerRank: pRank > 0 ? pRank : ranked.length,
     playerPoints: G.playerSeasonPoints || 0,
     playerPatronId: getHousePatronId('player') || 'pureblood',
@@ -9134,14 +9771,17 @@ function completeReckoning(bailout) {
       ? vanceH
       : (rivalPool.length ? pick(rivalPool) : pick(G.houses));
     if (targetJ && poacher) {
+      const poacherHead = getHouseHead(poacher);
       G.offSeasonPoach = {
         houseId: poacher.id,
         houseName: poacher.name,
+        headName: poacherHead.name,
         jockeyId: targetJ.id,
         jockeyName: targetJ.name,
         fee: Math.max(450, Math.round(targetJ.salary * 1.4)),
         resolved: false
       };
+      pushPantheonNews(`RIDER RAID: ${poacherHead.name} (${poacher.name}) bids aggressively for Red Hollow rider ${targetJ.name}!`);
     }
   }
 
