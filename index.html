@@ -2605,6 +2605,245 @@ button.rel-chip:active { transform: scale(0.96); }
   border-radius: 99px;
   background: linear-gradient(90deg, #b85432, #d4a24c);
 }
+
+/* ==========================================================================
+   v1.8.9 CALDERA OFFICIAL RACING FORM MODAL
+   ========================================================================== */
+.rf-banner {
+  background: linear-gradient(165deg, rgba(212, 162, 76, 0.14) 0%, rgba(28, 24, 21, 0.96) 55%, rgba(16, 14, 13, 0.98) 100%);
+  border: 1px solid rgba(212, 162, 76, 0.46);
+  border-radius: var(--radius-card);
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(242, 237, 228, 0.08);
+}
+.rf-banner-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(212, 162, 76, 0.28);
+}
+.rf-meta-line {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.rf-meta-line .rf-k {
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+  margin-right: 4px;
+}
+.rf-intel-strip {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(12, 11, 11, 0.72);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.rf-intel-item {
+  font-size: 11px;
+  line-height: 1.38;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.rf-sort-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0 8px;
+}
+.rf-sort-group {
+  display: inline-flex;
+  background: rgba(14, 13, 12, 0.8);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.rf-sort-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+.rf-sort-btn.active {
+  background: rgba(212, 162, 76, 0.22);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(212, 162, 76, 0.45);
+}
+.rf-card {
+  background: var(--panel);
+  background-image: var(--tactile-grain);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 10px 11px;
+  margin-bottom: 9px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+}
+.rf-card.hl-player {
+  border-color: rgba(212, 162, 76, 0.62);
+  background-image: var(--tactile-grain), linear-gradient(160deg, rgba(212, 162, 76, 0.12) 0%, var(--panel) 55%);
+}
+.rf-card-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.rf-sec {
+  padding-top: 7px;
+  margin-top: 7px;
+  border-top: 1px dashed rgba(242, 237, 228, 0.09);
+}
+.rf-sec:first-of-type {
+  border-top: none;
+  margin-top: 0;
+}
+.rf-sec-lbl {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.rf-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.rf-stat-cell {
+  background: rgba(14, 13, 12, 0.66);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 3px;
+  text-align: center;
+  min-width: 0;
+}
+.rf-stat-cell.ovr {
+  border-color: rgba(212, 162, 76, 0.38);
+  background: rgba(212, 162, 76, 0.1);
+}
+.rf-stat-cell.emph {
+  border-color: rgba(212, 162, 76, 0.6);
+  background: rgba(212, 162, 76, 0.16);
+}
+.rf-stat-cell .k {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rf-stat-cell.emph .k,
+.rf-stat-cell.ovr .k {
+  color: var(--gold);
+}
+.rf-stat-cell .v {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1.2;
+}
+.rf-stat-cell.emph .v,
+.rf-stat-cell.ovr .v {
+  color: #f7d98c;
+}
+.rf-unknown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rf-unknown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  color: var(--muted);
+  background: rgba(16, 15, 14, 0.7);
+  border: 1px dashed rgba(242, 237, 228, 0.18);
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rf-stale-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f5c35c;
+  background: rgba(217, 154, 43, 0.16);
+  border: 1px solid rgba(217, 154, 43, 0.5);
+  line-height: 1.3;
+  max-width: 100%;
+}
+.rf-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.rf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  background: rgba(14, 13, 12, 0.65);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rf-runner-intel {
+  margin-top: 7px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(212, 162, 76, 0.09);
+  border: 1px solid rgba(212, 162, 76, 0.32);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--cream);
+  overflow-wrap: anywhere;
+}
+.rf-runner-intel.feud {
+  background: rgba(184, 58, 58, 0.12);
+  border-color: rgba(184, 58, 58, 0.42);
+}
+.rf-runner-intel.affair {
+  background: rgba(124, 92, 191, 0.14);
+  border-color: rgba(124, 92, 191, 0.42);
+}
 </style>
 </head>
 <body>
@@ -2612,7 +2851,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.8</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.9</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2694,7 +2933,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.8';
+const APP_VERSION = 'v1.8.9';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -7899,6 +8138,530 @@ function unmaskBlakeRunner(horseId, jockeyId, lane = null) {
   toast('Burned 1 Blake Favor — Tier 2 Backside Dossier unmasked!');
 }
 
+/* ==========================================================================
+   3D. v1.8.9 CALDERA OFFICIAL RACING FORM MODAL (HANDICAPPING SHEET)
+   ========================================================================== */
+let raceFormSort = 'post';
+
+function getRaceFormDistanceMeta(distance) {
+  const d = String(distance || 'Mile (8F)');
+  if (d.includes('Sprint')) {
+    const furlongs = d.includes('6F') ? '6F' : '5F';
+    return { label: `${furlongs} Sprint (Weights Burst & Speed)`, emph: ['burst', 'speed'] };
+  }
+  if (d.includes('Classic')) {
+    return { label: '1¼M Classic (Weights Stamina & Grit)', emph: ['stamina', 'grit'] };
+  }
+  if (d.includes('Endurance')) {
+    return { label: '12F Endurance (Weights Stamina & Grit)', emph: ['stamina', 'grit'] };
+  }
+  return { label: '1M Mile (Balanced)', emph: [] };
+}
+
+function getRaceFormWeatherMeta(weather) {
+  const w = String(weather || 'Fast Dirt');
+  if (w === 'Driving Rain') {
+    return { label: 'Rain (Driving Rain)', note: 'Off-track drag (-0.9 spd to non-Mudders); elevated footing & stumble risk.' };
+  }
+  if (w === 'Muddy') {
+    return { label: 'Muddy', note: 'Heavy off-track drag (-0.9 spd to non-Mudders); off-track footing taxes standard runners.' };
+  }
+  if (w === 'Fog') {
+    return { label: 'Heavy Fog', note: 'Reduced early visibility; steady nerves & pacing mitigate traffic/stumble risk.' };
+  }
+  return { label: 'Fast', note: 'Fast Dirt — firm, dry surface with no off-track drag.' };
+}
+
+function getRaceFormTaintRiskLabel(taint) {
+  const tt = getTaintTier(taint || 0);
+  if (tt.tier >= 3) return `${tt.label} (${taint || 0}) · High Inquiry Risk`;
+  if (tt.tier === 2) return `${tt.label} (${taint || 0}) · Inquiry Scrutinized`;
+  if (tt.tier === 1) return `${tt.label} (${taint || 0}) · Low Inquiry Risk`;
+  return `${tt.label} (${taint || 0})`;
+}
+
+function collectRaceFormFieldIntel(entries, wr) {
+  const fieldAlerts = [];
+  const perRunnerMap = {};
+  const fieldHouseIds = new Set(entries.map(e => (e.isPlayer ? 'player' : e.houseId)));
+  const ownerNameLow = (getOwnerState().name || '').toLowerCase();
+
+  const matchMeta = entries.map(e => {
+    const horseName = (e.horse && e.horse.name ? e.horse.name : '').toLowerCase();
+    const houseName = (e.houseName || '').toLowerCase();
+    const shortName = e.isPlayer ? 'red hollow' : getHouseShortName(e.houseId).toLowerCase();
+    const headName = e.isPlayer ? ownerNameLow : (getHouseHead(e.houseId)?.name || '').toLowerCase();
+    return {
+      entry: e,
+      lane: e.lane,
+      horseName,
+      houseName,
+      shortName,
+      headName,
+      laneToken: `#${e.lane} `
+    };
+  });
+
+  const pushRunnerNote = (lane, note) => {
+    if (!perRunnerMap[lane]) perRunnerMap[lane] = [];
+    if (!perRunnerMap[lane].some(x => x.text === note.text)) {
+      perRunnerMap[lane].push(note);
+    }
+  };
+
+  // 1. Verified Whisper Wire & Secret Affair Backchannel Dispatches matching today's field ONLY
+  (G.whisperWire || []).forEach(w => {
+    if (!w || !w.verified || !w.text) return;
+    const raw = String(w.text).trim();
+    const low = raw.toLowerCase();
+    if (low.startsWith('track steward report: commission scrutiny')) return;
+
+    const isBackchannel = low.includes('backchannel');
+    const isFeud = low.includes('blood feud');
+
+    const directHorseMatches = matchMeta.filter(m =>
+      (m.horseName.length >= 3 && low.includes(m.horseName)) ||
+      low.includes(m.laneToken)
+    );
+    const houseMatches = matchMeta.filter(m =>
+      (m.houseName.length >= 4 && low.includes(m.houseName)) ||
+      (m.shortName.length >= 4 && low.includes(m.shortName)) ||
+      (m.headName.length >= 5 && low.includes(m.headName)) ||
+      (m.entry.isPlayer && (low.includes('red hollow') || low.includes('triple crown spoiler')))
+    );
+
+    const matched = directHorseMatches.length ? directHorseMatches : houseMatches;
+    if (!matched.length) return;
+
+    const tag = isBackchannel ? 'AFFAIR TIP' : (isFeud ? 'BLOOD FEUD' : 'WHISPER WIRE');
+    const cls = isBackchannel ? 'badge-violet' : (isFeud ? 'badge-crimson' : 'badge-gold');
+    const noteKind = isBackchannel ? 'affair' : (isFeud ? 'feud' : 'whisper');
+    fieldAlerts.push({ tag, cls, text: raw });
+
+    // Tag specifically matched horses/houses inside their runner cards
+    const cardTargets = new Set(matched.map(m => m.lane));
+    if (directHorseMatches.length) {
+      houseMatches.forEach(m => {
+        if (m.entry.isPlayer && (low.includes('sabotage') || low.includes('taint sweep') || low.includes('night-men'))) {
+          cardTargets.add(m.lane);
+        }
+      });
+    }
+    cardTargets.forEach(lane => {
+      pushRunnerNote(lane, { tag, kind: noteKind, text: raw });
+    });
+  });
+
+  // 2. Active Blood Feud Houses entered in today's field
+  getBloodFeudHouses().forEach(fh => {
+    if (!fieldHouseIds.has(fh.id)) return;
+    const feudingEntry = entries.find(e => !e.isPlayer && e.houseId === fh.id);
+    const alertText = `${fh.name} enters today in an active Blood Feud with Red Hollow (heightened Steward inquiry lobbying & hostile tactics).`;
+    fieldAlerts.push({ tag: 'BLOOD FEUD', cls: 'badge-crimson', text: alertText });
+    if (feudingEntry) {
+      pushRunnerNote(feudingEntry.lane, {
+        tag: 'BLOOD FEUD',
+        kind: 'feud',
+        text: `Active Blood Feud with Red Hollow — heightened Steward inquiry lobbying & hostile track posture.`
+      });
+    }
+  });
+
+  return { fieldAlerts, perRunnerMap };
+}
+
+function buildRaceFormSheet() {
+  const wr = G.weeklyRace;
+  const rawEntries = getFullRaceEntries();
+  const entries = [...rawEntries].sort((a, b) =>
+    raceFormSort === 'odds'
+      ? ((a.odds - b.odds) || (a.lane - b.lane))
+      : (a.lane - b.lane)
+  );
+  const distMeta = getRaceFormDistanceMeta(wr.distance);
+  const weatherMeta = getRaceFormWeatherMeta(wr.weather);
+  const clockersOn = hasBacksideClockers();
+  const blakeHouse = (G.houses || []).find(h => h.id === 'blake');
+  const blakeFavors = blakeHouse ? (blakeHouse.favorsOwedToPlayer || 0) : 0;
+  const { fieldAlerts, perRunnerMap } = collectRaceFormFieldIntel(rawEntries, wr);
+
+  const legBadge = wr.isDerby
+    ? `<span class="badge badge-crimson">${esIcon('crown')} DERBY · 3RD JEWEL</span>`
+    : (wr.crownLeg === 1
+      ? `<span class="badge badge-gold">${esIcon('crown')} 1ST JEWEL</span>`
+      : (wr.crownLeg === 2 ? `<span class="badge badge-gold">${esIcon('crown')} 2ND JEWEL</span>` : `<span class="badge">WEEK ${G.week}</span>`));
+
+  const spectatorNote = (wr.isDerby && wr.playerQualified === false)
+    ? `<div class="xs crimson" style="margin-top:6px;">${esIcon('alert')} <strong>Spectator Card:</strong> Red Hollow did not qualify for the Top-8 Grand Caldera Derby. All 8 qualifiers are listed below.</div>`
+    : '';
+
+  const runnerCardsHtml = entries.map(e => {
+    const h = e.horse;
+    const j = e.jockey;
+    const isPlayer = Boolean(e.isPlayer);
+    const ownerId = isPlayer ? 'player' : e.houseId;
+    const jid = j && j.id ? j.id : '';
+    const hTier = isPlayer ? 2 : getHorseScoutTier(h);
+    const jTier = isPlayer ? 2 : (j ? getJockeyScoutTier(j) : hTier);
+    const hEntry = isPlayer ? null : getHorseScoutEntry(h.id);
+    const staleGraft = Boolean(!isPlayer && hEntry && hEntry.staleGraft && hTier >= 1);
+    const isOffSeasonShift = staleGraft && hEntry && hEntry.staleReason === 'offseason';
+    const blakeScr = !isPlayer && hTier >= 2 && isBlakeScrambled(e.houseId, h.id);
+    const rec = h.record || { starts: 0, wins: 0, places: 0, shows: 0 };
+
+    const costT1 = isPlayer ? 0 : getClockerCost(150, e.houseId);
+    const costT2 = isPlayer ? 0 : getClockerCost(400, e.houseId);
+    const costRefresh = isPlayer ? 0 : getClockerCost(200, e.houseId);
+
+    // Public Patron / Azathoth 5.0+ check (public Pantheon ledger or player's own horse)
+    const patronId = getHousePatronId(ownerId);
+    const showAzathothBadge = patronId === 'azathoth' && Number(e.odds) >= 5.0;
+
+    // 1. Header Line (Always Known)
+    const headerHtml = `
+      <div class="rf-card-hdr">
+        <div class="row" style="gap:7px; min-width:0; flex:1; align-items:flex-start;">
+          ${renderPostBadge(e.lane, null, false)}
+          <div style="min-width:0; flex:1;">
+            <div class="row wrap" style="gap:5px; align-items:center;">
+              <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
+              <strong class="serif" style="font-size:14px; color:var(--cream);">${escapeHtml(h.name)}</strong>
+              ${isPlayer ? '<span class="badge badge-gold">RED HOLLOW</span>' : ''}
+            </div>
+            <div class="xs muted" style="margin-top:2px;">
+              ${isPlayer ? 'Red Hollow Ranch (You)' : escapeHtml(e.houseName)} · <span class="mono">${h.age}yo ${h.sex} · ${rec.wins}-${rec.places}-${rec.shows}</span>
+            </div>
+            <div class="rf-chip-row" style="margin-top:4px;">
+              ${e.oddsMoved ? '<span class="odds-flash">Tote Drop ↓</span>' : ''}
+              ${showAzathothBadge ? '<span class="badge badge-violet">Azathoth 5.0+</span>' : ''}
+              ${(isPlayer && wr.weatherTack) ? '<span class="badge badge-teal">Weather Tack</span>' : ''}
+              ${!isPlayer && hTier >= 2 && !blakeScr && !staleGraft ? '<span class="badge badge-gold">Tier 2 Dossier</span>' : ''}
+              ${!isPlayer && hTier === 1 ? `<span class="badge badge-teal">${clockersOn ? 'Tier 1 · Clockers' : 'Tier 1 Clocked'}</span>` : ''}
+            </div>
+          </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span class="tote-odds">${e.odds.toFixed(1)}-1</span>
+          <div class="xs muted" style="margin-top:2px;">Post #${e.lane}</div>
+        </div>
+      </div>
+    `;
+
+    // 2. Stats & Distance Emphasis (Player Always Known | Rivals Require Tier 1)
+    let statsHtml = '';
+    if (isPlayer || hTier >= 1) {
+      const em = distMeta.emph;
+      statsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Stats &amp; Distance Emphasis${em.length ? ` · Emphasizes ${em.map(k => k.slice(0, 3).toUpperCase()).join(' & ')}` : ' · Balanced'}</div>
+          <div class="rf-stats-grid">
+            <div class="rf-stat-cell ovr"><div class="k">OVR</div><div class="v">${horseOVR(h)}</div></div>
+            <div class="rf-stat-cell ${em.includes('burst') ? 'emph' : ''}"><div class="k">BUR</div><div class="v">${h.burst}</div></div>
+            <div class="rf-stat-cell ${em.includes('speed') ? 'emph' : ''}"><div class="k">SPD</div><div class="v">${h.speed}</div></div>
+            <div class="rf-stat-cell ${em.includes('stamina') ? 'emph' : ''}"><div class="k">STA</div><div class="v">${h.stamina}</div></div>
+            <div class="rf-stat-cell ${em.includes('grit') ? 'emph' : ''}"><div class="k">GRT</div><div class="v">${h.grit}</div></div>
+          </div>
+        </div>
+      `;
+    } else {
+      statsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Stats &amp; Distance Emphasis</div>
+          <div class="rf-unknown-row">
+            <span class="rf-unknown-pill">Stats &amp; OVR: Unknown (Unclocked — Needs Tier 1)</span>
+            <button type="button" class="btn btn-xs btn-teal" ${G.cash < costT1 ? 'disabled' : ''} onclick="ES.clockRivalFromForm('${h.id}', '${jid}', 1, ${e.lane})">${esIcon('eye')} Clock T1 (${fmt$(costT1)})</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Traits, Grafts & Taint (Player Always Known | Rivals Require Fresh Tier 2)
+    let traitsHtml = '';
+    const tt = getTaintTier(h.taint || 0);
+    if (isPlayer || (hTier >= 2 && !staleGraft && !blakeScr)) {
+      const deepTxt = h.deepUnlocked
+        ? (h.deepTrait ? escapeHtml(h.deepTrait) : 'Awakened (Open)')
+        : 'Locked';
+      traitsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Traits, Grafts &amp; Taint</div>
+          <div class="rf-chip-row">
+            <span class="rf-chip"><strong class="gold">Brand:</strong> ${escapeHtml(h.brand || 'None')} T${h.brandTier || 1}${h.chimera ? ' · Chimera' : ''}</span>
+            <span class="rf-chip"><strong class="${h.quirk?.good ? 'teal' : 'crimson'}">Quirk:</strong> ${h.quirk ? escapeHtml(h.quirk.name) : 'None'}</span>
+            <span class="rf-chip"><strong class="green">Graft:</strong> ${h.grafted ? escapeHtml(h.grafted) : 'None'}</span>
+            ${h.deepUnlocked ? `<span class="rf-chip"><strong class="violet">Deep:</strong> ${deepTxt}</span>` : ''}
+            <span class="badge ${tt.cls}">${getRaceFormTaintRiskLabel(h.taint || 0)}</span>
+          </div>
+        </div>
+      `;
+    } else if (blakeScr) {
+      traitsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Traits, Grafts &amp; Taint</div>
+          <div class="rf-unknown-row">
+            <span class="rf-unknown-pill" style="color:#c8a8ff; border-color:rgba(155,114,230,0.45);">Traits, Grafts &amp; Taint: Scrambled by Blake (Shifting Odds)</span>
+            ${blakeFavors >= 1
+              ? `<button type="button" class="btn btn-xs btn-violet" onclick="ES.unmaskBlakeFromForm('${h.id}', '${jid}', ${e.lane})">${esIcon('waxSeal')} Unmask (1 Favor)</button>`
+              : `<span class="xs muted">Needs Blake Pact (60+) or 1 Favor</span>`}
+          </div>
+        </div>
+      `;
+    } else if (hTier >= 2 && staleGraft) {
+      traitsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Traits, Grafts &amp; Taint</div>
+          <div class="rf-chip-row" style="margin-bottom:5px;">
+            <span class="rf-chip"><strong class="gold">Brand:</strong> ${escapeHtml(h.brand || 'None')} T${h.brandTier || 1}${h.chimera ? ' · Chimera' : ''}</span>
+            <span class="rf-chip"><strong class="${h.quirk?.good ? 'teal' : 'crimson'}">Quirk:</strong> ${h.quirk ? escapeHtml(h.quirk.name) : 'None'}</span>
+          </div>
+          <div class="rf-unknown-row">
+            <span class="rf-stale-pill">${esIcon('alert')} Grafts &amp; Taint: Stale (${isOffSeasonShift ? 'Off-Season Shift?' : 'New Rite?'})</span>
+            <button type="button" class="btn btn-xs btn-gold" ${G.cash < costRefresh ? 'disabled' : ''} onclick="ES.clockRivalFromForm('${h.id}', '${jid}', 2, ${e.lane})">${esIcon('eye')} Refresh (${fmt$(costRefresh)})</button>
+          </div>
+        </div>
+      `;
+    } else {
+      traitsHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Traits, Grafts &amp; Taint</div>
+          <div class="rf-unknown-row">
+            <span class="rf-unknown-pill">Traits, Grafts &amp; Taint: Unknown (Needs Tier 2)</span>
+            <button type="button" class="btn btn-xs btn-gold" ${G.cash < costT2 ? 'disabled' : ''} onclick="ES.clockRivalFromForm('${h.id}', '${jid}', 2, ${e.lane})">${esIcon('ledger')} Clock T2 (${fmt$(costT2)})</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Jockey & Pairing Synergy (Mirrors Clocker's Book Tier 1 & Tier 2 visibility)
+    let jockeyHtml = '';
+    const syn = (j && (isPlayer || hTier >= 1))
+      ? computePairingSynergy(h, j, wr.distance, wr.weather, ownerId)
+      : null;
+
+    if (j) {
+      if (isPlayer) {
+        const bondRides = getHorseJockeyRides(h, j.id);
+        const bondLabel = bondRides >= 3 ? `Bonded (${bondRides} rides)` : `Bond ${bondRides}/3`;
+        jockeyHtml = `
+          <div class="rf-sec">
+            <div class="rf-sec-lbl">Jockey &amp; Pairing Synergy</div>
+            <div class="rf-chip-row">
+              <span class="rf-chip"><strong>${escapeHtml(j.name)}</strong> · ${escapeHtml(j.discipline)}</span>
+              <span class="rf-chip mono">OVR ${jockeyOVR(j)} · Whip ${j.whip}</span>
+              <span class="rf-chip"><strong class="teal">Ability:</strong> ${j.ability ? escapeHtml(j.ability.name) : 'None'}</span>
+              <span class="rf-chip"><strong class="crimson">Flaw:</strong> ${j.quirk ? escapeHtml(j.quirk.name) : 'None'}</span>
+              <span class="rf-chip ${bondRides >= 3 ? 'teal' : 'muted'}">${bondLabel}</span>
+              ${syn ? `<span class="badge ${syn.cls}">Synergy: ${syn.verdict}</span>` : ''}
+            </div>
+          </div>
+        `;
+      } else {
+        const jTier1Known = jTier >= 1;
+        const jTier2Known = jTier >= 2 && !blakeScr;
+        jockeyHtml = `
+          <div class="rf-sec">
+            <div class="rf-sec-lbl">Jockey &amp; Pairing Synergy</div>
+            <div class="rf-chip-row">
+              <span class="rf-chip"><strong>${escapeHtml(j.name)}</strong>${jTier1Known ? ` · ${escapeHtml(j.discipline)} (${escapeHtml(j.morality)})` : ''}</span>
+              ${jTier1Known
+                ? `<span class="rf-chip mono">OVR ${jockeyOVR(j)} · Whip ${j.whip}</span>`
+                : `<span class="rf-unknown-pill">Jockey Stats &amp; Style: Unknown (Needs Tier 1)</span>`}
+              ${jTier2Known
+                ? `<span class="rf-chip"><strong class="teal">Ability:</strong> ${j.ability ? escapeHtml(j.ability.name) : 'None'}</span><span class="rf-chip"><strong class="crimson">Flaw:</strong> ${j.quirk ? escapeHtml(j.quirk.name) : 'None'}</span>`
+                : (jTier >= 2 && blakeScr
+                  ? `<span class="rf-unknown-pill" style="color:#c8a8ff;">Ability &amp; Flaw: Scrambled (Blake)</span>`
+                  : (jTier1Known ? `<span class="rf-unknown-pill">Ability &amp; Flaw: Unknown (Needs Tier 2)</span>` : ''))}
+              ${syn
+                ? `<span class="badge ${syn.cls}">Synergy: ${syn.verdict}</span>`
+                : `<span class="rf-unknown-pill">Pairing Synergy: Unknown (Needs Tier 1)</span>`}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // 5. Trackside Condition & Tells (Player Always Known | Rivals Require Lv. 3 Training Track)
+    let tracksideHtml = '';
+    if (isPlayer) {
+      const pFat = getRivalFatigueBadgeInfo(h.fatigue || 0);
+      const hasDirty = wr.dirtyOrder && wr.dirtyOrder !== 'None';
+      tracksideHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Trackside Condition &amp; Orders</div>
+          <div class="rf-chip-row">
+            <span class="tell-fat-pill ${pFat.cls}">Fatigue ${pFat.fat}%</span>
+            <span class="rf-chip"><strong class="gold">Pacing:</strong> ${escapeHtml(wr.pace || 'Stalk & Draft')}</span>
+            ${hasDirty
+              ? `<span class="badge badge-crimson">Dirty Order: ${escapeHtml(wr.dirtyOrder)}</span>`
+              : `<span class="rf-chip muted">Dirty Order: None</span>`}
+          </div>
+        </div>
+      `;
+    } else if (clockersOn) {
+      const rFat = getRivalFatigueBadgeInfo(h.fatigue || 0);
+      const flags = getBacksideSuspicionFlags(e);
+      tracksideHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Trackside Condition &amp; Tells · Track Lv.3</div>
+          <div class="rf-chip-row">
+            <span class="tell-fat-pill ${rFat.cls}">${rFat.label}</span>
+            ${flags.length
+              ? flags.map(f => `<span class="trackside-warn-pill">${esIcon('alert')} ${f.label}</span>`).join('')
+              : `<span class="xs muted">Trackside Tells: None observed</span>`}
+          </div>
+        </div>
+      `;
+    } else {
+      tracksideHtml = `
+        <div class="rf-sec">
+          <div class="rf-sec-lbl">Trackside Condition &amp; Tells</div>
+          <span class="rf-unknown-pill">Fatigue &amp; Trackside Tells: Unknown (Requires Lv. 3 Training Track)</span>
+        </div>
+      `;
+    }
+
+    // 6. Per-Runner Known Intel Note (Conditional)
+    const runnerNotes = perRunnerMap[e.lane] || [];
+    const runnerIntelHtml = runnerNotes.length
+      ? runnerNotes.slice(0, 2).map(n => `
+          <div class="rf-runner-intel ${n.kind}">
+            <strong class="${n.kind === 'feud' ? 'crimson' : (n.kind === 'affair' ? 'violet' : 'gold')}">${n.tag}:</strong> ${escapeHtml(n.text)}
+          </div>
+        `).join('')
+      : '';
+
+    return `
+      <div class="rf-card ${isPlayer ? 'hl-player' : ''}">
+        ${headerHtml}
+        ${statsHtml}
+        ${traitsHtml}
+        ${jockeyHtml}
+        ${tracksideHtml}
+        ${runnerIntelHtml}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    ${sheetHeader(`${esIcon('ledger')} Caldera Official Racing Form`, `Season ${G.season} · Week ${G.week} · Cash ${fmt$(G.cash)}`)}
+
+    <div class="rf-banner">
+      <div class="between" style="gap:6px; align-items:flex-start;">
+        <div style="min-width:0;">
+          <div class="serif gold" style="font-size:15.5px; line-height:1.25;">${escapeHtml(wr.name)}</div>
+          <div class="xs muted" style="margin-top:2px;">Purse <strong class="gold mono">${fmt$(wr.purse)}</strong>${wr.isMarquee ? ' <span class="gold">(1.5× Stakes)</span>' : ''}${wr.tripleCrownOnTheLine ? ' · <strong class="gold">Triple Crown On The Line</strong>' : ''}</div>
+        </div>
+        <div style="flex-shrink:0;">${legBadge}</div>
+      </div>
+
+      ${spectatorNote}
+
+      <div class="rf-banner-meta">
+        <div class="rf-meta-line"><span class="rf-k">Distance:</span>${escapeHtml(distMeta.label)}</div>
+        <div class="rf-meta-line"><span class="rf-k">Weather &amp; Surface:</span><strong>${escapeHtml(weatherMeta.label)}</strong> — <span class="muted">${escapeHtml(weatherMeta.note)}</span></div>
+        ${G.commissionRule ? `<div class="rf-meta-line"><span class="rf-k">Commission Rule:</span><strong>${escapeHtml(G.commissionRule.name)}</strong> — <span class="muted">${escapeHtml(G.commissionRule.desc)}</span></div>` : ''}
+      </div>
+
+      <div class="rf-intel-strip">
+        ${fieldAlerts.length
+          ? fieldAlerts.map(a => `<div class="rf-intel-item"><span class="badge ${a.cls}" style="margin-right:5px; font-size:9px; padding:1px 5px;">${a.tag}</span>${escapeHtml(a.text)}</div>`).join('')
+          : `<div class="xs muted">Backside Intel: No known alerts on today’s field.</div>`}
+      </div>
+    </div>
+
+    <div class="rf-sort-bar">
+      <div style="min-width:0;">
+        <div class="xs gold" style="font-weight:800; letter-spacing:0.05em; text-transform:uppercase;">Official Field (${entries.length} Runners)</div>
+        <div class="xs muted">${clockersOn ? 'Lv. 3 Training Track: Live Fatigue &amp; Tells active' : 'Unknown rows can be clocked inline (0 AP)'}</div>
+      </div>
+      <div class="rf-sort-group" role="group" aria-label="Sort runners">
+        <button type="button" class="rf-sort-btn ${raceFormSort === 'post' ? 'active' : ''}" onclick="ES.setRaceFormSort('post')">Post</button>
+        <button type="button" class="rf-sort-btn ${raceFormSort === 'odds' ? 'active' : ''}" onclick="ES.setRaceFormSort('odds')">Odds</button>
+      </div>
+    </div>
+
+    ${runnerCardsHtml}
+
+    <div class="grid2" style="margin-top:8px;">
+      <button type="button" class="btn btn-sm" onclick="closeModal()">Close Form</button>
+      <button type="button" class="btn btn-sm btn-gold" onclick="openSheet('betting')">${esIcon('ticket')} Betting Window →</button>
+    </div>
+  `;
+}
+
+function openRaceFormModal(preserveScroll = false) {
+  if (!G || !G.weeklyRace || G.offSeasonPhase > 0) {
+    return toast('Official Racing Form is only available during active Race Weeks.');
+  }
+  activeSheet = 'race-form';
+  const html = buildRaceFormSheet();
+  const backdrop = document.getElementById('modal-backdrop');
+  const box = document.getElementById('modal-box');
+  if (preserveScroll && backdrop && backdrop.classList.contains('open') && box) {
+    const prevTop = box.scrollTop;
+    box.innerHTML = html;
+    box.scrollTop = prevTop;
+    return;
+  }
+  openModal(html);
+}
+
+function setRaceFormSort(mode) {
+  raceFormSort = mode === 'odds' ? 'odds' : 'post';
+  openRaceFormModal(true);
+}
+
+function clockRivalFromForm(horseId, jockeyId, targetTier, lane = null) {
+  if (!G || !horseId) return;
+  const { horse, jockey, house, entry } = resolveScoutSubjects(horseId, jockeyId, lane);
+  if (!horse) return;
+  const houseId = (house && house.id) || horse.houseId || (entry && entry.houseId) || '';
+  const hEntry = ensureHorseScoutEntry(horse.id);
+  const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
+  const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
+  const baseCost = targetTier === 1 ? 150 : (isRefreshOnly ? 200 : 400);
+  const cost = getClockerCost(baseCost, houseId);
+  if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
+
+  G.cash -= cost;
+  hEntry.tier = Math.max(hEntry.tier || 0, clamp(targetTier, 1, 2));
+  hEntry.staleGraft = false;
+  hEntry.staleReason = null;
+  clearEntryFreshGraft(horse.id);
+  if (jEntry) {
+    jEntry.tier = Math.max(jEntry.tier || 0, clamp(targetTier, 1, 2));
+    jEntry.staleGraft = false;
+  }
+  SFX.ticketPunch();
+  saveGame(false);
+  renderAll();
+  openRaceFormModal(true);
+  toast(isRefreshOnly
+    ? `Re-clocked ${horse.name} — dossier refreshed!`
+    : `Clocked ${horse.name}${jockey ? ` & ${jockey.name}` : ''} to Tier ${hEntry.tier}!`);
+}
+
+function unmaskBlakeFromForm(horseId, jockeyId, lane = null) {
+  if (!G || !horseId) return;
+  const blake = G.houses.find(h => h.id === 'blake');
+  if (!blake || (blake.favorsOwedToPlayer || 0) < 1) {
+    return toast('Need 1 Favor owed by House Blake to unmask this runner.');
+  }
+  blake.favorsOwedToPlayer = Math.max(0, blake.favorsOwedToPlayer - 1);
+  blake.grudgeLog = blake.grudgeLog || [];
+  blake.grudgeLog.unshift(`S${G.season} W${G.week}: Burned 1 Blake Favor to unmask scrambled Clocker dossier.`);
+  const hEntry = ensureHorseScoutEntry(horseId);
+  hEntry.blakeUnmasked = true;
+  hEntry.staleGraft = false;
+  hEntry.staleReason = null;
+  clearEntryFreshGraft(horseId);
+  SFX.ticketPunch();
+  saveGame(false);
+  renderAll();
+  openRaceFormModal(true);
+  toast('Burned 1 Blake Favor — Tier 2 Backside Dossier unmasked!');
+}
+
 function resolvePostRace(sorted) {
   if (!G || !Array.isArray(sorted)) return { cattleIncome: 0, hollowFedHeat: 0 };
   ensureScoutBook();
@@ -9052,6 +9815,7 @@ function openSheet(name) {
   }
   if (name === 'ops') return openModal(buildOpsSheet());
   if (name === 'betting') return openModal(buildBettingSheet());
+  if (name === 'race-form') return openRaceFormModal();
   if (name === 'cellar') return openModal(buildCellarSheet());
   if (name === 'os-reckoning') return openModal(buildOffSeasonReckoningSheet());
   if (name === 'os-breeding') return openModal(buildOffSeasonBreedingSheet());
@@ -9370,7 +10134,11 @@ function renderAgenda() {
         </div>
       </div>
       <div class="explainer-box" style="margin:8px 0 6px;">
-        <strong class="gold">${esIcon('weather')} Conditions Brief:</strong> ${getConditionsBrief(wr.distance, wr.weather)}
+        <div class="between" style="gap:6px; margin-bottom:4px;">
+          <strong class="gold">${esIcon('weather')} Conditions Brief</strong>
+          <button type="button" class="btn btn-xs btn-gold" onclick="openRaceFormModal()">📋 Racing Form</button>
+        </div>
+        <div>${getConditionsBrief(wr.distance, wr.weather)}</div>
       </div>
       <div class="harlan-key-bar">
         <strong class="gold">Harlan’s Key:</strong> ${getHarlansPreRaceKey(wr)}
@@ -10508,7 +11276,16 @@ function buildBettingSheet() {
   const clockersOn = hasBacksideClockers();
 
   return `
-    ${sheetHeader(`${esIcon('ticket')} Betting Window`, `${wr.name} · Cash ${fmt$(G.cash)}`)}
+    <div class="sheet-header">
+      <div style="min-width:0;">
+        <h3 class="gold" style="font-size:16px;">${esIcon('ticket')} Betting Window</h3>
+        <div class="xs muted" style="margin-top:2px;">${wr.name} · Cash ${fmt$(G.cash)}</div>
+      </div>
+      <div class="row" style="gap:6px; flex-shrink:0;">
+        <button type="button" class="btn btn-xs btn-gold" onclick="openRaceFormModal()">📋 Racing Form</button>
+        <button class="sheet-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+    </div>
     ${G.dailyDoubleCarry ? `<div class="card card-gold small">${esIcon('ticket', 'gold')} <strong>Daily Double Leg 2 Active!</strong> Pick a Win horse with <strong>Daily Double</strong> to complete your ${fmt$(G.dailyDoubleCarry.stake)} ticket (${G.dailyDoubleCarry.leg1Odds}x carried).</div>` : ''}
 
     <div class="section-title" style="margin-top:2px;"><span>Live Toteboard</span><span class="xs muted">${clockersOn ? '<span class="badge badge-teal" style="padding:1px 6px; font-size:9px;">Backside Clockers Lv.3</span>' : 'Tap runner to pick · Tap pip to clock'}</span></div>
@@ -13306,6 +14083,10 @@ const ES = {
   returnFromScoutModal,
   clockRivalTarget,
   unmaskBlakeRunner,
+  openRaceFormModal,
+  setRaceFormSort,
+  clockRivalFromForm,
+  unmaskBlakeFromForm,
   getHorseScoutTier,
   getJockeyScoutTier,
   renderTrackBannerSVG,
