@@ -2851,7 +2851,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.9</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.10</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2933,7 +2933,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.9';
+const APP_VERSION = 'v1.8.10';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -3934,11 +3934,33 @@ function getHollowFedWeeklyHeat(head) {
 }
 
 function getLandNoteDue(st = G) {
-  if (!st || (st.debt || 0) <= 0) return 0;
+  if (!st) return 0;
+  const debt = Math.max(0, Math.round(Number(st.debt) || 0));
+  const rollover = Math.max(0, Math.round(Number(st.noteRollover) || 0));
+  if (debt <= 0) return 0;
   const season = Math.max(1, Math.round(Number(st.season) || 1));
   const schedule = [2500, 3500, 4500, 5000, 5000];
   const target = schedule[Math.min(season - 1, schedule.length - 1)];
-  return Math.min(target, st.debt);
+  return Math.min(target + rollover, debt);
+}
+
+function getNoteExtensionInfo(st = G) {
+  if (!st) return { eligible: false, due: 0, upkeep: 0, totalDue: 0, cash: 0, shortfall: 0, vig: 0, rollover: 0, cooldownOk: false };
+  const due = getLandNoteDue(st);
+  const upkeep = getAnnualRanchUpkeep(st);
+  const totalDue = due + upkeep;
+  const cash = Math.max(0, Math.round(Number(st.cash) || 0));
+  const season = Math.max(1, Math.round(Number(st.season) || 1));
+  const lastExt = Math.max(0, Math.round(Number(st.noteExtensionLastSeason) || 0));
+  const cooldownOk = lastExt === 0 || (season - lastExt) >= 2;
+  if (cash >= totalDue) {
+    return { eligible: false, due, upkeep, totalDue, cash, shortfall: 0, vig: 0, rollover: 0, cooldownOk };
+  }
+  const shortfall = cash < due ? (due - cash) : (totalDue - cash);
+  const eligible = shortfall > 0 && shortfall <= 1500 && cooldownOk;
+  const vig = Math.round(shortfall * 0.15);
+  const rollover = shortfall + vig;
+  return { eligible, due, upkeep, totalDue, cash, shortfall, vig, rollover, cooldownOk };
 }
 
 function getAnnualRanchUpkeep(st = G) {
@@ -4131,7 +4153,7 @@ function openStockyardsModal() {
 
     <div class="card" style="padding:11px; margin-bottom:10px;">
       <div class="between" style="margin-bottom:7px;">
-        <strong class="small">${esIcon('coin', 'gold')} Livestock Trade Desk (0 AP)</strong>
+        <strong class="small">${esIcon('coin', 'gold')} Livestock Trade Desk (0 AP · ${G.offSeasonPhase === 0 ? 'Mid-Season Live' : 'Off-Season'})</strong>
         <span class="xs muted">${spaceLeft} pasture space open</span>
       </div>
       <div class="grid2">
@@ -4143,7 +4165,7 @@ function openStockyardsModal() {
         </button>
       </div>
       ${sellQty > 0 ? `<div class="xs muted" style="margin-top:6px;">Sale quote for ${sellQty} head: Gross ${fmt$(sellQ.gross)} ${sellQ.fee > 0 ? `− ${fmt$(sellQ.fee)} (10% brokerage)` : '(0% McAllister fee waiver)'} = <strong class="green">+${fmt$(sellQ.net)}</strong>.</div>` : ''}
-      <div class="xs muted" style="margin-top:4px;">Passive Range Income credits automatically at the end of every Race Week (0 AP). Upgrade Pastures in Off-Season Ranch Upgrades.</div>
+      <div class="xs muted" style="margin-top:4px;">Sell 10-head lots during any active Race Week or Off-Season at live seasonal market prices (0% fee with McAllister Sworn Pact). Passive Range Income credits after every Race Week.</div>
     </div>
 
     <div class="card" style="padding:11px; margin-bottom:10px;">
@@ -6074,6 +6096,41 @@ function formatTargetRunnerOptions(selectedLane = null, excludeHouseId = null) {
   }).join('');
 }
 
+const TOTE_WIN_POOL = 0.87;    // ~13% straight takeout (Win / Place / Show / ATB)
+const TOTE_EXOTIC_POOL = 0.81; // ~19% exotic takeout (Quinella / Exacta / Trifecta / Superfecta / DD)
+const PLACE_ODDS_MULT = 0.42;
+const SHOW_ODDS_MULT = 0.22;
+const DD_POOL_MULT = 1.07;     // Removes double-takeout across 2 legs: 0.87 * 0.87 * 1.07 ≈ 0.81 (19% takeout)
+
+function impliedWinProbFromOdds(odds) {
+  return clamp(TOTE_WIN_POOL / (Math.max(0.5, Number(odds) || 3.0) + 1), 0.02, 0.72);
+}
+
+function calcExoticMultiplier(type, oddsArr) {
+  const ps = (oddsArr || []).map(impliedWinProbFromOdds);
+  if (type === 'QUIN' && ps.length >= 2) {
+    const [p1, p2] = ps;
+    const prob = (p1 * p2 / Math.max(0.15, 1 - p1)) + (p2 * p1 / Math.max(0.15, 1 - p2));
+    return Math.max(1.8, Math.min(250, TOTE_EXOTIC_POOL / Math.max(0.001, prob)));
+  }
+  if (type === 'EXA' && ps.length >= 2) {
+    const [p1, p2] = ps;
+    const prob = p1 * p2 / Math.max(0.15, 1 - p1);
+    return Math.max(2.5, Math.min(500, TOTE_EXOTIC_POOL / Math.max(0.0005, prob)));
+  }
+  if (type === 'TRI' && ps.length >= 3) {
+    const [p1, p2, p3] = ps;
+    const prob = (p1 * p2 * p3) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2));
+    return Math.max(5.0, Math.min(2500, TOTE_EXOTIC_POOL / Math.max(0.0001, prob)));
+  }
+  if (type === 'SUP' && ps.length >= 4) {
+    const [p1, p2, p3, p4] = ps;
+    const prob = (p1 * p2 * p3 * p4) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2) * Math.max(0.05, 1 - p1 - p2 - p3));
+    return Math.max(12.0, Math.min(8000, TOTE_EXOTIC_POOL / Math.max(0.00005, prob)));
+  }
+  return 1;
+}
+
 function estimateBetPayout(bet) {
   const entries = getFullRaceEntries();
   const getOdds = lane => (entries.find(e => e.lane === lane)?.odds || 3.0);
@@ -6091,6 +6148,8 @@ function estimateBetPayout(bet) {
 
   const o1 = getOdds(picks[0]);
   const o2 = picks.length > 1 ? getOdds(picks[1]) : 0;
+  const o3 = picks.length > 2 ? getOdds(picks[2]) : 0;
+  const o4 = picks.length > 3 ? getOdds(picks[3]) : 0;
   const vigMult = (G && G.origin === 'bookie') ? 1.15 : 1.0;
   const vigTag = vigMult > 1 ? ' × 1.15 (Vig Rebate)' : '';
 
@@ -6099,42 +6158,46 @@ function estimateBetPayout(bet) {
     return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} + 1)${vigTag}`, note: 'Full Win odds payout — cashes only if your horse finishes 1st.' };
   }
   if (type === 'PLACE') {
-    const pay = Math.round(stake * (o1 * 0.45 + 1) * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × 0.45 + 1)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
+    const pay = Math.round(stake * (o1 * PLACE_ODDS_MULT + 1) * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × ${PLACE_ODDS_MULT} + 1)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
   }
   if (type === 'SHOW') {
-    const pay = Math.round(stake * (o1 * 0.25 + 1) * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × 0.25 + 1)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
+    const pay = Math.round(stake * (o1 * SHOW_ODDS_MULT + 1) * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × ${SHOW_ODDS_MULT} + 1)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
   }
   if (type === 'ATB') {
-    const p1 = Math.round((stake * (o1 + 1) + stake * (o1 * 0.45 + 1) + stake * (o1 * 0.25 + 1)) * vigMult);
-    const p2 = Math.round((stake * (o1 * 0.45 + 1) + stake * (o1 * 0.25 + 1)) * vigMult);
-    const p3 = Math.round((stake * (o1 * 0.25 + 1)) * vigMult);
+    const p1 = Math.round((stake * (o1 + 1) + stake * (o1 * PLACE_ODDS_MULT + 1) + stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
+    const p2 = Math.round((stake * (o1 * PLACE_ODDS_MULT + 1) + stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
+    const p3 = Math.round((stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
     return { ready: true, pay: p1, tiers: { p1, p2, p3 }, formula: `3x Unit Stake (${fmt$(stake * 3)} total = Win + Place + Show)${vigTag}`, note: 'Costs 3x unit stake to layer all three payout tiers on one runner.' };
   }
   if (type === 'QUIN') {
-    const pay = Math.round(stake * (o1 + o2) * 1.4 * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} + ${o2.toFixed(1)}) × 1.4${vigTag}`, note: 'Covers both 1st-2nd orders at 1x ticket cost with a steadier sum multiplier.' };
+    const mult = calcExoticMultiplier('QUIN', [o1, o2]);
+    const pay = Math.round(stake * mult * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Quinella Pool · ${o1.toFixed(1)}-1 & ${o2.toFixed(1)}-1)${vigTag}`, note: 'Covers both 1st-2nd orders at 1x ticket cost with pari-mutuel exotic pricing.' };
   }
   if (type === 'EXA') {
-    const pay = Math.round(stake * o1 * o2 * 0.75 * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 0.75${vigTag}`, note: bet.box ? 'Boxed (2x cost): covers either 1-2 order for the same winning payout.' : 'Exact 1st-2nd order multiplies both odds for a sharper return.' };
+    const mult = calcExoticMultiplier('EXA', [o1, o2]);
+    const pay = Math.round(stake * mult * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Exacta Pool · ${o1.toFixed(1)}-1 → ${o2.toFixed(1)}-1)${vigTag}`, note: bet.box ? 'Boxed (2x cost): covers either 1-2 order (payout scales by winning finish order).' : 'Exact 1st-2nd order priced on the Caldera pari-mutuel Exacta pool.' };
   }
   if (type === 'TRI') {
-    const pay = Math.round(stake * o1 * o2 * 2.2 * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 2.2${vigTag}`, note: bet.box ? 'Boxed (6x cost): covers all 6 orders of your Top-3 picks.' : 'Exact Top-3 order scales your top-two odds by 2.2x.' };
+    const mult = calcExoticMultiplier('TRI', [o1, o2, o3]);
+    const pay = Math.round(stake * mult * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Trifecta Pool · ${o1.toFixed(1)}/${o2.toFixed(1)}/${o3.toFixed(1)})${vigTag}`, note: bet.box ? 'Boxed (6x cost): covers all 6 orders of your Top-3 picks (payout scales by finish order).' : 'Exact Top-3 order priced across all three runners’ live tote odds.' };
   }
   if (type === 'SUP') {
-    const pay = Math.round(stake * o1 * o2 * 6.5 * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × ${o1.toFixed(1)} × ${o2.toFixed(1)} × 6.5${vigTag}`, note: bet.box ? 'Boxed (24x cost): covers all 24 permutations of your Top-4 picks.' : 'Jackpot exact Top-4 order scales your top-two odds by 6.5x.' };
+    const mult = calcExoticMultiplier('SUP', [o1, o2, o3, o4]);
+    const pay = Math.round(stake * mult * vigMult);
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Superfecta Pool · 4-runner exotic)${vigTag}`, note: bet.box ? 'Boxed (24x cost): covers all 24 permutations of your Top-4 picks.' : 'Jackpot exact Top-4 order priced across all four runners’ live tote odds.' };
   }
   if (type === 'DD') {
     if (G.dailyDoubleCarry) {
-      const pay = Math.round(G.dailyDoubleCarry.stake * G.dailyDoubleCarry.leg1Odds * o1 * vigMult);
-      return { ready: true, pay, isDDLeg2: true, formula: `${fmt$(G.dailyDoubleCarry.stake)} × ${G.dailyDoubleCarry.leg1Odds.toFixed(1)}x (Leg 1) × ${o1.toFixed(1)}x${vigTag}`, note: 'Leg 2 active: a Win today multiplies your carried Leg 1 odds!' };
+      const pay = Math.round(G.dailyDoubleCarry.stake * (G.dailyDoubleCarry.leg1Odds + 1) * (o1 + 1) * DD_POOL_MULT * vigMult);
+      return { ready: true, pay, isDDLeg2: true, formula: `${fmt$(G.dailyDoubleCarry.stake)} × (${G.dailyDoubleCarry.leg1Odds.toFixed(1)}+1) × (${o1.toFixed(1)}+1) × ${DD_POOL_MULT}${vigTag}`, note: 'Leg 2 active: a Win today multiplies your carried Leg 1 odds!' };
     }
-    const ex4 = Math.round(stake * o1 * 4.0 * vigMult);
-    return { ready: true, pay: ex4, isDDLeg1: true, leg1Odds: o1, formula: `${fmt$(stake)} × ${o1.toFixed(1)}x × [Next Week Leg 2 Odds]${vigTag}`, note: `Win today to carry ${o1.toFixed(1)}x into next week (e.g. ~${fmt$(ex4)} if Leg 2 wins at 4.0x).` };
+    const ex4 = Math.round(stake * (o1 + 1) * (4.0 + 1) * DD_POOL_MULT * vigMult);
+    return { ready: true, pay: ex4, isDDLeg1: true, leg1Odds: o1, formula: `${fmt$(stake)} × (${o1.toFixed(1)}+1) × (Leg 2 + 1) × ${DD_POOL_MULT}${vigTag}`, note: `Win today to carry ${o1.toFixed(1)}-1 into next week (e.g. ~${fmt$(ex4)} if Leg 2 wins at 4.0-1).` };
   }
   return { ready: false };
 }
@@ -7258,6 +7321,8 @@ function migrateState(st) {
   }
   if (st.caughtSaboteur === undefined) st.caughtSaboteur = null;
   if (st.offSeasonPoach === undefined) st.offSeasonPoach = null;
+  if (st.noteExtensionLastSeason === undefined || isNaN(Number(st.noteExtensionLastSeason))) st.noteExtensionLastSeason = 0;
+  if (st.noteRollover === undefined || isNaN(Number(st.noteRollover))) st.noteRollover = 0;
   if (!st.playerPatron || typeof st.playerPatron !== 'object') {
     st.playerPatron = {
       patronId: null,
@@ -7420,8 +7485,8 @@ function startNewCareer(origin) {
       pactActive: false,
       grudgeLog: [],
       horses: [
-        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(54, 70) }),
-        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(48, 64) })
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(53, 66) }),
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(48, 61) })
       ]
     };
   });
@@ -7496,6 +7561,8 @@ function startNewCareer(origin) {
     coalition: { active: false, members: [], season: 0 },
     cash,
     debt: 25000,
+    noteExtensionLastSeason: 0,
+    noteRollover: 0,
     bailoutHouseId: null,
     heat,
     ap: 2,
@@ -7741,15 +7808,15 @@ function isBlakeScrambled(houseId, horseId) {
 }
 
 function getClockerCost(baseCost, houseId = null) {
-  let cost = Number(baseCost) || 150;
-  if (houseId === 'blake') cost *= 2; // Shifting Odds 2x cost
+  let cost = Number(baseCost) || 100;
+  if (houseId === 'blake') cost *= 2; // Shifting Odds 2x cost ($200 T1 / $550 T2 / $300 refresh)
   if (G && G.origin === 'bookie') {
-    cost = Math.round(cost * 0.5); // Backside Wire: 50% off all Clocker's Book fees ($75 T1 / $200 T2 / $100 refresh; $150/$400 vs. Blake)
+    cost = Math.floor((cost * 0.5) / 5) * 5; // Backside Wire: 50% off Clocker's Book fees ($50 T1 / $135 T2 / $75 refresh; $100/$275/$150 vs. Blake)
   }
   if (G && G.upgrades && (G.upgrades.track || 1) >= 2) {
     cost = Math.round((cost * 0.65) / 5) * 5; // Training Track Lv. 2+ 35% discount
   }
-  return Math.max(50, cost);
+  return Math.max(35, cost);
 }
 
 function markHorseStaleGraft(horseId, reason = 'rite') {
@@ -7874,9 +7941,9 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
   const tierLabel = effTier >= 2 ? 'Tier 2 · Backside Dossier' : (effTier >= 1 ? 'Tier 1 · Clocked' : 'Tier 0 · Cold');
   const tierBadgeCls = effTier >= 2 ? 'badge-gold' : (effTier >= 1 ? 'badge-teal' : '');
 
-  const costT1 = getClockerCost(150, houseId);
-  const costT2 = getClockerCost(400, houseId);
-  const costRefresh = getClockerCost(200, houseId);
+  const costT1 = getClockerCost(100, houseId);
+  const costT2 = getClockerCost(275, houseId);
+  const costRefresh = getClockerCost(150, houseId);
 
   const rec = horse.record || { starts: 0, wins: 0, places: 0, shows: 0, earnings: 0 };
   const wr = G.weeklyRace;
@@ -8095,7 +8162,7 @@ function clockRivalTarget(horseId, jockeyId, targetTier, lane = null) {
   const hEntry = ensureHorseScoutEntry(horse.id);
   const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
   const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
-  const baseCost = targetTier === 1 ? 150 : (isRefreshOnly ? 200 : 400);
+  const baseCost = targetTier === 1 ? 100 : (isRefreshOnly ? 150 : 275);
   const cost = getClockerCost(baseCost, houseId);
   if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
 
@@ -8309,9 +8376,9 @@ function buildRaceFormSheet() {
     const blakeScr = !isPlayer && hTier >= 2 && isBlakeScrambled(e.houseId, h.id);
     const rec = h.record || { starts: 0, wins: 0, places: 0, shows: 0 };
 
-    const costT1 = isPlayer ? 0 : getClockerCost(150, e.houseId);
-    const costT2 = isPlayer ? 0 : getClockerCost(400, e.houseId);
-    const costRefresh = isPlayer ? 0 : getClockerCost(200, e.houseId);
+    const costT1 = isPlayer ? 0 : getClockerCost(100, e.houseId);
+    const costT2 = isPlayer ? 0 : getClockerCost(275, e.houseId);
+    const costRefresh = isPlayer ? 0 : getClockerCost(150, e.houseId);
 
     // Public Patron / Azathoth 5.0+ check (public Pantheon ledger or player's own horse)
     const patronId = getHousePatronId(ownerId);
@@ -8619,7 +8686,7 @@ function clockRivalFromForm(horseId, jockeyId, targetTier, lane = null) {
   const hEntry = ensureHorseScoutEntry(horse.id);
   const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
   const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
-  const baseCost = targetTier === 1 ? 150 : (isRefreshOnly ? 200 : 400);
+  const baseCost = targetTier === 1 ? 100 : (isRefreshOnly ? 150 : 275);
   const cost = getClockerCost(baseCost, houseId);
   if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
 
@@ -9020,6 +9087,10 @@ function setupRaceWeek() {
     : (isLeg2 ? 'Mile (1M)' : (isDerby ? 'Classic (1¼M)' : pick(distances)));
   const weather = pick(weathers);
   let purse = isDerby ? 16000 : rand(1600, 3600);
+  if (!isDerby) {
+    const seasonPurseMult = (G.season || 1) <= 2 ? 1.35 : 1.20;
+    purse = Math.round(purse * seasonPurseMult);
+  }
   if (isMarquee) purse = Math.round(purse * 1.5);
   if (G.commissionRule.id === 'high_stakes') purse = Math.round(purse * 1.35);
 
@@ -9031,14 +9102,14 @@ function setupRaceWeek() {
   // Light mid-season AI conditioning so rival stables stay dynamic across the 12-week calendar
   if (G.week > 1 && Array.isArray(G.houses)) {
     const coalIds = (G.coalition && G.coalition.active && Array.isArray(G.coalition.members)) ? G.coalition.members : [];
-    const seasonSoftCap = Math.min(94, 66 + (G.season || 1) * 5);
+    const seasonSoftCap = Math.min(86, Math.round(61 + (G.season || 1) * 3.5));
     G.houses.forEach(h => {
       if (!Array.isArray(h.horses) || !h.horses.length) return;
       const isCoal = coalIds.includes(h.id);
-      if (Math.random() < (isCoal ? 0.42 : 0.24)) {
+      if (Math.random() < (isCoal ? 0.34 : 0.18)) {
         const hh = pick(h.horses);
         const stKey = pick(['burst', 'speed', 'stamina', 'grit']);
-        const cap = Math.min(99, seasonSoftCap + (isCoal ? 4 : 0));
+        const cap = Math.min(92, seasonSoftCap + (isCoal ? 4 : 0));
         if ((hh[stKey] || 50) < cap) hh[stKey] = clamp((hh[stKey] || 50) + 1, 1, cap);
       }
     });
@@ -9688,16 +9759,22 @@ function getFullRaceEntries() {
 function recalcOdds() {
   const list = getFullRaceEntries();
   if (!list.length) return;
-  const powersDesc = list.map(e => e.power).sort((a, b) => b - a);
-  const maxP = Math.max(powersDesc[0] || 60, 50);
-  const secondP = powersDesc[1] !== undefined ? powersDesc[1] : maxP;
-  list.forEach(e => {
-    const diff = maxP - e.power;
-    const lead = diff <= 0.01 ? Math.max(0, e.power - secondP) : 0;
+  const maxP = Math.max(...list.map(e => Number(e.power) || 50), 50);
+  const temp = 4.5;
+  const weights = list.map(e => {
+    const diff = maxP - (Number(e.power) || 50);
     const pid = getHousePatronId(e.isPlayer ? 'player' : e.houseId);
-    let raw = 1.9 - Math.min(0.5, lead * 0.08) + diff * 0.42 + (pid === 'nyarlathotep' ? rand(-1, 2) : 0);
-    if (e.oddsMoved) raw = Math.max(1.8, raw * 0.55); // Sharp money plunge!
-    e.odds = Math.round(clamp(raw, 1.4, 18.0) * 10) / 10;
+    let w = Math.exp(-diff / temp);
+    if (e.oddsMoved) w *= 1.65; // Sharp money plunge shortens live toteboard price
+    if (pid === 'nyarlathotep') w *= (rand(86, 116) / 100);
+    return Math.max(0.015, w);
+  });
+  const totalW = weights.reduce((s, w) => s + w, 0) || 1;
+  list.forEach((e, i) => {
+    const share = weights[i] / totalW;
+    // Target ~13% straight-pool takeout (TOTE_WIN_POOL = 0.87) with realistic longshot ceiling (35.0-1)
+    const raw = (TOTE_WIN_POOL / share) - 1;
+    e.odds = Math.round(clamp(raw, 0.8, 35.0) * 10) / 10;
   });
   // Persist calculated odds onto wr.entries and wr.playerOdds
   list.filter(e => !e.isPlayer).forEach(e => {
@@ -10062,7 +10139,7 @@ function renderTitleScreen() {
 
     <div class="card card-leather">
       <div class="between"><strong>2. The Back-Alley Bookie</strong><span class="badge badge-gold">Betting &amp; Intrigue</span></div>
-      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+15% winning ticket payouts)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees)</strong> · Purebloods start Wary.</p>
+      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+15% winning ticket payouts)</strong> · <strong>House Comp (10% weekly net-loss rebate, cap $300/wk)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees)</strong> · Purebloods start Wary.</p>
       <button class="btn btn-gold btn-sm btn-block" onclick="startNewCareer('bookie')">Open the Book</button>
     </div>
 
@@ -11166,7 +11243,7 @@ function buildOpsSheet() {
   const wr = G.weeklyRace;
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
-  const trainCost = getUpkeepCost(350);
+  const trainCost = getUpkeepCost(260);
   const guardCost = getStallGuardCost();
   const tackCost = getUpkeepCost(300);
   const bribeCost = getHeatCoolCost(750);
@@ -11181,6 +11258,10 @@ function buildOpsSheet() {
   const clockersOn = hasBacksideClockers();
   const romanceSt = ensureRomanceState(G);
   const courtshipIds = getActiveCourtshipProspectIds(G);
+  const cattleMkt = getCattleMarketObj(G);
+  const isBoomMkt = Boolean(cattleMkt && cattleMkt.id === 'boom');
+  const haulPay = isBoomMkt ? 750 : 600;
+  const sideActionPay = G.origin === 'bookie' ? 1150 : 950;
 
   return `
     ${sheetHeader(`${esIcon('shield')} Weekly Ops`, `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
@@ -11205,6 +11286,20 @@ function buildOpsSheet() {
       ${esIcon('eye')} ${wr.clockerSweepUsed ? 'Morning Clocker Sweep Complete (Done This Week)' : 'Morning Clocker Sweep ($0 · 1 AP) — +1 Intel Tier on All Rivals'}
     </button>
     ${castaigneActive ? `<div class="xs teal" style="margin:-4px 0 8px;">* House Castaigne Sworn Pact: 20% off reputation/heat cooling applied.</div>` : ''}
+
+    <div class="section-title"><span>${esIcon('coin', 'gold')} Side-Hustle Ops ($0 · 1 AP Each)</span><span class="xs muted">Cash Recovery</span></div>
+    <div class="card" style="padding:10px 11px; margin-bottom:10px;">
+      <div class="grid2" style="gap:8px;">
+        <div>
+          <button type="button" class="btn btn-sm btn-teal btn-block" ${G.ap<1?'disabled':''} onclick="doPaddockOp('haul_stock')">${esIcon('cattle')} Break Colts &amp; Haul Stock (+${fmt$(haulPay)})</button>
+          <div class="xs muted" style="margin-top:4px;">Clean · $0 · 1 AP · Old Dirt (-2 Ranch)${isBoomMkt ? ' · <strong class="green">Boom +$150</strong>' : ''}</div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-sm btn-gold btn-block" ${G.ap<1?'disabled':''} onclick="doPaddockOp('side_action')">${esIcon('ticket')} Book Side Action (+${fmt$(sideActionPay)})</button>
+          <div class="xs muted" style="margin-top:4px;">Backroom · $0 · 1 AP · <span class="crimson">+6% Heat</span> · +3 Crooked${G.origin === 'bookie' ? ' · <strong class="gold">Bookie +$200</strong>' : ''}</div>
+        </div>
+      </div>
+    </div>
 
     <div class="section-title"><span>${esIcon('skull', 'crimson')} Shadow Sabotage &amp; Framing (1 AP)</span><span class="xs ${zamaActive ? 'teal' : 'muted'}">${sabRelPct}% Reliability${zamaActive ? ' (Zamacona +10%)' : ''}</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
@@ -11274,12 +11369,16 @@ function buildBettingSheet() {
     ? `3x Unit Stake (${fmt$(betDraft.stake)} × 3)`
     : (betDraft.box && canBox ? `Box Exotic ${boxMult}x (${fmt$(betDraft.stake)} × ${boxMult})` : `1x Unit Stake`);
   const clockersOn = hasBacksideClockers();
+  const noteDue = getLandNoteDue(G);
+  const wksLeft = Math.max(1, 13 - (G.week || 1));
+  const reserveAtRisk = noteDue > 0 && (G.cash < noteDue || (G.cash - totalCost) < noteDue);
 
   return `
     <div class="sheet-header">
       <div style="min-width:0;">
         <h3 class="gold" style="font-size:16px;">${esIcon('ticket')} Betting Window</h3>
         <div class="xs muted" style="margin-top:2px;">${wr.name} · Cash ${fmt$(G.cash)}</div>
+        ${noteDue > 0 ? `<div id="bet-note-reserve" class="xs ${reserveAtRisk ? '' : 'muted'}" style="margin-top:2px;${reserveAtRisk ? ' color:#f59e0b; font-weight:700;' : ''}">Land Note Reserve: ${fmt$(noteDue)} due in ${wksLeft} ${wksLeft === 1 ? 'wk' : 'wks'}</div>` : ''}
       </div>
       <div class="row" style="gap:6px; flex-shrink:0;">
         <button type="button" class="btn btn-xs btn-gold" onclick="openRaceFormModal()">📋 Racing Form</button>
@@ -11816,7 +11915,7 @@ function doPaddockOp(op) {
   const mcGuardFreeAP = op === 'guards' && hasHouseFavor('mcallister');
   if (!mcGuardFreeAP && G.ap < 1) return toast('No Action Points left this week.');
   if (op === 'train') {
-    const cost = getUpkeepCost(350);
+    const cost = getUpkeepCost(260);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     const h = G.horses.find(x => x.id === G.weeklyRace.playerHorseId);
     if (!h) return;
@@ -11884,6 +11983,24 @@ function doPaddockOp(op) {
     nudgeEthos({ code: -1 });
     SFX.ticketPunch();
     toast(`Morning Clocker Sweep complete! +1 Intel Tier & stale forms refreshed on ${upgraded} rival runners.`);
+  } else if (op === 'haul_stock') {
+    const mkt = getCattleMarketObj(G);
+    const isBoom = Boolean(mkt && mkt.id === 'boom');
+    const pay = isBoom ? 750 : 600;
+    G.ap--;
+    G.cash += pay;
+    nudgeEthos({ ranch: -2 });
+    SFX.payoutChime();
+    toast(`Broke colts & hauled stock for +${fmt$(pay)}${isBoom ? ' (Boom cattle market bonus!)' : ''}.`);
+  } else if (op === 'side_action') {
+    const isBookie = G.origin === 'bookie';
+    const pay = isBookie ? 1150 : 950;
+    G.ap--;
+    G.cash += pay;
+    G.heat = clamp((G.heat || 0) + 6, 0, 100);
+    nudgeEthos({ code: 3 });
+    SFX.ticketPunch();
+    toast(`Booked backroom side action for +${fmt$(pay)}${isBookie ? ' (Bookie house edge!)' : ''} (+6% Heat).`);
   }
   recalcOdds(); saveGame(false); renderAll(); refreshActiveSheet();
 }
@@ -12407,6 +12524,8 @@ function buildOffSeasonReckoningSheet() {
   const due = getLandNoteDue(G);
   const upkeep = getAnnualRanchUpkeep(G);
   const totalDue = due + upkeep;
+  const rolloverAmt = Math.max(0, Math.round(Number(G.noteRollover) || 0));
+  const extInfo = getNoteExtensionInfo(G);
   const retireAge = getRetirementAge();
   const pantheonEvents = G.lastOffSeasonPantheonSummary || [];
   const cattleSt = ensureCattleState(G);
@@ -12417,8 +12536,10 @@ function buildOffSeasonReckoningSheet() {
     return `
       ${sheetHeader(`${esIcon('gavel')} 1. The Reckoning`, 'Settled for Season ' + G.season)}
       <div class="card card-gold small">
-        <strong>${esIcon('check')} Payment Complete</strong><br>
-        ${recSum ? `Paid: <strong class="mono">${fmt$(recSum.due)}</strong> Land Note + <strong class="mono">${fmt$(recSum.upkeep)}</strong> Annual Upkeep<br>` : ''}
+        <strong>${esIcon('check')} ${recSum && recSum.extended ? 'Note Extension Granted' : 'Payment Complete'}</strong><br>
+        ${recSum ? (recSum.extended
+          ? `Paid: <strong class="mono">${fmt$(recSum.totalDue)}</strong> cash toward Land Note · Rolled <strong class="mono gold">${fmt$(recSum.rollover)}</strong> (+15% vig) onto Season ${G.season + 1}<br>`
+          : `Paid: <strong class="mono">${fmt$(recSum.due)}</strong> Land Note + <strong class="mono">${fmt$(recSum.upkeep)}</strong> Annual Upkeep<br>`) : ''}
         Remaining Land Note: <strong class="mono">${fmt$(G.debt)}</strong><br>
         Off-Season Heat Cooling: <strong class="teal">-10% Commission Heat</strong><br>
         Next Season Commission Rule: <strong class="gold">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}
@@ -12438,7 +12559,7 @@ function buildOffSeasonReckoningSheet() {
     ${sheetHeader(`${esIcon('gavel')} 1. The Reckoning — S${G.season} Note & Upkeep`, `Season ${G.season} Settlement · REQUIRED`)}
     <div class="card">
       <div class="explainer-box xs" style="margin:0 0 10px;">
-        <div class="between"><span>Season ${G.season} Land Note Installment <span class="muted">(Graduated: S1 $2.5k → S4+ $5k)</span></span><strong class="mono gold">${fmt$(due)}</strong></div>
+        <div class="between"><span>Season ${G.season} Land Note Installment <span class="muted">(Graduated: S1 $2.5k → S4+ $5k${rolloverAmt > 0 ? ` + ${fmt$(rolloverAmt)} rolled` : ''})</span></span><strong class="mono gold">${fmt$(due)}</strong></div>
         <div class="between" style="margin-top:4px;"><span>Annual Ranch Upkeep <span class="muted">${(G.season || 1) <= 1 ? '(Waived in Season 1)' : `($300 + $200×${activeCount} horses + $150×Lv.${pLv} pasture)`}</span></span><strong class="mono">${fmt$(upkeep)}</strong></div>
         <div class="between" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);"><strong style="color:var(--cream);">Total Reckoning Due</strong><strong class="mono gold">${fmt$(totalDue)}</strong></div>
         <div class="between" style="margin-top:4px;"><span class="muted">Current Cash / Remaining Land Note</span><span class="mono">${fmt$(G.cash)} / ${fmt$(G.debt)}</span></div>
@@ -12455,6 +12576,18 @@ function buildOffSeasonReckoningSheet() {
       ${G.cash >= totalDue ? `
         <button class="btn btn-gold btn-block" onclick="completeReckoning(false)">Pay ${fmt$(totalDue)} &amp; Settle Reckoning</button>
       ` : `
+        ${extInfo.eligible ? `
+          <div class="card card-gold small" style="margin:8px 0;">
+            <div class="between" style="margin-bottom:4px;">
+              <strong class="gold">${esIcon('ledger')} Valley Note Extension Available</strong>
+              <span class="badge badge-gold">15% VIG</span>
+            </div>
+            <div class="xs muted" style="margin-bottom:8px;">
+              Pay all available cash (<strong class="mono">${fmt$(extInfo.cash)}</strong>) toward your Land Note now and roll the <strong class="mono">${fmt$(extInfo.shortfall)}</strong> shortfall onto Season ${G.season + 1}’s note as <strong class="mono gold">${fmt$(extInfo.rollover)}</strong> (+15% vig, 2-season cooldown) — avoiding bailout or foreclosure.
+            </div>
+            <button type="button" class="btn btn-gold btn-block" onclick="completeReckoning('extension')">Take Note Extension (Pay ${fmt$(extInfo.cash)} · Roll ${fmt$(extInfo.rollover)})</button>
+          </div>
+        ` : ''}
         <div class="card card-crimson small" style="margin:8px 0;">
           <strong>Short on Cash!</strong> ${G.bailoutHouseId
             ? 'You already defaulted under a previous bailout. Foreclosure looms!'
@@ -12976,9 +13109,102 @@ function renderHorseCard(h, isRetired) {
           <div class="t-desc">${h.deepTrait ? getTraitDesc(h.deepTrait) : (h.deepUnlocked ? 'Ready for a second occult graft.' : 'Unlock via Rite Cellar or Shub-Niggurath blood.')}</div>
         </div>
       </div>
-      ${!isRetired ? `<div class="between xs muted" style="margin-top:9px;"><span>Fatigue: ${h.fatigue}%${danforthActive ? ' <span class="teal">(Danforth +25% Recov)</span>' : ''}</span><button class="btn btn-xs" onclick="retireHorse('${h.id}')">Retire to Stud${getHousePatronId('player')==='mordiggian'?' (+$1.5k Tithe)':''}</button></div>` : ''}
+      ${!isRetired ? (() => {
+        const canSellPrivately = Array.isArray(G.horses) && G.horses.length >= 2;
+        const saleOffer = canSellPrivately ? getHorsePrivateSaleOffer(h) : null;
+        return `
+          <div class="between xs muted" style="margin-top:9px; gap:6px; flex-wrap:wrap;">
+            <span>Fatigue: ${h.fatigue}%${danforthActive ? ' <span class="teal">(Danforth +25% Recov)</span>' : ''}</span>
+            <div class="row" style="gap:6px;">
+              ${canSellPrivately ? `<button type="button" class="btn btn-xs btn-gold" onclick="ES.openPrivateSaleModal('${h.id}')">Sell Privately (${fmt$(saleOffer.payout)})</button>` : ''}
+              <button type="button" class="btn btn-xs" onclick="retireHorse('${h.id}')">Retire to Stud${getHousePatronId('player')==='mordiggian'?' (+$1.5k Tithe)':''}</button>
+            </div>
+          </div>
+        `;
+      })() : ''}
     </div>
   `;
+}
+
+function getHorseMarketValuation(h) {
+  if (!h) return 0;
+  const ovr = horseOVR(h);
+  const age = Math.max(2, Number(h.age) || 3);
+  const ovrAbove = Math.max(0, ovr - 40);
+  let marketVal = 650 + ovrAbove * 55 + Math.pow(Math.max(0, ovr - 55), 1.55) * 28;
+  const ageMult = age <= 4 ? 1.0 : (age === 5 ? 0.90 : (age === 6 ? 0.78 : 0.65));
+  marketVal *= ageMult;
+  if ((h.brandTier || 1) >= 2) marketVal *= (h.brandTier >= 3 ? 1.20 : 1.08);
+  if (h.tripleCrown) marketVal *= 1.25;
+  return Math.max(600, Math.round(marketVal / 25) * 25);
+}
+
+function getHorsePrivateSaleOffer(h) {
+  const marketVal = getHorseMarketValuation(h);
+  const ovr = horseOVR(h);
+  const age = Math.max(2, Number(h.age) || 3);
+  const ovrScore = clamp((ovr - 50) / 30, 0, 1);
+  const ageScore = clamp((7 - age) / 4, 0, 1);
+  const pct = clamp(0.65 + (ovrScore * 0.06) + (ageScore * 0.04), 0.65, 0.75);
+  const payout = Math.max(400, Math.round((marketVal * pct) / 10) * 10);
+  return { marketVal, pct, pctDisplay: Math.round(pct * 100), payout };
+}
+
+function openPrivateSaleModal(id) {
+  if (!G || !Array.isArray(G.horses) || G.horses.length < 2) {
+    return toast('Keep at least 1 active racehorse in your barn.');
+  }
+  const h = G.horses.find(x => x.id === id);
+  if (!h) return toast('Horse not found in active barn.');
+  const offer = getHorsePrivateSaleOffer(h);
+  const ovr = horseOVR(h);
+  activeSheet = { type: 'private_sale', horseId: id };
+  openModal(`
+    ${sheetHeader(`${esIcon('coin', 'gold')} Private Barn Sale`, `Instant Cash Offer · ${G.horses.length} Active Horses`)}
+    <div class="card card-leather" style="padding:11px; margin-bottom:10px;">
+      <div class="row" style="gap:10px; align-items:center;">
+        ${renderHorsePortraitSVG(h, 54)}
+        <div style="min-width:0; flex:1;">
+          <div class="row wrap" style="gap:5px;">
+            <strong class="serif" style="font-size:15px;">${escapeHtml(h.name)}</strong>
+            <span class="ovr-badge">OVR ${ovr}</span>
+          </div>
+          <div class="xs muted" style="margin-top:2px;">${h.sex} · Age ${h.age} · ${escapeHtml(h.brand)} ${h.chimera ? 'Chimera' : 'T' + (h.brandTier || 1)}</div>
+        </div>
+      </div>
+      <div class="explainer-box xs" style="margin:9px 0 0;">
+        <div class="between"><span>Estimated Market Valuation</span><strong class="mono">${fmt$(offer.marketVal)}</strong></div>
+        <div class="between" style="margin-top:3px;"><span>Private Barn Rate (OVR &amp; Age)</span><strong class="mono gold">${offer.pctDisplay}%</strong></div>
+        <div class="between" style="margin-top:5px; padding-top:5px; border-top:1px solid var(--border);"><strong style="color:var(--cream);">Instant Cash Payout</strong><strong class="mono green">+${fmt$(offer.payout)}</strong></div>
+      </div>
+    </div>
+    <p class="xs muted" style="margin:0 0 10px;">Confirm private sale of <strong style="color:var(--cream);">${escapeHtml(h.name)}</strong> for <strong class="green">${fmt$(offer.payout)}</strong>? This permanently removes the horse from Red Hollow’s barn (it will not enter your Stud Barn).</p>
+    <div class="grid2">
+      <button type="button" class="btn btn-sm" onclick="closeModal()">Cancel</button>
+      <button type="button" class="btn btn-sm btn-gold" onclick="ES.confirmPrivateSale('${h.id}')">Confirm Sale (+${fmt$(offer.payout)})</button>
+    </div>
+  `);
+}
+
+function confirmPrivateSale(id) {
+  if (!G || !Array.isArray(G.horses) || G.horses.length < 2) {
+    closeModal();
+    return toast('Keep at least 1 active racehorse in your barn.');
+  }
+  const idx = G.horses.findIndex(h => h.id === id);
+  if (idx < 0) return closeModal();
+  const sold = G.horses.splice(idx, 1)[0];
+  const offer = getHorsePrivateSaleOffer(sold);
+  G.cash += offer.payout;
+  if (G.weeklyRace && G.weeklyRace.playerHorseId === id) {
+    G.weeklyRace.playerHorseId = G.horses[0].id;
+    recalcOdds();
+  }
+  SFX.payoutChime();
+  saveGame(false);
+  closeModal();
+  renderAll();
+  toast(`Sold ${sold.name} privately for +${fmt$(offer.payout)} (${offer.pctDisplay}% of ${fmt$(offer.marketVal)} market value).`);
 }
 
 function renderJockeyCard(j, owned) {
@@ -13994,6 +14220,7 @@ function payDebtEarly() {
   if (G.cash < 2500) return toast('Need $2,500.');
   const amt = Math.min(2500, G.debt);
   G.cash -= amt; G.debt -= amt;
+  if (G.debt <= 0) G.noteRollover = 0;
   saveGame(false); renderAll(); toast(`Paid ${fmt$(amt)} toward the Land Note.`);
 }
 
@@ -14108,7 +14335,12 @@ const ES = {
   openAuctionGalaModal,
   resolveAuctionGala,
   openMaritalUltimatumModal,
-  resolveOffSeasonUltimatum
+  resolveOffSeasonUltimatum,
+  openPrivateSaleModal,
+  confirmPrivateSale,
+  getHorseMarketValuation,
+  getHorsePrivateSaleOffer,
+  getNoteExtensionInfo
 };
 window.ES = ES;
 
@@ -15708,29 +15940,31 @@ function evalSingleTicketPayout(b, orderLanes, getOdds, carryObj = null) {
   let pay = 0;
   let ddCarryOut = false;
   if (b.type === 'WIN' && b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
-  if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) pay += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
-  if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
+  if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) pay += b.stake * (getOdds(b.picks[0]) * PLACE_ODDS_MULT + 1);
+  if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * SHOW_ODDS_MULT + 1);
   if (b.type === 'ATB') {
     if (b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
-    if ([p1, p2].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
-    if ([p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
+    if ([p1, p2].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * PLACE_ODDS_MULT + 1);
+    if ([p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * SHOW_ODDS_MULT + 1);
   }
-  if (b.type === 'QUIN' && b.picks.includes(p1) && b.picks.includes(p2)) pay += b.stake * (getOdds(p1) + getOdds(p2)) * 1.4;
+  if (b.type === 'QUIN' && b.picks.includes(p1) && b.picks.includes(p2)) {
+    pay += b.stake * calcExoticMultiplier('QUIN', [getOdds(p1), getOdds(p2)]);
+  }
   if (b.type === 'EXA') {
     const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2)) : (b.picks[0] === p1 && b.picks[1] === p2);
-    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 0.75;
+    if (hit) pay += b.stake * calcExoticMultiplier('EXA', [getOdds(p1), getOdds(p2)]);
   }
   if (b.type === 'TRI') {
     const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2) && b.picks.includes(p3)) : (b.picks[0] === p1 && b.picks[1] === p2 && b.picks[2] === p3);
-    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 2.2;
+    if (hit) pay += b.stake * calcExoticMultiplier('TRI', [getOdds(p1), getOdds(p2), getOdds(p3)]);
   }
   if (b.type === 'SUP') {
     const hit = b.box ? [p1,p2,p3,p4].every(x => b.picks.includes(x)) : (b.picks[0]===p1 && b.picks[1]===p2 && b.picks[2]===p3 && b.picks[3]===p4);
-    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 6.5;
+    if (hit) pay += b.stake * calcExoticMultiplier('SUP', [getOdds(p1), getOdds(p2), getOdds(p3), getOdds(p4)]);
   }
   if (b.type === 'DD' && b.picks[0] === p1) {
     if (carryObj) {
-      pay += carryObj.stake * carryObj.leg1Odds * getOdds(p1);
+      pay += carryObj.stake * (carryObj.leg1Odds + 1) * (getOdds(p1) + 1) * DD_POOL_MULT;
     } else {
       ddCarryOut = true;
     }
@@ -15790,6 +16024,17 @@ function settleRaceResults(sorted, dqLane = null) {
   }));
   G.cash += betWin;
 
+  // Back-Alley Bookie "House Comp": 10% weekly net-loss rebate on settled tickets (capped at $300/wk)
+  const settledWager = ticketRes.details.reduce((s, d) => s + (d.carried ? 0 : (d.bet.cost || 0)), 0);
+  let bookieHouseComp = 0;
+  if (G.origin === 'bookie' && settledWager > 0 && betWin < settledWager) {
+    bookieHouseComp = Math.min(300, Math.round((settledWager - betWin) * 0.10));
+    if (bookieHouseComp > 0) {
+      G.cash += bookieHouseComp;
+      addHarlan(`House Comp credited +${fmt$(bookieHouseComp)} (10% Bookie net-loss rebate).`, 'gold');
+    }
+  }
+
   // Passive Track Familiarity scouting + Weekly Passive Cattle Range Income (safe when Week 12 pEntry == null)
   const postRaceRange = resolvePostRace(sorted) || { cattleIncome: 0, hollowFedHeat: 0 };
 
@@ -15807,22 +16052,25 @@ function settleRaceResults(sorted, dqLane = null) {
   }
 
   // Purse & Championship Season Points (Weeks 1-11 determine Top-8 Derby cut; W4/W8 award 1.5x points)
+  // 4th & 5th place barn-feed checks: 10%/5% on Weeks 1-11, 8%/4% on Grand Caldera Derby
   const pts = [10, 6, 4, 2, 1];
   const ptsMult = wr.ptsMult || 1;
-  const purseSplit = [0.6, 0.25, 0.15];
+  const purseSplit = wr.isDerby
+    ? [0.6, 0.25, 0.15, 0.08, 0.04]
+    : [0.6, 0.25, 0.15, 0.10, 0.05];
   const awardSeasonPts = !wr.isDerby;
   let playerPurse = 0;
 
   sorted.forEach((r, idx) => {
     const p = awardSeasonPts ? Math.round((pts[idx] || 0) * ptsMult) : 0;
-    const basePurse = idx < 3 ? Math.round(wr.purse * purseSplit[idx]) : 0;
+    const basePurse = idx < purseSplit.length ? Math.round(wr.purse * purseSplit[idx]) : 0;
     if (r.isPlayer) {
       const pPatron = getHousePatronId('player');
       G.playerSeasonPoints = (G.playerSeasonPoints || 0) + p;
       G.playerPoints = G.playerSeasonPoints;
       if (idx === 0) G.playerSeasonWins = (G.playerSeasonWins || 0) + 1;
-      if (idx < 3) {
-        playerPurse = hasHouseFavor('castaigne') ? Math.round(basePurse * 1.10) : basePurse;
+      if (basePurse > 0) {
+        playerPurse = (idx < 3 && hasHouseFavor('castaigne')) ? Math.round(basePurse * 1.10) : basePurse;
         G.cash += playerPurse;
       }
       const realH = G.horses.find(x => x.id === r.horse.id);
@@ -16045,13 +16293,14 @@ function settleRaceResults(sorted, dqLane = null) {
           <div style="min-width:0;">
             <div class="gold" style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">${esIcon('trophy')} Official Box Score</div>
             <div class="xs mono muted">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}${cleanHeatDecayed > 0 ? ` · <span class="teal">-${cleanHeatDecayed}% Clean Heat</span>` : ''}</div>
+            ${bookieHouseComp > 0 ? `<div class="xs mono gold" style="margin-top:2px;">House Comp Rebate: +${fmt$(bookieHouseComp)} (10% Bookie loss comp, cap $300)</div>` : ''}
             ${postRaceRange.cattleIncome > 0 ? `<div class="xs mono green" style="margin-top:2px;">Range Income: +${fmt$(postRaceRange.cattleIncome)}${postRaceRange.hollowFedHeat ? ` <span class="violet">(Hollow-Fed · +${postRaceRange.hollowFedHeat}% Heat)</span>` : ''}</div>` : ''}
           </div>
           <span class="postrace-ink-seal ${sealCls}">${sealTxt}</span>
         </div>
         ${sorted.map((r, idx) => {
           const isDQ = dqLane !== null && r.lane === dqLane;
-          const baseP = idx < 3 ? Math.round(wr.purse * purseSplit[idx]) : 0;
+          const baseP = idx < purseSplit.length ? Math.round(wr.purse * purseSplit[idx]) : 0;
           const earned = r.isPlayer ? playerPurse : baseP;
           const earnedPts = awardSeasonPts ? Math.round((pts[idx] || 0) * ptsMult) : 0;
           const hasTicket = wr.bets.some(b => b.picks.includes(r.lane));
@@ -16110,8 +16359,9 @@ function settleRaceResults(sorted, dqLane = null) {
     const diveHeat = getHousePatronId('player') ? 18 : 14;
     G.heat = clamp(G.heat + diveHeat, 0, 100);
   }
-  document.getElementById('rb-payout').textContent = `${fmt$(betWin + playerPurse)} WON`;
-  if (betWin + playerPurse > 0) SFX.payoutChime();
+  const totalWon = betWin + playerPurse + bookieHouseComp;
+  document.getElementById('rb-payout').textContent = `${fmt$(totalWon)} WON`;
+  if (totalWon > 0) SFX.payoutChime();
   checkSovereignCrown();
   evaluateCalderaCoalition(false);
 }
@@ -16200,14 +16450,38 @@ function renderOffSeason() {
   renderOffSeasonAgenda();
 }
 
-function completeReckoning(bailout) {
+function completeReckoning(mode) {
   const due = getLandNoteDue(G);
   const upkeep = getAnnualRanchUpkeep(G);
   const totalDue = due + upkeep;
-  if (!bailout) {
+  let extSummary = null;
+
+  if (mode === 'extension') {
+    const ext = getNoteExtensionInfo(G);
+    if (!ext.eligible) {
+      return toast('Note Extension unavailable (shortfall must be ≤ $1,500 with 2-season cooldown).');
+    }
+    const cashPaid = ext.cash;
+    const towardDebt = cashPaid < ext.due ? cashPaid : Math.max(0, cashPaid - ext.upkeep);
+    G.cash = 0;
+    G.debt = Math.max(0, G.debt - towardDebt + ext.vig);
+    G.noteRollover = ext.rollover;
+    G.noteExtensionLastSeason = G.season;
+    extSummary = {
+      season: G.season,
+      due: towardDebt,
+      upkeep: cashPaid >= ext.due ? ext.upkeep : 0,
+      totalDue: cashPaid,
+      extended: true,
+      shortfall: ext.shortfall,
+      vig: ext.vig,
+      rollover: ext.rollover
+    };
+  } else if (!mode) {
     if (G.cash < totalDue) return toast(`Need ${fmt$(totalDue)} (${fmt$(due)} Note + ${fmt$(upkeep)} Upkeep).`);
     G.cash -= totalDue;
     G.debt = Math.max(0, G.debt - due);
+    G.noteRollover = 0;
     if (G.bailoutHouseId) G.bailoutHouseId = null;
   } else {
     if (G.bailoutHouseId) { G.gameOver = true; closeModal(true); saveGame(false); renderAll(); return; }
@@ -16215,10 +16489,11 @@ function completeReckoning(bailout) {
     vance.favorsOwedByPlayer += 2;
     G.bailoutHouseId = 'vance';
     G.debt = Math.max(0, G.debt - due);
+    G.noteRollover = 0;
     G.cash = Math.max(0, G.cash - Math.min(G.cash, upkeep));
     toast(`Victoria Vance (House Vance) covered your Season ${G.season} ${fmt$(due)} note & upkeep shortfall. You now owe them 2 Favors.`);
   }
-  G.lastReckoningSummary = { season: G.season, due, upkeep, totalDue };
+  G.lastReckoningSummary = extSummary || { season: G.season, due, upkeep, totalDue, extended: false };
 
   // Age player horses & retire Age 7+ (Age 9+ under Gla'aki Undying Prime) + archive Legends
   const retireAge = getRetirementAge();
@@ -16239,15 +16514,15 @@ function completeReckoning(bailout) {
     if ((h.commissionHeat || 0) > 0) h.commissionHeat = Math.max(0, h.commissionHeat - 10);
   });
 
-  // Organic Season-over-Season AI Stable Progression (~63 OVR S1 -> ~71 S3 -> ~79-83 S5; Coalition ~84-87)
+  // Organic Season-over-Season AI Stable Progression (~60 OVR S1 -> ~67 S3 -> ~74-78 S5; Coalition ~81-84)
   const nextSeason = (G.season || 1) + 1;
   const coalIds = (G.coalition && G.coalition.active && Array.isArray(G.coalition.members)) ? G.coalition.members : [];
   G.houses.forEach(h => {
     const isCoal = coalIds.includes(h.id);
     const aiPatron = getHousePatronId(h);
     const aiRetireAge = aiPatron === 'glaaki' ? 9 : 7;
-    const seasonBaseTarget = Math.min(78, 59 + Math.round((nextSeason - 1) * 4.75)) + (isCoal ? 4 : 0);
-    const statCeiling = Math.min(isCoal ? 87 : 83, seasonBaseTarget + 5);
+    const seasonBaseTarget = Math.min(75, 58 + Math.round((nextSeason - 1) * 3.5)) + (isCoal ? 5 : 0);
+    const statCeiling = Math.min(isCoal ? 84 : 78, seasonBaseTarget + 4);
 
     h.horses = Array.isArray(h.horses) ? h.horses : [];
     h.horses.forEach(hh => {
@@ -16261,9 +16536,9 @@ function completeReckoning(bailout) {
 
     // Off-Season conditioning on surviving AI runners
     h.horses.forEach(hh => {
-      const cap = Math.min(isCoal ? 90 : 86, Math.max(statCeiling, (hh.crownedBlood || hh.tripleCrown) ? statCeiling + 3 : statCeiling));
+      const cap = Math.min(isCoal ? 86 : 80, Math.max(statCeiling, (hh.crownedBlood || hh.tripleCrown) ? statCeiling + 2 : statCeiling));
       ['burst', 'speed', 'stamina', 'grit'].forEach(sk => {
-        const gain = rand(1, 3) + (isCoal ? 1 : 0);
+        const gain = rand(1, 2) + (isCoal ? 1 : 0);
         if ((hh[sk] || 50) < cap) {
           hh[sk] = clamp((hh[sk] || 50) + gain, 25, cap);
         }
@@ -16273,7 +16548,7 @@ function completeReckoning(bailout) {
     // Replace retired veterans with season-scaled prospects (maintain 2 horses S1-S2, 3 horses S3+ for distance rotation)
     const desiredRosterSize = nextSeason >= 3 ? 3 : 2;
     while (h.horses.length < desiredRosterSize) {
-      const prospectBase = clamp(seasonBaseTarget + rand(-3, 3), 54, isCoal ? 85 : 81);
+      const prospectBase = clamp(seasonBaseTarget + rand(-3, 2), 52, isCoal ? 81 : 76);
       h.horses.push(generateHorse({
         houseId: h.id,
         patronId: aiPatron,
@@ -16287,7 +16562,7 @@ function completeReckoning(bailout) {
     if (hj) {
       hj.age = (hj.age || 25) + 1;
       ['hands', 'nerve', 'whip'].forEach(jk => {
-        hj[jk] = clamp((hj[jk] || 55) + rand(1, 2) + (isCoal ? 1 : 0), 35, 95);
+        hj[jk] = clamp((hj[jk] || 55) + rand(0, 2) + (isCoal ? 1 : 0), 35, 90);
       });
     }
   });
@@ -16359,7 +16634,11 @@ function completeReckoning(bailout) {
   saveGame(false);
   renderAll();
   refreshActiveSheet();
-  toast(`Reckoning settled (${fmt$(due)} Note + ${fmt$(upkeep)} Upkeep · -10% Heat)! Next rule: ${G.commissionRule.name}`);
+  if (extSummary) {
+    toast(`Note Extension granted! Paid ${fmt$(extSummary.totalDue)}; rolled ${fmt$(extSummary.rollover)} (+15% vig) onto S${G.season + 1} Land Note.`);
+  } else {
+    toast(`Reckoning settled (${fmt$(due)} Note + ${fmt$(upkeep)} Upkeep · -10% Heat)! Next rule: ${G.commissionRule.name}`);
+  }
 }
 
 function breedFoal() {
