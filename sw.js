@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elder-steeds-v1.8.9';
+const CACHE_NAME = 'elder-steeds-v1.8.10';
 const PRECACHE_URLS = [
   './',
   './index.html',
