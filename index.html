@@ -2432,6 +2432,110 @@ button.rel-chip:active { transform: scale(0.96); }
   background: var(--leather-light);
   border-color: var(--border-strong);
 }
+/* === v1.8.5 BLOOD & VOWS — ETHOS BARS, COURTSHIP & SPOUSE CHIPS === */
+.ethos-box {
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.08) 0%, #171514 70%);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+.ethos-axis {
+  margin-top: 8px;
+}
+.ethos-axis:first-of-type {
+  margin-top: 5px;
+}
+.ethos-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 3px;
+  gap: 6px;
+}
+.ethos-track {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: #12100f;
+  border: 1px solid rgba(212, 162, 76, 0.25);
+  overflow: hidden;
+}
+.ethos-center-tick {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(239, 230, 213, 0.45);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.ethos-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  transition: width 0.2s ease, left 0.2s ease;
+}
+.ethos-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  background: rgba(212, 162, 76, 0.11);
+  border: 1px solid rgba(212, 162, 76, 0.34);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-top: 4px;
+}
+.spouse-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 4px;
+  margin-top: 5px;
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.18), rgba(32, 26, 20, 0.92));
+  border: 1px solid rgba(212, 162, 76, 0.52);
+  border-radius: 999px;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+.spouse-chip-btn:hover {
+  border-color: var(--gold);
+}
+.vow-box {
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.13) 0%, #191514 68%);
+  border: 1px solid rgba(212, 162, 76, 0.42);
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-top: 10px;
+}
+.vow-box.ex-feud {
+  background: linear-gradient(155deg, rgba(184, 58, 58, 0.16) 0%, #191414 68%);
+  border-color: rgba(184, 58, 58, 0.52);
+}
+.affection-track {
+  height: 7px;
+  border-radius: 99px;
+  background: #12100f;
+  border: 1px solid rgba(212, 162, 76, 0.25);
+  overflow: hidden;
+  margin: 5px 0 6px;
+}
+.affection-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #b85432, #d4a24c);
+}
 </style>
 </head>
 <body>
@@ -2439,7 +2543,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.6.0</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.5</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2521,7 +2625,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.0';
+const APP_VERSION = 'v1.8.5';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -2558,6 +2662,7 @@ const ES_ICONS = {
   trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="13" x2="12" y2="18"/><path d="M8 20h8l-1-2H9l-1 2z"/>',
   weather: '<path d="M6.5 15a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 16.8 6a3.8 3.8 0 0 1 .7 7.5H6.5z"/><line x1="8.5" y1="18" x2="7.5" y2="20.5"/><line x1="12.5" y1="18" x2="11.5" y2="20.5"/><line x1="16.5" y1="18" x2="15.5" y2="20.5"/>',
   cattle: '<path d="M3.5 6.5C4.5 9.5 6.8 11 9 11h6c2.2 0 4.5-1.5 5.5-4.5"/><path d="M7 11l1.2 6.2L12 20l3.8-2.8L17 11"/><path d="M6 12.2l-2.2 1.3 1.4 2.1L7.3 14"/><path d="M18 12.2l2.2 1.3-1.4 2.1L16.7 14"/><circle cx="10" cy="14" r="0.8" fill="currentColor"/><circle cx="14" cy="14" r="0.8" fill="currentColor"/>',
+  vow: '<circle cx="9.5" cy="13.5" r="5"/><circle cx="14.5" cy="13.5" r="5"/><path d="M12 4.5l2 2.5-2 2-2-2 2-2.5z"/>',
   soundOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>',
   soundOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
@@ -3174,60 +3279,70 @@ const HOUSES_DEF = [
   { id:'whateley', name:'House Whateley', ranch:'Whateley Ridge Farms', type:'shadow', patron:'Yog-Sothoth',
     headName:'Silas Whateley', headGender:'M', headTitle:'Patriarch of the Ridge', headImg:'./assets/portraits/head_whateley.jpg',
     headAge:64, headStance:'Generational Gatekeeper', headTell:'Trades forbidden rites for fresh blood.',
+    headValues:{ blood: 90, code: 20, ranch: -40, likesApproach: 'cellar', hatesApproach: 'club', purebloodStrict: false },
     headBio:"Silas didn't seek the Mythos—he inherited the key to it. In 1898, his great-grandfather opened a stone cellar beneath Whateley Ridge after a drought killed his entire mare band, bargaining with Yog-Sothoth for bloodlines that run slightly outside normal time. Gaunt and soft-spoken, Silas still treats horse racing as an exercise in angles and intervals rather than speed, keeping the iron skeleton key on his watch chain warm for the next crossing.",
     c1:'#d4a44a', c2:'#2b2927', brand:'Phase-Step', brandDesc:'Slips pack traffic & surges late',
     playbook:'Secretive hill-country breeders trading spatial rites for outside blood.' },
   { id:'delapore', name:'House Delapore', ranch:'Delapore Timber & Stud', type:'shadow', patron:'Shub-Niggurath',
     headName:'Maren Delapore', headGender:'F', headTitle:'Matriarch of Timberline', headImg:'./assets/portraits/head_delapore.jpg',
     headAge:54, headStance:'Blood-Grafting Pragmatist', headTell:'Dominates auctions and Chimera bloodlines.',
+    headValues:{ blood: 80, code: 65, ranch: -55, likesApproach: 'cellar', hatesApproach: 'club', purebloodStrict: false },
     headBio:"When a winter blight wiped out Delapore's timber mills and prized broodmares twenty years ago, Maren walked into the blackened spruce gorge alone and poured mare's blood over the deadwood roots. Shub-Niggurath answered with foals born broader, hungrier, and heavier than nature allows. Maren has no romantic reverence for the Old Ones—to her, the Black Goat is simply the finest stud book in the valley, and she treats rival ranchers like livestock waiting to be culled.",
     c1:'#2d5a3c', c2:'#e8dfd1', brand:'Deep Brood', brandDesc:'Deep Slot unlocked; massive frame & baseline Taint',
     playbook:'Deep-forest breeding barons pushing lopsided Breeding Pacts.' },
   { id:'marsh', name:'House Marsh', ranch:'Marsh Creek Stables', type:'shadow', patron:'Cthulhu',
     headName:'Obed Marsh Jr.', headGender:'M', headTitle:'Master of the Floodplain', headImg:'./assets/portraits/head_marsh.jpg',
     headAge:51, headStance:'Sunken Covenant', headTell:'Thrives in mud; never forgets a slight.',
+    headValues:{ blood: 75, code: 50, ranch: -60, likesApproach: 'cellar', hatesApproach: 'club', purebloodStrict: false },
     headBio:"The Marshes were broke river-bottom squatters until Obed's father dragged a barnacle-crusted iron anchor out of a sinkhole in Marsh Creek—and walked back into the floodwaters ten years later, never to surface. Obed Jr. stepped into his father's oilskin coat and kept the Cthulhu vigil alive, singing low drowning-hymns over his wet-track foals. Clannish and vindictive, he keeps his barn gates chained and prays for rain before every post call so the rest of the field chokes in the slop.",
     c1:'#23595c', c2:'#b89242', brand:'Dread Aura', brandDesc:'Drains nearby horses’ Grit; thrives in mud',
     playbook:'Patient, vindictive river-bottom barons who intimidate rival jockeys.' },
   { id:'blake', name:'House Blake', ranch:'Blake Basin Syndicate', type:'shadow', patron:'Nyarlathotep',
     headName:'Vera Blake', headGender:'F', headTitle:'Basin Syndicate Broker', headImg:'./assets/portraits/head_blake.jpg',
     headAge:36, headStance:'Backroom Conspirator', headTell:'Moves tote odds and controls the Whisper Wire.',
+    headValues:{ blood: 45, code: 80, ranch: 80, likesApproach: 'club', hatesApproach: 'fence', purebloodStrict: false },
     headBio:"A razor-sharp city bookmaker who drifted into Caldera chasing a rumor about a seven-sided ember buried beneath the old telegraph office, Vera shook hands with a smiling stranger in a burned-out betting parlor and walked out sworn to Nyarlathotep. She doesn't care about ranch honor or ancient blood—she treats the Crawling Chaos as an insider trading desk. If Blake's runner loses by a nose, it's only because Vera already cashed twice as much laying the odds against it.",
     c1:'#6f42c1', c2:'#1c1921', brand:'Veiled Odds', brandDesc:'Versatile stats; masks scouting & rigs betting lines',
     playbook:'Masters of the Whisper Wire who frame rival Houses.' },
   { id:'castaigne', name:'House Castaigne', ranch:'Castaigne Manor Turf', type:'shadow', patron:'Hastur',
     headName:'Evelyn Castaigne', headGender:'F', headTitle:'Heiress of the Yellow Manor', headImg:'./assets/portraits/head_castaigne.jpg',
     headAge:34, headStance:'Decadent Devotee', headTell:'Breeds blinding front-runners with fragile nerves.',
+    headValues:{ blood: 75, code: 30, ranch: 65, likesApproach: 'club', hatesApproach: 'fence', purebloodStrict: false },
     headBio:"The last daughter of an old-money silver dynasty, Evelyn grew up hearing her grandfather recite verses from a tattered yellow play while the family mines ran dry. Desperate to keep the manor out of foreclosure, she bound her remaining thoroughbreds to Hastur, trading their sanity for blinding, hypnotic speed out of the gate. Draped in faded ochre and black riding gloves, she speaks in half-riddles and pours her dwindling fortune into brilliant runners that burn too bright to last.",
     c1:'#d9a726', c2:'#171512', brand:'Pale Frenzy', brandDesc:'Blistering gate burst; spooks adjacent runners',
     playbook:'Decadent gentry using psychological sabotage & madness tinctures.' },
   { id:'danforth', name:'House Danforth', ranch:'Danforth High-Pass Ranch', type:'shadow', patron:'Ithaqua',
     headName:'Callum Danforth', headGender:'M', headTitle:'Lord of the High Pass', headImg:'./assets/portraits/head_danforth.jpg',
     headAge:61, headStance:'Winter Survivor', headTell:'Breaks rival stamina in brutal pace wars.',
+    headValues:{ blood: 40, code: 15, ranch: -80, likesApproach: 'fence', hatesApproach: 'club', purebloodStrict: false },
     headBio:"Trapped for six days in a killing blizzard above the timberline after a stampede left his face scarred and his herd dying, Callum swore his ranch to the howling wind rather than freeze in the dark. Ithaqua spared him and left his surviving mares with ice-cold lungs that never tire in sleet or mud. Danforth has little use for paddock gossip or soft turf—he conditions his string in thin mountain air and wants long miles that turn every race into a test of survival.",
     c1:'#5b768c', c2:'#c93b3b', brand:'Snow-Lung', brandDesc:'Ignores mud/weather penalties; iron stamina',
     playbook:'High-altitude runners who set brutal paces in bad weather.' },
   { id:'zamacona', name:'House Zamacona', ranch:'Zamacona Mesa Ranch', type:'shadow', patron:'Yig',
     headName:'Camila Zamacona', headGender:'F', headTitle:'Red Mesa Boss', headImg:'./assets/portraits/head_zamacona.jpg',
     headAge:32, headStance:'Desert Blood-Oath', headTell:'Strikes fast on dirt and hits back twice as hard.',
+    headValues:{ blood: 55, code: 70, ranch: -35, likesApproach: 'cellar', hatesApproach: 'club', purebloodStrict: false },
     headBio:"Long before bringing her quarter-mile sprinters to Caldera Downs, Camila's clan grazed cattle beside the rattlesnake dens of the southern mesas, honoring Yig through old desert taboos and venom-laced tonics. When big-money stables tried to push her family off the circuit, Camila took the reins herself and deepened the blood-oath, giving her horses coiled, explosive acceleration off the dirt. She carries an easy, dangerous grin over bourbon, but every trainer on the backside knows crossing the Red Mesa means waking up to a poisoned feed bucket.",
     c1:'#b85432', c2:'#37a39b', brand:'Venom Strike', brandDesc:'Explosive mid-race strike; deadly pocket stims',
     playbook:'Proud desert barons brewing lethal late-stretch stims.' },
   { id:'callahan', name:'House Callahan', ranch:'Callahan Cross-Bar Ranch', type:'pure', patron:'Pureblood (Old Guard)',
     headName:'Garrett Callahan', headGender:'M', headTitle:'Pureblood Commissioner', headImg:'./assets/portraits/head_callahan.jpg',
     headAge:58, headStance:'Aware & Hostile (Pureblood)', headTell:'Weaponizes surprise Taint sweeps when crossed.',
+    headValues:{ blood: -85, code: -75, ranch: -75, likesApproach: 'fence', hatesApproach: 'cellar', purebloodStrict: true },
     headBio:"Third-generation cattle baron who helped draft Caldera Downs' bylaws thirty years ago, Callahan knows exactly what crawls beneath the Shadow Houses' floorboards—his own father lost a prized stud to a Whateley cellar-rite along the ridge fence in '79. Garrett refuses the Mythos out of genuine frontier fury and ironclad pride, viewing eldritch blood as a coward's cheat that desecrates honest stock. He guards the Racing Commission like a watchtower, using surprise Taint sweeps to keep the abyss buried—and his own purebred empire on top.",
     c1:'#9e4422', c2:'#4a3325', brand:'Iron Quarter', brandDesc:'Spotless Grit; controls the Racing Commission',
     playbook:'Traditional cattle & turf titans who weaponize Taint inspections.' },
   { id:'vance', name:'House Vance', ranch:'Vance Valley Thoroughbreds', type:'pure', patron:'Pureblood (Corporate)',
     headName:'Victoria Vance', headGender:'F', headTitle:'Managing Partner, Vance Turf', headImg:'./assets/portraits/head_vance.jpg',
     headAge:26, headStance:'Aware & Dismissive (Pureblood)', headTell:'Poaches top riders and buys out debt.',
+    headValues:{ blood: -65, code: 10, ranch: 75, likesApproach: 'club', hatesApproach: 'cellar', purebloodStrict: true },
     headBio:"A razor-sharp prodigy who outmaneuvered three older uncles to inherit Vance Valley straight out of her grandfather's stud-book library. Victoria has read the sealed vet reports and anomalous blood panels—she knows the Shadow Houses are dabbling in something unnatural, yet she dismisses the Old Ones as theatrical cellar-rot and an uninsurable liability. Behind the black-rimmed glasses and polite turf-club smile sits the coldest ledger mind in Caldera: clean genetics, airtight contracts, and owning her rivals' jockeys will always outlast a cursed horse on a ten-year balance sheet.",
     c1:'#25467a', c2:'#c9d1d9', brand:'Clinic Edge', brandDesc:'Elite speed & nutrition; poaches top jockeys',
     playbook:'Deep-pocketed agro-business buying out debts and star riders.' },
   { id:'mcallister', name:'House McAllister', ranch:'McAllister Iron & Spur', type:'pure', patron:'Pureblood (Bruisers)',
     headName:'Declan McAllister', headGender:'M', headTitle:'Foreman of the Yard', headImg:'./assets/portraits/head_mcallister.jpg',
     headAge:47, headStance:'Unaware & Grounded (Pureblood)', headTell:'Loyal to allies; ruthless on the rail.',
+    headValues:{ blood: -70, code: -25, ranch: -85, likesApproach: 'fence', hatesApproach: 'club', purebloodStrict: true },
     headBio:"Raised shoeing draft stock beside the freight yards, McAllister has no idea ancient gods actually sleep under Caldera County—as far as Declan is concerned, the Shadow Houses are just running crooked mountain tonics, experimental stims, and spooky rich-folk club nonsense to dodge honest barn work. He stays Pureblood out of stubborn blue-collar pride and old horsemen's superstition: never put anything in a thoroughbred's veins that you wouldn't drink yourself. He may be blind to the true horror around him, but a handshake from Declan still buys the toughest stall guards in the basin.",
     c1:'#616970', c2:'#9c3535', brand:'Rail Brawler', brandDesc:'Tough Grit; cheap Stall Guards & rail-pinchers',
     playbook:'Blue-collar rail-yard brawlers who pinch favorites on Turn 3.' }
@@ -3296,19 +3411,34 @@ function getOwnerPortraitObj(portraitId) {
   return PLAYER_PORTRAITS.find(p => p.id === mapped) || PLAYER_PORTRAITS[0];
 }
 
+function getOwnerGender(st = G) {
+  const owner = (st && st.owner) ? st.owner : null;
+  const pid = (owner && typeof owner.portraitId === 'string') ? owner.portraitId.trim() : '';
+  if (pid) {
+    const mapped = LEGACY_OWNER_PORTRAIT_MAP[pid] || pid;
+    if (/f$/i.test(mapped)) return 'F';
+    if (/m$/i.test(mapped)) return 'M';
+    const pObj = getOwnerPortraitObj(mapped);
+    if (pObj && (pObj.gender === 'F' || pObj.gender === 'M')) return pObj.gender;
+  }
+  if (owner && (owner.gender === 'F' || owner.gender === 'M')) return owner.gender;
+  return 'M';
+}
+
 function normalizeOwner(owner) {
   const rawName = (owner && typeof owner.name === 'string') ? owner.name.trim().slice(0, 24) : '';
   const safeName = rawName || 'Arthur Boone';
   const rawId = (owner && typeof owner.portraitId === 'string') ? owner.portraitId.trim() : 'owner_1m';
   const portrait = getOwnerPortraitObj(rawId);
-  return { name: safeName, portraitId: portrait.id };
+  const gender = /f$/i.test(portrait.id) ? 'F' : (portrait.gender === 'F' ? 'F' : 'M');
+  return { name: safeName, portraitId: portrait.id, gender };
 }
 
 function getOwnerState() {
   if (typeof G !== 'undefined' && G && G.owner) {
     return normalizeOwner(G.owner);
   }
-  return { name: 'Arthur Boone', portraitId: 'owner_1m' };
+  return { name: 'Arthur Boone', portraitId: 'owner_1m', gender: 'M' };
 }
 
 function getHouseHead(houseOrId) {
@@ -3325,6 +3455,7 @@ function getHouseHead(houseOrId) {
     stance: (src && src.headStance) || (def && def.headStance) || 'Caldera Rancher',
     tell: (src && src.headTell) || (def && def.headTell) || 'Plays close to the vest.',
     bio: (src && src.headBio) || (def && def.headBio) || '',
+    values: (src && src.headValues) || (def && def.headValues) || { blood: 0, code: 0, ranch: 0, likesApproach: 'fence', hatesApproach: 'cellar', purebloodStrict: false },
     accent: (src && src.c1) || (def && def.c1) || '#d4a24c',
     houseName: (src && src.name) || (def && def.name) || 'Rival House'
   };
@@ -3875,6 +4006,699 @@ function acceptVanceCattleBuyout() {
   renderAll();
   openStockyardsModal();
   toast(`Victoria Vance wired ${fmt$(cashOut)} instant cash for 10 head (15% below market).`);
+}
+
+/* ==========================================================================
+   1D. BLOOD & VOWS — LIVE ETHOS UI, CHEMISTRY & DYNASTIC COURTSHIP (v1.8.5)
+   ========================================================================== */
+const VOLATILE_RIVAL_SPARK_IDS = ['vance', 'blake', 'zamacona', 'callahan'];
+
+const COURTSHIP_APPROACHES = [
+  { id: 'fence', label: 'Walk the Fence Line / Barn Supper', cost: 0, vibe: 'Old Dirt & Honest Turf' },
+  { id: 'cellar', label: 'After-Hours Parley / Cellar Toast', cost: 0, vibe: 'Occult & Backroom Dirty' },
+  { id: 'club', label: 'Turf Club Box / Lavish Gift', cost: 750, vibe: 'High-Stakes Money' }
+];
+
+const SPARK_SCENES = {
+  vance: {
+    cordial: 'After the late-card stewards packed up, Victoria Vance lingered beside the paddock rail with two glasses of dry bourbon. She closed her leather stud-book and studied you over her spectacles—"Most ranchers out here inherit dirt and hope for luck. You actually read the numbers. Walk me to my town car?"',
+    rival: 'Victoria Vance cornered you outside the Turf Club veranda, eyes sharp behind her black-rimmed glasses. "You’ve cost Vance Valley three prime contracts this season," she murmured, smiling half a degree warmer than her voice. "Either we bleed each other dry, or we sit down for a private drink and see who blinks first."'
+  },
+  zamacona: {
+    cordial: 'Smoke from desert mesquite hung low by the backside stalls when Camila Zamacona tossed you a tin cup of añejo mezcal. She leaned against the corral rails with a slow, dangerous grin. "You run your string like you’ve got nothing left to lose, Red Hollow. Come sit by the fire after the grooms turn in."',
+    rival: 'Camila Zamacona stepped out of the barn shadow, tapping a leather riding crop against her palm. "You’ve got nerve crossing the Red Mesa," she said, dark eyes glinting with sudden amusement. "Half the valley runs when I glare—you just saddle up faster. Pour a drink with me tonight and prove it wasn’t luck."'
+  },
+  blake: {
+    cordial: 'Under the buzz of the old telegraph shed, Vera Blake slid a folded tote sheet across the rail and rested her gloved hand on yours. "Half of Caldera bets on whispers I invented before breakfast," she said quietly. "You’re the only proprietor who reads between the lines. Care to compare ledgers after midnight?"',
+    rival: 'Vera Blake intercepted you behind the mutuel windows, lighting a clove cigarette in the rain. "You blew up two of my sweetest morning lines this month," she purred, tilting her head. "Normally I bury pests in the Whisper Wire—but I’d rather see what makes Red Hollow tick over a private glass."'
+  },
+  castaigne: {
+    cordial: 'Lantern light caught the ochre silk at Evelyn Castaigne’s collar as she waited beside the empty saddling ring. "Everyone in this valley speaks in cattle weights and land notes," she whispered, touching your sleeve. "Your horses run like they remember a wilder sky. Stay with me until the fog lifts?"',
+    rival: 'Evelyn Castaigne paused by the paddock gate, black riding gloves folded over a silver crop. "You play a cold game against the Yellow Manor—yet there is fever in your eyes when the gates clang. Come to the conservatory tonight; I want to hear what you truly chase."'
+  },
+  delapore: {
+    cordial: 'Maren Delapore stood at the edge of the timberline paddocks smelling of spruce resin and iron liniment. She looked you up and down with frank approval. "You don’t flinch at hard blood or cold winters," she said, voice low. "Share supper in the timber house tonight—just the two of us, no agents."',
+    rival: 'Maren Delapore blocked the auction chute with a steadying hand on your shoulder. "You bid like a wolf and breed like a butcher—I respect it more than I ought to," she muttered. "Drop the polite facade and join me by the timberline hearth after dark."'
+  },
+  callahan: {
+    cordial: 'Garrett Callahan held the paddock gate open at dusk, wiping dust off his hat brim. "Thirty years I’ve watched men sell this valley’s soul for cheap speed," he said, meeting your gaze steadily. "You’ve got real grit under your boots. Ride the upper creek line with me tonight—we’ll talk honest stock."',
+    rival: 'Garrett Callahan dismounted beside your fence post, jaw set hard—yet his tone softened a hair as he looked you over. "We’ve been trading blows at the Commission all season, and you still haven’t backed down an inch," he growled. "Stubborn as dry oak. Let me buy you coffee at the railhouse before we start another war."'
+  },
+  mcallister: {
+    cordial: 'Down by the freight-yard forge, Declan McAllister set down his iron tongs and offered you a battered flask of rye. "Most high-hat owners won’t step in mud to check a shoe," he said with a crooked grin. "You work your own dirt. Stick around after the yard clears—I’ve got steaks on the coals."',
+    rival: 'Declan McAllister leaned across the rail fence, knuckles bruised from breaking up a paddock scuffle. "You fight dirty enough to keep my boys awake, and straight enough to look me in the eye," he muttered, cracking a rare smile. "Share a drink at the iron yard tonight before I decide whether to deck you or toast you."'
+  },
+  danforth: {
+    cordial: 'Sleet dusted Callum Danforth’s scarred cheek as he waited near the high-pass water trough. "Cold air separates showpieces from survivors," he said quietly, handing you a tin mug of hot spiced cider. "You don’t complain when the track turns brutal. Sit by my stove tonight and wait out the storm."',
+    rival: 'Callum Danforth studied you through the paddock mist, expression unreadable until a faint warmth crossed his eyes. "You pushed my string harder in the slop than any stable in five years. Come up to the pass cabin after the card—I’d like to know the rider behind that iron."'
+  },
+  marsh: {
+    cordial: 'River mist curled around Obed Marsh Jr.’s oilskin coat by the lower creek bridge. "Folks in town talk loud and forget quick," he murmured, glancing sideways at you with quiet intensity. "You keep your word when the rain pours. Walk the levee with me after dark—the creek is calmer than the Turf Club."',
+    rival: 'Obed Marsh Jr. lingered by the chained barn gate until the grooms left. "Marsh Creek never forgets a slight—or someone who stands their ground when the waters rise," he said softly. "Come hear the river tonight; I’ve a mind to see whether we’re sworn enemies or something deeper."'
+  },
+  whateley: {
+    cordial: 'Silas Whateley’s watch-chain key clinked softly as he fell into step beside you along the ridge path. "Few minds in Caldera sense the angles beneath the dirt," he said in a hushed, unexpectedly gentle voice. "Stay for tea in the stone parlor tonight—I would value your company beyond mere bloodstock."',
+    rival: 'Silas Whateley paused at the edge of the saddling ring, pale eyes fixed on yours with sudden curiosity. "You disrupt every careful interval I calculate on the Ridge," he murmured. "A rare variable indeed. Join me on the porch after sundown; I wish to study you closer."'
+  }
+};
+
+function ensureRomanceState(st = G) {
+  if (!st) return null;
+  if (!st.romance || typeof st.romance !== 'object') {
+    st.romance = {
+      prospects: {},
+      spouseId: null,
+      divorcedIds: [],
+      weeklyVisitUsed: false,
+      galaCheckedSeason: 0,
+      galaOfferedId: null,
+      galaDismissedSeason: 0,
+      pendingUltimatum: null
+    };
+  }
+  if (!st.romance.prospects || typeof st.romance.prospects !== 'object') st.romance.prospects = {};
+  if (st.romance.spouseId === undefined) st.romance.spouseId = null;
+  if (!Array.isArray(st.romance.divorcedIds)) st.romance.divorcedIds = [];
+  st.romance.weeklyVisitUsed = Boolean(st.romance.weeklyVisitUsed);
+  st.romance.galaCheckedSeason = Number(st.romance.galaCheckedSeason) || 0;
+  if (st.romance.galaOfferedId === undefined) st.romance.galaOfferedId = null;
+  st.romance.galaDismissedSeason = Number(st.romance.galaDismissedSeason) || 0;
+  if (st.romance.pendingUltimatum === undefined) st.romance.pendingUltimatum = null;
+
+  Object.keys(st.romance.prospects).forEach(hid => {
+    const p = st.romance.prospects[hid];
+    if (!p || typeof p !== 'object') {
+      delete st.romance.prospects[hid];
+      return;
+    }
+    if (!['sparked', 'affair', 'married'].includes(p.stage)) p.stage = 'sparked';
+    p.affection = clamp(Math.round(Number(p.affection) || 0), 0, 100);
+    p.visits = Math.max(0, Math.round(Number(p.visits) || 0));
+    p.backchannelCooldown = Math.max(0, Math.round(Number(p.backchannelCooldown) || 0));
+  });
+  return st.romance;
+}
+
+function isOppositeSexHouseHead(hid, st = G) {
+  if (!hid) return false;
+  const ownerGender = getOwnerGender(st);
+  const head = getHouseHead(hid);
+  return Boolean(head && head.gender && head.gender !== ownerGender);
+}
+
+function getActiveCourtshipProspectIds(st = G) {
+  const r = ensureRomanceState(st);
+  if (!r) return [];
+  return Object.keys(r.prospects).filter(hid => {
+    const p = r.prospects[hid];
+    return p && (p.stage === 'sparked' || p.stage === 'affair') && isOppositeSexHouseHead(hid, st);
+  });
+}
+
+function getMarriageEligibleIds(st = G) {
+  const r = ensureRomanceState(st);
+  if (!r || r.spouseId || !Array.isArray(st.houses)) return [];
+  return getActiveCourtshipProspectIds(st).filter(hid => {
+    const p = r.prospects[hid];
+    const h = st.houses.find(x => x.id === hid);
+    return p && h && p.affection >= 75 && h.standing >= 60;
+  });
+}
+
+function getOwnerEthosSummaryTag(st = G) {
+  const e = ensureEthosState(st) || { blood: 0, code: 0, ranch: 0 };
+  const parts = [];
+  if (e.blood <= -12) parts.push('Pureblood');
+  else if (e.blood >= 12) parts.push('Occult');
+  if (e.ranch <= -12) parts.push('Old Dirt');
+  else if (e.ranch >= 12) parts.push('High-Stakes');
+  if (parts.length < 2) {
+    if (e.code <= -12) parts.push('Honest Turf');
+    else if (e.code >= 12) parts.push('Backroom');
+  }
+  return parts.length ? parts.slice(0, 2).join(' · ') : 'Unproven Rancher';
+}
+
+function renderEthosBarsHTML(st = G) {
+  const e = ensureEthosState(st) || { blood: 0, code: 0, ranch: 0 };
+  const axes = [
+    { key: 'blood', name: 'Blood Doctrine', left: 'Pureblood (-100)', right: 'Occult (+100)', val: e.blood, leftCol: '#4e9a67', rightCol: '#9b74e8' },
+    { key: 'code', name: 'Track Code', left: 'Honest Turf (-100)', right: 'Backroom Dirty (+100)', val: e.code, leftCol: '#46a89b', rightCol: '#c94c4c' },
+    { key: 'ranch', name: 'Ranch Ethos', left: 'Old Dirt & Grit (-100)', right: 'High-Stakes Money (+100)', val: e.ranch, leftCol: '#c98a3a', rightCol: '#d4a24c' }
+  ];
+  return `
+    <div class="ethos-box">
+      <div class="between" style="margin-bottom:4px;">
+        <strong class="gold small">${esIcon('ledger')} Live Ranch Ethos</strong>
+        <span class="badge badge-gold">${escapeHtml(getOwnerEthosSummaryTag(st))}</span>
+      </div>
+      <div class="xs muted" style="margin-bottom:6px;">Shaped by how you race, breed, bet, ranch cattle, and deal in the backroom. Drives House Head courtship chemistry.</div>
+      ${axes.map(ax => {
+        const v = clamp(ax.val || 0, -100, 100);
+        const pct = Math.min(50, Math.abs(v) / 2);
+        const leftPos = v >= 0 ? 50 : (50 - pct);
+        const fillCol = v >= 0 ? ax.rightCol : ax.leftCol;
+        const valStr = v > 0 ? `+${v}` : `${v}`;
+        return `
+          <div class="ethos-axis">
+            <div class="ethos-labels">
+              <span>${ax.left}</span>
+              <strong style="color:var(--cream); font-size:10.5px;">${ax.name} <span class="mono gold">(${valStr})</span></strong>
+              <span>${ax.right}</span>
+            </div>
+            <div class="ethos-track">
+              <div class="ethos-center-tick"></div>
+              <div class="ethos-fill" style="left:${leftPos}%; width:${pct}%; background:${fillCol};"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function computeRomanceChemistry(hid, st = G) {
+  const e = ensureEthosState(st) || { blood: 0, code: 0, ranch: 0 };
+  const head = getHouseHead(hid);
+  const hv = head.values || { blood: 0, code: 0, ranch: 0, likesApproach: 'fence', hatesApproach: 'cellar', purebloodStrict: false };
+  const c = ensureCattleState(st);
+  const hasOldOne = Boolean(st && st.playerPatron && st.playerPatron.patronId);
+  const hasHollow = Boolean(c && c.hollowFed);
+  const purebloodBreach = Boolean(hv.purebloodStrict && (hasOldOne || hasHollow || e.blood >= 35));
+
+  const dBlood = Math.abs(e.blood - hv.blood);
+  const dCode = Math.abs(e.code - hv.code);
+  const dRanch = Math.abs(e.ranch - hv.ranch);
+
+  const simBlood = 1 - dBlood / 200;
+  const simCode = 1 - dCode / 200;
+  const simRanch = 1 - dRanch / 200;
+  let score = Math.round((simBlood * 0.42 + simCode * 0.28 + simRanch * 0.30) * 100);
+
+  if (purebloodBreach) {
+    score = clamp(Math.min(score - 45, 32), 0, 100);
+    const breachParts = [];
+    if (hasOldOne) breachParts.push('an Old One covenant');
+    if (hasHollow) breachParts.push('Hollow-Fed cattle');
+    if (e.blood >= 35) breachParts.push('heavy Occult blood');
+    return {
+      score,
+      label: 'Ideological Clash',
+      badgeCls: 'badge-crimson',
+      purebloodBreach: true,
+      reason: `Pureblood dealbreaker: ${head.name} rejects ${breachParts.join(' & ')}.`
+    };
+  }
+
+  const diffs = [
+    { k: 'Blood Doctrine', d: dBlood },
+    { k: 'Track Code', d: dCode },
+    { k: 'Ranch Ethos', d: dRanch }
+  ].sort((a, b) => a.d - b.d);
+  const bestAxis = diffs[0].k;
+  const worstAxis = diffs[diffs.length - 1].k;
+
+  if (score >= 66) {
+    return {
+      score,
+      label: 'Kindred Spirits',
+      badgeCls: 'badge-green',
+      purebloodBreach: false,
+      reason: `Strong harmony on ${bestAxis} and shared Caldera instincts.`
+    };
+  }
+  if (score >= 42) {
+    return {
+      score,
+      label: 'Volatile Spark',
+      badgeCls: 'badge-gold',
+      purebloodBreach: false,
+      reason: `Magnetic pull on ${bestAxis}, tempered by friction over ${worstAxis}.`
+    };
+  }
+  return {
+    score,
+    label: 'Ideological Clash',
+    badgeCls: 'badge-crimson',
+    purebloodBreach: false,
+    reason: `Sharp mismatch over ${worstAxis} makes trust hard-won.`
+  };
+}
+
+function sparkCourtshipWith(hid) {
+  if (!G || !hid) return false;
+  const r = ensureRomanceState(G);
+  if (r.spouseId || r.divorcedIds.includes(hid) || !isOppositeSexHouseHead(hid, G)) return false;
+  if (r.prospects[hid]) return true;
+  if (getActiveCourtshipProspectIds(G).length >= 2) return false;
+  r.prospects[hid] = { stage: 'sparked', affection: 15, visits: 0, backchannelCooldown: 0 };
+  return true;
+}
+
+function getSparkEligibleHouses(st = G, allowVolatileRivals = true) {
+  const r = ensureRomanceState(st);
+  if (!r || r.spouseId || !Array.isArray(st.houses)) return [];
+  if (getActiveCourtshipProspectIds(st).length >= 2) return [];
+  return st.houses.filter(h => {
+    if (!isOppositeSexHouseHead(h.id, st)) return false;
+    if (r.prospects[h.id]) return false;
+    if (r.divorcedIds.includes(h.id)) return false;
+    if (h.standing >= 25) return true;
+    if (allowVolatileRivals && VOLATILE_RIVAL_SPARK_IDS.includes(h.id) && h.standing >= -25 && h.standing <= 24) return true;
+    return false;
+  });
+}
+
+function syncSpouseLobbyVote() {
+  if (!G || !G.commissionLobby) return;
+  const r = ensureRomanceState(G);
+  if (!r || !r.spouseId) return;
+  const lobby = G.commissionLobby;
+  if (!lobby.playerChoice || !Array.isArray(lobby.candidates) || !lobby.candidates.includes(lobby.playerChoice)) return;
+  lobby.candidates.forEach(cid => {
+    lobby.votes[cid] = (lobby.votes[cid] || []).filter(x => x !== r.spouseId);
+  });
+  if (!lobby.votes[lobby.playerChoice].includes(r.spouseId)) {
+    lobby.votes[lobby.playerChoice].push(r.spouseId);
+  }
+}
+
+function checkMaritalUltimatumNeeded(st = G) {
+  const r = ensureRomanceState(st);
+  if (!r || !r.spouseId || !Array.isArray(st.houses)) return null;
+  const spH = st.houses.find(x => x.id === r.spouseId);
+  if (!spH) return null;
+  const head = getHouseHead(spH);
+  const hv = head.values || {};
+  const c = ensureCattleState(st);
+  const e = ensureEthosState(st);
+  const hasOldOne = Boolean(st.playerPatron && st.playerPatron.patronId);
+  const hasHollow = Boolean(c && c.hollowFed);
+  const occultBreach = Boolean(hv.purebloodStrict && (hasOldOne || hasHollow || (e && e.blood >= 45)));
+  const standingBreach = spH.standing < -20;
+  if (!occultBreach && !standingBreach) return null;
+  const cause = occultBreach
+    ? (hasOldOne ? 'your Old One covenant' : (hasHollow ? 'your Hollow-Fed cattle troughs' : 'your deep Occult drift'))
+    : 'your hostility toward their House';
+  return {
+    type: 'marital_ultimatum',
+    title: 'Marital Ultimatum',
+    houseId: spH.id,
+    houseName: spH.name,
+    occultBreach,
+    standingBreach,
+    desc: `${head.name} slammed the ranch ledger shut across the supper table—furious over ${cause}. "You swore a dynastic vow to ${spH.name}. Make amends right now—renounce the filth and square accounts—or pack your papers for a bitter divorce."`,
+    resolved: false
+  };
+}
+
+function makeMaritalAmends(hid, occultBreach = false) {
+  if (!G) return false;
+  const spH = G.houses.find(x => x.id === hid);
+  const head = getHouseHead(hid);
+  const c = ensureCattleState(G);
+  const e = ensureEthosState(G);
+  const payAmt = Math.min(2500, G.cash);
+  if (!occultBreach && G.cash < 2500) {
+    toast('Need $2,500 to smooth things over and make amends.');
+    return false;
+  }
+  if (occultBreach) {
+    if (G.playerPatron && G.playerPatron.patronId) {
+      const oldPid = G.playerPatron.patronId;
+      if (G.pantheon && G.pantheon[oldPid]) G.pantheon[oldPid] = { holderId: null };
+      G.playerPatron.patronId = null;
+      G.playerPatron.devotion = 0;
+      G.playerPatron.spurnedCooldowns = G.playerPatron.spurnedCooldowns || {};
+      G.playerPatron.spurnedCooldowns[oldPid] = 3;
+    }
+    if (c && c.hollowFed) {
+      c.hollowFed = false;
+      G.heat = Math.max(0, G.heat - 10);
+    }
+    if (e && e.blood >= 45) e.blood = 20;
+    if (payAmt > 0) G.cash -= payAmt;
+  } else {
+    G.cash -= 2500;
+  }
+  if (spH) {
+    spH.standing = Math.max(20, clamp(spH.standing + 30, -100, 100));
+    spH.grudgeLog = spH.grudgeLog || [];
+    spH.grudgeLog.unshift(`S${G.season} W${G.week}: Made amends with ${head.name} to preserve the Red Hollow marriage.`);
+  }
+  const r = ensureRomanceState(G);
+  if (r.prospects[hid]) r.prospects[hid].affection = clamp((r.prospects[hid].affection || 75) + 5, 0, 100);
+  r.pendingUltimatum = null;
+  nudgeEthos({ blood: occultBreach ? -12 : 0, code: -4 });
+  SFX.ticketPunch();
+  toast(`Made amends with ${head.name}. Your dynastic marriage holds.`);
+  return true;
+}
+
+function executeBitterDivorce(hid) {
+  if (!G) return;
+  const r = ensureRomanceState(G);
+  const spH = G.houses.find(x => x.id === hid);
+  const head = getHouseHead(hid);
+  const settle = Math.min(G.cash, clamp(Math.round(G.cash * 0.15), 1500, 6000));
+  G.cash = Math.max(0, G.cash - settle);
+  r.spouseId = null;
+  if (!r.divorcedIds.includes(hid)) r.divorcedIds.push(hid);
+  delete r.prospects[hid];
+  r.pendingUltimatum = null;
+
+  if (spH) {
+    spH.standing = -80;
+    spH.threat = clamp((spH.threat || 30) + 25, 0, 100);
+    spH.grudgeLog = spH.grudgeLog || [];
+    spH.grudgeLog.unshift(`S${G.season} W${G.week}: [BITTER DIVORCE] ${head.name} ended the union in flames (-80 Blood Feud, ${fmt$(settle)} settlement).`);
+  }
+  G.chronicle = G.chronicle || { derbyHistory: [], legends: [], seasons: [], unions: [] };
+  if (!Array.isArray(G.chronicle.unions)) G.chronicle.unions = [];
+  const uRec = G.chronicle.unions.find(u => u.spouseId === hid && u.status === 'Married');
+  if (uRec) uRec.status = `Bitter Divorce (S${G.season})`;
+  else G.chronicle.unions.unshift({ season: G.season, ownerName: getOwnerState().name, spouseId: hid, spouseName: head.name, houseName: spH ? spH.name : 'Rival House', status: `Bitter Divorce (S${G.season})` });
+
+  const msg = `BITTER DIVORCE SCANDAL: ${head.name} (${spH ? spH.name : 'Rival House'}) shattered their vows with ${getOwnerState().name}! Red Hollow lost ${fmt$(settle)} in settlement as a scorching Blood Feud (-80) erupts!`;
+  if (Array.isArray(G.whisperWire)) G.whisperWire.unshift({ id: uid(), verified: true, text: msg, vague: '' });
+  pushPantheonNews(msg);
+  SFX.inquiryBuzzer();
+  toast(`Bitter Divorce with ${head.name}! -${fmt$(settle)} settlement & Blood Feud (-80)!`);
+}
+
+function openCourtshipVisitModal() {
+  if (!G) return;
+  const r = ensureRomanceState(G);
+  const ids = getActiveCourtshipProspectIds(G);
+  activeSheet = { type: 'courtship-visit' };
+
+  if (!ids.length) {
+    openModal(`
+      ${sheetHeader(`${esIcon('vow')} Courtship Visit`, 'No Active Prospects')}
+      <p class="small muted">You have no sparked prospects yet. Build Standing (25+) or sharp rivalry with opposite-sex House Heads to trigger organic Spark Encounters in Dilemmas or at the Off-Season Auction Gala.</p>
+      <button class="btn btn-gold btn-block" onclick="closeModal()">Back</button>
+    `);
+    return;
+  }
+
+  openModal(`
+    ${sheetHeader(`${esIcon('vow')} Courtship Visit`, `${G.ap}/2 AP · ${r.weeklyVisitUsed ? 'Used This Week' : '1 Visit/Week'} · Cash ${fmt$(G.cash)}`)}
+    ${r.weeklyVisitUsed ? `<div class="explainer-box xs" style="margin-top:0; border-color:rgba(212,162,76,0.48);">You already made your weekly Courtship Visit. Return next Race Week.</div>` : `<div class="explainer-box xs" style="margin-top:0;">Choose a prospect and match your approach to their core values. Costs <strong>1 AP</strong> (once per race week).</div>`}
+
+    ${ids.map(hid => {
+      const p = r.prospects[hid];
+      const h = G.houses.find(x => x.id === hid);
+      if (!p || !h) return '';
+      const head = getHouseHead(h);
+      const chem = computeRomanceChemistry(hid, G);
+      const stageLbl = p.stage === 'affair' ? 'Secret Affair' : 'Sparked';
+      const stageCls = p.stage === 'affair' ? 'badge-violet' : 'badge-gold';
+      return `
+        <div class="card card-leather" style="padding:11px; margin-bottom:10px;">
+          <div class="rival-head-banner" style="margin-bottom:8px;">
+            <button type="button" class="head-click-wrap" onclick="ES.openHeadModal('${hid}')">
+              ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-sm')}
+            </button>
+            <div style="flex:1; min-width:0;">
+              <div class="between" style="gap:6px;">
+                <button type="button" class="head-name-link serif" style="font-size:15px;" onclick="ES.openHeadModal('${hid}')">${escapeHtml(head.name)} ↗</button>
+                <span class="badge ${stageCls}">${stageLbl}</span>
+              </div>
+              <div class="xs muted">${h.name} · Standing <strong>${h.standing}</strong> · Visits: ${p.visits}</div>
+              <div class="row wrap" style="gap:5px; margin-top:4px;">
+                <span class="badge ${chem.badgeCls}">${chem.label}</span>
+                <span class="xs gold mono">Affection ${p.affection}/100</span>
+              </div>
+            </div>
+          </div>
+          <div class="affection-track"><div class="affection-fill" style="width:${p.affection}%;"></div></div>
+          <div class="xs muted" style="margin-bottom:8px;">${escapeHtml(chem.reason)}</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${COURTSHIP_APPROACHES.map(ap => {
+              const disabled = G.ap < 1 || r.weeklyVisitUsed || (ap.cost > 0 && G.cash < ap.cost);
+              return `
+                <button type="button" class="btn btn-xs ${ap.id === 'club' ? 'btn-gold' : (ap.id === 'cellar' ? 'btn-violet' : 'btn-teal')}" ${disabled ? 'disabled' : ''} onclick="ES.performCourtshipVisit('${hid}', '${ap.id}')">
+                  ${ap.label} (${ap.cost > 0 ? fmt$(ap.cost) : '$0'} · ${ap.vibe})
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }).join('')}
+
+    <button class="btn btn-block" onclick="openSheet('ops')">Back to Weekly Ops</button>
+  `);
+}
+
+function performCourtshipVisit(hid, approach) {
+  if (!G) return;
+  const r = ensureRomanceState(G);
+  if (G.ap < 1) return toast('No Action Points left this week.');
+  if (r.weeklyVisitUsed) return toast('Courtship Visit already used this week.');
+  const p = r.prospects[hid];
+  const h = G.houses.find(x => x.id === hid);
+  if (!p || !h || (p.stage !== 'sparked' && p.stage !== 'affair')) return toast('No active courtship with this leader.');
+
+  const apObj = COURTSHIP_APPROACHES.find(a => a.id === approach) || COURTSHIP_APPROACHES[0];
+  if (apObj.cost > 0 && G.cash < apObj.cost) return toast(`Need ${fmt$(apObj.cost)} for ${apObj.label}.`);
+
+  if (apObj.cost > 0) G.cash -= apObj.cost;
+  G.ap--;
+  r.weeklyVisitUsed = true;
+  p.visits = (p.visits || 0) + 1;
+
+  if (approach === 'fence') nudgeEthos({ ranch: -2, code: -1 });
+  else if (approach === 'cellar') nudgeEthos({ code: 2, blood: 1 });
+  else if (approach === 'club') nudgeEthos({ ranch: 3 });
+
+  const head = getHouseHead(h);
+  const hv = head.values || { likesApproach: 'fence', hatesApproach: 'cellar', purebloodStrict: false };
+  const chem = computeRomanceChemistry(hid, G);
+  let roll = chem.score + rand(-8, 8);
+  if (approach === hv.likesApproach) roll += 28;
+  else if (approach === hv.hatesApproach) roll -= 28;
+  else roll += 4;
+  if (chem.purebloodBreach) roll -= 25;
+
+  let msg = '';
+  if (roll >= 62 && !chem.purebloodBreach) {
+    const gain = rand(12, 18);
+    const prevStage = p.stage;
+    p.affection = clamp(p.affection + gain, 0, 100);
+    h.standing = clamp(h.standing + 5, -100, 100);
+    SFX.payoutChime();
+    msg = `Strong Resonance with ${head.name}! +${gain} Affection (${p.affection}/100) & +5 Standing.`;
+    if (prevStage === 'sparked' && p.affection >= 35) {
+      p.stage = 'affair';
+      p.backchannelCooldown = 1;
+      msg = `${head.name} pulled you past the barn door—Secret Affair begun! (+${gain} Affection, ${p.affection}/100)`;
+      if (Array.isArray(G.whisperWire)) {
+        G.whisperWire.push({
+          id: uid(), verified: true,
+          text: `WHISPER WIRE BLIND ITEM: Late-night lanterns were seen burning twice past midnight between Red Hollow and ${h.name}’s seat.`,
+          vague: ''
+        });
+      }
+    }
+  } else if (roll >= 36) {
+    SFX.ticketPunch();
+    msg = `Polite distance with ${head.name} (+0 Affection) — your ${apObj.label.split('/')[0].trim()} approach felt slightly off their instincts.`;
+  } else {
+    p.affection = clamp(p.affection - 10, 0, 100);
+    h.standing = clamp(h.standing - 8, -100, 100);
+    SFX.sabotageThud();
+    const c = ensureCattleState(G);
+    const e = ensureEthosState(G);
+    const caughtOccult = Boolean(hv.purebloodStrict && (Boolean(getHousePatronId('player')) || (c && c.hollowFed) || (e && e.blood >= 35)));
+    if (caughtOccult) {
+      G.heat = clamp(G.heat + 8, 0, 100);
+      if (Array.isArray(G.whisperWire)) {
+        G.whisperWire.unshift({
+          id: uid(), verified: true,
+          text: `BACKFIRE RUMOR: ${head.name} stormed out of Red Hollow after catching the reek of occult cellar-work (+8% Commission Heat).`,
+          vague: ''
+        });
+      }
+      msg = `Backfire! ${head.name} recoiled at your occult stain (-10 Affection, -8 Standing, +8% Heat)!`;
+    } else {
+      msg = `Backfire! ${head.name} took offense at your ${apObj.label.split('/')[0].trim()} pitch (-10 Affection, -8 Standing).`;
+    }
+    if (p.stage === 'sparked' && p.affection <= 0) {
+      delete r.prospects[hid];
+      msg += ` The spark with ${head.name} went cold.`;
+    }
+  }
+
+  saveGame(false);
+  renderAll();
+  openCourtshipVisitModal();
+  toast(msg);
+}
+
+function proposeMarriage(hid) {
+  if (!G) return;
+  const r = ensureRomanceState(G);
+  if (r.spouseId) return toast('Red Hollow already holds a dynastic marriage vow.');
+  const p = r.prospects[hid];
+  const h = G.houses.find(x => x.id === hid);
+  if (!p || !h || !isOppositeSexHouseHead(hid, G)) return toast('Not eligible for marriage.');
+  if (p.affection < 75 || h.standing < 60) return toast('Requires 75+ Affection and 60+ Standing to propose marriage.');
+
+  const head = getHouseHead(h);
+  r.spouseId = hid;
+  p.stage = 'married';
+  p.affection = Math.max(85, p.affection);
+
+  // Clear other active prospects with a jilted Standing sting
+  Object.keys(r.prospects).forEach(otherId => {
+    if (otherId !== hid) {
+      delete r.prospects[otherId];
+      const oh = G.houses.find(x => x.id === otherId);
+      if (oh) {
+        oh.standing = clamp(oh.standing - 20, -100, 100);
+        oh.grudgeLog = oh.grudgeLog || [];
+        oh.grudgeLog.unshift(`S${G.season} W${G.week}: Jilted when Red Hollow wed ${head.name} (${h.name}) (-20 Standing).`);
+      }
+    }
+  });
+
+  h.grudgeLog = h.grudgeLog || [];
+  h.grudgeLog.unshift(`S${G.season}: Sealed a Dynastic Marriage with ${getOwnerState().name} of Red Hollow Ranch.`);
+  if (G.coalition && Array.isArray(G.coalition.members)) {
+    G.coalition.members = G.coalition.members.filter(x => x !== hid);
+  }
+  syncSpouseLobbyVote();
+
+  G.chronicle = G.chronicle || { derbyHistory: [], legends: [], seasons: [], unions: [] };
+  if (!Array.isArray(G.chronicle.unions)) G.chronicle.unions = [];
+  G.chronicle.unions.unshift({
+    season: G.season,
+    ownerName: getOwnerState().name,
+    spouseId: hid,
+    spouseName: head.name,
+    houseName: h.name,
+    status: 'Married'
+  });
+
+  const headline = `DYNASTIC UNION: ${getOwnerState().name} (Red Hollow Ranch) wed ${head.name} (${h.name})! Free Breeding Pacts, Locked Signature Favor & Council Loyalty secured.`;
+  if (Array.isArray(G.whisperWire)) G.whisperWire.unshift({ id: uid(), verified: true, text: headline, vague: '' });
+  pushPantheonNews(headline);
+  SFX.payoutChime();
+  saveGame(false);
+  renderAll();
+  openHeadModal(hid);
+  toast(`Vows sealed with ${head.name} (${h.name})! Dynastic marriage perks are now live.`);
+}
+
+function openAuctionGalaModal() {
+  if (!G) return;
+  const r = ensureRomanceState(G);
+  const hid = r.galaOfferedId;
+  const h = hid ? G.houses.find(x => x.id === hid) : null;
+  if (!h || r.spouseId || r.prospects[hid] || !isOppositeSexHouseHead(hid, G)) {
+    closeModal();
+    return;
+  }
+  activeSheet = { type: 'auction-gala' };
+  const head = getHouseHead(h);
+  const chem = computeRomanceChemistry(hid, G);
+  const scene = (SPARK_SCENES[hid] && SPARK_SCENES[hid].cordial) || `${head.name} raised a glass across the Caldera Auction Gala terrace and invited you to walk the paddock rails away from the crowd.`;
+
+  openModal(`
+    ${sheetHeader(`${esIcon('vow')} Caldera Auction Gala`, `Season ${G.season} Off-Season · ${head.name}`)}
+    <div class="card card-gold" style="padding:11px; margin-bottom:10px;">
+      <div class="rival-head-banner" style="margin-bottom:8px;">
+        <button type="button" class="head-click-wrap" onclick="ES.openHeadModal('${hid}')">
+          ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-md')}
+        </button>
+        <div style="flex:1; min-width:0;">
+          <div class="between" style="align-items:flex-start; gap:6px;">
+            <div>
+              <strong class="serif" style="font-size:16px;">${escapeHtml(head.name)}</strong>
+              <div class="xs gold" style="font-style:italic;">${escapeHtml(head.title)}</div>
+              <div class="xs muted">${h.name} · Standing ${h.standing}</div>
+            </div>
+            ${getHouseCrestSVG(hid, 34)}
+          </div>
+          <div class="row wrap" style="gap:5px; margin-top:5px;">
+            <span class="badge ${chem.badgeCls}">${chem.label}</span>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin:0;">${escapeHtml(scene)}</p>
+      <div class="xs muted" style="margin-top:6px;">${escapeHtml(chem.reason)}</div>
+    </div>
+    <div class="grid2">
+      <button type="button" class="btn btn-sm btn-gold" onclick="ES.resolveAuctionGala('spark')">${esIcon('vow')} Lean Into the Spark</button>
+      <button type="button" class="btn btn-sm" onclick="ES.resolveAuctionGala('decline')">Keep It Strictly Business</button>
+    </div>
+  `);
+}
+
+function resolveAuctionGala(choice) {
+  if (!G) return closeModal();
+  const r = ensureRomanceState(G);
+  const hid = r.galaOfferedId;
+  const head = hid ? getHouseHead(hid) : null;
+  r.galaDismissedSeason = G.season;
+  r.galaOfferedId = null;
+  if (choice === 'spark' && hid && sparkCourtshipWith(hid)) {
+    SFX.payoutChime();
+    toast(`Spark lit with ${head.name}! Courtship Visit is now unlocked in Weekly Ops next season.`);
+  } else {
+    toast('Kept Auction Gala night strictly business (0 Standing penalty).');
+  }
+  saveGame(false);
+  closeModal();
+  renderAll();
+}
+
+function openMaritalUltimatumModal() {
+  if (!G) return closeModal();
+  const r = ensureRomanceState(G);
+  const ult = r.pendingUltimatum;
+  if (!ult || ult.resolved) return closeModal();
+  activeSheet = { type: 'marital-ultimatum' };
+  const head = getHouseHead(ult.houseId);
+  const h = G.houses.find(x => x.id === ult.houseId);
+  const settle = Math.min(G.cash, clamp(Math.round(G.cash * 0.15), 1500, 6000));
+  const amendsLbl = ult.occultBreach
+    ? `Make Amends (Purge Occult${G.cash > 0 ? ` & Pay ${fmt$(Math.min(2500, G.cash))}` : ''})`
+    : `Make Amends (Pay $2,500)`;
+  openModal(`
+    ${sheetHeader(`${esIcon('alert')} Marital Ultimatum`, `${head.name} · ${ult.houseName}`)}
+    <div class="card card-crimson" style="padding:11px; margin-bottom:10px;">
+      <div class="rival-head-banner" style="margin-bottom:8px;">
+        ${renderPersonPortrait(head.img, head.name, h ? h.c1 : '#b83a3a', 'portrait-md')}
+        <div style="flex:1; min-width:0;">
+          <strong class="serif crimson" style="font-size:16px;">${escapeHtml(head.name)}</strong>
+          <div class="xs gold" style="font-style:italic;">Spouse · ${ult.houseName}</div>
+        </div>
+      </div>
+      <p class="small" style="margin:0;">${escapeHtml(ult.desc)}</p>
+    </div>
+    <div class="grid2">
+      <button type="button" class="btn btn-sm btn-teal" ${!ult.occultBreach && G.cash < 2500 ? 'disabled' : ''} onclick="ES.resolveOffSeasonUltimatum('amends')">${amendsLbl}</button>
+      <button type="button" class="btn btn-sm btn-crimson" onclick="ES.resolveOffSeasonUltimatum('divorce')">Defy → Bitter Divorce (-${fmt$(settle)})</button>
+    </div>
+  `);
+}
+
+function resolveOffSeasonUltimatum(choice) {
+  if (!G) return closeModal();
+  const r = ensureRomanceState(G);
+  const ult = r.pendingUltimatum;
+  if (!ult) return closeModal();
+  if (choice === 'amends') {
+    const ok = makeMaritalAmends(ult.houseId, ult.occultBreach);
+    if (!ok) return;
+  } else {
+    executeBitterDivorce(ult.houseId);
+  }
+  saveGame(false);
+  closeModal();
+  renderAll();
 }
 
 const PATRONS = {
@@ -5012,6 +5836,7 @@ function jockeyOVR(j) {
 
 function hasHouseFavor(houseId) {
   if (!G || !Array.isArray(G.houses)) return false;
+  if (G.romance && G.romance.spouseId === houseId) return true;
   const h = G.houses.find(x => x.id === houseId);
   return !!(h && h.standing >= 60);
 }
@@ -5023,6 +5848,7 @@ function getBloodFeudHouses() {
 
 function getBreedingBlockade(house) {
   if (!G || !house || !Array.isArray(G.houses)) return { blocked: false, pressuringHouses: [], canBypassWithFavor: false };
+  if (G.romance && G.romance.spouseId === house.id) return { blocked: false, pressuringHouses: [], canBypassWithFavor: false };
   const pressuring = G.houses.filter(enemy =>
     enemy.id !== house.id &&
     enemy.standing <= -55 &&
@@ -5471,6 +6297,7 @@ function getAuctionPurchaseCost(base, horse = null) {
 }
 
 function getBreedingPactCost(houseId, parentHorse = null) {
+  if (G && G.romance && G.romance.spouseId === houseId) return 0;
   let cost = 1200;
   if (houseId === 'delapore' && hasHouseFavor('delapore')) {
     cost = Math.round(cost * 0.85);
@@ -5964,6 +6791,7 @@ function generateJockey(houseId = null, moralityOverride = null) {
 function migrateState(st) {
   if (!st || typeof st !== 'object') return st;
   st.owner = normalizeOwner(st.owner);
+  st.owner.gender = getOwnerGender(st);
   if (st.playerSeasonPoints === undefined) st.playerSeasonPoints = st.playerPoints || 0;
   if (st.playerPoints === undefined) st.playerPoints = st.playerSeasonPoints;
   if (st.playerSeasonWins === undefined) st.playerSeasonWins = 0;
@@ -5998,11 +6826,12 @@ function migrateState(st) {
     if (st.coalition.season === undefined) st.coalition.season = 0;
   }
   if (!st.chronicle || typeof st.chronicle !== 'object') {
-    st.chronicle = { derbyHistory: [], legends: [], seasons: [] };
+    st.chronicle = { derbyHistory: [], legends: [], seasons: [], unions: [] };
   } else {
     if (!Array.isArray(st.chronicle.derbyHistory)) st.chronicle.derbyHistory = [];
     if (!Array.isArray(st.chronicle.legends)) st.chronicle.legends = [];
     if (!Array.isArray(st.chronicle.seasons)) st.chronicle.seasons = [];
+    if (!Array.isArray(st.chronicle.unions)) st.chronicle.unions = [];
   }
   if (st.sovereign && st.sovereign.crowned && !st.sovereign.crownedOwner) {
     st.sovereign.crownedOwner = st.owner.name;
@@ -6064,6 +6893,7 @@ function migrateState(st) {
           if (!h.headTell) h.headTell = def.headTell;
           if (!h.headBio) h.headBio = def.headBio;
         }
+        h.headValues = { ...def.headValues };
       }
       if (Array.isArray(h.grudgeLog)) {
         h.grudgeLog = h.grudgeLog.map(entry =>
@@ -6107,6 +6937,7 @@ function migrateState(st) {
   }
   ensureCattleState(st);
   ensureEthosState(st);
+  ensureRomanceState(st);
   syncPantheon(st);
   if (!st.scoutBook || typeof st.scoutBook !== 'object') {
     st.scoutBook = { horses: {}, jockeys: {} };
@@ -6259,6 +7090,16 @@ function startNewCareer(origin) {
       lastWeeklyIncome: 0
     },
     ethos: startEthos,
+    romance: {
+      prospects: {},
+      spouseId: null,
+      divorcedIds: [],
+      weeklyVisitUsed: false,
+      galaCheckedSeason: 0,
+      galaOfferedId: null,
+      galaDismissedSeason: 0,
+      pendingUltimatum: null
+    },
     horses,
     breedingBarn: [],
     jockeys,
@@ -6278,7 +7119,7 @@ function startNewCareer(origin) {
     },
     pendingPantheonNews: [],
     lastOffSeasonPantheonSummary: [],
-    chronicle: { derbyHistory: [], legends: [], seasons: [] },
+    chronicle: { derbyHistory: [], legends: [], seasons: [], unions: [] },
     caughtSaboteur: null,
     offSeasonPoach: null,
     playerPoints: 0,
@@ -6935,7 +7776,8 @@ function evaluateCalderaCoalition(forceRefresh = false) {
   if (!forceRefresh && G.coalition && G.coalition.active && G.coalition.season === G.season && (G.coalition.members || []).length >= 2) {
     return;
   }
-  const ranked = getRankedStandings().filter(r => !r.isPlayer);
+  const spouseId = G.romance && G.romance.spouseId;
+  const ranked = getRankedStandings().filter(r => !r.isPlayer && r.id !== spouseId);
   const scored = ranked.map((r, idx) => {
     const h = G.houses.find(x => x.id === r.id);
     const rankScore = (12 - idx) * 6;
@@ -6999,6 +7841,7 @@ function ensureCommissionLobby() {
 function getCommissionLobbyTallies() {
   const lobby = ensureCommissionLobby();
   if (!lobby) return [];
+  syncSpouseLobbyVote();
   const hasSeat = Boolean(G.sovereign && G.sovereign.commissionSeat);
   return lobby.candidates.map(rid => {
     const rule = COMMISSION_RULES.find(r => r.id === rid) || COMMISSION_RULES[0];
@@ -7106,6 +7949,7 @@ function lobbyRuleWithCash(ruleId) {
     const swung = lobby.votes[otherCand].pop();
     if (swung && !lobby.votes[ruleId].includes(swung)) lobby.votes[ruleId].push(swung);
   }
+  syncSpouseLobbyVote();
   nudgeEthos({ ranch: 4 });
   SFX.ticketPunch();
   saveGame(false);
@@ -7133,6 +7977,7 @@ function lobbyRuleWithFavor(ruleId) {
   lobby.votes[ruleId].push(h.id);
   if (lobby.playerChoice === ruleId) lobby.playerVotes = (lobby.playerVotes || 0) + 2;
   else { lobby.playerChoice = ruleId; lobby.playerVotes = 2; }
+  syncSpouseLobbyVote();
   nudgeEthos({ ranch: 4 });
   SFX.ticketPunch();
   saveGame(false);
@@ -7150,6 +7995,8 @@ function setupRaceWeek() {
   G.agendaFlags = { whisperReviewed: false, entryReviewed: false, opsDone: false };
   betDraft = { type:'WIN', picks:[], stake:100, box:false };
   G.seasonCrown = G.seasonCrown || { leg1: null, leg2: null, leg3: null };
+  const romanceSt = ensureRomanceState(G);
+  if (romanceSt) romanceSt.weeklyVisitUsed = false;
 
   const isLeg1 = G.week === 4;
   const isLeg2 = G.week === 8;
@@ -7485,14 +8332,113 @@ function setupRaceWeek() {
     if (firstUnv) firstUnv.verified = true;
   }
 
-  // Interactive Weekly Intrigue Dilemma (Council Bribe, Triple Crown Spoiler, Hollow-Fed / Fence-Line Cattle, Favor Demand, or Joint Sabotage)
+  // Secret Affair Juggling Scandal Check (2+ affairs OR courting while married: 25% weekly, 35% if Blake hostile)
+  let affairBlackmailDilemma = null;
+  if (romanceSt) {
+    const affairIds = Object.keys(romanceSt.prospects).filter(hid => romanceSt.prospects[hid]?.stage === 'affair');
+    const activeNonMarried = getActiveCourtshipProspectIds(G);
+    const isJuggling = affairIds.length >= 2 || (Boolean(romanceSt.spouseId) && activeNonMarried.length > 0);
+    if (isJuggling) {
+      const blakeH = G.houses.find(h => h.id === 'blake');
+      const scandalChance = (blakeH && blakeH.standing <= -20) ? 0.35 : 0.25;
+      if (Math.random() < scandalChance) {
+        const exposedIds = [...new Set([...affairIds, ...activeNonMarried])];
+        const exposedNames = exposedIds.map(id => getHouseHead(id).name).join(' & ');
+        exposedIds.forEach(id => {
+          const eh = G.houses.find(x => x.id === id);
+          if (eh) {
+            eh.standing = clamp(eh.standing - 30, -100, 100);
+            eh.grudgeLog = eh.grudgeLog || [];
+            eh.grudgeLog.unshift(`S${G.season} W${G.week}: Caught Red Hollow juggling secret affairs (-30 Standing)!`);
+          }
+          if (romanceSt.prospects[id]) {
+            romanceSt.prospects[id].affection = clamp((romanceSt.prospects[id].affection || 0) - 30, 0, 100);
+            delete romanceSt.prospects[id];
+          }
+        });
+        G.whisperWire.unshift({
+          id: uid(), verified: true,
+          text: `AFFAIR SCANDAL EXPOSED: Whisper Wire caught ${getOwnerState().name} juggling ${exposedNames}! All involved partners slashed -30 Affection & -30 Standing, ending the secret affairs!`,
+          vague: ''
+        });
+      }
+    }
+
+    // Secret Affair Backchannel / Pillow-Talk Perks (every 2-3 weeks per affair partner)
+    const liveAffairs = Object.keys(romanceSt.prospects).filter(hid => romanceSt.prospects[hid]?.stage === 'affair');
+    liveAffairs.forEach(hid => {
+      const p = romanceSt.prospects[hid];
+      if (!p) return;
+      if ((p.backchannelCooldown || 0) > 0) {
+        p.backchannelCooldown--;
+        return;
+      }
+      p.backchannelCooldown = rand(2, 3);
+      const partnerH = G.houses.find(x => x.id === hid);
+      const partnerHead = getHouseHead(hid);
+      const perkRoll = Math.random();
+      if (perkRoll < 0.45 && entries.length) {
+        const scoutCandidates = entries.filter(e => e.houseId !== hid && e.horse && isRivalHorse(e.horse));
+        const pickE = scoutCandidates.length ? pick(scoutCandidates) : pick(entries);
+        if (pickE && pickE.horse) {
+          const he = ensureHorseScoutEntry(pickE.horse.id);
+          const curTier = getHorseScoutTier(pickE.horse);
+          he.tier = Math.min(2, Math.max(he.tier || 0, curTier) + 1);
+          he.staleGraft = false;
+          G.whisperWire.unshift({
+            id: uid(), verified: true,
+            text: `BACKCHANNEL TIP (${partnerHead.name}): Quietly slipped Red Hollow fresh paddock sheets on #${pickE.lane} ${pickE.horse.name} (${pickE.houseName}) — Clocker’s Book upgraded to Tier ${he.tier}!`,
+            vague: ''
+          });
+        }
+      } else if (perkRoll < 0.78) {
+        const unvRaid = G.whisperWire.find(w => !w.verified);
+        if (unvRaid) {
+          unvRaid.verified = true;
+          G.whisperWire.unshift({
+            id: uid(), verified: true,
+            text: `BACKCHANNEL WARNING (${partnerHead.name}): Confirmed incoming barn/range chatter on your Whisper Wire free of charge.`,
+            vague: ''
+          });
+        } else {
+          G.whisperWire.unshift({
+            id: uid(), verified: true,
+            text: `BACKCHANNEL NOTE (${partnerHead.name}): Checked the backside stables for you—your rival lanes look quiet tonight.`,
+            vague: ''
+          });
+        }
+      } else if (!affairBlackmailDilemma && partnerH && Array.isArray(partnerH.enemies) && partnerH.enemies.length) {
+        const enemyId = pick(partnerH.enemies.filter(eid => eid !== 'player'));
+        const enemyH = G.houses.find(x => x.id === enemyId);
+        if (enemyH) {
+          const enemyHead = getHouseHead(enemyH);
+          affairBlackmailDilemma = {
+            type: 'affair_blackmail',
+            title: 'Affair Blackmail',
+            houseId: enemyH.id,
+            houseName: enemyH.name,
+            partnerId: hid,
+            partnerName: partnerHead.name,
+            desc: `${enemyHead.name} (${enemyH.name})—sworn enemy of ${partnerH.name}—intercepted your late-night letters with ${partnerHead.name}. Pay $1,200 hush money, owe ${enemyH.name} 1 Favor, or let them print the affair on the Whisper Wire (-20 Affection & -15 Standing with ${partnerHead.name}).`,
+            resolved: false
+          };
+        }
+      }
+    });
+  }
+
+  // Interactive Weekly Intrigue Dilemma (Marital Ultimatum, Council Bribe, Triple Crown Spoiler, Affair Blackmail, Hollow-Fed / Fence-Line Cattle, Event Spark, Favor Demand, or Joint Sabotage)
   G.weeklyDilemma = null;
   const friendlyHouses = G.houses.filter(h => h.standing >= 15);
   const owedHouse = G.houses.find(h => h.favorsOwedByPlayer > 0);
   const lobby = (G.week >= 9 && G.week <= 11) ? ensureCommissionLobby() : null;
   const vanceH = G.houses.find(h => h.id === 'vance');
+  const maritalUlt = checkMaritalUltimatumNeeded(G);
+  const sparkPool = getSparkEligibleHouses(G, true);
 
-  if (G.sovereign.commissionSeat && lobby && !lobby.councilBribeOffered && Math.random() < 0.65) {
+  if (maritalUlt) {
+    G.weeklyDilemma = maritalUlt;
+  } else if (G.sovereign.commissionSeat && lobby && !lobby.councilBribeOffered && Math.random() < 0.65) {
     lobby.councilBribeOffered = true;
     const topShadow = [...G.houses].filter(h => h.patronId).sort((a, b) => (b.seasonPoints || 0) - (a.seasonPoints || 0))[0];
     const bossPool = [G.houses.find(h => h.id === 'callahan'), G.houses.find(h => h.id === 'vance'), topShadow].filter(Boolean);
@@ -7531,6 +8477,8 @@ function setupRaceWeek() {
         resolved: false
       };
     }
+  } else if (affairBlackmailDilemma) {
+    G.weeklyDilemma = affairBlackmailDilemma;
   } else if (cattleSt && cattleSt.hollowFed && cattleSt.head > 0 && Math.random() < 0.42) {
     const hPick = pick(['hollow_shadowless', 'hollow_butcher', 'hollow_quarantine']);
     if (hPick === 'hollow_shadowless') {
@@ -7561,6 +8509,20 @@ function setupRaceWeek() {
         resolved: false
       };
     }
+  } else if (sparkPool.length && Math.random() < 0.28) {
+    const spHouse = pick(sparkPool);
+    const spSceneObj = SPARK_SCENES[spHouse.id] || {};
+    const isRivalSpark = spHouse.standing < 25;
+    const spDesc = (isRivalSpark ? spSceneObj.rival : spSceneObj.cordial) || `${getHouseHead(spHouse).name} caught your eye after twilight track work and suggested a private drink away from the stewards.`;
+    G.weeklyDilemma = {
+      type: 'romance_spark',
+      title: isRivalSpark ? 'Volatile Spark' : 'Backstretch Spark',
+      houseId: spHouse.id,
+      houseName: spHouse.name,
+      isVolatile: isRivalSpark,
+      desc: spDesc,
+      resolved: false
+    };
   } else if (callahanH && callahanH.standing <= -55 && cattleSt && cattleSt.head > 0 && Math.random() < 0.35) {
     G.weeklyDilemma = {
       type: 'callahan_water',
@@ -7765,6 +8727,9 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'blackmail') openBlackmailModal();
   else if (activeSheet.type === 'commission-lobby') openCommissionLobbyModal();
   else if (activeSheet.type === 'stockyards') openStockyardsModal();
+  else if (activeSheet.type === 'courtship-visit') openCourtshipVisitModal();
+  else if (activeSheet.type === 'auction-gala') openAuctionGalaModal();
+  else if (activeSheet.type === 'marital-ultimatum') openMaritalUltimatumModal();
   else if (activeSheet.type === 'scout') openScoutModal(activeSheet.horseId, activeSheet.jockeyId, activeSheet.lane);
 }
 
@@ -7781,6 +8746,9 @@ function openSheet(name) {
   if (name === 'blackmail') return openBlackmailModal();
   if (name === 'commission-lobby') return openCommissionLobbyModal();
   if (name === 'stockyards') return openStockyardsModal();
+  if (name === 'courtship-visit') return openCourtshipVisitModal();
+  if (name === 'auction-gala') return openAuctionGalaModal();
+  if (name === 'marital-ultimatum') return openMaritalUltimatumModal();
   if (name === 'os-poach') return openModal(buildOffSeasonPoachSheet());
   if (name === 'whisper') {
     if (G && G.agendaFlags) { G.agendaFlags.whisperReviewed = true; saveGame(false); }
@@ -7806,11 +8774,14 @@ function openCircuitGuide() {
 
 let ownerDraft = { name: 'Arthur Boone', portraitId: 'owner_1m' };
 let ownerPortraitFilter = 'all';
+let ownerGenderSwitchPending = false;
 
 function renderOwnerPortraitGridHTML(mode) {
-  const list = ownerPortraitFilter === 'all'
+  const lockedGender = (mode === 'modal' && G && G.romance && G.romance.spouseId) ? getOwnerGender(G) : null;
+  const effFilter = lockedGender || ownerPortraitFilter;
+  const list = effFilter === 'all'
     ? PLAYER_PORTRAITS
-    : PLAYER_PORTRAITS.filter(p => p.gender === ownerPortraitFilter);
+    : PLAYER_PORTRAITS.filter(p => p.gender === effFilter);
   return list.map(p => {
     const active = ownerDraft.portraitId === p.id;
     const displayName = (ownerDraft.name && ownerDraft.name.trim()) ? ownerDraft.name.trim() : p.label;
@@ -7827,6 +8798,12 @@ function renderOwnerPortraitGridHTML(mode) {
 function renderOwnerPickerHTML(mode) {
   const safeName = escapeHtml(ownerDraft.name || 'Arthur Boone');
   const activePortrait = getOwnerPortraitObj(ownerDraft.portraitId);
+  const marriedSpouseId = (mode === 'modal' && G && G.romance && G.romance.spouseId) ? G.romance.spouseId : null;
+  const lockedGender = marriedSpouseId ? getOwnerGender(G) : null;
+  const spouseHead = marriedSpouseId ? getHouseHead(marriedSpouseId) : null;
+  const activeProspects = (mode === 'modal' && G && !marriedSpouseId) ? getActiveCourtshipProspectIds(G) : [];
+  const willChangeGender = Boolean(mode === 'modal' && G && !marriedSpouseId && activeProspects.length > 0 && activePortrait.gender !== getOwnerGender(G));
+
   return `
     <div class="owner-preview-row">
       <div id="owner-preview-frame-${mode}">
@@ -7847,13 +8824,27 @@ function renderOwnerPickerHTML(mode) {
       <button type="button" class="btn btn-sm" style="margin-top:18px; flex-shrink:0;" onclick="ES.randomizeOwnerName('${mode}')">Random</button>
     </div>
 
+    ${lockedGender && spouseHead ? `
+      <div class="explainer-box xs" style="margin:8px 0 6px; border-color:rgba(212,162,76,0.45);">
+        <strong class="gold">${esIcon('vow')} Marriage Lock:</strong> Portrait selection is limited to <strong>${lockedGender === 'F' ? 'Female' : 'Male'}</strong> portraits while married to <strong>${escapeHtml(spouseHead.name)}</strong>.
+      </div>
+    ` : ''}
+
+    <div id="owner-gender-warn-${mode}" class="card card-crimson xs" style="padding:8px 10px; margin:8px 0 6px; display:${willChangeGender ? 'block' : 'none'};">
+      <strong class="crimson">${esIcon('alert')} Active Courtship Warning:</strong> Switching to a ${activePortrait.gender === 'F' ? 'Female' : 'Male'} portrait will clear your ${activeProspects.length} active courtship${activeProspects.length > 1 ? 's' : ''} (${activeProspects.map(id => escapeHtml(getHouseHead(id).name)).join(', ')}) upon saving.
+    </div>
+
     <div class="between" style="margin:10px 0 7px; gap:6px;">
       <span class="xs muted" style="font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Select Portrait</span>
-      <div class="owner-filter-pills" role="group" aria-label="Portrait gender filter">
-        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'all' ? 'active' : ''}" data-owner-filter="all" onclick="ES.setOwnerFilter('all', '${mode}')">All (12)</button>
-        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'M' ? 'active' : ''}" data-owner-filter="M" onclick="ES.setOwnerFilter('M', '${mode}')">Male</button>
-        <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'F' ? 'active' : ''}" data-owner-filter="F" onclick="ES.setOwnerFilter('F', '${mode}')">Female</button>
-      </div>
+      ${lockedGender ? `
+        <span class="badge badge-gold">${lockedGender === 'F' ? 'Female Only' : 'Male Only'}</span>
+      ` : `
+        <div class="owner-filter-pills" role="group" aria-label="Portrait gender filter">
+          <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'all' ? 'active' : ''}" data-owner-filter="all" onclick="ES.setOwnerFilter('all', '${mode}')">All (12)</button>
+          <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'M' ? 'active' : ''}" data-owner-filter="M" onclick="ES.setOwnerFilter('M', '${mode}')">Male</button>
+          <button type="button" class="owner-filter-pill ${ownerPortraitFilter === 'F' ? 'active' : ''}" data-owner-filter="F" onclick="ES.setOwnerFilter('F', '${mode}')">Female</button>
+        </div>
+      `}
     </div>
 
     <div id="owner-portrait-grid-${mode}" class="owner-portrait-grid">
@@ -7870,7 +8861,11 @@ function updateOwnerNameDraft(val, mode) {
 }
 
 function setOwnerFilter(filter, mode) {
-  ownerPortraitFilter = (filter === 'M' || filter === 'F') ? filter : 'all';
+  if (mode === 'modal' && G && G.romance && G.romance.spouseId) {
+    ownerPortraitFilter = getOwnerGender(G);
+  } else {
+    ownerPortraitFilter = (filter === 'M' || filter === 'F') ? filter : 'all';
+  }
   const grid = document.getElementById(`owner-portrait-grid-${mode}`);
   if (grid) grid.innerHTML = renderOwnerPortraitGridHTML(mode);
   const container = grid ? grid.parentElement : document;
@@ -7881,7 +8876,11 @@ function setOwnerFilter(filter, mode) {
 
 function selectOwnerPortrait(portraitId, mode) {
   const p = getOwnerPortraitObj(portraitId);
+  if (mode === 'modal' && G && G.romance && G.romance.spouseId && p.gender !== getOwnerGender(G)) {
+    return toast(`Cannot switch portrait gender while married to ${getHouseHead(G.romance.spouseId).name}.`);
+  }
   ownerDraft.portraitId = p.id;
+  ownerGenderSwitchPending = false;
   const frameEl = document.getElementById(`owner-preview-frame-${mode}`);
   if (frameEl) {
     frameEl.innerHTML = renderPersonPortrait(p.img, ownerDraft.name.trim() || 'Arthur Boone', '#d4a24c', 'portrait-md');
@@ -7894,12 +8893,24 @@ function selectOwnerPortrait(portraitId, mode) {
       btn.classList.toggle('selected', btn.dataset.portraitId === p.id);
     });
   }
+  const warnEl = document.getElementById(`owner-gender-warn-${mode}`);
+  if (warnEl && mode === 'modal' && G && (!G.romance || !G.romance.spouseId)) {
+    const activeProspects = getActiveCourtshipProspectIds(G);
+    const willChange = activeProspects.length > 0 && p.gender !== getOwnerGender(G);
+    warnEl.style.display = willChange ? 'block' : 'none';
+    if (willChange) {
+      warnEl.innerHTML = `<strong class="crimson">${esIcon('alert')} Active Courtship Warning:</strong> Switching to a ${p.gender === 'F' ? 'Female' : 'Male'} portrait will clear your ${activeProspects.length} active courtship${activeProspects.length > 1 ? 's' : ''} (${activeProspects.map(id => escapeHtml(getHouseHead(id).name)).join(', ')}) upon saving.`;
+    }
+  }
+  const saveBtn = document.getElementById('owner-save-btn');
+  if (saveBtn) saveBtn.textContent = 'Save Profile';
 }
 
 function randomizeOwnerName(mode) {
-  const pool = ownerPortraitFilter === 'M'
+  const effFilter = (mode === 'modal' && G && G.romance && G.romance.spouseId) ? getOwnerGender(G) : ownerPortraitFilter;
+  const pool = effFilter === 'M'
     ? OWNER_RANDOM_NAMES.filter(n => n.gender === 'M')
-    : (ownerPortraitFilter === 'F' ? OWNER_RANDOM_NAMES.filter(n => n.gender === 'F') : OWNER_RANDOM_NAMES);
+    : (effFilter === 'F' ? OWNER_RANDOM_NAMES.filter(n => n.gender === 'F') : OWNER_RANDOM_NAMES);
   const cur = (ownerDraft.name || '').trim().toLowerCase();
   const candidates = pool.filter(n => n.name.toLowerCase() !== cur);
   const chosen = pick(candidates.length ? candidates : pool);
@@ -7919,14 +8930,16 @@ function openEditOwnerModal() {
   if (!G) return;
   const cur = getOwnerState();
   ownerDraft = { name: cur.name, portraitId: cur.portraitId };
-  ownerPortraitFilter = 'all';
+  ownerPortraitFilter = (G.romance && G.romance.spouseId) ? getOwnerGender(G) : 'all';
+  ownerGenderSwitchPending = false;
   activeSheet = { type: 'edit-owner' };
   openModal(`
-    ${sheetHeader('Edit Owner Profile', 'Update your Red Hollow Ranch name & portrait anytime')}
+    ${sheetHeader('Ranch Profile & Ethos', 'Update Red Hollow Proprietor & inspect Core Values')}
+    ${renderEthosBarsHTML(G)}
     ${renderOwnerPickerHTML('modal')}
     <div class="grid2" style="margin-top:12px;">
       <button type="button" class="btn" onclick="closeModal()">Cancel</button>
-      <button type="button" class="btn btn-gold" onclick="ES.saveOwnerProfile()">Save Profile</button>
+      <button id="owner-save-btn" type="button" class="btn btn-gold" onclick="ES.saveOwnerProfile()">Save Profile</button>
     </div>
   `);
 }
@@ -7935,8 +8948,28 @@ function saveOwnerProfile() {
   if (!G) return closeModal();
   const inp = document.getElementById('owner-name-input-modal');
   const rawName = inp ? inp.value : ownerDraft.name;
-  G.owner = normalizeOwner({ name: rawName, portraitId: ownerDraft.portraitId });
+  const prevGender = getOwnerGender(G);
+  const nextOwner = normalizeOwner({ name: rawName, portraitId: ownerDraft.portraitId });
+  const r = ensureRomanceState(G);
+
+  if (r.spouseId && nextOwner.gender !== prevGender) {
+    return toast(`Cannot switch portrait gender while married to ${getHouseHead(r.spouseId).name}.`);
+  }
+  const activeProspects = getActiveCourtshipProspectIds(G);
+  if (!r.spouseId && activeProspects.length > 0 && nextOwner.gender !== prevGender) {
+    if (!ownerGenderSwitchPending) {
+      ownerGenderSwitchPending = true;
+      const saveBtn = document.getElementById('owner-save-btn');
+      if (saveBtn) saveBtn.textContent = 'Confirm & Clear Courtships';
+      return toast('Tap Confirm to switch portrait gender and clear active courtships.');
+    }
+    r.prospects = {};
+    r.galaOfferedId = null;
+  }
+
+  G.owner = nextOwner;
   ownerDraft = { ...G.owner };
+  ownerGenderSwitchPending = false;
   SFX.ticketPunch();
   saveGame(false);
   closeModal(true);
@@ -8114,26 +9147,40 @@ function renderAgenda() {
     const isCouncilBribe = dType === 'commission_bribe';
     const isHollowDil = dType === 'hollow_shadowless' || dType === 'hollow_butcher' || dType === 'hollow_quarantine';
     const isRangeDil = dType === 'callahan_water' || dType === 'vance_cattle_buyout';
+    const isSparkDil = dType === 'romance_spark';
+    const isAffairDil = dType === 'affair_blackmail';
+    const isUltDil = dType === 'marital_ultimatum';
     const dHeading = G.weeklyDilemma.title
       ? G.weeklyDilemma.title
       : (isCouncilBribe ? 'Council Vote Pitch' : 'Incoming Dilemma');
     const dSub = isCouncilBribe
       ? `${G.weeklyDilemma.houseName} wants to buy your Commission Council vote before Post Time.`
-      : (isHollowDil
-        ? `Hollow-Fed cattle incident involving ${escapeHtml(dHead.name)} — decide before Post Time.`
-        : (isRangeDil
-          ? `Fence-line cattle dispute with ${escapeHtml(dHead.name)} (${G.weeklyDilemma.houseName}) — resolve before Post Time.`
-          : `${G.weeklyDilemma.houseName} backroom proposition requires your decision before Post Time.`));
-    const dBadge = isCouncilBribe ? 'COUNCIL' : (isHollowDil ? 'HOLLOW-FED' : (isRangeDil ? 'STOCKYARDS' : 'ACTION NEEDED'));
+      : (isSparkDil
+        ? `A private moment after twilight work with ${escapeHtml(dHead.name)} (${G.weeklyDilemma.houseName}) — lean in or keep it strictly business.`
+        : (isAffairDil
+          ? `${escapeHtml(dHead.name)} threatens to expose your secret affair with ${escapeHtml(G.weeklyDilemma.partnerName || 'a House Head')}!`
+          : (isUltDil
+            ? `Your spouse ${escapeHtml(dHead.name)} demands you make amends or face a bitter divorce!`
+            : (isHollowDil
+              ? `Hollow-Fed cattle incident involving ${escapeHtml(dHead.name)} — decide before Post Time.`
+              : (isRangeDil
+                ? `Fence-line cattle dispute with ${escapeHtml(dHead.name)} (${G.weeklyDilemma.houseName}) — resolve before Post Time.`
+                : `${G.weeklyDilemma.houseName} backroom proposition requires your decision before Post Time.`)))));
+    const dBadge = isCouncilBribe ? 'COUNCIL'
+      : (isSparkDil ? 'SPARK'
+        : (isAffairDil ? 'BLACKMAIL'
+          : (isUltDil ? 'ULTIMATUM'
+            : (isHollowDil ? 'HOLLOW-FED' : (isRangeDil ? 'STOCKYARDS' : 'ACTION NEEDED')))));
+    const dBadgeCls = isSparkDil ? 'badge-gold' : (isHollowDil ? 'badge-violet' : 'badge-crimson');
     html += `
-      <button class="checklist-card alert" onclick="openSheet('dilemma')">
+      <button class="checklist-card ${isSparkDil ? 'required' : 'alert'}" onclick="openSheet('dilemma')">
         ${renderPersonPortrait(dHead.img, dHead.name, dHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title crimson">${escapeHtml(dHeading)} · ${escapeHtml(dHead.name)}</div>
+          <div class="check-title ${isSparkDil ? 'gold' : 'crimson'}">${escapeHtml(dHeading)} · ${escapeHtml(dHead.name)}</div>
           <div class="check-sub">${dSub}</div>
         </div>
         <div class="check-right">
-          <span class="badge ${isHollowDil ? 'badge-violet' : 'badge-crimson'}">${dBadge}</span>
+          <span class="badge ${dBadgeCls}">${dBadge}</span>
           <span class="check-chev">›</span>
         </div>
       </button>
@@ -8501,7 +9548,9 @@ function buildDilemmaSheet() {
   const needsCash = d.type === 'favor_call' ? 800
     : (d.type === 'hollow_shadowless' ? 900
       : (d.type === 'hollow_quarantine' ? 2000
-        : (d.type === 'callahan_water' ? 1000 : 0)));
+        : (d.type === 'callahan_water' ? 1000
+          : (d.type === 'affair_blackmail' ? 1200
+            : (d.type === 'marital_ultimatum' && !d.occultBreach ? 2500 : 0)))));
   const canAfford = needsCash === 0 || G.cash >= needsCash;
   const dHead = getHouseHead(d.houseId);
   const anyFavorHouse = (G.houses || []).find(h => (h.favorsOwedToPlayer || 0) >= 1);
@@ -8510,6 +9559,7 @@ function buildDilemmaSheet() {
   const dSubtitle = d.title
     ? `${d.houseName} · ${d.title}`
     : `${d.houseName} · ${d.type === 'commission_bribe' ? 'Commission Council Pitch' : 'Backroom Intrigue'}`;
+  const sparkChem = d.type === 'romance_spark' ? computeRomanceChemistry(d.houseId, G) : null;
 
   let actionsHtml = '';
   if (d.type === 'favor_call') {
@@ -8523,6 +9573,36 @@ function buildDilemmaSheet() {
       <div class="grid2">
         <button class="btn btn-sm btn-gold" onclick="resolveDilemma('accept_bribe')">${d.rewardType === 'favor' ? 'Back Rule (+1 Favor · +6% Heat)' : `Back Rule (+${fmt$(d.cashOffer || 3000)} · +6% Heat)`}</button>
         <button class="btn btn-sm btn-teal" onclick="resolveDilemma('reject_bribe')">Hold Council Line (-5% Heat)</button>
+      </div>`;
+  } else if (d.type === 'romance_spark') {
+    actionsHtml = `
+      <div class="explainer-box xs" style="margin:0 0 8px;">
+        <div class="between" style="gap:6px;">
+          <strong class="gold">${esIcon('vow')} Live Chemistry</strong>
+          <span class="badge ${sparkChem.badgeCls}">${sparkChem.label}</span>
+        </div>
+        <div class="muted" style="margin-top:3px;">${escapeHtml(sparkChem.reason)}</div>
+      </div>
+      <div class="grid2">
+        <button class="btn btn-sm btn-gold" onclick="resolveDilemma('spark_accept')">${esIcon('vow')} Lean Into the Spark</button>
+        <button class="btn btn-sm" onclick="resolveDilemma('spark_decline')">Keep It Strictly Business</button>
+      </div>`;
+  } else if (d.type === 'affair_blackmail') {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-gold" ${G.cash < 1200 ? 'disabled' : ''} onclick="resolveDilemma('affair_pay')">Pay $1,200</button>
+        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('affair_favor')">Owe 1 Favor</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('affair_expose')">Let It Print</button>
+      </div>`;
+  } else if (d.type === 'marital_ultimatum') {
+    const settle = Math.min(G.cash, clamp(Math.round(G.cash * 0.15), 1500, 6000));
+    const amendsLbl = d.occultBreach
+      ? `Make Amends (Purge Occult${G.cash > 0 ? ` · ${fmt$(Math.min(2500, G.cash))}` : ''})`
+      : 'Make Amends ($2,500)';
+    actionsHtml = `
+      <div class="grid2">
+        <button class="btn btn-sm btn-teal" ${!d.occultBreach && G.cash < 2500 ? 'disabled' : ''} onclick="resolveDilemma('ult_amends')">${amendsLbl}</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('ult_divorce')">Defy → Bitter Divorce (-${fmt$(settle)})</button>
       </div>`;
   } else if (d.type === 'hollow_shadowless') {
     actionsHtml = `
@@ -8991,11 +10071,20 @@ function buildOpsSheet() {
   const castaigneActive = hasHouseFavor('castaigne');
   const ironCladActive = (G.upgrades?.security || 1) >= 3;
   const clockersOn = hasBacksideClockers();
+  const romanceSt = ensureRomanceState(G);
+  const courtshipIds = getActiveCourtshipProspectIds(G);
 
   return `
     ${sheetHeader(`${esIcon('shield')} Weekly Ops`, `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
     ${ironCladActive ? `<div class="explainer-box xs" style="border-color:rgba(70,168,155,0.52); margin-top:0;"><strong class="teal">${esIcon('shield')} Iron-Clad Barn (Security Lv. 3):</strong> Every incoming rival sabotage attempt is automatically intercepted and triggers the Caught Red-Handed Blackmail choice!</div>` : ''}
     ${wr.mcallisterFreeGuard ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">${esIcon('shield')} House McAllister Sworn Pact:</strong> 1 Free Stall Guard is automatically stationed at Red Hollow this week (blocks 1 rival hit &amp; catches them red-handed).</div>` : ''}
+
+    ${courtshipIds.length ? `
+      <div class="section-title" style="margin-top:2px;"><span>${esIcon('vow', 'gold')} Dynastic Courtship (1 AP · 1/Week)</span><span class="xs ${romanceSt.weeklyVisitUsed ? 'muted' : 'gold'}">${romanceSt.weeklyVisitUsed ? 'Done This Week' : `${courtshipIds.length} Prospect${courtshipIds.length > 1 ? 's' : ''}`}</span></div>
+      <button type="button" class="btn btn-sm btn-gold btn-block" style="margin-bottom:10px;" ${G.ap < 1 || romanceSt.weeklyVisitUsed ? 'disabled' : ''} onclick="ES.openCourtshipVisitModal()">
+        ${esIcon('vow')} ${romanceSt.weeklyVisitUsed ? 'Courtship Visit Complete (Done This Week)' : `Courtship Visit (1 AP) — ${courtshipIds.map(id => escapeHtml(getHouseHead(id).name)).join(' / ')}`}
+      </button>
+    ` : ''}
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (1 AP Each)</span></div>
     <div class="grid2" style="margin-bottom:8px;">
@@ -9542,6 +10631,59 @@ function resolveDilemma(choice) {
       nudgeEthos({ ranch: -3 });
       toast('Turned Victoria Vance’s rail buyers away from the gate.');
     }
+  } else if (d.type === 'romance_spark') {
+    const spHead = getHouseHead(d.houseId);
+    if (choice === 'spark_accept') {
+      if (sparkCourtshipWith(d.houseId)) {
+        SFX.payoutChime();
+        toast(`Spark lit with ${spHead.name}! Courtship Visit is now open in Weekly Ops.`);
+      } else {
+        toast(`Could not start a new courtship right now.`);
+      }
+    } else {
+      toast(`Kept things strictly business with ${spHead.name} (0 Standing penalty).`);
+    }
+  } else if (d.type === 'affair_blackmail') {
+    const r = ensureRomanceState(G);
+    const partnerH = G.houses.find(x => x.id === d.partnerId);
+    const partnerP = r.prospects[d.partnerId];
+    if (choice === 'affair_pay') {
+      if (G.cash < 1200) return toast('Need $1,200 hush money.');
+      G.cash -= 1200;
+      nudgeEthos({ code: 3, ranch: 2 });
+      SFX.ticketPunch();
+      toast(`Paid ${h ? h.name : 'the blackmailer'} $1,200 to keep your affair with ${d.partnerName} quiet.`);
+    } else if (choice === 'affair_favor') {
+      if (h) {
+        h.favorsOwedByPlayer = (h.favorsOwedByPlayer || 0) + 1;
+        h.grudgeLog = h.grudgeLog || [];
+        h.grudgeLog.unshift(`S${G.season} W${G.week}: Extorted 1 Favor to bury Red Hollow’s affair with ${d.partnerName}.`);
+      }
+      nudgeEthos({ code: 3 });
+      SFX.ticketPunch();
+      toast(`You now owe ${h ? h.name : 'them'} 1 Favor to keep the letters buried.`);
+    } else {
+      if (partnerP) partnerP.affection = clamp((partnerP.affection || 0) - 20, 0, 100);
+      if (partnerH) {
+        partnerH.standing = clamp(partnerH.standing - 15, -100, 100);
+        partnerH.grudgeLog = partnerH.grudgeLog || [];
+        partnerH.grudgeLog.unshift(`S${G.season} W${G.week}: ${h ? h.name : 'Rivals'} leaked your secret affair to the Whisper Wire (-15 Standing).`);
+      }
+      G.whisperWire.unshift({
+        id: uid(), verified: true,
+        text: `WHISPER WIRE SCANDAL: ${h ? h.name : 'Rivals'} printed stolen letters linking ${getOwnerState().name} and ${d.partnerName}! (-20 Affection, -15 Standing)`,
+        vague: ''
+      });
+      SFX.inquiryBuzzer();
+      toast(`Affair exposed! -20 Affection & -15 Standing with ${d.partnerName}.`);
+    }
+  } else if (d.type === 'marital_ultimatum') {
+    if (choice === 'ult_amends') {
+      const ok = makeMaritalAmends(d.houseId, d.occultBreach);
+      if (!ok) return;
+    } else {
+      executeBitterDivorce(d.houseId);
+    }
   }
   d.resolved = true;
   saveGame(false);
@@ -9737,8 +10879,8 @@ function placeBet(cost) {
     estPayout: est.ready ? est.pay : null,
     stake: betDraft.stake, box: betDraft.box, cost
   });
-  if (['EXA','TRI','SUP','QUIN','DD'].includes(betDraft.type) && cost >= 300) {
-    nudgeEthos({ ranch: 3 });
+  if (cost >= 500 || (['EXA','TRI','SUP','QUIN','DD'].includes(betDraft.type) && cost >= 300)) {
+    nudgeEthos({ ranch: cost >= 500 ? 4 : 3 });
   }
   betDraft.picks = [];
   SFX.ticketPunch();
@@ -9797,6 +10939,18 @@ function renderOffSeasonAgenda() {
   const cattleMkt = getCattleMarketObj(G);
   const cattleCap = getPastureCap(G);
   const cattleYld = getCattleYieldBreakdown(G);
+  const romanceSt = ensureRomanceState(G);
+
+  // Once per Off-Season: pick highest-Standing eligible opposite-sex House Head (>= 25) for Caldera Auction Gala Spark
+  if (romanceSt && !romanceSt.spouseId && romanceSt.galaCheckedSeason !== G.season && romanceSt.galaDismissedSeason !== G.season) {
+    romanceSt.galaCheckedSeason = G.season;
+    const galaCandidates = getSparkEligibleHouses(G, false).sort((a, b) => (b.standing || 0) - (a.standing || 0));
+    romanceSt.galaOfferedId = galaCandidates.length ? galaCandidates[0].id : null;
+  }
+  const galaHid = (romanceSt && !romanceSt.spouseId && romanceSt.galaOfferedId && !romanceSt.prospects[romanceSt.galaOfferedId] && isOppositeSexHouseHead(romanceSt.galaOfferedId, G))
+    ? romanceSt.galaOfferedId : null;
+  const marriageEligible = getMarriageEligibleIds(G);
+  const osUltimatum = (romanceSt && romanceSt.pendingUltimatum && !romanceSt.pendingUltimatum.resolved) ? romanceSt.pendingUltimatum : null;
 
   let html = `
     <div class="card card-gold">
@@ -9817,6 +10971,60 @@ function renderOffSeasonAgenda() {
 
     <div class="section-title"><span>${esIcon('ledger', 'gold')} Off-Season Checklist</span><span class="xs muted">Non-Linear Hub</span></div>
   `;
+
+  if (osUltimatum) {
+    const ultHead = getHouseHead(osUltimatum.houseId);
+    html += `
+      <button class="checklist-card alert" onclick="ES.openMaritalUltimatumModal()">
+        ${renderPersonPortrait(ultHead.img, ultHead.name, ultHead.accent, 'portrait-xs')}
+        <div class="check-body">
+          <div class="check-title crimson">Marital Ultimatum · ${escapeHtml(ultHead.name)}</div>
+          <div class="check-sub">Your spouse demands you make amends or face a bitter divorce!</div>
+        </div>
+        <div class="check-right">
+          <span class="badge badge-crimson">ULTIMATUM</span>
+          <span class="check-chev">›</span>
+        </div>
+      </button>
+    `;
+  }
+
+  if (galaHid) {
+    const galaH = G.houses.find(x => x.id === galaHid);
+    const galaHead = getHouseHead(galaHid);
+    html += `
+      <button class="checklist-card required" onclick="ES.openAuctionGalaModal()">
+        ${renderPersonPortrait(galaHead.img, galaHead.name, galaHead.accent, 'portrait-xs')}
+        <div class="check-body">
+          <div class="check-title gold">${esIcon('vow')} Caldera Auction Gala · ${escapeHtml(galaHead.name)}</div>
+          <div class="check-sub">${galaH ? galaH.name : 'Great Stable'} (Standing ${galaH ? galaH.standing : 25}) — optional Off-Season Spark Encounter!</div>
+        </div>
+        <div class="check-right">
+          <span class="badge badge-gold">GALA SPARK</span>
+          <span class="check-chev">›</span>
+        </div>
+      </button>
+    `;
+  }
+
+  if (marriageEligible.length) {
+    const mHid = marriageEligible[0];
+    const mHead = getHouseHead(mHid);
+    const mP = romanceSt.prospects[mHid];
+    html += `
+      <button class="checklist-card required" onclick="ES.openHeadModal('${mHid}')">
+        ${renderPersonPortrait(mHead.img, mHead.name, mHead.accent, 'portrait-xs')}
+        <div class="check-body">
+          <div class="check-title gold">${esIcon('vow')} Propose Dynastic Marriage · ${escapeHtml(mHead.name)}</div>
+          <div class="check-sub">Affection ${mP ? mP.affection : 75}/100 &amp; Sworn Standing — seal permanent dynastic vows (Optional)</div>
+        </div>
+        <div class="check-right">
+          <span class="badge badge-gold">VOW READY</span>
+          <span class="check-chev">›</span>
+        </div>
+      </button>
+    `;
+  }
 
   if (hasCaught) {
     const csHead = getHouseHead(G.caughtSaboteur.culpritId);
@@ -10221,7 +11429,8 @@ function updateBreedingPreview() {
 
 function buildOffSeasonBreedingSheet() {
   const allBreeders = [...G.horses, ...G.breedingBarn];
-  const cordialHouses = G.houses.filter(h => h.standing >= 15);
+  const spouseId = G.romance && G.romance.spouseId;
+  const cordialHouses = G.houses.filter(h => h.standing >= 15 || h.id === spouseId);
   const maxStalls = 2 + G.upgrades.stalls;
   const pPatron = getHousePatronId('player');
   const delaporeActive = hasHouseFavor('delapore');
@@ -10235,6 +11444,7 @@ function buildOffSeasonBreedingSheet() {
     : (pPatron === 'shub_niggurath'
       ? `<div class="explainer-box xs" style="border-color:rgba(78,154,103,0.45);"><strong class="green">Shub-Niggurath Active:</strong> Foals are born with Deep Slot pre-unlocked (+15 baseline Taint).</div>`
       : ''))
+    + (spouseId ? `<div class="explainer-box xs" style="border-color:rgba(212,162,76,0.55);"><strong class="gold">${esIcon('vow')} Dynastic Marriage Perk:</strong> Breeding Pacts with <strong>${getHouseShortName(spouseId)}</strong> cost <strong>$0</strong> and bypass all enemy Breeding Blockades!</div>` : '')
     + (delaporeActive ? `<div class="explainer-box xs" style="border-color:rgba(78,154,103,0.5);"><strong class="teal">House Delapore Sworn Pact Active:</strong> 15% off Delapore deals (${fmt$(getBreedingPactCost('delapore'))}) &amp; exact Deep Slot potential revealed in Foal Preview!</div>` : '')
     + (G.houseSweepDiscount ? `<div class="explainer-box xs" style="border-color:rgba(212,162,76,0.5);"><strong class="gold">${esIcon('trophy')} House Sweep Discount Active:</strong> 15% off all Off-Season Political Breeding Pacts!</div>` : '');
 
@@ -10272,7 +11482,9 @@ function buildOffSeasonBreedingSheet() {
           if (blk.blocked && !blk.canBypassWithFavor) {
             return `<option value="house:${h.id}" disabled>[BLOCKED — ${blk.pressuringHouses[0].name} Blood Feud] ${h.name}</option>`;
           }
-          const tag = blk.blocked ? `[Pact ${fmt$(cost)} + 1 Favor Bypass]` : `[Pact ${fmt$(cost)}]`;
+          const tag = h.id === spouseId
+            ? '[Spouse Pact · FREE]'
+            : (blk.blocked ? `[Pact ${fmt$(cost)} + 1 Favor Bypass]` : `[Pact ${fmt$(cost)}]`);
           return `<option value="house:${h.id}" ${defaultB === 'house:'+h.id ? 'selected' : ''}>${tag} ${h.name} (${h.brand} — ${h.brandDesc})</option>`;
         }).join('')}
       </select>
@@ -10434,17 +11646,25 @@ function renderStable() {
   const cattleMkt = getCattleMarketObj(G);
   const cattleYld = getCattleYieldBreakdown(G);
   const pastureTier = PASTURE_LEVELS[cattleSt.pastureLv] || PASTURE_LEVELS[1];
+  const romanceSt = ensureRomanceState(G);
+  const spouseId = romanceSt && romanceSt.spouseId;
+  const spouseHead = spouseId ? getHouseHead(spouseId) : null;
+  const ethosTag = getOwnerEthosSummaryTag(G);
 
   let html = `
     <div class="owner-header-card">
       ${renderPersonPortrait(ownerPortrait.img, owner.name, '#d4a24c', 'portrait-sm')}
       <div style="flex:1; min-width:0;">
-        <div class="between" style="gap:6px;">
+        <div class="between" style="gap:6px; align-items:flex-start;">
           <div style="min-width:0;">
             <div class="serif gold" style="font-size:15.5px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(owner.name)}</div>
             <div class="xs muted" style="margin-top:2px;">Red Hollow Ranch · <span style="color:var(--cream);">${escapeHtml(ownerPortrait.label)}</span></div>
+            <div class="row wrap" style="gap:5px; align-items:center;">
+              <span class="ethos-tag-pill">${escapeHtml(ethosTag)}</span>
+              ${spouseHead ? `<button type="button" class="spouse-chip-btn" onclick="ES.openHeadModal('${spouseId}')" title="Open Spouse Folio">${renderPersonPortrait(spouseHead.img, spouseHead.name, spouseHead.accent, 'portrait-xs')}<span>${esIcon('vow', 'gold')} Spouse: ${escapeHtml(spouseHead.name)}</span></button>` : ''}
+            </div>
           </div>
-          <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="ES.openEditOwnerModal()">Edit</button>
+          <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="ES.openEditOwnerModal()">Profile / Ethos</button>
         </div>
       </div>
     </div>
@@ -10972,7 +12192,8 @@ function renderHouses() {
   `;
   G.houses.forEach(h => {
     const st = getStandingLabel(h.standing);
-    const favorActive = h.standing >= 60;
+    const isSpouse = Boolean(G.romance && G.romance.spouseId === h.id);
+    const favorActive = hasHouseFavor(h.id);
     const favor = HOUSE_FAVORS[h.id];
     const head = getHouseHead(h);
     const inCoalition = Boolean(G.coalition && G.coalition.active && (G.coalition.members || []).includes(h.id));
@@ -10993,6 +12214,7 @@ function renderHouses() {
             <div class="house-head-line"><button type="button" class="head-name-link" onclick="event.stopPropagation(); ES.openHeadModal('${h.id}')">${escapeHtml(head.name)} ↗</button> <span class="muted">· ${escapeHtml(head.title)}</span></div>
             <div class="house-meta-line">${h.ranch}</div>
             <div class="row wrap" style="gap:5px; margin-top:5px;">
+              ${isSpouse ? `<span class="badge badge-gold">${esIcon('vow')} SPOUSE</span>` : ''}
               ${renderPatronPill(h.patronId, { devotion: h.devotion, forsaken: h.forsakenSeasons > 0 })}
               ${favorActive && favor ? `<span class="badge badge-green">${esIcon('waxSeal')} ${favor.title}</span>` : ''}
               ${inCoalition ? `<span class="badge badge-crimson">${esIcon('swords')} Coalition</span>` : ''}
@@ -11073,7 +12295,8 @@ function openHouseModal(id) {
   const st = getStandingLabel(h.standing);
   const pObj = getPatronObj(h.patronId);
   const favor = HOUSE_FAVORS[h.id];
-  const favorActive = h.standing >= 60;
+  const isSpouse = Boolean(G.romance && G.romance.spouseId === h.id);
+  const favorActive = hasHouseFavor(h.id);
   const giftCost = getHeatCoolCost(500);
   const head = getHouseHead(h);
   const hJockey = (G.houseJockeys && G.houseJockeys[h.id]) || null;
@@ -11099,6 +12322,7 @@ function openHouseModal(id) {
           </div>
         </div>
         <div class="row wrap" style="gap:5px; margin-top:7px;">
+          ${isSpouse ? `<span class="badge badge-gold">${esIcon('vow')} SPOUSE</span>` : ''}
           <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
           <span class="badge badge-gold">${h.seasonPoints ?? h.points ?? 0} pts · ${h.seasonWins || 0}W</span>
           ${(h.commissionHeat || 0) > 0 ? `<span class="badge badge-crimson">${esIcon('alert')} Heat ${h.commissionHeat}%</span>` : ''}
@@ -11118,7 +12342,7 @@ function openHouseModal(id) {
       <div class="favor-card ${favorActive ? '' : 'locked'}">
         <div class="between" style="margin-bottom:4px;">
           <strong class="small ${favorActive ? 'teal' : 'gold'}">${esIcon('waxSeal')} Signature House Favor: ${favor.title}</strong>
-          <span class="badge ${favorActive ? 'badge-green' : 'badge-gold'}">${favorActive ? 'ACTIVE' : 'Unlocks at 60+ Standing'}</span>
+          <span class="badge ${favorActive ? 'badge-green' : 'badge-gold'}">${isSpouse ? 'SPOUSE LOCKED' : (favorActive ? 'ACTIVE' : 'Unlocks at 60+ Standing')}</span>
         </div>
         <div class="xs ${favorActive ? '' : 'muted'}">${favor.desc}</div>
       </div>
@@ -11223,6 +12447,76 @@ function openHeadModal(hid) {
   const st = h ? getStandingLabel(h.standing) : { label: 'Neutral', cls: 'badge-gold' };
   const isPureStance = (head.stance || '').toLowerCase().includes('pureblood');
 
+  // Opposite-sex Courtship & Chemistry panel (same-sex leaders stay completely clean)
+  const r = G ? ensureRomanceState(G) : null;
+  const isOpposite = Boolean(G && isOppositeSexHouseHead(src.id, G));
+  const isDivorcedEx = Boolean(r && r.divorcedIds.includes(src.id));
+  const isSpouse = Boolean(r && r.spouseId === src.id);
+  const prospect = (r && r.prospects && r.prospects[src.id]) || null;
+  let courtshipBlockHtml = '';
+
+  if (isOpposite && h) {
+    if (isDivorcedEx) {
+      courtshipBlockHtml = `
+        <div class="vow-box ex-feud">
+          <div class="between" style="gap:6px;">
+            <strong class="crimson small">${esIcon('swords')} Bitter Ex — Blood Feud</strong>
+            <span class="badge badge-crimson">DIVORCED</span>
+          </div>
+          <div class="xs muted" style="margin-top:4px;">Your marriage to ${escapeHtml(head.name)} ended in flames. No reconciliation is possible; expect relentless Commission Inquiries and barn hostility.</div>
+        </div>
+      `;
+    } else if (prospect || isSpouse) {
+      const stage = isSpouse ? 'married' : prospect.stage;
+      const aff = isSpouse ? Math.max(85, prospect ? prospect.affection : 90) : (prospect.affection || 0);
+      const chem = computeRomanceChemistry(src.id, G);
+      const stageBadge = stage === 'married'
+        ? `<span class="badge badge-gold">${esIcon('vow')} SPOUSE</span>`
+        : (stage === 'affair'
+          ? `<span class="badge badge-violet">SECRET AFFAIR</span>`
+          : `<span class="badge badge-gold">SPARKED</span>`);
+      const canPropose = Boolean(!r.spouseId && stage !== 'married' && aff >= 75 && h.standing >= 60);
+      courtshipBlockHtml = `
+        <div class="vow-box">
+          <div class="between" style="gap:6px;">
+            <strong class="gold small">${esIcon('vow')} Courtship &amp; Chemistry</strong>
+            <div class="row" style="gap:4px;">
+              ${stageBadge}
+              <span class="badge ${chem.badgeCls}">${chem.label}</span>
+            </div>
+          </div>
+          <div class="between xs" style="margin-top:6px;">
+            <span class="muted">Affection</span>
+            <strong class="gold mono">${aff} / 100</strong>
+          </div>
+          <div class="affection-track"><div class="affection-fill" style="width:${aff}%;"></div></div>
+          <div class="xs muted">${escapeHtml(chem.reason)}</div>
+          ${stage === 'married' ? `
+            <div class="xs gold" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">
+              ${esIcon('check')} <strong>Dynastic Union Active:</strong> Free Breeding Pacts, Locked Signature Favor, Commission Lobby loyalty &amp; Coalition immunity.
+            </div>
+          ` : (canPropose ? `
+            <button type="button" class="btn btn-sm btn-gold btn-block" style="margin-top:8px;" onclick="ES.proposeMarriage('${src.id}')">${esIcon('vow')} Propose Dynastic Marriage</button>
+          ` : `
+            <div class="xs muted" style="margin-top:6px;">
+              ${!r.spouseId ? `Marriage unlocks at <strong>75+ Affection</strong> &amp; <strong>60+ Standing</strong>. Visit via Weekly Ops.` : ''}
+            </div>
+          `)}
+        </div>
+      `;
+    } else if (!r.spouseId) {
+      courtshipBlockHtml = `
+        <div class="explainer-box xs" style="margin:10px 0 0;">
+          <div class="between" style="gap:6px;">
+            <strong class="gold">${esIcon('vow')} Courtship Status</strong>
+            <span class="badge">ELIGIBLE</span>
+          </div>
+          <div class="muted" style="margin-top:3px;">Eligible — build Standing (25+) or rivalry to spark via Weekly Dilemmas or the Off-Season Auction Gala.</div>
+        </div>
+      `;
+    }
+  }
+
   openModal(`
     ${sheetHeader(escapeHtml(head.name), `${escapeHtml(head.title)} · Leader Folio`)}
     <div class="leader-folio-hero">
@@ -11240,6 +12534,7 @@ function openHeadModal(hid) {
           Seat: ${escapeHtml(src.ranch)}
         </div>
         <div class="row wrap" style="gap:5px; margin-top:7px;">
+          ${isSpouse ? `<span class="badge badge-gold">${esIcon('vow')} SPOUSE</span>` : ''}
           ${h ? `<span class="badge ${st.cls}">${st.label} (${h.standing})</span>` : ''}
           ${renderPatronPill(src.patronId, { devotion: h ? h.devotion : undefined, forsaken: h ? h.forsakenSeasons > 0 : false })}
           ${!src.patronId ? `<span class="badge badge-gold">PUREBLOOD</span>` : ''}
@@ -11264,6 +12559,8 @@ function openHeadModal(hid) {
     <div class="patron-lore-box" style="border-left-color:${src.c1};">
       ${escapeHtml(head.bio)}
     </div>
+
+    ${courtshipBlockHtml}
 
     ${h ? `
       <div class="explainer-box" style="margin:10px 0 0;">
@@ -11415,11 +12712,14 @@ function setLegendsTab(tab) {
 function openHallOfLegendsModal(tab = 'derby') {
   legendsModalTab = tab || 'derby';
   activeSheet = { type: 'legends', tab: legendsModalTab };
-  const ch = G.chronicle || { derbyHistory: [], legends: [], seasons: [] };
+  const ch = G.chronicle || { derbyHistory: [], legends: [], seasons: [], unions: [] };
   const owner = getOwnerState();
   const sovCrowned = Boolean(G.sovereign && G.sovereign.crowned);
   const sovOwnerName = (G.sovereign && G.sovereign.crownedOwner) || owner.name;
   const sovPortrait = getOwnerPortraitObj((G.sovereign && G.sovereign.crownedPortraitId) || owner.portraitId);
+  const unions = Array.isArray(ch.unions) ? ch.unions : [];
+  const activeSpouseId = G.romance && G.romance.spouseId;
+  const activeSpouseHead = activeSpouseId ? getHouseHead(activeSpouseId) : null;
 
   openModal(`
     ${sheetHeader(`${esIcon('trophy')} Hall of Legends`, 'Caldera Downs Dynasty Archive & Season Chronicle')}
@@ -11434,6 +12734,17 @@ function openHallOfLegendsModal(tab = 'derby') {
           <div class="serif gold" style="font-size:14.5px; margin-top:3px;">${escapeHtml(sovOwnerName)} · Red Hollow Ranch</div>
           <div class="xs muted">Crowned Sovereign of Caldera Downs across Track, Blood, and Council.</div>
         </div>
+      </div>
+    ` : ''}
+    ${(activeSpouseHead || unions.length) ? `
+      <div class="explainer-box xs" style="margin:0 0 10px; border-color:rgba(212,162,76,0.48);">
+        <div class="between" style="margin-bottom:4px;">
+          <strong class="gold">${esIcon('vow')} Red Hollow Dynastic Unions</strong>
+          ${activeSpouseHead ? `<span class="badge badge-gold">SPOUSE: ${escapeHtml(activeSpouseHead.name)}</span>` : ''}
+        </div>
+        ${unions.length ? unions.slice(0, 3).map(u => `
+          <div style="margin-top:2px;">• S${u.season}: <strong>${escapeHtml(u.ownerName)}</strong> &amp; <strong>${escapeHtml(u.spouseName)}</strong> (${escapeHtml(u.houseName)}) — <span class="${u.status === 'Married' ? 'gold' : 'crimson'}">${escapeHtml(u.status)}</span></div>
+        `).join('') : `<div class="muted">United in marriage with ${escapeHtml(activeSpouseHead.name)} (${escapeHtml(activeSpouseHead.houseName)}).</div>`}
       </div>
     ` : ''}
     <div class="intel-tabs" role="tablist" aria-label="Hall of Legends Tabs" style="margin-top:0;">
@@ -11628,7 +12939,16 @@ const ES = {
   purgeHollowFed,
   takeVanceLease,
   acceptVanceCattleBuyout,
-  executeMidnightRustle
+  executeMidnightRustle,
+  getOwnerGender,
+  computeRomanceChemistry,
+  openCourtshipVisitModal,
+  performCourtshipVisit,
+  proposeMarriage,
+  openAuctionGalaModal,
+  resolveAuctionGala,
+  openMaritalUltimatumModal,
+  resolveOffSeasonUltimatum
 };
 window.ES = ES;
 
@@ -12716,12 +14036,14 @@ function triggerPostRaceInquiry() {
   const top3 = sorted.slice(0, 3);
   const feudHouses = getBloodFeudHouses();
   const pPatron = getHousePatronId('player');
+  const divorcedIds = (G.romance && Array.isArray(G.romance.divorcedIds)) ? G.romance.divorcedIds : [];
   let feudLobby = 0;
   feudHouses.forEach(fh => {
     const opposedBloc = (Boolean(pPatron) !== Boolean(fh.patronId)) || (pPatron && fh.patronId && pPatron !== fh.patronId);
-    feudLobby += opposedBloc ? 0.10 : 0.06;
+    const exBoost = divorcedIds.includes(fh.id) ? 0.08 : 0;
+    feudLobby += (opposedBloc ? 0.10 : 0.06) + exBoost;
   });
-  feudLobby = Math.min(0.35, feudLobby);
+  feudLobby = Math.min(0.42, feudLobby);
 
   const coalitionActive = Boolean(G.coalition && G.coalition.active && (G.coalition.members || []).length);
   const coalitionLobby = coalitionActive ? 0.12 : 0;
@@ -13482,6 +14804,13 @@ function completeReckoning(bailout) {
     }
   }
 
+  // Check Off-Season Marital Ultimatum (Pureblood occult breach or hostile spouse standing)
+  const rState = ensureRomanceState(G);
+  const osUlt = checkMaritalUltimatumNeeded(G);
+  if (rState && osUlt) {
+    rState.pendingUltimatum = osUlt;
+  }
+
   G.offSeasonPhase = 1;
   G.offSeasonChecklist = G.offSeasonChecklist || { reckoningDone: false, bredCount: 0 };
   G.offSeasonChecklist.reckoningDone = true;
@@ -13574,6 +14903,8 @@ function breedFoal() {
     deepUnlocked: a.deepUnlocked || partnerDeepUnlocked || bBrand === 'Deep Brood' || isShub
   });
   G.horses.push(foal);
+  if (foal.chimera || foal.taint >= 35) nudgeEthos({ blood: 4 });
+  else if (sameBrand && foal.taint < 25) nudgeEthos({ blood: -4, ranch: -3 });
   if (G.offSeasonChecklist) G.offSeasonChecklist.bredCount = (G.offSeasonChecklist.bredCount || 0) + 1;
   saveGame(false); renderAll(); refreshActiveSheet();
   toast(`Foal born: ${foal.name} (${foal.brand} ${foal.chimera?'Chimera':'T'+foal.brandTier}${inheritsCrowned ? ' · Crowned Blood +5' : ''})!`);
