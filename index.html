@@ -2851,7 +2851,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.10</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.11</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2933,7 +2933,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.10';
+const APP_VERSION = 'v1.8.11';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -6098,12 +6098,29 @@ function formatTargetRunnerOptions(selectedLane = null, excludeHouseId = null) {
 
 const TOTE_WIN_POOL = 0.87;    // ~13% straight takeout (Win / Place / Show / ATB)
 const TOTE_EXOTIC_POOL = 0.81; // ~19% exotic takeout (Quinella / Exacta / Trifecta / Superfecta / DD)
-const PLACE_ODDS_MULT = 0.42;
-const SHOW_ODDS_MULT = 0.22;
+const PLACE_ODDS_MULT = 0.44;
+const SHOW_ODDS_MULT = 0.25;
 const DD_POOL_MULT = 1.07;     // Removes double-takeout across 2 legs: 0.87 * 0.87 * 1.07 ≈ 0.81 (19% takeout)
 
+function calcPlaceMultiplier(odds) {
+  return Math.max(1.15, (Math.max(0.2, Number(odds) || 3.0) * PLACE_ODDS_MULT) + 1);
+}
+
+function calcShowMultiplier(odds) {
+  return Math.max(1.10, (Math.max(0.2, Number(odds) || 3.0) * SHOW_ODDS_MULT) + 1);
+}
+
+function applyBookieVigRebate(rawPayout, principal, isBookie = Boolean(G && G.origin === 'bookie')) {
+  const raw = Number(rawPayout) || 0;
+  if (raw <= 0) return 0;
+  if (!isBookie) return Math.round(raw * 100) / 100;
+  const cost = Math.max(0, Number(principal) || 0);
+  const profit = Math.max(0, raw - cost);
+  return Math.round((raw + profit * 0.15) * 100) / 100;
+}
+
 function impliedWinProbFromOdds(odds) {
-  return clamp(TOTE_WIN_POOL / (Math.max(0.5, Number(odds) || 3.0) + 1), 0.02, 0.72);
+  return clamp(TOTE_WIN_POOL / (Math.max(0.2, Number(odds) || 3.0) + 1), 0.02, 0.78);
 }
 
 function calcExoticMultiplier(type, oddsArr) {
@@ -6111,22 +6128,22 @@ function calcExoticMultiplier(type, oddsArr) {
   if (type === 'QUIN' && ps.length >= 2) {
     const [p1, p2] = ps;
     const prob = (p1 * p2 / Math.max(0.15, 1 - p1)) + (p2 * p1 / Math.max(0.15, 1 - p2));
-    return Math.max(1.8, Math.min(250, TOTE_EXOTIC_POOL / Math.max(0.001, prob)));
+    return Math.max(1.5, Math.min(250, TOTE_EXOTIC_POOL / Math.max(0.001, prob)));
   }
   if (type === 'EXA' && ps.length >= 2) {
     const [p1, p2] = ps;
     const prob = p1 * p2 / Math.max(0.15, 1 - p1);
-    return Math.max(2.5, Math.min(500, TOTE_EXOTIC_POOL / Math.max(0.0005, prob)));
+    return Math.max(1.8, Math.min(500, TOTE_EXOTIC_POOL / Math.max(0.0005, prob)));
   }
   if (type === 'TRI' && ps.length >= 3) {
     const [p1, p2, p3] = ps;
     const prob = (p1 * p2 * p3) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2));
-    return Math.max(5.0, Math.min(2500, TOTE_EXOTIC_POOL / Math.max(0.0001, prob)));
+    return Math.max(3.5, Math.min(2500, TOTE_EXOTIC_POOL / Math.max(0.0001, prob)));
   }
   if (type === 'SUP' && ps.length >= 4) {
     const [p1, p2, p3, p4] = ps;
     const prob = (p1 * p2 * p3 * p4) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2) * Math.max(0.05, 1 - p1 - p2 - p3));
-    return Math.max(12.0, Math.min(8000, TOTE_EXOTIC_POOL / Math.max(0.00005, prob)));
+    return Math.max(8.0, Math.min(8000, TOTE_EXOTIC_POOL / Math.max(0.00005, prob)));
   }
   return 1;
 }
@@ -6150,53 +6167,61 @@ function estimateBetPayout(bet) {
   const o2 = picks.length > 1 ? getOdds(picks[1]) : 0;
   const o3 = picks.length > 2 ? getOdds(picks[2]) : 0;
   const o4 = picks.length > 3 ? getOdds(picks[3]) : 0;
-  const vigMult = (G && G.origin === 'bookie') ? 1.15 : 1.0;
-  const vigTag = vigMult > 1 ? ' × 1.15 (Vig Rebate)' : '';
+  const isBookie = Boolean(G && G.origin === 'bookie');
+  const vigTag = isBookie ? ' (+15% Profit Rebate)' : '';
 
   if (type === 'WIN') {
-    const pay = Math.round(stake * (o1 + 1) * vigMult);
+    const pay = Math.round(applyBookieVigRebate(stake * (o1 + 1), stake, isBookie));
     return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} + 1)${vigTag}`, note: 'Full Win odds payout — cashes only if your horse finishes 1st.' };
   }
   if (type === 'PLACE') {
-    const pay = Math.round(stake * (o1 * PLACE_ODDS_MULT + 1) * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × ${PLACE_ODDS_MULT} + 1)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
+    const pMult = calcPlaceMultiplier(o1);
+    const pay = Math.round(applyBookieVigRebate(stake * pMult, stake, isBookie));
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${pMult.toFixed(2)}x (min 1.15x)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
   }
   if (type === 'SHOW') {
-    const pay = Math.round(stake * (o1 * SHOW_ODDS_MULT + 1) * vigMult);
-    return { ready: true, pay, formula: `${fmt$(stake)} × (${o1.toFixed(1)} × ${SHOW_ODDS_MULT} + 1)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
+    const sMult = calcShowMultiplier(o1);
+    const pay = Math.round(applyBookieVigRebate(stake * sMult, stake, isBookie));
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${sMult.toFixed(2)}x (min 1.10x)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
   }
   if (type === 'ATB') {
-    const p1 = Math.round((stake * (o1 + 1) + stake * (o1 * PLACE_ODDS_MULT + 1) + stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
-    const p2 = Math.round((stake * (o1 * PLACE_ODDS_MULT + 1) + stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
-    const p3 = Math.round((stake * (o1 * SHOW_ODDS_MULT + 1)) * vigMult);
+    const wLeg = applyBookieVigRebate(stake * (o1 + 1), stake, isBookie);
+    const pLeg = applyBookieVigRebate(stake * calcPlaceMultiplier(o1), stake, isBookie);
+    const sLeg = applyBookieVigRebate(stake * calcShowMultiplier(o1), stake, isBookie);
+    const p1 = Math.round(wLeg + pLeg + sLeg);
+    const p2 = Math.round(pLeg + sLeg);
+    const p3 = Math.round(sLeg);
     return { ready: true, pay: p1, tiers: { p1, p2, p3 }, formula: `3x Unit Stake (${fmt$(stake * 3)} total = Win + Place + Show)${vigTag}`, note: 'Costs 3x unit stake to layer all three payout tiers on one runner.' };
   }
   if (type === 'QUIN') {
     const mult = calcExoticMultiplier('QUIN', [o1, o2]);
-    const pay = Math.round(stake * mult * vigMult);
+    const pay = Math.round(applyBookieVigRebate(stake * mult, stake, isBookie));
     return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Quinella Pool · ${o1.toFixed(1)}-1 & ${o2.toFixed(1)}-1)${vigTag}`, note: 'Covers both 1st-2nd orders at 1x ticket cost with pari-mutuel exotic pricing.' };
   }
   if (type === 'EXA') {
     const mult = calcExoticMultiplier('EXA', [o1, o2]);
-    const pay = Math.round(stake * mult * vigMult);
+    const ticketCost = bet.box ? stake * 2 : stake;
+    const pay = Math.round(applyBookieVigRebate(stake * mult, ticketCost, isBookie));
     return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Exacta Pool · ${o1.toFixed(1)}-1 → ${o2.toFixed(1)}-1)${vigTag}`, note: bet.box ? 'Boxed (2x cost): covers either 1-2 order (payout scales by winning finish order).' : 'Exact 1st-2nd order priced on the Caldera pari-mutuel Exacta pool.' };
   }
   if (type === 'TRI') {
     const mult = calcExoticMultiplier('TRI', [o1, o2, o3]);
-    const pay = Math.round(stake * mult * vigMult);
+    const ticketCost = bet.box ? stake * 6 : stake;
+    const pay = Math.round(applyBookieVigRebate(stake * mult, ticketCost, isBookie));
     return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Trifecta Pool · ${o1.toFixed(1)}/${o2.toFixed(1)}/${o3.toFixed(1)})${vigTag}`, note: bet.box ? 'Boxed (6x cost): covers all 6 orders of your Top-3 picks (payout scales by finish order).' : 'Exact Top-3 order priced across all three runners’ live tote odds.' };
   }
   if (type === 'SUP') {
     const mult = calcExoticMultiplier('SUP', [o1, o2, o3, o4]);
-    const pay = Math.round(stake * mult * vigMult);
+    const ticketCost = bet.box ? stake * 24 : stake;
+    const pay = Math.round(applyBookieVigRebate(stake * mult, ticketCost, isBookie));
     return { ready: true, pay, formula: `${fmt$(stake)} × ${mult.toFixed(1)}x (Superfecta Pool · 4-runner exotic)${vigTag}`, note: bet.box ? 'Boxed (24x cost): covers all 24 permutations of your Top-4 picks.' : 'Jackpot exact Top-4 order priced across all four runners’ live tote odds.' };
   }
   if (type === 'DD') {
     if (G.dailyDoubleCarry) {
-      const pay = Math.round(G.dailyDoubleCarry.stake * (G.dailyDoubleCarry.leg1Odds + 1) * (o1 + 1) * DD_POOL_MULT * vigMult);
+      const pay = Math.round(applyBookieVigRebate(G.dailyDoubleCarry.stake * (G.dailyDoubleCarry.leg1Odds + 1) * (o1 + 1) * DD_POOL_MULT, G.dailyDoubleCarry.stake, isBookie));
       return { ready: true, pay, isDDLeg2: true, formula: `${fmt$(G.dailyDoubleCarry.stake)} × (${G.dailyDoubleCarry.leg1Odds.toFixed(1)}+1) × (${o1.toFixed(1)}+1) × ${DD_POOL_MULT}${vigTag}`, note: 'Leg 2 active: a Win today multiplies your carried Leg 1 odds!' };
     }
-    const ex4 = Math.round(stake * (o1 + 1) * (4.0 + 1) * DD_POOL_MULT * vigMult);
+    const ex4 = Math.round(applyBookieVigRebate(stake * (o1 + 1) * (4.0 + 1) * DD_POOL_MULT, stake, isBookie));
     return { ready: true, pay: ex4, isDDLeg1: true, leg1Odds: o1, formula: `${fmt$(stake)} × (${o1.toFixed(1)}+1) × (Leg 2 + 1) × ${DD_POOL_MULT}${vigTag}`, note: `Win today to carry ${o1.toFixed(1)}-1 into next week (e.g. ~${fmt$(ex4)} if Leg 2 wins at 4.0-1).` };
   }
   return { ready: false };
@@ -7323,6 +7348,7 @@ function migrateState(st) {
   if (st.offSeasonPoach === undefined) st.offSeasonPoach = null;
   if (st.noteExtensionLastSeason === undefined || isNaN(Number(st.noteExtensionLastSeason))) st.noteExtensionLastSeason = 0;
   if (st.noteRollover === undefined || isNaN(Number(st.noteRollover))) st.noteRollover = 0;
+  if (st.weeklyTrained === undefined) st.weeklyTrained = false;
   if (!st.playerPatron || typeof st.playerPatron !== 'object') {
     st.playerPatron = {
       patronId: null,
@@ -7485,8 +7511,8 @@ function startNewCareer(origin) {
       pactActive: false,
       grudgeLog: [],
       horses: [
-        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(53, 66) }),
-        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(48, 61) })
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(55, 68) }),
+        generateHorse({ houseId: def.id, patronId: startPid, baseStat: rand(50, 63) })
       ]
     };
   });
@@ -7566,6 +7592,7 @@ function startNewCareer(origin) {
     bailoutHouseId: null,
     heat,
     ap: 2,
+    weeklyTrained: false,
     commissionRule: COMMISSION_RULES[0],
     upgrades: { stalls: 1, security: 1, track: 1, cellar },
     cattle: {
@@ -9064,6 +9091,7 @@ function scoreHorseForDistance(horse, distance, patronId = null) {
    ========================================================================== */
 function setupRaceWeek() {
   G.ap = 2;
+  G.weeklyTrained = false;
   G.offSeasonPhase = 0;
   G.agendaFlags = { whisperReviewed: false, entryReviewed: false, opsDone: false };
   betDraft = { type:'WIN', picks:[], stake:100, box:false };
@@ -9087,9 +9115,8 @@ function setupRaceWeek() {
     : (isLeg2 ? 'Mile (1M)' : (isDerby ? 'Classic (1¼M)' : pick(distances)));
   const weather = pick(weathers);
   let purse = isDerby ? 16000 : rand(1600, 3600);
-  if (!isDerby) {
-    const seasonPurseMult = (G.season || 1) <= 2 ? 1.35 : 1.20;
-    purse = Math.round(purse * seasonPurseMult);
+  if (!isDerby && (G.season || 1) === 1) {
+    purse = Math.round(purse * 1.10);
   }
   if (isMarquee) purse = Math.round(purse * 1.5);
   if (G.commissionRule.id === 'high_stakes') purse = Math.round(purse * 1.35);
@@ -9102,14 +9129,14 @@ function setupRaceWeek() {
   // Light mid-season AI conditioning so rival stables stay dynamic across the 12-week calendar
   if (G.week > 1 && Array.isArray(G.houses)) {
     const coalIds = (G.coalition && G.coalition.active && Array.isArray(G.coalition.members)) ? G.coalition.members : [];
-    const seasonSoftCap = Math.min(86, Math.round(61 + (G.season || 1) * 3.5));
+    const seasonSoftCap = Math.min(89, Math.round(64 + (G.season || 1) * 4.2));
     G.houses.forEach(h => {
       if (!Array.isArray(h.horses) || !h.horses.length) return;
       const isCoal = coalIds.includes(h.id);
-      if (Math.random() < (isCoal ? 0.34 : 0.18)) {
+      if (Math.random() < (isCoal ? 0.38 : 0.22)) {
         const hh = pick(h.horses);
         const stKey = pick(['burst', 'speed', 'stamina', 'grit']);
-        const cap = Math.min(92, seasonSoftCap + (isCoal ? 4 : 0));
+        const cap = Math.min(94, seasonSoftCap + (isCoal ? 4 : 0));
         if ((hh[stKey] || 50) < cap) hh[stKey] = clamp((hh[stKey] || 50) + 1, 1, cap);
       }
     });
@@ -9772,9 +9799,9 @@ function recalcOdds() {
   const totalW = weights.reduce((s, w) => s + w, 0) || 1;
   list.forEach((e, i) => {
     const share = weights[i] / totalW;
-    // Target ~13% straight-pool takeout (TOTE_WIN_POOL = 0.87) with realistic longshot ceiling (35.0-1)
+    // Target ~13% straight-pool takeout (TOTE_WIN_POOL = 0.87) with authentic 0.2-1 chalk floor & 35.0-1 longshot ceiling
     const raw = (TOTE_WIN_POOL / share) - 1;
-    e.odds = Math.round(clamp(raw, 0.8, 35.0) * 10) / 10;
+    e.odds = Math.round(clamp(raw, 0.2, 35.0) * 10) / 10;
   });
   // Persist calculated odds onto wr.entries and wr.playerOdds
   list.filter(e => !e.isPlayer).forEach(e => {
@@ -11243,7 +11270,8 @@ function buildOpsSheet() {
   const wr = G.weeklyRace;
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
-  const trainCost = getUpkeepCost(260);
+  const trainCost = getUpkeepCost(320);
+  const trainedThisWeek = Boolean(G.weeklyTrained);
   const guardCost = getStallGuardCost();
   const tackCost = getUpkeepCost(300);
   const bribeCost = getHeatCoolCost(750);
@@ -11277,7 +11305,7 @@ function buildOpsSheet() {
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (${mcActive ? '1 AP · Guards 0 AP' : '1 AP Each'})</span></div>
     <div class="grid2" style="margin-bottom:8px;">
-      <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} Train Runner (${fmt$(trainCost)})</button>
+      <button class="btn btn-sm" ${G.ap<1 || trainedThisWeek || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} ${trainedThisWeek ? 'Trained This Week' : `Train Runner (${fmt$(trainCost)})`}</button>
       <button class="btn btn-sm ${mcActive ? 'btn-teal' : ''}" ${(!mcActive && G.ap<1)?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)}${mcActive ? ' · 0 AP' : ''})</button>
       <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">${esIcon('weather')} Weather Tack (${fmt$(tackCost)})</button>
       <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">${esIcon('gavel')} Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
@@ -11915,24 +11943,25 @@ function doPaddockOp(op) {
   const mcGuardFreeAP = op === 'guards' && hasHouseFavor('mcallister');
   if (!mcGuardFreeAP && G.ap < 1) return toast('No Action Points left this week.');
   if (op === 'train') {
-    const cost = getUpkeepCost(260);
+    if (G.weeklyTrained) return toast('Already trained a runner this week (1×/week max).');
+    const cost = getUpkeepCost(320);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     const h = G.horses.find(x => x.id === G.weeklyRace.playerHorseId);
     if (!h) return;
-    G.cash -= cost; G.ap--;
+    G.cash -= cost; G.ap--; G.weeklyTrained = true;
     const stat = pick(['burst','speed','stamina','grit']);
     const curVal = h[stat] || 50;
-    const statCap = Math.min(99, (getHousePatronId('player') === 'abhoth' ? 99 : 95) + ((h.crownedBlood || h.tripleCrown) ? 5 : 0));
-    const stepGain = curVal < 76 ? 3 : (curVal <= 86 ? 2 : 1);
-    const nextVal = clamp(curVal + stepGain, 1, statCap);
+    const trainCap = 90;
+    const stepGain = curVal < 72 ? 3 : (curVal <= 82 ? 2 : (curVal <= 89 ? 1 : 0));
+    const nextVal = curVal >= trainCap ? curVal : Math.min(trainCap, curVal + stepGain);
     const actualGain = Math.max(0, nextVal - curVal);
     h[stat] = nextVal;
     const fatHeal = hasHouseFavor('danforth') ? 13 : 10;
     h.fatigue = Math.max(0, h.fatigue - fatHeal);
     nudgeEthos({ code: (G.week % 2 === 0 ? -1 : 0), ranch: (G.week % 2 === 0 ? -1 : 0) });
     toast(actualGain > 0
-      ? `${h.name} gained +${actualGain} ${stat.toUpperCase()} (${nextVal}/${statCap}) & -${fatHeal}% fatigue!`
-      : `${h.name}’s ${stat.toUpperCase()} is at peak cap (${statCap}) — recovered -${fatHeal}% fatigue!`);
+      ? `${h.name} gained +${actualGain} ${stat.toUpperCase()} (${nextVal}/90 Train Cap) & -${fatHeal}% fatigue!`
+      : `${h.name}’s ${stat.toUpperCase()} reached the 90 Training Ceiling (${curVal}) — recovered -${fatHeal}% fatigue! (91–99 requires Breeding, Crowned Blood, or Grafts.)`);
   } else if (op === 'guards') {
     const cost = getStallGuardCost();
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
@@ -15935,36 +15964,45 @@ function resolveInquiryDecision(action, houseId = null) {
   btn.style.display = 'inline-flex';
 }
 
-function evalSingleTicketPayout(b, orderLanes, getOdds, carryObj = null) {
+function evalSingleTicketPayout(b, orderLanes, getOdds, carryObj = null, isBookie = false) {
   const [p1, p2, p3, p4] = orderLanes;
   let pay = 0;
   let ddCarryOut = false;
-  if (b.type === 'WIN' && b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
-  if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) pay += b.stake * (getOdds(b.picks[0]) * PLACE_ODDS_MULT + 1);
-  if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * SHOW_ODDS_MULT + 1);
+  const ticketCost = Number(b.cost) || (b.box
+    ? b.stake * (b.type === 'EXA' ? 2 : (b.type === 'TRI' ? 6 : (b.type === 'SUP' ? 24 : 1)))
+    : (b.type === 'ATB' ? b.stake * 3 : b.stake));
+  if (b.type === 'WIN' && b.picks[0] === p1) {
+    pay += applyBookieVigRebate(b.stake * (getOdds(p1) + 1), b.stake, isBookie);
+  }
+  if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) {
+    pay += applyBookieVigRebate(b.stake * calcPlaceMultiplier(getOdds(b.picks[0])), b.stake, isBookie);
+  }
+  if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) {
+    pay += applyBookieVigRebate(b.stake * calcShowMultiplier(getOdds(b.picks[0])), b.stake, isBookie);
+  }
   if (b.type === 'ATB') {
-    if (b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
-    if ([p1, p2].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * PLACE_ODDS_MULT + 1);
-    if ([p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * SHOW_ODDS_MULT + 1);
+    if (b.picks[0] === p1) pay += applyBookieVigRebate(b.stake * (getOdds(p1) + 1), b.stake, isBookie);
+    if ([p1, p2].includes(b.picks[0])) pay += applyBookieVigRebate(b.stake * calcPlaceMultiplier(getOdds(b.picks[0])), b.stake, isBookie);
+    if ([p1, p2, p3].includes(b.picks[0])) pay += applyBookieVigRebate(b.stake * calcShowMultiplier(getOdds(b.picks[0])), b.stake, isBookie);
   }
   if (b.type === 'QUIN' && b.picks.includes(p1) && b.picks.includes(p2)) {
-    pay += b.stake * calcExoticMultiplier('QUIN', [getOdds(p1), getOdds(p2)]);
+    pay += applyBookieVigRebate(b.stake * calcExoticMultiplier('QUIN', [getOdds(p1), getOdds(p2)]), ticketCost, isBookie);
   }
   if (b.type === 'EXA') {
     const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2)) : (b.picks[0] === p1 && b.picks[1] === p2);
-    if (hit) pay += b.stake * calcExoticMultiplier('EXA', [getOdds(p1), getOdds(p2)]);
+    if (hit) pay += applyBookieVigRebate(b.stake * calcExoticMultiplier('EXA', [getOdds(p1), getOdds(p2)]), ticketCost, isBookie);
   }
   if (b.type === 'TRI') {
     const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2) && b.picks.includes(p3)) : (b.picks[0] === p1 && b.picks[1] === p2 && b.picks[2] === p3);
-    if (hit) pay += b.stake * calcExoticMultiplier('TRI', [getOdds(p1), getOdds(p2), getOdds(p3)]);
+    if (hit) pay += applyBookieVigRebate(b.stake * calcExoticMultiplier('TRI', [getOdds(p1), getOdds(p2), getOdds(p3)]), ticketCost, isBookie);
   }
   if (b.type === 'SUP') {
     const hit = b.box ? [p1,p2,p3,p4].every(x => b.picks.includes(x)) : (b.picks[0]===p1 && b.picks[1]===p2 && b.picks[2]===p3 && b.picks[3]===p4);
-    if (hit) pay += b.stake * calcExoticMultiplier('SUP', [getOdds(p1), getOdds(p2), getOdds(p3), getOdds(p4)]);
+    if (hit) pay += applyBookieVigRebate(b.stake * calcExoticMultiplier('SUP', [getOdds(p1), getOdds(p2), getOdds(p3), getOdds(p4)]), ticketCost, isBookie);
   }
   if (b.type === 'DD' && b.picks[0] === p1) {
     if (carryObj) {
-      pay += carryObj.stake * (carryObj.leg1Odds + 1) * (getOdds(p1) + 1) * DD_POOL_MULT;
+      pay += applyBookieVigRebate(carryObj.stake * (carryObj.leg1Odds + 1) * (getOdds(p1) + 1) * DD_POOL_MULT, carryObj.stake, isBookie);
     } else {
       ddCarryOut = true;
     }
@@ -15980,18 +16018,18 @@ function resolveAllRaceTickets(orderLanes, isPreview) {
   const incomingCarry = G.dailyDoubleCarry ? { ...G.dailyDoubleCarry } : null;
 
   // At most ONE winning DD ticket consumes an incoming Leg-1 carry for a Leg-2 payout
-  const bookieVigMult = (G && G.origin === 'bookie') ? 1.15 : 1.0;
+  const isBookie = Boolean(G && G.origin === 'bookie');
   let carryConsumed = false;
   let nextCarry = null;
   const details = (wr.bets || []).map(b => {
     const useCarry = Boolean(incomingCarry && !carryConsumed && b.type === 'DD' && b.picks[0] === orderLanes[0]);
-    const res = evalSingleTicketPayout(b, orderLanes, getOdds, useCarry ? incomingCarry : null);
+    const res = evalSingleTicketPayout(b, orderLanes, getOdds, useCarry ? incomingCarry : null, isBookie);
     if (useCarry) {
       carryConsumed = true;
     } else if (res.ddCarryOut && !nextCarry) {
       nextCarry = { stake: b.stake, leg1Odds: getOdds(orderLanes[0]) };
     }
-    const ticketPay = res.pay > 0 ? Math.round(res.pay * bookieVigMult) : 0;
+    const ticketPay = res.pay > 0 ? Math.round(res.pay) : 0;
     total += ticketPay;
     return { bet: b, pay: ticketPay, carried: !useCarry && res.ddCarryOut };
   });
@@ -16514,15 +16552,15 @@ function completeReckoning(mode) {
     if ((h.commissionHeat || 0) > 0) h.commissionHeat = Math.max(0, h.commissionHeat - 10);
   });
 
-  // Organic Season-over-Season AI Stable Progression (~60 OVR S1 -> ~67 S3 -> ~74-78 S5; Coalition ~81-84)
+  // Organic Season-over-Season AI Stable Progression (~62 OVR S1 -> ~70 S3 -> ~80-83 S5; Coalition ~84-87)
   const nextSeason = (G.season || 1) + 1;
   const coalIds = (G.coalition && G.coalition.active && Array.isArray(G.coalition.members)) ? G.coalition.members : [];
   G.houses.forEach(h => {
     const isCoal = coalIds.includes(h.id);
     const aiPatron = getHousePatronId(h);
     const aiRetireAge = aiPatron === 'glaaki' ? 9 : 7;
-    const seasonBaseTarget = Math.min(75, 58 + Math.round((nextSeason - 1) * 3.5)) + (isCoal ? 5 : 0);
-    const statCeiling = Math.min(isCoal ? 84 : 78, seasonBaseTarget + 4);
+    const seasonBaseTarget = Math.min(80, 60 + Math.round((nextSeason - 1) * 4.5)) + (isCoal ? 4 : 0);
+    const statCeiling = Math.min(isCoal ? 87 : 83, seasonBaseTarget + 4);
 
     h.horses = Array.isArray(h.horses) ? h.horses : [];
     h.horses.forEach(hh => {
@@ -16536,9 +16574,9 @@ function completeReckoning(mode) {
 
     // Off-Season conditioning on surviving AI runners
     h.horses.forEach(hh => {
-      const cap = Math.min(isCoal ? 86 : 80, Math.max(statCeiling, (hh.crownedBlood || hh.tripleCrown) ? statCeiling + 2 : statCeiling));
+      const cap = Math.min(isCoal ? 89 : 85, Math.max(statCeiling, (hh.crownedBlood || hh.tripleCrown) ? statCeiling + 2 : statCeiling));
       ['burst', 'speed', 'stamina', 'grit'].forEach(sk => {
-        const gain = rand(1, 2) + (isCoal ? 1 : 0);
+        const gain = rand(1, 3) + (isCoal ? 1 : 0);
         if ((hh[sk] || 50) < cap) {
           hh[sk] = clamp((hh[sk] || 50) + gain, 25, cap);
         }
@@ -16548,7 +16586,7 @@ function completeReckoning(mode) {
     // Replace retired veterans with season-scaled prospects (maintain 2 horses S1-S2, 3 horses S3+ for distance rotation)
     const desiredRosterSize = nextSeason >= 3 ? 3 : 2;
     while (h.horses.length < desiredRosterSize) {
-      const prospectBase = clamp(seasonBaseTarget + rand(-3, 2), 52, isCoal ? 81 : 76);
+      const prospectBase = clamp(seasonBaseTarget + rand(-3, 2), 54, isCoal ? 85 : 80);
       h.horses.push(generateHorse({
         houseId: h.id,
         patronId: aiPatron,
@@ -16562,7 +16600,7 @@ function completeReckoning(mode) {
     if (hj) {
       hj.age = (hj.age || 25) + 1;
       ['hands', 'nerve', 'whip'].forEach(jk => {
-        hj[jk] = clamp((hj[jk] || 55) + rand(0, 2) + (isCoal ? 1 : 0), 35, 90);
+        hj[jk] = clamp((hj[jk] || 55) + rand(1, 2) + (isCoal ? 1 : 0), 35, 92);
       });
     }
   });
