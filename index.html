@@ -2048,6 +2048,390 @@ button.rel-chip:active { transform: scale(0.96); }
   gap: 6px;
   margin-bottom: 6px;
 }
+
+/* ==========================================================================
+   v1.7.0 WAVE 4 — CLOCKER'S BOOK, TRACK BANNERS, VINTAGE TOTE, WAX SEALS & GRAIN
+   ========================================================================== */
+
+/* Subtle lightweight paper/leather stipple grain (~2.5% opacity, zero scroll jank) */
+:root {
+  --tactile-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23f2ede4' fill-opacity='0.026'%3E%3Crect x='3' y='5' width='1' height='1'/%3E%3Crect x='17' y='11' width='1' height='1'/%3E%3Crect x='31' y='3' width='1' height='1'/%3E%3Crect x='47' y='14' width='1' height='1'/%3E%3Crect x='59' y='7' width='1' height='1'/%3E%3Crect x='9' y='24' width='1' height='1'/%3E%3Crect x='25' y='29' width='1' height='1'/%3E%3Crect x='41' y='22' width='1' height='1'/%3E%3Crect x='55' y='31' width='1' height='1'/%3E%3Crect x='6' y='43' width='1' height='1'/%3E%3Crect x='21' y='49' width='1' height='1'/%3E%3Crect x='36' y='39' width='1' height='1'/%3E%3Crect x='51' y='47' width='1' height='1'/%3E%3Crect x='13' y='58' width='1' height='1'/%3E%3Crect x='29' y='55' width='1' height='1'/%3E%3Crect x='45' y='60' width='1' height='1'/%3E%3Crect x='61' y='53' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23000000' fill-opacity='0.032'%3E%3Crect x='11' y='9' width='1' height='1'/%3E%3Crect x='28' y='17' width='1' height='1'/%3E%3Crect x='49' y='6' width='1' height='1'/%3E%3Crect x='19' y='35' width='1' height='1'/%3E%3Crect x='38' y='44' width='1' height='1'/%3E%3Crect x='57' y='38' width='1' height='1'/%3E%3Crect x='4' y='54' width='1' height='1'/%3E%3Crect x='33' y='61' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+.card,
+.checklist-card,
+.intel-card {
+  background-image: var(--tactile-grain);
+}
+.card-violet {
+  background-image: var(--tactile-grain), linear-gradient(160deg, rgba(124, 92, 191, 0.13) 0%, var(--panel) 55%);
+}
+.card-crimson {
+  background-image: var(--tactile-grain), linear-gradient(160deg, rgba(184, 58, 58, 0.16) 0%, var(--panel) 58%);
+}
+.card-gold {
+  background-image: var(--tactile-grain), linear-gradient(160deg, rgba(212, 162, 76, 0.13) 0%, var(--panel) 60%);
+}
+.checklist-card.alert {
+  background-image: var(--tactile-grain), linear-gradient(155deg, rgba(184, 58, 58, 0.14) 0%, var(--panel) 60%);
+}
+.checklist-card.required {
+  background-image: var(--tactile-grain), linear-gradient(155deg, rgba(212, 162, 76, 0.12) 0%, var(--panel) 65%);
+}
+
+/* Weather & Triple Crown Track Banners */
+.track-banner-wrap {
+  width: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 162, 76, 0.28);
+  background: #131110;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.track-banner-wrap.crown-live {
+  border: 1.5px solid rgba(226, 182, 89, 0.78);
+  box-shadow: 0 0 0 1px rgba(212, 162, 76, 0.3), 0 4px 18px rgba(212, 162, 76, 0.22);
+}
+.track-banner-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 96px;
+}
+
+/* Atmospheric Modal Scene Headers */
+.modal-scene-hdr {
+  width: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #131110;
+  margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.modal-scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 72px;
+}
+
+/* Backroom Dilemma Kerosene Glow + Crest Watermark */
+.dilemma-scene-card {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    var(--tactile-grain),
+    radial-gradient(circle at 14% 12%, rgba(230, 164, 72, 0.22) 0%, rgba(184, 58, 58, 0.11) 46%, rgba(22, 18, 16, 0.96) 86%);
+  border-color: rgba(212, 152, 76, 0.44);
+}
+.dilemma-scene-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* House Dossier Header Watermark & Standing Wax Seal */
+.dossier-head-hero {
+  position: relative;
+  overflow: hidden;
+}
+.dossier-head-hero > *:not(.crest-watermark) {
+  position: relative;
+  z-index: 1;
+}
+.crest-watermark {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  opacity: 0.10;
+  pointer-events: none;
+  z-index: 0;
+  filter: saturate(0.85);
+}
+.wax-seal-svg {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.mini-crest-ico {
+  width: 14px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+
+/* Vintage Toteboard LED Odds Pills & Sharp Drop Indicator */
+.tote-odds {
+  background: linear-gradient(180deg, #17120c 0%, #0e0b08 100%);
+  border: 1px solid rgba(212, 162, 76, 0.36);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 12px;
+  color: #f0be60;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.72), 0 0 6px rgba(212, 162, 76, 0.12);
+}
+.odds-flash {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(184, 58, 58, 0.22);
+  border: 1px solid rgba(226, 120, 120, 0.48);
+  color: #f49292;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 9.5px;
+  letter-spacing: 0.03em;
+  animation: pulseLamp 0.9s infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .odds-flash,
+  .inquiry-lamp {
+    animation: none !important;
+  }
+}
+
+/* Perforated Vintage Tote Betting Tickets */
+.ticket-row.tote-ticket,
+.settled-ticket-stub {
+  position: relative;
+  background: linear-gradient(155deg, #241f18 0%, #181511 100%);
+  background-image: var(--tactile-grain), linear-gradient(155deg, #241f18 0%, #181511 100%);
+  border: 1px solid rgba(212, 162, 76, 0.36);
+  border-left: 3px solid var(--gold);
+  border-radius: 9px;
+  padding: 10px 15px 10px 16px;
+  margin-bottom: 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.06), 0 3px 10px rgba(0, 0, 0, 0.36);
+  overflow: visible;
+}
+.ticket-row.tote-ticket::before,
+.ticket-row.tote-ticket::after,
+.settled-ticket-stub::before,
+.settled-ticket-stub::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid rgba(212, 162, 76, 0.34);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ticket-row.tote-ticket::before,
+.settled-ticket-stub::before {
+  left: -6px;
+  border-left-color: transparent;
+}
+.ticket-row.tote-ticket::after,
+.settled-ticket-stub::after {
+  right: -6px;
+  border-right-color: transparent;
+}
+.ticket-perf-line {
+  border-top: 1px dashed rgba(212, 162, 76, 0.25);
+  margin-top: 6px;
+  padding-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ticket-stamp {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  transform: rotate(-8deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1.5px solid currentColor;
+  pointer-events: none;
+  opacity: 0.78;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+.ticket-stamp.stamp-punched {
+  color: #d4a24c;
+  background: rgba(212, 162, 76, 0.1);
+}
+.ticket-stamp.stamp-cashed {
+  color: #6bc489;
+  background: rgba(78, 154, 103, 0.12);
+}
+.ticket-stamp.stamp-burned {
+  color: #e27878;
+  background: rgba(184, 58, 58, 0.12);
+}
+.settled-ticket-stub {
+  padding: 7px 14px 7px 15px;
+  margin: 5px 0 0;
+}
+.settled-ticket-stub::before,
+.settled-ticket-stub::after {
+  background: var(--bg);
+}
+
+/* Post-Race Results Vintage Rubber-Ink Seals */
+.box-score-wrap {
+  position: relative;
+}
+.postrace-seal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(212, 162, 76, 0.32);
+}
+.postrace-ink-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: rotate(-5deg);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 2px solid currentColor;
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0.9;
+  user-select: none;
+}
+.postrace-ink-seal.seal-official {
+  color: #c8a25a;
+  background: rgba(212, 162, 76, 0.08);
+  border-color: rgba(212, 162, 76, 0.72);
+}
+.postrace-ink-seal.seal-photo {
+  color: #e6c278;
+  background: rgba(214, 168, 76, 0.14);
+  border-style: dashed;
+  border-color: rgba(230, 194, 120, 0.85);
+}
+.postrace-ink-seal.seal-dq {
+  color: #e57a7a;
+  background: rgba(184, 58, 58, 0.16);
+  border-color: rgba(214, 78, 78, 0.84);
+}
+.postrace-ink-seal.seal-triple {
+  color: #f4d284;
+  background: linear-gradient(145deg, rgba(212, 162, 76, 0.25), rgba(140, 96, 28, 0.18));
+  border: 3px double #f0c96b;
+  box-shadow: 0 0 12px rgba(212, 162, 76, 0.28);
+}
+.postrace-ink-seal.seal-sweep {
+  color: #dfb25e;
+  background: rgba(186, 134, 54, 0.16);
+  border: 2px solid #cfa049;
+}
+
+/* Clocker's Book Scouting Pips & Scouting Folio */
+.scout-pip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: rgba(163, 158, 149, 0.12);
+  color: #bdb7ad;
+  vertical-align: middle;
+  transition: transform 0.08s ease, filter 0.14s ease;
+  flex-shrink: 0;
+}
+.scout-pip:hover { filter: brightness(1.18); }
+.scout-pip:active { transform: scale(0.95); }
+.scout-pip.scout-cold {
+  background: rgba(140, 136, 128, 0.14);
+  border-color: rgba(163, 158, 149, 0.34);
+  color: #b7b1a6;
+}
+.scout-pip.scout-t1 {
+  background: rgba(47, 143, 131, 0.18);
+  border-color: rgba(70, 168, 155, 0.5);
+  color: #7cd8cc;
+}
+.scout-pip.scout-t2 {
+  background: rgba(212, 162, 76, 0.18);
+  border-color: rgba(212, 162, 76, 0.54);
+  color: var(--gold);
+}
+.scout-pip.scout-stale {
+  background: rgba(212, 132, 56, 0.22);
+  border-color: rgba(232, 166, 78, 0.68);
+  color: #f3c674;
+}
+.scout-pip.scout-blake {
+  background: rgba(124, 92, 191, 0.22);
+  border-color: rgba(154, 120, 224, 0.58);
+  color: #c8b6f2;
+}
+.scout-folio-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(155deg, rgba(212, 162, 76, 0.11) 0%, #171514 68%);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 10px 11px;
+  margin-bottom: 10px;
+}
+.scout-portraits-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.scout-locked-box {
+  background: rgba(16, 15, 14, 0.65);
+  border: 1px dashed rgba(163, 158, 149, 0.34);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.house-roster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  background: var(--leather);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  color: var(--cream);
+  font-family: var(--font-sans);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.house-roster-row:hover {
+  background: var(--leather-light);
+  border-color: var(--border-strong);
+}
 </style>
 </head>
 <body>
@@ -2137,7 +2521,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.6.0';
+const APP_VERSION = 'v1.7.0';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -3567,8 +3951,306 @@ function getHouseCrestSVG(id, size=34) {
   };
   const b = banners[id] || banners.player;
   const h = Math.round(size * 56 / 48);
-  const gid = `hg-${id}`;
+  const gid = `hg-${id}-${++_svgUid}`;
   return `<svg class="house-banner-svg" width="${size}" height="${h}" viewBox="0 0 48 56" role="img" aria-label="${id} house banner"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${b.g1}"/><stop offset="100%" stop-color="${b.g2}"/></linearGradient></defs><path d="M6 4 H42 V37 L24 52 L6 37 Z" fill="url(#${gid})" stroke="${b.rim}" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 7.5 H38.5 V35.2 L24 47.4 L9.5 35.2 Z" fill="none" stroke="${b.rim}" stroke-width="0.85" opacity="0.45"/>${b.art}</svg>`;
+}
+
+let _svgUid = 0;
+
+function getHouseMiniCrestSVG(id) {
+  return getHouseCrestSVG(id, 14).replace('class="house-banner-svg"', 'class="mini-crest-ico"');
+}
+
+function hexToRgba(hex, alpha = 0.16) {
+  const clean = String(hex || '#d4a24c').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+  const r = parseInt(full.slice(0, 2), 16) || 212;
+  const g = parseInt(full.slice(2, 4), 16) || 162;
+  const b = parseInt(full.slice(4, 6), 16) || 76;
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/* --- VISUAL PASS 2: STANDING WAX SEAL, TRACK BANNERS & MODAL SCENE HEADERS --- */
+function renderStandingWaxSealSVG(standing = 0) {
+  const val = Math.round(Number(standing) || 0);
+  const signVal = val > 0 ? `+${val}` : `${val}`;
+  let w1 = '#7c5d3a', w2 = '#4d3720', rim = '#c9a168', txt = '#f2e4c8', tier = 'NEUTRAL';
+  if (val >= 60) {
+    w1 = '#847434'; w2 = '#4a431b'; rim = '#e2be68'; txt = '#fbf1d0'; tier = 'PACT';
+  } else if (val >= 20) {
+    w1 = '#735a38'; w2 = '#46341d'; rim = '#cfa663'; txt = '#f5e7cc'; tier = 'CORDIAL';
+  } else if (val <= -55) {
+    w1 = '#8f2727'; w2 = '#4e1212'; rim = '#e27474'; txt = '#fde8e8'; tier = 'FEUD';
+  } else if (val <= -15) {
+    w1 = '#7e2a2a'; w2 = '#461515'; rim = '#d46666'; txt = '#fae2e2'; tier = 'HOSTILE';
+  }
+  const gid = `wax-${++_svgUid}`;
+  return `<svg class="wax-seal-svg" width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="Standing ${signVal} ${tier}"><defs><radialGradient id="${gid}" cx="36%" cy="30%" r="68%"><stop offset="0%" stop-color="${w1}"/><stop offset="100%" stop-color="${w2}"/></radialGradient></defs><path d="M32 3 C37 2 41 6 46 7 C51 8 55 12 57 17 C59 22 62 27 61 32 C60 37 59 42 56 47 C53 52 48 56 43 58 C38 60 32 62 27 60 C22 58 16 57 12 53 C8 49 5 43 4 38 C3 33 2 27 4 22 C6 17 9 11 14 8 C19 5 26 4 32 3 Z" fill="url(#${gid})" stroke="${rim}" stroke-width="1.35"/><circle cx="32" cy="32" r="21.5" fill="none" stroke="${rim}" stroke-width="1.4" opacity="0.72"/><circle cx="32" cy="32" r="18.2" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="1.1"/><text x="32" y="33" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14.5" font-weight="800" fill="${txt}">${signVal}</text><text x="32" y="44" text-anchor="middle" font-family="sans-serif" font-size="6.4" font-weight="800" letter-spacing="0.8" fill="${rim}">${tier}</text></svg>`;
+}
+
+function renderTrackBannerSVG(week, weather, distance, crownOnTheLine) {
+  const wStr = String(weather || 'Fast Dirt');
+  const isRain = /rain/i.test(wStr);
+  const isFog = /fog/i.test(wStr);
+  const isMud = /mud/i.test(wStr);
+  const isLeg1 = Number(week) === 4;
+  const isLeg2 = Number(week) === 8;
+  const isDerby = Number(week) === 12;
+  const isCrownLive = Boolean(crownOnTheLine);
+  const idBase = `tb-${++_svgUid}`;
+
+  // Dynamic sky & mesa palette
+  let sky1 = '#1c1816', sky2 = '#5e3c26', sky3 = '#a86f3e';
+  let mesa1 = '#38251c', mesa2 = '#241814';
+  let dirt1 = '#3a291d', dirt2 = '#231912';
+  let badgeLabel = `WEEK ${week} · ${wStr.toUpperCase()}`;
+  let trimColor = '#d4a24c';
+
+  if (isRain) {
+    sky1 = '#121820'; sky2 = '#232e3b'; sky3 = '#3b4a59';
+    mesa1 = '#1e252c'; mesa2 = '#151a20';
+    dirt1 = '#2a221c'; dirt2 = '#191410';
+  } else if (isFog) {
+    sky1 = '#1a1e20'; sky2 = '#394145'; sky3 = '#687173';
+    mesa1 = '#2d3336'; mesa2 = '#1f2326';
+    dirt1 = '#2f2922'; dirt2 = '#1c1814';
+  } else if (isMud) {
+    sky1 = '#191614'; sky2 = '#392e26'; sky3 = '#594637';
+    mesa1 = '#2b221c'; mesa2 = '#1b1511';
+    dirt1 = '#291d14'; dirt2 = '#150f0a';
+  }
+
+  if (isLeg1) {
+    sky1 = '#231312'; sky2 = '#6d2d20'; sky3 = '#c45b33';
+    mesa1 = '#4a2117'; mesa2 = '#2b130e';
+    trimColor = '#df6f45';
+    badgeLabel = '1ST JEWEL · RED DIRT STAKES';
+  } else if (isLeg2) {
+    sky1 = '#11161c'; sky2 = '#243038'; sky3 = '#46585c';
+    mesa1 = '#1b2429'; mesa2 = '#13191c';
+    trimColor = '#8cc7be';
+    badgeLabel = '2ND JEWEL · THE MISKATONIC';
+  } else if (isDerby) {
+    sky1 = '#101014'; sky2 = isCrownLive ? '#3b2c15' : '#25211c'; sky3 = isCrownLive ? '#856024' : '#4f3e26';
+    mesa1 = '#251e18'; mesa2 = '#161210';
+    trimColor = isCrownLive ? '#f2cb72' : '#d4a24c';
+    badgeLabel = isCrownLive ? 'TRIPLE CROWN ON THE LINE' : 'FINAL JEWEL · GRAND CALDERA DERBY';
+  }
+
+  // Optional celestial / weather / marquee layers
+  let celestialSvg = '';
+  if (isLeg2) {
+    celestialSvg = `
+      <circle cx="352" cy="24" r="24" fill="#b7d8d2" opacity="0.10"/>
+      <circle cx="352" cy="24" r="15" fill="none" stroke="#c8e2dd" stroke-width="1" opacity="0.34"/>
+      <circle cx="352" cy="24" r="8.5" fill="#ddeae5" opacity="0.86"/>
+    `;
+  } else if (!isRain && !isDerby) {
+    celestialSvg = `
+      <circle cx="358" cy="48" r="26" fill="${isLeg1 ? '#e67848' : '#e0a252'}" opacity="0.22"/>
+      <circle cx="358" cy="48" r="11" fill="${isLeg1 ? '#f09464' : '#ecc27b'}" opacity="0.65"/>
+    `;
+  }
+
+  let weatherSvg = '';
+  if (isRain) {
+    weatherSvg = `
+      <path d="M40 16 Q64 4 94 14 Q118 4 148 16 Q172 10 198 18 L40 18 Z" fill="#182029" opacity="0.72"/>
+      <path d="M250 14 Q282 2 316 14 Q346 4 384 15 Q412 8 438 17 L250 17 Z" fill="#182029" opacity="0.68"/>
+      <g stroke="#b6cadb" stroke-width="0.95" opacity="0.42" stroke-linecap="round">
+        <line x1="34" y1="8" x2="22" y2="34"/><line x1="68" y1="12" x2="54" y2="42"/><line x1="106" y1="6" x2="92" y2="38"/>
+        <line x1="146" y1="14" x2="132" y2="46"/><line x1="190" y1="8" x2="176" y2="40"/><line x1="236" y1="10" x2="222" y2="44"/>
+        <line x1="282" y1="6" x2="268" y2="38"/><line x1="326" y1="14" x2="312" y2="48"/><line x1="370" y1="8" x2="356" y2="40"/>
+        <line x1="414" y1="10" x2="400" y2="44"/><line x1="86" y1="42" x2="72" y2="74"/><line x1="168" y1="46" x2="154" y2="78"/>
+        <line x1="258" y1="44" x2="244" y2="76"/><line x1="348" y1="46" x2="334" y2="78"/><line x1="428" y1="42" x2="414" y2="74"/>
+      </g>
+    `;
+  } else if (isFog || isLeg2) {
+    weatherSvg = `
+      <g opacity="${isFog ? '0.42' : '0.28'}">
+        <ellipse cx="110" cy="60" rx="115" ry="12" fill="#c7d2d0"/>
+        <ellipse cx="290" cy="56" rx="135" ry="11" fill="#b8c6c4"/>
+        <ellipse cx="385" cy="68" rx="110" ry="10" fill="#d3dddb"/>
+        <ellipse cx="190" cy="70" rx="130" ry="9" fill="#c2cecc"/>
+      </g>
+    `;
+  } else if (isMud) {
+    weatherSvg = `
+      <g fill="#4b3625" opacity="0.72">
+        <ellipse cx="115" cy="84" rx="22" ry="3.2"/><ellipse cx="245" cy="86" rx="30" ry="3.6"/><ellipse cx="368" cy="83" rx="24" ry="3"/>
+      </g>
+      <g stroke="#6b4e37" stroke-width="1.2" fill="none" opacity="0.65" stroke-linecap="round">
+        <path d="M108 82 Q112 73 118 76"/><path d="M114 82 Q120 71 126 75"/>
+        <path d="M238 84 Q244 74 250 78"/><path d="M362 81 Q367 72 374 75"/>
+      </g>
+    `;
+  } else {
+    weatherSvg = `
+      <g fill="#e6bf78" opacity="0.28">
+        <circle cx="96" cy="76" r="1.4"/><circle cx="154" cy="72" r="1.1"/><circle cx="222" cy="75" r="1.5"/>
+        <circle cx="298" cy="71" r="1.2"/><circle cx="358" cy="76" r="1.4"/><circle cx="408" cy="73" r="1.1"/>
+      </g>
+    `;
+  }
+
+  const floodlightsSvg = (isDerby || isCrownLive) ? `
+    <g>
+      <line x1="68" y1="54" x2="68" y2="16" stroke="#3c352d" stroke-width="2.4"/>
+      <rect x="61" y="13" width="14" height="5" rx="1" fill="${isCrownLive ? '#f8dc8c' : '#e8cf96'}"/>
+      <polygon points="68,18 28,84 126,84" fill="${isCrownLive ? '#f4ca68' : '#e6cf98'}" opacity="${isCrownLive ? '0.20' : '0.13'}"/>
+      <line x1="392" y1="54" x2="392" y2="16" stroke="#3c352d" stroke-width="2.4"/>
+      <rect x="385" y="13" width="14" height="5" rx="1" fill="${isCrownLive ? '#f8dc8c' : '#e8cf96'}"/>
+      <polygon points="392,18 334,84 436,84" fill="${isCrownLive ? '#f4ca68' : '#e6cf98'}" opacity="${isCrownLive ? '0.20' : '0.13'}"/>
+      ${isCrownLive ? `<polygon points="230,10 154,84 306,84" fill="#f2c968" opacity="0.16"/><rect x="222" y="8" width="16" height="4.5" rx="1" fill="#fae29e"/>` : ''}
+    </g>
+  ` : '';
+
+  const railPosts = [16, 52, 88, 124, 160, 196, 232, 268, 304, 340, 376, 412, 446]
+    .map(x => `<rect x="${x}" y="66" width="2.5" height="12" fill="#e6dfd1" opacity="0.88"/>`).join('');
+
+  return `
+    <div class="track-banner-wrap ${isCrownLive ? 'crown-live' : ''}">
+      <svg class="track-banner-svg" viewBox="0 0 460 90" role="img" aria-label="Caldera Downs ${escapeHtml(wStr)} Track Banner">
+        <defs>
+          <linearGradient id="${idBase}-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${sky1}"/>
+            <stop offset="58%" stop-color="${sky2}"/>
+            <stop offset="100%" stop-color="${sky3}"/>
+          </linearGradient>
+          <linearGradient id="${idBase}-dirt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${dirt1}"/>
+            <stop offset="100%" stop-color="${dirt2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="460" height="90" fill="url(#${idBase}-sky)"/>
+        ${celestialSvg}
+        <!-- Distant Caldera Desert Mesas -->
+        <path d="M0 64 L32 45 L78 45 L98 54 L148 54 L172 37 L232 37 L254 52 L308 52 L334 33 L398 33 L424 49 L460 49 L460 70 L0 70 Z" fill="${mesa1}"/>
+        <path d="M0 66 L54 55 L118 55 L142 62 L212 62 L248 48 L292 48 L314 60 L388 60 L416 53 L460 53 L460 72 L0 72 Z" fill="${mesa2}"/>
+        <!-- Wooden Grandstand Silhouette -->
+        <g fill="#191614" stroke="${trimColor}" stroke-opacity="0.22" stroke-width="0.6">
+          <polygon points="88,43 226,43 216,35 98,35"/>
+          <rect x="96" y="43" width="122" height="23"/>
+          <line x1="112" y1="43" x2="112" y2="66" stroke="#2c2621" stroke-width="1.4"/>
+          <line x1="138" y1="43" x2="138" y2="66" stroke="#2c2621" stroke-width="1.4"/>
+          <line x1="164" y1="43" x2="164" y2="66" stroke="#2c2621" stroke-width="1.4"/>
+          <line x1="190" y1="43" x2="190" y2="66" stroke="#2c2621" stroke-width="1.4"/>
+          <rect x="104" y="48" width="106" height="3" fill="${trimColor}" opacity="0.28"/>
+          <rect x="104" y="55" width="106" height="2.5" fill="${trimColor}" opacity="0.18"/>
+        </g>
+        <!-- Tote Tower Silhouette -->
+        <rect x="274" y="46" width="34" height="20" rx="1.5" fill="#171412" stroke="${trimColor}" stroke-opacity="0.34" stroke-width="0.8"/>
+        <g fill="#e8b85c" opacity="0.72">
+          <rect x="279" y="50" width="6" height="2.2"/><rect x="288" y="50" width="6" height="2.2"/><rect x="297" y="50" width="6" height="2.2"/>
+          <rect x="279" y="55" width="8" height="2"/><rect x="291" y="55" width="12" height="2"/>
+        </g>
+        ${floodlightsSvg}
+        <!-- Track Dirt Surface -->
+        <rect x="0" y="72" width="460" height="18" fill="url(#${idBase}-dirt)"/>
+        <line x1="0" y1="73" x2="460" y2="73" stroke="#0e0b09" stroke-width="1.2" opacity="0.7"/>
+        <!-- Iconic White Rail Fence -->
+        <rect x="0" y="67.5" width="460" height="2.3" fill="#efe8db" opacity="0.92"/>
+        <rect x="0" y="72.5" width="460" height="1.5" fill="#d9d0c0" opacity="0.62"/>
+        ${railPosts}
+        <!-- Milepost Marker -->
+        <rect x="242" y="60" width="3.5" height="16" fill="#f2ede4"/>
+        <circle cx="243.75" cy="58.5" r="3.2" fill="${trimColor}" stroke="#181410" stroke-width="0.8"/>
+        ${weatherSvg}
+        <!-- Subtle Top Condition Strip -->
+        <rect x="8" y="7" width="${Math.min(255, badgeLabel.length * 6.4 + 18)}" height="16" rx="4" fill="rgba(16,14,12,0.72)" stroke="${trimColor}" stroke-opacity="0.48" stroke-width="0.8"/>
+        <text x="16" y="18" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.6" font-weight="800" letter-spacing="0.6" fill="${trimColor}">${escapeHtml(badgeLabel)}</text>
+        <text x="450" y="18" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.4" font-weight="700" fill="#e6dfd1" opacity="0.82">${escapeHtml(String(distance || ''))}</text>
+      </svg>
+    </div>
+  `;
+}
+
+function renderModalSceneHeaderSVG(kind) {
+  const uidBase = `msh-${++_svgUid}`;
+  if (kind === 'cellar') {
+    return `
+      <div class="modal-scene-hdr" style="border-color:rgba(124,92,191,0.34);">
+        <svg class="modal-scene-svg" viewBox="0 0 440 66" role="img" aria-label="Candlelit Rite Cellar Scene">
+          <defs>
+            <linearGradient id="${uidBase}-bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#141115"/>
+              <stop offset="100%" stop-color="#1e1817"/>
+            </linearGradient>
+            <radialGradient id="${uidBase}-c1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f2ba63" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#f2ba63" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="440" height="66" fill="url(#${uidBase}-bg)"/>
+          <!-- Stone Cellar Arches -->
+          <path d="M0 66 V22 Q45 6 90 22 V66 Z M105 66 V18 Q160 2 215 18 V66 Z M230 66 V18 Q285 2 340 18 V66 Z M355 66 V22 Q398 6 440 22 V66 Z" fill="#100e10" stroke="#2d262c" stroke-width="1.2"/>
+          <!-- Understated Chalk Geometry -->
+          <g stroke="#d9d1c2" stroke-opacity="0.20" fill="none" stroke-width="0.9">
+            <circle cx="220" cy="36" r="19"/>
+            <circle cx="220" cy="36" r="12" stroke-dasharray="2.5 2.5"/>
+            <polygon points="220,18 236,46 204,46"/>
+            <line x1="194" y1="36" x2="246" y2="36"/>
+          </g>
+          <!-- Warm Candles & Wax Drips -->
+          <circle cx="72" cy="40" r="24" fill="url(#${uidBase}-c1)"/>
+          <circle cx="368" cy="40" r="24" fill="url(#${uidBase}-c1)"/>
+          <rect x="69" y="45" width="6" height="16" rx="1" fill="#dcd3c1"/>
+          <path d="M70 46 V52 M74 47 V50" stroke="#f0e8d8" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M72 36 Q75 41 72 44 Q69 41 72 36 Z" fill="#f3be62"/>
+          <rect x="365" y="43" width="6" height="18" rx="1" fill="#dcd3c1"/>
+          <path d="M366 44 V53 M370 46 V50" stroke="#f0e8d8" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M368 34 Q371 39 368 42 Q365 39 368 34 Z" fill="#f3be62"/>
+          <rect x="0" y="61" width="440" height="5" fill="#120f0e"/>
+          <text x="12" y="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8" font-weight="700" letter-spacing="0.9" fill="#b7a2e8" opacity="0.72">CELLAR ARCHES · CHALK CIRCLE</text>
+        </svg>
+      </div>
+    `;
+  }
+  // 'auction' — Lantern-lit timber auction barn rafters & twilight paddock rail
+  return `
+    <div class="modal-scene-hdr" style="border-color:rgba(212,162,76,0.34);">
+      <svg class="modal-scene-svg" viewBox="0 0 440 66" role="img" aria-label="Lantern-Lit Auction Barn Scene">
+        <defs>
+          <linearGradient id="${uidBase}-abg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#191411"/>
+            <stop offset="65%" stop-color="#281d15"/>
+            <stop offset="100%" stop-color="#171310"/>
+          </linearGradient>
+          <radialGradient id="${uidBase}-lan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f2bf64" stop-opacity="0.48"/>
+            <stop offset="100%" stop-color="#f2bf64" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="440" height="66" fill="url(#${uidBase}-abg)"/>
+        <!-- Timber Barn Rafters -->
+        <g stroke="#3d2c1e" stroke-width="3.2" fill="none">
+          <line x1="0" y1="12" x2="440" y2="12"/>
+          <line x1="20" y1="0" x2="96" y2="28"/><line x1="420" y1="0" x2="344" y2="28"/>
+          <line x1="150" y1="0" x2="220" y2="16"/><line x1="290" y1="0" x2="220" y2="16"/>
+        </g>
+        <g stroke="#291d14" stroke-width="4.5">
+          <line x1="58" y1="12" x2="58" y2="66"/><line x1="382" y1="12" x2="382" y2="66"/>
+        </g>
+        <!-- Hanging Barn Lanterns -->
+        <circle cx="132" cy="30" r="28" fill="url(#${uidBase}-lan)"/>
+        <circle cx="308" cy="30" r="28" fill="url(#${uidBase}-lan)"/>
+        <line x1="132" y1="12" x2="132" y2="22" stroke="#8a7454" stroke-width="1.2"/>
+        <rect x="128" y="22" width="8" height="10" rx="1.5" fill="#2a2016" stroke="#d4a24c" stroke-width="1"/>
+        <circle cx="132" cy="27" r="2.2" fill="#f7d07a"/>
+        <line x1="308" y1="12" x2="308" y2="22" stroke="#8a7454" stroke-width="1.2"/>
+        <rect x="304" y="22" width="8" height="10" rx="1.5" fill="#2a2016" stroke="#d4a24c" stroke-width="1"/>
+        <circle cx="308" cy="27" r="2.2" fill="#f7d07a"/>
+        <!-- Twilight Paddock Rail Silhouette -->
+        <rect x="0" y="50" width="440" height="2" fill="#dfd5c2" opacity="0.58"/>
+        <rect x="0" y="56" width="440" height="1.5" fill="#bfb4a0" opacity="0.4"/>
+        <g fill="#dfd5c2" opacity="0.58">
+          <rect x="92" y="48" width="2.5" height="15"/><rect x="148" y="48" width="2.5" height="15"/><rect x="204" y="48" width="2.5" height="15"/>
+          <rect x="260" y="48" width="2.5" height="15"/><rect x="316" y="48" width="2.5" height="15"/>
+        </g>
+        <text x="220" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="#e6c47c" opacity="0.86">CALDERA TIMBER SALES RING</text>
+      </svg>
+    </div>
+  `;
 }
 
 /* ==========================================================================
@@ -3797,19 +4479,25 @@ function renderTargetRunnerPicker(inputId, selectedLane = null, excludeHouseId =
       ${list.map(e => {
         const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
         const isSel = e.lane === activeLane;
+        const ovrLbl = formatHorseOvrLabel(e.horse);
+        const scoutPip = renderScoutPip(e.horse, e.jockey, e.lane);
         return `
-          <button type="button" class="target-pick-item ${isSel ? selectedCls : ''}" data-lane="${e.lane}" onclick="selectTargetPick('${inputId}', ${e.lane}, '${selectedCls}')">
-            <div class="row" style="gap:6px; min-width:0;">
+          <div class="target-pick-item ${isSel ? selectedCls : ''}" role="button" tabindex="0" data-lane="${e.lane}" onclick="selectTargetPick('${inputId}', ${e.lane}, '${selectedCls}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTargetPick('${inputId}', ${e.lane}, '${selectedCls}');}">
+            <div class="row" style="gap:6px; min-width:0; flex:1;">
               ${renderPostBadge(e.lane, null, true)}
               <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
-              <div style="min-width:0;">
-                <div style="font-size:12px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${e.horse.name}</div>
+              <div style="min-width:0; flex:1;">
+                <div class="row" style="gap:4px; flex-wrap:wrap;">
+                  <span style="font-size:12px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${e.horse.name}</span>
+                  <span class="ovr-badge" style="padding:1px 5px; font-size:8.5px;">${ovrLbl}</span>
+                  ${scoutPip}
+                </div>
                 <div class="xs muted" style="font-size:10px;">${e.houseName}${isFav ? ' · <strong class="teal">FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
                 ${clockersOn ? renderClockerTell(e) : ''}
               </div>
             </div>
             <span class="tote-odds" style="font-size:11.5px;">${e.odds.toFixed(1)}x</span>
-          </button>
+          </div>
         `;
       }).join('')}
     </div>
@@ -4462,7 +5150,10 @@ function bindPatron(holderId, patronId, initialDevotion = 60) {
   st.devotion = clamp(initialDevotion, 1, 100);
   st.forsakenSeasons = 0;
   G.pantheon[patronId] = { holderId };
-  if (holderId !== 'player') syncHousePatronLabel(st);
+  if (holderId !== 'player') {
+    syncHousePatronLabel(st);
+    markHouseRitesStale(st);
+  }
   return true;
 }
 
@@ -4937,11 +5628,18 @@ function migrateState(st) {
     if (!hasAnyRel) seedHouseRelationships(st.houses);
   }
   syncPantheon(st);
+  if (!st.scoutBook || typeof st.scoutBook !== 'object') {
+    st.scoutBook = { horses: {}, jockeys: {} };
+  } else {
+    if (!st.scoutBook.horses || typeof st.scoutBook.horses !== 'object') st.scoutBook.horses = {};
+    if (!st.scoutBook.jockeys || typeof st.scoutBook.jockeys !== 'object') st.scoutBook.jockeys = {};
+  }
   if (st.weeklyRace) {
     if (st.weeklyRace.playerQualified === undefined) st.weeklyRace.playerQualified = true;
     if (st.weeklyRace.weatherTack === undefined) st.weeklyRace.weatherTack = false;
     if (st.weeklyRace.taintSweep === undefined) st.weeklyRace.taintSweep = null;
     if (st.weeklyRace.mcallisterFreeGuard === undefined) st.weeklyRace.mcallisterFreeGuard = false;
+    if (st.weeklyRace.clockerSweepUsed === undefined) st.weeklyRace.clockerSweepUsed = false;
     if (st.weeklyRace.crownLeg === undefined) st.weeklyRace.crownLeg = st.week === 4 ? 1 : (st.week === 8 ? 2 : (st.week === 12 ? 3 : 0));
     if (st.weeklyRace.isMarquee === undefined) st.weeklyRace.isMarquee = st.week === 4 || st.week === 8;
     if (st.weeklyRace.ptsMult === undefined) st.weeklyRace.ptsMult = (st.week === 4 || st.week === 8) ? 1.5 : 1;
@@ -5095,6 +5793,7 @@ function startNewCareer(origin) {
     weeklyDilemma: null,
     weeklyRace: null,
     auctionLots: [],
+    scoutBook: { horses: {}, jockeys: {} },
     gameOver: false
   };
 
@@ -5150,6 +5849,500 @@ function renderClockerTell(e) {
   const tt = getTaintTier(e.horse.taint || 0);
   const fat = e.horse.fatigue || 0;
   return `<div class="clocker-tell">${esIcon('eye')} Clockers: Sta <strong>${e.horse.stamina}</strong> · Fat <strong class="${fat >= 40 ? 'crimson' : 'green'}">${fat}%</strong> · <strong style="color:${tt.color};">${tt.label} (${e.horse.taint})</strong></div>`;
+}
+
+/* ==========================================================================
+   3C. v1.7.0 CLOCKER'S BOOK — RIVAL HORSE & JOCKEY SCOUTING SYSTEM
+   ========================================================================== */
+function ensureScoutBook(st = G) {
+  if (!st) return { horses: {}, jockeys: {} };
+  if (!st.scoutBook || typeof st.scoutBook !== 'object') st.scoutBook = { horses: {}, jockeys: {} };
+  if (!st.scoutBook.horses || typeof st.scoutBook.horses !== 'object') st.scoutBook.horses = {};
+  if (!st.scoutBook.jockeys || typeof st.scoutBook.jockeys !== 'object') st.scoutBook.jockeys = {};
+  return st.scoutBook;
+}
+
+function getHorseScoutEntry(horseId) {
+  const sb = ensureScoutBook();
+  return (horseId && sb.horses[horseId]) ? sb.horses[horseId] : { tier: 0, racesSeen: 0, staleGraft: false, blakeUnmasked: false };
+}
+
+function ensureHorseScoutEntry(horseId) {
+  const sb = ensureScoutBook();
+  if (!sb.horses[horseId]) {
+    sb.horses[horseId] = { tier: 0, racesSeen: 0, staleGraft: false, blakeUnmasked: false };
+  }
+  return sb.horses[horseId];
+}
+
+function getJockeyScoutEntry(jockeyId) {
+  const sb = ensureScoutBook();
+  return (jockeyId && sb.jockeys[jockeyId]) ? sb.jockeys[jockeyId] : { tier: 0, racesSeen: 0, staleGraft: false };
+}
+
+function ensureJockeyScoutEntry(jockeyId) {
+  const sb = ensureScoutBook();
+  if (!sb.jockeys[jockeyId]) {
+    sb.jockeys[jockeyId] = { tier: 0, racesSeen: 0, staleGraft: false };
+  }
+  return sb.jockeys[jockeyId];
+}
+
+function isRivalHorse(horse) {
+  if (!horse || !horse.id) return false;
+  if (horse.houseId === 'player') return false;
+  if (G && Array.isArray(G.horses) && G.horses.some(x => x.id === horse.id)) return false;
+  if (G && Array.isArray(G.breedingBarn) && G.breedingBarn.some(x => x.id === horse.id)) return false;
+  if (G && Array.isArray(G.auctionLots) && G.auctionLots.some(l => l.horse && l.horse.id === horse.id)) return false;
+  return true;
+}
+
+function isRivalJockey(jockey) {
+  if (!jockey || !jockey.id) return false;
+  if (!jockey.houseId || jockey.houseId === 'player') return false;
+  if (G && Array.isArray(G.jockeys) && G.jockeys.some(x => x.id === jockey.id)) return false;
+  if (G && Array.isArray(G.freeJockeys) && G.freeJockeys.some(x => x.id === jockey.id)) return false;
+  return true;
+}
+
+function getHorseScoutTier(horse) {
+  if (!horse) return 0;
+  if (!isRivalHorse(horse)) return 2;
+  const entry = getHorseScoutEntry(horse.id);
+  let tier = clamp(entry.tier || 0, 0, 2);
+  // Training Track Lv. 3 (Backside Clockers) auto-reveals Tier 1 on every rival entered in this week's race
+  if (tier < 1 && hasBacksideClockers() && G && G.weeklyRace && Array.isArray(G.weeklyRace.entries)) {
+    if (G.weeklyRace.entries.some(e => e.horse && e.horse.id === horse.id)) {
+      tier = 1;
+    }
+  }
+  return tier;
+}
+
+function getJockeyScoutTier(jockey) {
+  if (!jockey) return 0;
+  if (!isRivalJockey(jockey)) return 2;
+  const entry = getJockeyScoutEntry(jockey.id);
+  let tier = clamp(entry.tier || 0, 0, 2);
+  if (tier < 1 && hasBacksideClockers() && G && G.weeklyRace && Array.isArray(G.weeklyRace.entries)) {
+    if (G.weeklyRace.entries.some(e => e.jockey && e.jockey.id === jockey.id)) {
+      tier = 1;
+    }
+  }
+  return tier;
+}
+
+function formatRoughOvrBand(ovr) {
+  const band = Math.max(20, Math.floor((Number(ovr) || 50) / 10) * 10);
+  return `~${band}s`;
+}
+
+function formatHorseOvrLabel(horse) {
+  if (!horse) return '—';
+  const ovr = horseOVR(horse);
+  return getHorseScoutTier(horse) >= 1 ? String(ovr) : formatRoughOvrBand(ovr);
+}
+
+function isBlakeScrambled(houseId, horseId) {
+  if (houseId !== 'blake') return false;
+  if (hasHouseFavor('blake')) return false;
+  const entry = getHorseScoutEntry(horseId);
+  return !entry.blakeUnmasked;
+}
+
+function getClockerCost(baseCost, houseId = null) {
+  let cost = Number(baseCost) || 300;
+  if (houseId === 'blake') cost *= 2; // Shifting Odds 2x cost
+  if (G && G.upgrades && (G.upgrades.track || 1) >= 2) {
+    cost = Math.round((cost * 0.65) / 5) * 5; // Training Track Lv. 2+ 35% discount
+  }
+  return Math.max(50, cost);
+}
+
+function markHorseStaleGraft(horseId) {
+  if (!G || !horseId) return;
+  const sb = ensureScoutBook();
+  if (sb.horses[horseId] && (sb.horses[horseId].tier || 0) >= 1) {
+    sb.horses[horseId].staleGraft = true;
+  }
+}
+
+function markHouseRitesStale(house) {
+  if (!house || !Array.isArray(house.horses)) return;
+  house.horses.forEach(hh => markHorseStaleGraft(hh.id));
+}
+
+function renderScoutPip(horse, jockey = null, lane = null) {
+  if (!horse || !isRivalHorse(horse)) return '';
+  const tier = getHorseScoutTier(horse);
+  const entry = getHorseScoutEntry(horse.id);
+  const houseId = horse.houseId || '';
+  const blakeScr = tier >= 2 && isBlakeScrambled(houseId, horse.id);
+  const stale = Boolean(entry.staleGraft && tier >= 1);
+  let cls = 'scout-cold';
+  let label = 'Cold';
+  if (stale) {
+    cls = 'scout-stale';
+    label = `T${tier} · Rite?`;
+  } else if (blakeScr) {
+    cls = 'scout-blake';
+    label = 'T2 · Blake';
+  } else if (tier >= 2) {
+    cls = 'scout-t2';
+    label = 'T2';
+  } else if (tier >= 1) {
+    cls = 'scout-t1';
+    label = 'T1';
+  }
+  const jid = jockey && jockey.id ? jockey.id : '';
+  const laneArg = (lane !== null && lane !== undefined) ? Number(lane) : 'null';
+  return `<button type="button" class="scout-pip ${cls}" onclick="event.stopPropagation(); ES.openScoutModal('${horse.id}', '${jid}', ${laneArg})" title="Open Clocker's Book Scouting Folio">${esIcon('eye')} ${label}</button>`;
+}
+
+function resolveScoutSubjects(horseId, jockeyId = null, raceEntry = null) {
+  let entry = (raceEntry && typeof raceEntry === 'object') ? raceEntry : null;
+  if (!entry && raceEntry !== null && raceEntry !== undefined && G?.weeklyRace?.entries) {
+    entry = G.weeklyRace.entries.find(e => e.lane === Number(raceEntry)) || null;
+  }
+  if (!entry && horseId && G?.weeklyRace?.entries) {
+    entry = G.weeklyRace.entries.find(e => e.horse && e.horse.id === horseId) || null;
+  }
+
+  let house = null;
+  let horse = null;
+  if (entry && entry.horse && (!horseId || entry.horse.id === horseId)) {
+    house = G.houses.find(h => h.id === entry.houseId) || null;
+    horse = (house && house.horses.find(hh => hh.id === entry.horse.id)) || entry.horse;
+  }
+  if (!horse && horseId && G && Array.isArray(G.houses)) {
+    for (const h of G.houses) {
+      const found = (h.horses || []).find(hh => hh.id === horseId);
+      if (found) { house = h; horse = found; break; }
+    }
+  }
+  if (!horse && jockeyId && G && G.houseJockeys) {
+    for (const hid of Object.keys(G.houseJockeys)) {
+      if (G.houseJockeys[hid] && G.houseJockeys[hid].id === jockeyId) {
+        house = G.houses.find(h => h.id === hid) || null;
+        horse = house && house.horses && house.horses[0] ? house.horses[0] : null;
+        break;
+      }
+    }
+  }
+
+  let jockey = null;
+  if (entry && entry.jockey && (!jockeyId || entry.jockey.id === jockeyId)) {
+    jockey = entry.jockey;
+  }
+  if (!jockey && jockeyId && G && G.houseJockeys) {
+    for (const hid of Object.keys(G.houseJockeys)) {
+      if (G.houseJockeys[hid] && G.houseJockeys[hid].id === jockeyId) {
+        jockey = G.houseJockeys[hid];
+        if (!house) house = G.houses.find(h => h.id === hid) || null;
+        break;
+      }
+    }
+  }
+  if (!jockey && house && G.houseJockeys && G.houseJockeys[house.id]) {
+    jockey = G.houseJockeys[house.id];
+  }
+  return { horse, jockey, house, entry };
+}
+
+function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
+  if (!G) return;
+  const prevSheet = (activeSheet && activeSheet.type !== 'scout') ? activeSheet : (activeSheet && activeSheet.returnSheet ? activeSheet.returnSheet : null);
+  const { horse, jockey, house, entry } = resolveScoutSubjects(horseId, jockeyId, raceEntry);
+  if (!horse) return toast('Runner dossier not found.');
+
+  const laneVal = entry ? entry.lane : (typeof raceEntry === 'number' ? raceEntry : null);
+  const houseId = (house && house.id) || horse.houseId || (entry && entry.houseId) || '';
+  const houseName = (house && house.name) || (entry && entry.houseName) || getHouseShortName(houseId);
+  const jid = jockey ? jockey.id : '';
+
+  activeSheet = { type: 'scout', horseId: horse.id, jockeyId: jid, lane: laneVal, returnSheet: prevSheet };
+
+  const hTier = getHorseScoutTier(horse);
+  const jTier = jockey ? getJockeyScoutTier(jockey) : hTier;
+  const effTier = Math.max(hTier, 0);
+  const hEntry = getHorseScoutEntry(horse.id);
+  const racesSeen = hEntry.racesSeen || 0;
+  const staleGraft = Boolean(hEntry.staleGraft && hTier >= 1);
+  const blakeScr = isBlakeScrambled(houseId, horse.id);
+  const isBlake = houseId === 'blake';
+  const blakeHouse = G.houses.find(x => x.id === 'blake');
+  const blakeFavors = blakeHouse ? (blakeHouse.favorsOwedToPlayer || 0) : 0;
+  const trackLv = (G.upgrades && G.upgrades.track) || 1;
+  const clockersAutoT1 = hasBacksideClockers() && Boolean(entry);
+
+  const tierLabel = effTier >= 2 ? 'Tier 2 · Backside Dossier' : (effTier >= 1 ? 'Tier 1 · Clocked' : 'Tier 0 · Cold');
+  const tierBadgeCls = effTier >= 2 ? 'badge-gold' : (effTier >= 1 ? 'badge-teal' : '');
+
+  const costT1 = getClockerCost(300, houseId);
+  const costT2 = getClockerCost(750, houseId);
+  const costRefresh = getClockerCost(300, houseId);
+
+  const rec = horse.record || { starts: 0, wins: 0, places: 0, shows: 0, earnings: 0 };
+  const wr = G.weeklyRace;
+  const syn = (jockey && effTier >= 1)
+    ? computePairingSynergy(horse, jockey, wr ? wr.distance : 'Mile (8F)', wr ? wr.weather : 'Fast Dirt')
+    : null;
+  const tt = getTaintTier(horse.taint || 0);
+  const portraitHorse = (effTier >= 2 && !blakeScr) || clockersAutoT1 ? horse : { ...horse, taint: 0 };
+
+  const backBtnHtml = prevSheet
+    ? `<button type="button" class="btn btn-sm" onclick="ES.returnFromScoutModal()">← Back</button>`
+    : `<button type="button" class="btn btn-sm" onclick="closeModal()">Close</button>`;
+
+  openModal(`
+    ${sheetHeader(`${esIcon('eye')} Clocker’s Book · Scouting Folio`, `${houseName} · Cash ${fmt$(G.cash)}`)}
+
+    <div class="scout-folio-hero" style="border-color:${house ? hexToRgba(house.c1, 0.48) : 'var(--border-strong)'};">
+      <div class="scout-portraits-pair">
+        ${renderHorsePortraitSVG(portraitHorse, 62)}
+        ${jockey ? renderJockeyPortraitSVG(jockey, 52) : ''}
+      </div>
+      <div style="flex:1; min-width:0;">
+        <div class="between" style="gap:6px; align-items:flex-start;">
+          <div style="min-width:0;">
+            <div class="row wrap" style="gap:5px;">
+              ${entry ? renderPostBadge(entry.lane, null, true) : ''}
+              <strong class="serif" style="font-size:15px;">${escapeHtml(horse.name)}</strong>
+            </div>
+            <div class="xs muted" style="margin-top:2px;">
+              ${getHouseMiniCrestSVG(houseId)} <button type="button" class="head-name-link" style="font-size:11px; font-weight:600;" onclick="ES.openHouseModal('${houseId}')">${escapeHtml(houseName)} ↗</button>
+              ${jockey ? ` · Rider: <strong style="color:var(--cream);">${escapeHtml(jockey.name)}</strong>` : ''}
+            </div>
+          </div>
+          ${entry ? `<span class="tote-odds">${entry.odds.toFixed(1)}-1</span>` : ''}
+        </div>
+        <div class="row wrap" style="gap:5px; margin-top:6px;">
+          <span class="badge ${tierBadgeCls}">${tierLabel}</span>
+          <span class="ovr-badge">${effTier >= 1 ? `OVR ${horseOVR(horse)}` : `OVR ${formatRoughOvrBand(horseOVR(horse))}`}</span>
+          ${entry && entry.oddsMoved ? `<span class="odds-flash">SHARP ↓</span>` : ''}
+          ${staleGraft ? `<span class="badge badge-crimson">NEW RITE?</span>` : ''}
+        </div>
+      </div>
+    </div>
+
+    <!-- Public Racing Form (Always Visible) -->
+    <div class="card" style="padding:9px 11px; margin-bottom:10px;">
+      <div class="between xs" style="margin-bottom:4px;">
+        <strong class="gold" style="text-transform:uppercase; letter-spacing:0.05em;">Public Racing Form</strong>
+        <span class="muted mono">Races Seen: ${racesSeen} (Auto T1 @ 1 · T2 @ 3)</span>
+      </div>
+      <div class="xs" style="color:var(--cream);">
+        ${horse.age}yo ${horse.sex} · Record: <strong class="mono">${rec.wins}-${rec.places}-${rec.shows}</strong> (${rec.starts} starts · ${fmt$(rec.earnings || 0)})
+      </div>
+      ${(isBlake || trackLv >= 2) ? `
+        <div class="xs muted" style="margin-top:4px;">
+          ${isBlake ? `<span class="violet"><strong>House Blake Shifting Odds:</strong> 2× cash clocking fees${blakeScr ? ' &amp; Tier 2 traits scrambled until Blake Sworn Pact (60+) or 1 Favor burned.' : ' (Unmasked).'}</span>` : ''}
+          ${trackLv >= 2 ? `${isBlake ? '<br>' : ''}<span class="teal"><strong>Training Track Lv.${trackLv}:</strong> -35% Clocker cash fees${trackLv >= 3 ? ' + Free Tier 1 on race card' : ''}.</span>` : ''}
+        </div>
+      ` : ''}
+    </div>
+
+    <!-- Tier 1: Clocked (Stats & Pairing Synergy) -->
+    <div class="section-title" style="margin-top:2px;">
+      <span>Tier 1 · Clocked Stats &amp; Synergy</span>
+      <span class="badge ${effTier >= 1 ? 'badge-teal' : ''}">${effTier >= 1 ? 'UNLOCKED' : 'LOCKED'}</span>
+    </div>
+    ${effTier >= 1 ? `
+      <div class="card" style="padding:10px 11px; margin-bottom:10px;">
+        <div class="grid4" style="margin-bottom:8px;">
+          <div class="stat-box"><div class="k">Burst</div><div class="v">${horse.burst}</div></div>
+          <div class="stat-box"><div class="k">Speed</div><div class="v">${horse.speed}</div></div>
+          <div class="stat-box"><div class="k">Stamina</div><div class="v">${horse.stamina}</div></div>
+          <div class="stat-box"><div class="k">Grit</div><div class="v">${horse.grit}</div></div>
+        </div>
+        ${jockey ? `
+          <div class="between xs" style="padding-top:6px; border-top:1px solid var(--border); margin-bottom:6px;">
+            <span>Jockey: <strong style="color:var(--cream);">${escapeHtml(jockey.name)}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${jockeyOVR(jockey)}</span></span>
+            <span class="muted">${jockey.discipline} · <strong style="color:var(--cream);">${jockey.morality}</strong></span>
+          </div>
+          <div class="grid3" style="margin-bottom:7px;">
+            <div class="stat-box"><div class="k">Hands</div><div class="v">${jockey.hands}</div></div>
+            <div class="stat-box"><div class="k">Nerve</div><div class="v">${jockey.nerve}</div></div>
+            <div class="stat-box"><div class="k">Whip</div><div class="v">${jockey.whip}</div></div>
+          </div>
+        ` : ''}
+        ${syn ? `
+          <div class="between" style="padding:6px 8px; background:rgba(16,15,14,0.62); border:1px solid var(--border); border-radius:9px;">
+            <span class="xs muted">Live Pairing Synergy (${wr ? `${wr.distance} · ${wr.weather}` : 'Card'})</span>
+            <span class="badge ${syn.cls}">${syn.verdict}</span>
+          </div>
+        ` : ''}
+      </div>
+    ` : `
+      <div class="scout-locked-box">
+        <div class="xs muted">${esIcon('eye')} <strong>Clock to reveal</strong> exact 4 Core Stats, Horse &amp; Jockey OVR, Jockey Discipline/Morality, and live Pairing Synergy.</div>
+      </div>
+    `}
+
+    <!-- Tier 2: Backside Dossier (Traits, Jockey Flaw, Fatigue & Taint) -->
+    <div class="section-title" style="margin-top:2px;">
+      <span>Tier 2 · Backside Dossier (Traits &amp; Dirt)</span>
+      <span class="badge ${effTier >= 2 ? (blakeScr ? 'badge-violet' : 'badge-gold') : ''}">${effTier >= 2 ? (blakeScr ? 'SCRAMBLED' : 'UNLOCKED') : 'LOCKED'}</span>
+    </div>
+    ${effTier >= 2 ? (blakeScr ? `
+      <div class="card card-violet" style="padding:10px 11px; margin-bottom:10px;">
+        <div class="between" style="margin-bottom:5px;">
+          <strong class="violet">${esIcon('eye')} Scrambled by Blake (Shifting Odds)</strong>
+          <span class="badge badge-violet">MASKED</span>
+        </div>
+        <p class="xs muted" style="margin:0 0 8px;">Victor Blake’s touts fed contradictory barn sheets to the paddock clockers. Reach a <strong>Blake Sworn Pact (60+ Standing)</strong> or burn <strong>1 Blake Favor</strong> to unmask this runner’s traits, fatigue, and Taint.</p>
+        <button type="button" class="btn btn-xs btn-violet btn-block" ${blakeFavors < 1 ? 'disabled' : ''} onclick="ES.unmaskBlakeRunner('${horse.id}', '${jid}', ${laneVal !== null ? laneVal : 'null'})">
+          ${esIcon('waxSeal')} Burn 1 Blake Favor to Unmask (${blakeFavors} Favor${blakeFavors === 1 ? '' : 's'} Owed)
+        </button>
+      </div>
+    ` : `
+      <div class="card" style="padding:10px 11px; margin-bottom:10px;">
+        <div class="grid2" style="margin-bottom:8px;">
+          <div class="stat-box">
+            <div class="k">Current Fatigue</div>
+            <div class="v ${(horse.fatigue || 0) >= 40 ? 'crimson' : 'green'}">${horse.fatigue || 0}%</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Taint Tier</div>
+            <div class="v" style="color:${tt.color}; font-size:12.5px;">${tt.label} (${horse.taint || 0})</div>
+          </div>
+        </div>
+        <div class="trait-grid" style="margin-top:0;">
+          <div class="trait-slot brand">
+            <div class="t-lbl">Bloodline Brand</div>
+            <div class="t-name gold">${horse.brand} T${horse.brandTier || 1}${horse.chimera ? ' · Chimera' : ''}</div>
+            <div class="t-desc">${getBrandDesc(horse.brand)}</div>
+          </div>
+          <div class="trait-slot quirk">
+            <div class="t-lbl">Natural Quirk</div>
+            <div class="t-name ${horse.quirk?.good ? 'teal' : 'crimson'}">${horse.quirk ? horse.quirk.name : 'None'}</div>
+            <div class="t-desc">${horse.quirk ? horse.quirk.desc : ''}</div>
+          </div>
+          <div class="trait-slot graft">
+            <div class="t-lbl">Trained / Grafted Slot</div>
+            ${staleGraft
+              ? `<div class="t-name gold">${esIcon('alert')} New Rite?</div><div class="t-desc">Shadow cellar activity detected — re-clock (${fmt$(costRefresh)}) or run Morning Clocker Sweep to reveal.</div>`
+              : `<div class="t-name green">${horse.grafted || 'Unassigned'}</div><div class="t-desc">${horse.grafted ? getTraitDesc(horse.grafted) : 'No active cellar graft detected.'}</div>`}
+          </div>
+          <div class="trait-slot deep">
+            <div class="t-lbl">Deep Slot</div>
+            ${staleGraft
+              ? `<div class="t-name violet">${esIcon('alert')} New Rite?</div><div class="t-desc">Rite signature shifted since last clock.</div>`
+              : `<div class="t-name violet">${horse.deepUnlocked ? (horse.deepTrait || 'Awakened (Open)') : 'Locked'}</div><div class="t-desc">${horse.deepTrait ? getTraitDesc(horse.deepTrait) : (horse.deepUnlocked ? 'Open occult channel.' : 'Dormant pureblood bloodline.')}</div>`}
+          </div>
+        </div>
+        ${jockey ? `
+          <div class="explainer-box xs" style="margin:8px 0 0;">
+            <div><strong class="teal">Jockey Signature:</strong> ${jockey.ability?.name || 'None'} — <span class="muted">${jockey.ability?.desc || ''}</span></div>
+            <div style="margin-top:3px;"><strong class="crimson">Jockey Flaw / Quirk:</strong> ${jockey.quirk?.name || 'None'} — <span class="muted">${jockey.quirk?.desc || ''}</span></div>
+          </div>
+        ` : ''}
+      </div>
+    `) : `
+      <div class="scout-locked-box">
+        <div class="xs muted">${esIcon('eye')} <strong>Clock to reveal</strong> all 4 Trait Slots (Brand, Quirk, Grafted, Deep), Jockey Signature Ability &amp; Flaw, Current Fatigue, and Taint Tier.</div>
+        ${clockersAutoT1 && entry ? `<div style="margin-top:6px;">${renderClockerTell(entry)}</div>` : ''}
+      </div>
+    `}
+
+    <!-- One-Tap Scouting Actions (0 AP) -->
+    <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
+      ${(hTier < 1 || jTier < 1) ? `
+        <button type="button" class="btn btn-sm btn-teal btn-block" ${G.cash < costT1 ? 'disabled' : ''} onclick="ES.clockRivalTarget('${horse.id}', '${jid}', 1, ${laneVal !== null ? laneVal : 'null'})">
+          ${esIcon('eye')} Clock Workout (${fmt$(costT1)} · 0 AP) → Tier 1
+        </button>
+      ` : ''}
+      ${(hTier < 2 || jTier < 2) ? `
+        <button type="button" class="btn btn-sm btn-gold btn-block" ${G.cash < costT2 ? 'disabled' : ''} onclick="ES.clockRivalTarget('${horse.id}', '${jid}', 2, ${laneVal !== null ? laneVal : 'null'})">
+          ${esIcon('ledger')} Bribe Backside Groom (${fmt$(costT2)} · 0 AP) → Tier 2
+        </button>
+      ` : ''}
+      ${(hTier >= 2 && staleGraft) ? `
+        <button type="button" class="btn btn-sm btn-gold btn-block" ${G.cash < costRefresh ? 'disabled' : ''} onclick="ES.clockRivalTarget('${horse.id}', '${jid}', 2, ${laneVal !== null ? laneVal : 'null'})">
+          ${esIcon('eye')} Re-Clock New Rite (${fmt$(costRefresh)} · 0 AP)
+        </button>
+      ` : ''}
+    </div>
+
+    <div class="grid2">
+      ${backBtnHtml}
+      <button type="button" class="btn btn-sm btn-gold" onclick="ES.openHouseModal('${houseId}')">${esIcon('temple')} House Dossier</button>
+    </div>
+  `);
+}
+
+function returnFromScoutModal() {
+  const prev = activeSheet && activeSheet.returnSheet ? activeSheet.returnSheet : null;
+  if (!prev) return closeModal();
+  activeSheet = prev;
+  refreshActiveSheet();
+}
+
+function clockRivalTarget(horseId, jockeyId, targetTier, lane = null) {
+  if (!G || !horseId) return;
+  const { horse, jockey, house, entry } = resolveScoutSubjects(horseId, jockeyId, lane);
+  if (!horse) return;
+  const houseId = (house && house.id) || horse.houseId || (entry && entry.houseId) || '';
+  const hEntry = ensureHorseScoutEntry(horse.id);
+  const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
+  const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
+  const baseCost = (targetTier === 1 || isRefreshOnly) ? 300 : 750;
+  const cost = getClockerCost(baseCost, houseId);
+  if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
+
+  G.cash -= cost;
+  hEntry.tier = Math.max(hEntry.tier || 0, clamp(targetTier, 1, 2));
+  hEntry.staleGraft = false;
+  if (jEntry) {
+    jEntry.tier = Math.max(jEntry.tier || 0, clamp(targetTier, 1, 2));
+    jEntry.staleGraft = false;
+  }
+  SFX.ticketPunch();
+  saveGame(false);
+  renderAll();
+  openScoutModal(horse.id, jockey ? jockey.id : null, lane);
+  toast(isRefreshOnly
+    ? `Re-clocked ${horse.name} — new cellar rite dossier refreshed!`
+    : `Clocked ${horse.name}${jockey ? ` & ${jockey.name}` : ''} to Tier ${hEntry.tier}!`);
+}
+
+function unmaskBlakeRunner(horseId, jockeyId, lane = null) {
+  if (!G || !horseId) return;
+  const blake = G.houses.find(h => h.id === 'blake');
+  if (!blake || (blake.favorsOwedToPlayer || 0) < 1) {
+    return toast('Need 1 Favor owed by House Blake to unmask this runner.');
+  }
+  blake.favorsOwedToPlayer = Math.max(0, blake.favorsOwedToPlayer - 1);
+  blake.grudgeLog = blake.grudgeLog || [];
+  blake.grudgeLog.unshift(`S${G.season} W${G.week}: Burned 1 Blake Favor to unmask scrambled Clocker dossier.`);
+  const hEntry = ensureHorseScoutEntry(horseId);
+  hEntry.blakeUnmasked = true;
+  hEntry.staleGraft = false;
+  SFX.ticketPunch();
+  saveGame(false);
+  renderAll();
+  openScoutModal(horseId, jockeyId || null, lane);
+  toast('Burned 1 Blake Favor — Tier 2 Backside Dossier unmasked!');
+}
+
+function resolvePostRace(sorted) {
+  if (!G || !Array.isArray(sorted)) return;
+  ensureScoutBook();
+  sorted.forEach(r => {
+    if (!r || r.isPlayer) return;
+    if (r.horse && r.horse.id && isRivalHorse(r.horse)) {
+      const he = ensureHorseScoutEntry(r.horse.id);
+      he.racesSeen = (he.racesSeen || 0) + 1;
+      if (he.racesSeen >= 3) he.tier = Math.max(he.tier || 0, 2);
+      else if (he.racesSeen >= 1) he.tier = Math.max(he.tier || 0, 1);
+    }
+    if (r.jockey && r.jockey.id && isRivalJockey(r.jockey)) {
+      const je = ensureJockeyScoutEntry(r.jockey.id);
+      je.racesSeen = (je.racesSeen || 0) + 1;
+      if (je.racesSeen >= 3) je.tier = Math.max(je.tier || 0, 2);
+      else if (je.racesSeen >= 1) je.tier = Math.max(je.tier || 0, 1);
+    }
+  });
 }
 
 function renderTripleCrownTracker(compact = false) {
@@ -5362,9 +6555,9 @@ function openCommissionLobbyModal() {
           <div class="bar-track" style="margin:7px 0 6px;"><div class="bar-fill" style="width:${pct}%; background:${idx === 0 ? 'var(--gold)' : 'var(--violet)'};"></div></div>
           <div class="row wrap" style="gap:4px; margin-bottom:8px;">
             <span class="xs muted" style="margin-right:2px;">Backers:</span>
-            ${t.isPlayerPick ? `<span class="rel-chip player-ally">Red Hollow (+${t.playerWeight})</span>` : ''}
+            ${t.isPlayerPick ? `<span class="rel-chip player-ally">${getHouseMiniCrestSVG('player')} Red Hollow (+${t.playerWeight})</span>` : ''}
             ${t.backers.length
-              ? t.backers.map(hid => `<button type="button" class="rel-chip" onclick="ES.openHeadModal('${hid}')">${getHouseShortName(hid)} ↗</button>`).join('')
+              ? t.backers.map(hid => `<button type="button" class="rel-chip" onclick="ES.openHeadModal('${hid}')">${getHouseMiniCrestSVG(hid)} ${getHouseShortName(hid)} ↗</button>`).join('')
               : '<span class="xs muted">No Houses yet</span>'}
           </div>
           ${!locked ? `
@@ -5479,6 +6672,24 @@ function setupRaceWeek() {
       if (l1House && !fieldHouses.some(x => x.id === l1House.id)) {
         fieldHouses[fieldHouses.length - 1] = l1House;
       }
+    }
+  }
+
+  // Occasional AI Shadow House cellar graft/rite activity (triggers Stale Graft Detection on scouted runners)
+  const aiShadowHouses = fieldHouses.filter(h => h && h.patronId && Array.isArray(h.horses) && h.horses.length);
+  if (aiShadowHouses.length && Math.random() < 0.36) {
+    const graftHouse = pick(aiShadowHouses);
+    const occultTincs = TINCTURES.filter(t => t.taint > 0);
+    const scoutedCandidates = graftHouse.horses.filter(hh => getHorseScoutEntry(hh.id).tier >= 1);
+    const targetH = scoutedCandidates.length ? pick(scoutedCandidates) : pick(graftHouse.horses);
+    const tinc = pick(occultTincs);
+    if (targetH && tinc) {
+      targetH.grafted = tinc.trait;
+      targetH.deepUnlocked = true;
+      targetH.deepTrait = tinc.trait;
+      targetH.taint = clamp((targetH.taint || 0) + Math.round(tinc.taint * 0.45), 0, 100);
+      targetH[tinc.stat] = clamp((targetH[tinc.stat] || 50) + Math.min(2, tinc.val), 1, 99);
+      markHorseStaleGraft(targetH.id);
     }
   }
 
@@ -5819,6 +7030,7 @@ function setupRaceWeek() {
     distance, weather, purse,
     playerQualified,
     weatherTack: false,
+    clockerSweepUsed: false,
     entries,
     incomingPlot,
     taintSweep,
@@ -5955,6 +7167,7 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'legends') openHallOfLegendsModal(activeSheet.tab || 'derby');
   else if (activeSheet.type === 'blackmail') openBlackmailModal();
   else if (activeSheet.type === 'commission-lobby') openCommissionLobbyModal();
+  else if (activeSheet.type === 'scout') openScoutModal(activeSheet.horseId, activeSheet.jockeyId, activeSheet.lane);
 }
 
 let dilemmaIntelTab = 'involved';
@@ -6221,6 +7434,7 @@ function renderAgenda() {
 
   html += `
     <div class="card card-gold">
+      ${renderTrackBannerSVG(G.week, wr.weather, wr.distance, wr.tripleCrownOnTheLine)}
       <div class="between">
         <div>
           <div class="serif gold" style="font-size:16px;">${wr.name}</div>
@@ -6384,8 +7598,9 @@ function renderAgenda() {
     (G.upgrades.security || 1) >= 3 ? 'Iron-Clad Barn Lv.3' : null,
     wr.stallGuards > 0 ? (wr.mcallisterFreeGuard && wr.stallGuards === 1 ? 'McAllister Free Guard' : `Guards x${wr.stallGuards}`) : null,
     wr.weatherTack ? 'Weather Tack' : null,
+    wr.clockerSweepUsed ? 'Clockers Swept' : null,
     wr.commissionBribed ? 'Steward Bribed' : null
-  ].filter(Boolean).join(' · ') || 'Legal prep, Stall Guards, Sabotage & Ally Ops';
+  ].filter(Boolean).join(' · ') || 'Legal prep, Morning Clocker Sweep, Guards & Sabotage';
   html += `
     <button class="checklist-card ${G.ap === 0 ? 'done' : ''}" onclick="openSheet('ops')">
       <div class="check-num">3</div>
@@ -6458,22 +7673,23 @@ function renderHouseRelChips(h, kind, clickable = false) {
   const ids = ((kind === 'allies' ? h.allies : h.enemies) || []).filter(x => x && x !== 'player');
   const chips = ids.map(id => {
     const label = getHouseShortName(id);
+    const crest = getHouseMiniCrestSVG(id);
     if (clickable) {
-      return `<button type="button" class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}" onclick="ES.openHouseModal('${id}')">${label} ↗</button>`;
+      return `<button type="button" class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}" onclick="event.stopPropagation(); ES.openHouseModal('${id}')">${crest} ${label} ↗</button>`;
     }
-    return `<span class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}">${label}</span>`;
+    return `<span class="rel-chip ${kind === 'allies' ? 'ally' : 'enemy'}">${crest} ${label}</span>`;
   });
 
   // Dynamic Standing-driven Red Hollow (You) chip (never stored in persisted arrays)
   if (kind === 'allies' && h.standing >= 60) {
     chips.unshift(clickable
-      ? `<button type="button" class="rel-chip player-ally" onclick="closeModal(true); switchTab('stable');">${esIcon('waxSeal')} Red Hollow (You) ↗</button>`
-      : `<span class="rel-chip player-ally">${esIcon('waxSeal')} Red Hollow (You)</span>`
+      ? `<button type="button" class="rel-chip player-ally" onclick="event.stopPropagation(); closeModal(true); switchTab('stable');">${getHouseMiniCrestSVG('player')} Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-ally">${getHouseMiniCrestSVG('player')} Red Hollow (You)</span>`
     );
   } else if (kind === 'enemies' && h.standing <= -15) {
     chips.unshift(clickable
-      ? `<button type="button" class="rel-chip player-enemy" onclick="closeModal(true); switchTab('stable');">${esIcon('swords')} Red Hollow (You) ↗</button>`
-      : `<span class="rel-chip player-enemy">${esIcon('swords')} Red Hollow (You)</span>`
+      ? `<button type="button" class="rel-chip player-enemy" onclick="event.stopPropagation(); closeModal(true); switchTab('stable');">${getHouseMiniCrestSVG('player')} Red Hollow (You) ↗</button>`
+      : `<span class="rel-chip player-enemy">${getHouseMiniCrestSVG('player')} Red Hollow (You)</span>`
     );
   }
 
@@ -6561,7 +7777,7 @@ function renderDilemmaIntelBody(d) {
           <div class="explainer-box xs" style="margin:0 0 6px; padding:7px 9px; background:#181818;">
             <strong class="gold">This Week’s Runner:</strong>
             ${runner
-              ? `${renderPostBadge(runner.lane, null, true)} <strong>${runner.horse.name}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${horseOVR(runner.horse)}</span> · <span class="mono gold">${runner.odds.toFixed(1)}x</span>${isFav ? ' <span class="badge badge-teal">FAV</span>' : ''}${runner.oddsMoved ? ' <span class="odds-flash">SHARP ↓</span>' : ''}`
+              ? `${renderPostBadge(runner.lane, null, true)} <strong>${runner.horse.name}</strong> <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${formatHorseOvrLabel(runner.horse)}</span> ${renderScoutPip(runner.horse, runner.jockey, runner.lane)} · <span class="mono gold">${runner.odds.toFixed(1)}x</span>${isFav ? ' <span class="badge badge-teal">FAV</span>' : ''}${runner.oddsMoved ? ' <span class="odds-flash">SHARP ↓</span>' : ''}`
               : '<span class="muted">Not racing this week</span>'}
           </div>
 
@@ -6583,7 +7799,7 @@ function renderDilemmaIntelBody(d) {
         <div class="between">
           <div>
             <strong class="serif gold" style="font-size:14px;">${wr.name}</strong>
-            <div class="xs muted">${wr.distance} · ${wr.weather} · Purse <strong class="gold">${fmt$(wr.purse)}</strong></div>
+            <div class="xs muted">${wr.distance} · ${wr.weather} · Purse <strong class="gold">${fmt$(wr.purse)}</strong> · Tap rivals to clock</div>
           </div>
           <div class="row" style="gap:4px;">
             ${clockersOn ? `<span class="badge badge-teal">Clockers Lv.3</span>` : ''}
@@ -6596,15 +7812,19 @@ function renderDilemmaIntelBody(d) {
           const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
           const invRole = roleMap[e.houseId] || null;
           const hlCls = e.isPlayer ? 'hl-player' : (invRole ? 'hl-involved' : '');
+          const ovrLbl = e.isPlayer ? horseOVR(e.horse) : formatHorseOvrLabel(e.horse);
+          const scoutPip = e.isPlayer ? '' : renderScoutPip(e.horse, e.jockey, e.lane);
+          const rowClick = e.isPlayer ? '' : `onclick="ES.openScoutModal('${e.horse.id}', '${e.jockey ? e.jockey.id : ''}', ${e.lane})" style="cursor:pointer;"`;
           return `
-            <div class="intel-race-row ${hlCls}">
+            <div class="intel-race-row ${hlCls}" ${rowClick}>
               <div class="row" style="gap:6px;">
                 ${renderPostBadge(e.lane)}
                 <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
                 <div>
-                  <div style="font-size:12.5px; font-weight:700;">
-                    ${e.horse.name}
-                    <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span>
+                  <div class="row wrap" style="gap:4px; font-size:12.5px; font-weight:700;">
+                    <span>${e.horse.name}</span>
+                    <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${ovrLbl}</span>
+                    ${scoutPip}
                     ${e.isPlayer ? '<span class="badge badge-gold">YOU</span>' : ''}
                     ${invRole ? `<span class="badge ${invRole === 'TARGET' ? 'badge-crimson' : 'badge-gold'}">${invRole}</span>` : ''}
                   </div>
@@ -6678,7 +7898,8 @@ function buildDilemmaSheet() {
       ${needsCash > 0 ? `<span class="badge ${canAfford ? 'badge-green' : 'badge-crimson'}">${canAfford ? `Can Afford ${fmt$(needsCash)}` : `Short ${fmt$(needsCash - G.cash)}`}</span>` : ''}
     </div>
 
-    <div class="card card-crimson" style="margin-bottom:10px; padding:11px 12px;">
+    <div class="card card-crimson dilemma-scene-card" style="margin-bottom:10px; padding:11px 12px;">
+      <div class="crest-watermark">${getHouseCrestSVG(d.houseId, 118)}</div>
       <div class="rival-head-banner" style="margin-bottom:8px;">
         <button type="button" class="head-click-wrap" onclick="ES.openHeadModal('${d.houseId}')" title="Open ${escapeHtml(dHead.name)} Leader Folio">
           ${renderPersonPortrait(dHead.img, dHead.name, dHead.accent, 'portrait-md')}
@@ -7111,12 +8332,15 @@ function buildOpsSheet() {
     ${wr.mcallisterFreeGuard ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">${esIcon('shield')} House McAllister Sworn Pact:</strong> 1 Free Stall Guard is automatically stationed at Red Hollow this week (blocks 1 rival hit &amp; catches them red-handed).</div>` : ''}
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (1 AP Each)</span></div>
-    <div class="grid2" style="margin-bottom:10px;">
+    <div class="grid2" style="margin-bottom:8px;">
       <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} Train Runner (${fmt$(trainCost)})</button>
       <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)})</button>
       <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">${esIcon('weather')} Weather Tack (${fmt$(tackCost)})</button>
       <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">${esIcon('gavel')} Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
     </div>
+    <button class="btn btn-sm btn-teal btn-block" style="margin-bottom:10px;" ${G.ap<1 || wr.clockerSweepUsed?'disabled':''} onclick="doPaddockOp('clocker_sweep')">
+      ${esIcon('eye')} ${wr.clockerSweepUsed ? 'Morning Clocker Sweep Complete (Done This Week)' : 'Morning Clocker Sweep ($0 · 1 AP) — +1 Intel Tier on All Rivals'}
+    </button>
     ${castaigneActive ? `<div class="xs teal" style="margin:-4px 0 8px;">* House Castaigne Sworn Pact: 20% off reputation/heat cooling applied.</div>` : ''}
 
     <div class="section-title"><span>${esIcon('skull', 'crimson')} Shadow Sabotage &amp; Framing (1 AP)</span><span class="xs ${zamaActive ? 'teal' : 'muted'}">${sabRelPct}% Reliability${zamaActive ? ' (Zamacona +10%)' : ''}</span></div>
@@ -7182,20 +8406,35 @@ function buildBettingSheet() {
     ${sheetHeader(`${esIcon('ticket')} Betting Window`, `${wr.name} · Cash ${fmt$(G.cash)}`)}
     ${G.dailyDoubleCarry ? `<div class="card card-gold small">${esIcon('ticket', 'gold')} <strong>Daily Double Leg 2 Active!</strong> Pick a Win horse with <strong>Daily Double</strong> to complete your ${fmt$(G.dailyDoubleCarry.stake)} ticket (${G.dailyDoubleCarry.leg1Odds}x carried).</div>` : ''}
 
-    <div class="section-title" style="margin-top:2px;"><span>Live Toteboard</span><span class="xs muted">${clockersOn ? '<span class="badge badge-teal" style="padding:1px 6px; font-size:9px;">Backside Clockers Lv.3</span>' : 'Tap runners to pick'}</span></div>
+    <div class="section-title" style="margin-top:2px;"><span>Live Toteboard</span><span class="xs muted">${clockersOn ? '<span class="badge badge-teal" style="padding:1px 6px; font-size:9px;">Backside Clockers Lv.3</span>' : 'Tap runner to pick · Tap pip to clock'}</span></div>
     <div class="card list-card">
       ${entries.map(e => {
         const pickedIdx = betDraft.picks.indexOf(e.lane);
         const tt = getTaintTier(e.horse.taint);
         const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
+        const hTier = e.isPlayer ? 2 : getHorseScoutTier(e.horse);
+        const blakeScr = !e.isPlayer && isBlakeScrambled(e.houseId, e.horse.id);
+        const ovrLbl = e.isPlayer ? horseOVR(e.horse) : formatHorseOvrLabel(e.horse);
+        const scoutPip = e.isPlayer ? '' : renderScoutPip(e.horse, e.jockey, e.lane);
+        const showTaint = e.isPlayer || (hTier >= 2 && !blakeScr) || clockersOn;
+        const rec = e.horse.record || { wins: 0, places: 0, shows: 0 };
+        const subMeta = showTaint
+          ? `<span style="color:${tt.color};">${tt.label}</span>`
+          : `<span class="mono">Form ${rec.wins}-${rec.places}-${rec.shows}</span>`;
         return `
           <div class="tote-row ${pickedIdx>=0?'picked':''}" onclick="toggleBetPick(${e.lane}, ${curInfo.n})">
             <div class="row">
               ${renderPostBadge(e.lane)}
               <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
               <div>
-                <div style="font-weight:700; font-size:13px;">${e.horse.name} <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${horseOVR(e.horse)}</span> ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''} ${isFav?'<span class="badge badge-teal">FAV</span>':''}</div>
-                <div class="xs muted">${e.houseName} · <span style="color:${tt.color};">${tt.label}</span> ${e.oddsMoved?'<span class="odds-flash">▼ SHARP MONEY</span>':''}</div>
+                <div class="row wrap" style="gap:4px; font-weight:700; font-size:13px;">
+                  <span>${e.horse.name}</span>
+                  <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${ovrLbl}</span>
+                  ${scoutPip}
+                  ${e.isPlayer?'<span class="badge badge-gold">YOU</span>':''}
+                  ${isFav?'<span class="badge badge-teal">FAV</span>':''}
+                </div>
+                <div class="xs muted">${e.houseName} · ${subMeta} ${e.oddsMoved?'<span class="odds-flash">SHARP ↓</span>':''}</div>
                 ${(!e.isPlayer && clockersOn) ? renderClockerTell(e) : ''}
               </div>
             </div>
@@ -7275,8 +8514,8 @@ function buildBettingSheet() {
       <button class="btn btn-gold btn-block" ${(!est.ready || est.duplicate) ? 'disabled' : ''} onclick="placeBet(${totalCost})">${esIcon('ticket')} Place Ticket (${fmt$(totalCost)})</button>
     </div>
 
-    <div class="section-title"><span>Active Tickets (${wr.bets.length})</span></div>
-    ${wr.bets.length ? wr.bets.map(b => {
+    <div class="section-title"><span>Active Tickets (${wr.bets.length})</span><span class="xs muted mono">CALDERA MUTUEL WINDOWS</span></div>
+    ${wr.bets.length ? wr.bets.map((b, bIdx) => {
       const bEst = estimateBetPayout(b);
       const bLbl = BET_TYPE_INFO[b.type]?.lbl || b.type;
       let payoutLine = '';
@@ -7291,13 +8530,17 @@ function buildBettingSheet() {
         payoutLine = `Est. Payout: <strong class="gold">${fmt$(b.estPayout)}</strong>`;
       }
       return `
-        <div class="ticket-row">
-          <div class="between small">
-            <span class="row" style="gap:6px;"><strong class="gold">${bLbl}</strong>${b.box ? '<span class="badge badge-teal">BOX</span>' : ''}</span>
-            <span class="mono" style="font-weight:700;">Cost ${fmt$(b.cost)}</span>
+        <div class="ticket-row tote-ticket">
+          <span class="ticket-stamp stamp-punched">PUNCHED</span>
+          <div class="between small" style="padding-right:76px;">
+            <span class="row" style="gap:6px;"><strong class="gold mono">${bLbl.toUpperCase()}</strong>${b.box ? '<span class="badge badge-teal">BOX</span>' : ''}</span>
+            <span class="mono xs muted">S${G.season}·W${G.week}·#${String(bIdx + 1).padStart(2, '0')}</span>
           </div>
           <div class="ticket-picks">${formatTicketPicks(b)}</div>
-          ${payoutLine ? `<div class="xs muted mono" style="margin-top:3px;">${payoutLine}</div>` : ''}
+          <div class="ticket-perf-line xs mono">
+            <span class="muted">Stake <strong style="color:var(--cream);">${fmt$(b.cost)}</strong></span>
+            ${payoutLine ? `<span class="muted">${payoutLine}</span>` : ''}
+          </div>
         </div>
       `;
     }).join('') : '<div class="xs muted" style="margin-bottom:10px;">No tickets placed for this race yet.</div>'}
@@ -7320,6 +8563,7 @@ function buildCellarSheet() {
   const canBloodPurge = Boolean(cellarLv >= 3 && selHorse && selHorse.taint > 0 && G.cash >= 2000);
   return `
     ${sheetHeader(`${esIcon('vial')} Clandestine Rite Cellar`, `Lv. ${cellarLv} (-${cellarLv * 4} Taint/Rite) · Cash ${fmt$(G.cash)}`)}
+    ${renderModalSceneHeaderSVG('cellar')}
     <div class="card card-violet" style="padding:11px;">
       <div class="between"><strong class="violet">${esIcon('vial')} Apothecary &amp; Grafting Bench</strong><span class="badge badge-violet">-${cellarLv * 4} Taint</span></div>
       <p class="xs muted" style="margin:4px 0 0;">Apply forbidden tinctures to unlock the Deep Slot or spike stats (+6 Devotion), or use Pureblood Liniment to scrub Taint (-12 Devotion if pledged).${patronNote}</p>
@@ -7527,6 +8771,28 @@ function doPaddockOp(op) {
     G.weeklyRace.commissionBribed = true;
     G.heat = Math.max(0, G.heat - 12);
     toast('Steward bribed. Post-race lab checks will look the other way.');
+  } else if (op === 'clocker_sweep') {
+    if (G.weeklyRace.clockerSweepUsed) return toast('Morning Clocker Sweep already used this week.');
+    G.ap--;
+    G.weeklyRace.clockerSweepUsed = true;
+    let upgraded = 0;
+    (G.weeklyRace.entries || []).forEach(e => {
+      if (e.horse && e.horse.id && isRivalHorse(e.horse)) {
+        const he = ensureHorseScoutEntry(e.horse.id);
+        const curTier = getHorseScoutTier(e.horse);
+        he.tier = Math.min(2, Math.max(he.tier || 0, curTier) + 1);
+        he.staleGraft = false;
+        upgraded++;
+      }
+      if (e.jockey && e.jockey.id && isRivalJockey(e.jockey)) {
+        const je = ensureJockeyScoutEntry(e.jockey.id);
+        const curJTier = getJockeyScoutTier(e.jockey);
+        je.tier = Math.min(2, Math.max(je.tier || 0, curJTier) + 1);
+        je.staleGraft = false;
+      }
+    });
+    SFX.ticketPunch();
+    toast(`Morning Clocker Sweep complete! +1 Intel Tier & stale rites refreshed on ${upgraded} rival runners.`);
   }
   recalcOdds(); saveGame(false); renderAll(); refreshActiveSheet();
 }
@@ -7657,6 +8923,7 @@ function renderOffSeasonAgenda() {
 
   let html = `
     <div class="card card-gold">
+      ${renderModalSceneHeaderSVG('auction')}
       <div class="between">
         <div>
           <div class="serif gold" style="font-size:16px;">${esIcon('lantern')} Off-Season Ledger</div>
@@ -8133,6 +9400,7 @@ function buildOffSeasonAuctionSheet() {
   const coalActive = Boolean(G.coalition && G.coalition.active);
   return `
     ${sheetHeader(`${esIcon('lantern')} 3. Rookie & Jockey Auction`, `Cash ${fmt$(G.cash)}`)}
+    ${renderModalSceneHeaderSVG('auction')}
     ${G.houseSweepDiscount ? `<div class="explainer-box xs" style="border-color:rgba(212,162,76,0.52);"><strong class="gold">${esIcon('trophy')} House Sweep Discount Active:</strong> 15% off all Off-Season Bloodstock Auction purchases!</div>` : ''}
     ${coalActive ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.48);"><strong class="crimson">${esIcon('swords')} Caldera Coalition Active:</strong> Rival Coalition stables are bidding +20% more aggressively to starve Red Hollow’s barn!</div>` : ''}
     ${isMord ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.42);"><strong class="crimson">Mordiggian Blight:</strong> Pureblood sales ring pariah — final horse purchase costs are +15% higher.</div>` : ''}
@@ -8202,8 +9470,8 @@ function buildOffSeasonUpgradesSheet() {
     {
       k:'track', name:'Training Track',
       lv: G.upgrades.track || 1,
-      desc:'Sharper conditioning & lower post-race fatigue (-3% fatigue/Lv).',
-      lv3: 'Lv. 3 Payoff — Backside Clockers: Reveals hidden rival Stamina, Fatigue & Taint tier tells directly on rival entries in Betting Window, Weekly Ops & Dilemma Intel Desk.',
+      desc:'Lower post-race fatigue (-3%/Lv). Lv. 2 cuts Clocker’s Book cash scouting fees by 35%.',
+      lv3: 'Lv. 3 Payoff — Backside Clockers: Automatically reveals Tier 1 intel for free on every rival entered in the week’s race, plus hidden Stamina, Fatigue & Taint tier tells in Betting, Ops & Dilemma Desk.',
       cost: getUpkeepCost(1900 * ((G.upgrades.track || 1) + 1))
     }
   ];
@@ -8806,11 +10074,11 @@ function renderHouses() {
         </div>
         <div class="rel-row">
           <span class="rel-lbl">Allies:</span>
-          ${renderHouseRelChips(h, 'allies', false)}
+          ${renderHouseRelChips(h, 'allies', true)}
         </div>
         <div class="rel-row">
           <span class="rel-lbl">Enemies:</span>
-          ${renderHouseRelChips(h, 'enemies', false)}
+          ${renderHouseRelChips(h, 'enemies', true)}
         </div>
       </div>
     `;
@@ -8874,10 +10142,14 @@ function openHouseModal(id) {
   const favorActive = h.standing >= 60;
   const giftCost = getHeatCoolCost(500);
   const head = getHouseHead(h);
+  const hJockey = (G.houseJockeys && G.houseJockeys[h.id]) || null;
+  const heroBg = `linear-gradient(150deg, ${hexToRgba(h.c1, 0.22)} 0%, #171514 66%)`;
+  const heroBorder = hexToRgba(h.c1, 0.44);
 
   openModal(`
     ${sheetHeader(h.name, `${h.ranch} · ${pObj.name}`)}
-    <div class="dossier-head-hero">
+    <div class="dossier-head-hero" style="background:${heroBg}; border-color:${heroBorder};">
+      <div class="crest-watermark">${getHouseCrestSVG(h.id, 124)}</div>
       <button type="button" class="head-click-wrap" onclick="ES.openHeadModal('${h.id}')" title="Open ${escapeHtml(head.name)} Leader Folio">
         ${renderPersonPortrait(head.img, head.name, h.c1, 'portrait-lg')}
       </button>
@@ -8887,7 +10159,10 @@ function openHouseModal(id) {
             <button type="button" class="head-name-link serif" style="font-size:17px; line-height:1.2;" onclick="ES.openHeadModal('${h.id}')">${escapeHtml(head.name)} ↗</button>
             <div class="xs gold" style="font-style:italic; margin-top:2px;">${escapeHtml(head.title)} · Age ${head.age}</div>
           </div>
-          ${getHouseCrestSVG(h.id, 44)}
+          <div class="row" style="gap:5px; flex-shrink:0; align-items:center;">
+            ${getHouseCrestSVG(h.id, 36)}
+            ${renderStandingWaxSealSVG(h.standing)}
+          </div>
         </div>
         <div class="row wrap" style="gap:5px; margin-top:7px;">
           <span class="badge ${st.cls}">${st.label} (${h.standing})</span>
@@ -8930,6 +10205,53 @@ function openHouseModal(id) {
       <div class="stat-box"><div class="k">Owed To You</div><div class="v teal">${h.favorsOwedToPlayer}</div></div>
       <div class="stat-box"><div class="k">You Owe</div><div class="v crimson">${h.favorsOwedByPlayer}</div></div>
       <div class="stat-box"><div class="k">Threat</div><div class="v gold">${h.threat}%</div></div>
+    </div>
+
+    <!-- Clocker's Book: Active String & Contract Rider (Tap to Clock) -->
+    <div class="section-title" style="margin-top:2px;"><span>${esIcon('eye', 'gold')} Active String &amp; Rider</span><span class="xs muted">Tap to Clock</span></div>
+    <div style="margin-bottom:10px;">
+      ${(h.horses || []).map(hh => {
+        const wrEntry = (G.weeklyRace && G.weeklyRace.entries) ? G.weeklyRace.entries.find(e => e.horse && e.horse.id === hh.id) : null;
+        const laneArg = wrEntry ? wrEntry.lane : 'null';
+        const rec = hh.record || { wins: 0, places: 0, shows: 0 };
+        const hTier = getHorseScoutTier(hh);
+        return `
+          <div class="house-roster-row" role="button" tabindex="0" onclick="ES.openScoutModal('${hh.id}', '${hJockey ? hJockey.id : ''}', ${laneArg})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ES.openScoutModal('${hh.id}', '${hJockey ? hJockey.id : ''}', ${laneArg});}">
+            <div class="row" style="gap:7px; min-width:0; flex:1;">
+              ${wrEntry ? renderPostBadge(wrEntry.lane, null, true) : `<span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg, ${h.c1} 50%, ${h.c2} 50%);"></span>`}
+              <div style="min-width:0; flex:1;">
+                <div class="row wrap" style="gap:4px;">
+                  <strong style="font-size:12.5px;">${escapeHtml(hh.name)}</strong>
+                  <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">OVR ${formatHorseOvrLabel(hh)}</span>
+                  ${renderScoutPip(hh, hJockey, wrEntry ? wrEntry.lane : null)}
+                </div>
+                <div class="xs muted">${hh.age}yo ${hh.sex} · Form <span class="mono">${rec.wins}-${rec.places}-${rec.shows}</span>${wrEntry ? ` · <span class="gold mono">${wrEntry.odds.toFixed(1)}-1 Today</span>` : ''}${hTier >= 1 ? ` · B:${hh.burst} S:${hh.speed} St:${hh.stamina} G:${hh.grit}` : ' · Clock to reveal stats'}</div>
+              </div>
+            </div>
+            <span class="check-chev">›</span>
+          </div>
+        `;
+      }).join('')}
+      ${hJockey ? (() => {
+        const jTier = getJockeyScoutTier(hJockey);
+        const leadH = h.horses && h.horses[0] ? h.horses[0] : null;
+        return `
+          <div class="house-roster-row" role="button" tabindex="0" onclick="ES.openScoutModal('${leadH ? leadH.id : ''}', '${hJockey.id}', null)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ES.openScoutModal('${leadH ? leadH.id : ''}', '${hJockey.id}', null);}">
+            <div class="row" style="gap:7px; min-width:0; flex:1;">
+              <span class="badge" style="padding:2px 6px; font-size:9px;">RIDER</span>
+              <div style="min-width:0; flex:1;">
+                <div class="row wrap" style="gap:4px;">
+                  <strong style="font-size:12px;">${escapeHtml(hJockey.name)}</strong>
+                  <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${jTier >= 1 ? `OVR ${jockeyOVR(hJockey)}` : `OVR ${formatRoughOvrBand(jockeyOVR(hJockey))}`}</span>
+                  <span class="badge ${jTier >= 2 ? 'badge-gold' : (jTier >= 1 ? 'badge-teal' : '')}" style="padding:1px 5px; font-size:8.5px;">${jTier >= 2 ? 'T2' : (jTier >= 1 ? 'T1' : 'Cold')}</span>
+                </div>
+                <div class="xs muted">${jTier >= 1 ? `${hJockey.discipline} · ${hJockey.morality}${jTier >= 2 && !isBlakeScrambled(h.id, leadH ? leadH.id : '') ? ` · ${hJockey.ability?.name || ''}` : ''}` : 'Clock to reveal discipline, morality & signature ability'}</div>
+              </div>
+            </div>
+            <span class="check-chev">›</span>
+          </div>
+        `;
+      })() : ''}
     </div>
 
     <div class="explainer-box" style="margin:0 0 10px;">
@@ -9008,6 +10330,19 @@ function openHeadModal(hid) {
     <div class="patron-lore-box" style="border-left-color:${src.c1};">
       ${escapeHtml(head.bio)}
     </div>
+
+    ${h ? `
+      <div class="explainer-box" style="margin:10px 0 0;">
+        <div class="rel-row" style="margin-top:0;">
+          <span class="rel-lbl">Allies:</span>
+          ${renderHouseRelChips(h, 'allies', true)}
+        </div>
+        <div class="rel-row">
+          <span class="rel-lbl">Enemies:</span>
+          ${renderHouseRelChips(h, 'enemies', true)}
+        </div>
+      </div>
+    ` : ''}
 
     <div class="grid2" style="margin-top:10px;">
       <button type="button" class="btn btn-sm btn-gold" onclick="ES.openHouseModal('${src.id}')">${esIcon('temple')} View House Dossier</button>
@@ -9219,7 +10554,7 @@ function renderStandings() {
         </div>
         <div class="xs muted" style="margin-top:4px;">Top rivals united to curb Red Hollow’s rise: pooled barn sabotage, +12% Inquiry lobbying pressure &amp; +20% aggressive Off-Season Auction bidding.</div>
         <div class="row wrap" style="gap:5px; margin-top:7px;">
-          ${coal.members.map(cid => `<button type="button" class="rel-chip enemy" onclick="ES.openHouseModal('${cid}')">${getHouseShortName(cid)} ↗</button>`).join('')}
+          ${coal.members.map(cid => `<button type="button" class="rel-chip enemy" onclick="ES.openHouseModal('${cid}')">${getHouseMiniCrestSVG(cid)} ${getHouseShortName(cid)} ↗</button>`).join('')}
         </div>
       </div>
     ` : ''}
@@ -9340,7 +10675,16 @@ const ES = {
   esIcon,
   renderPostBadge,
   renderHorsePortraitSVG,
-  renderJockeyPortraitSVG
+  renderJockeyPortraitSVG,
+  openScoutModal,
+  returnFromScoutModal,
+  clockRivalTarget,
+  unmaskBlakeRunner,
+  getHorseScoutTier,
+  getJockeyScoutTier,
+  renderTrackBannerSVG,
+  renderStandingWaxSealSVG,
+  resolvePostRace
 };
 window.ES = ES;
 
@@ -9430,6 +10774,7 @@ function startRaceBroadcast() {
     camX: 0,
     particles: [],
     photoSlowMo: false,
+    wasPhotoFinish: false,
     photoFlash: 0,
     finished: false,
     pendingInquiry: null,
@@ -9835,6 +11180,7 @@ function updateRacePhysics(dt) {
   const sorted = [...re.runners].sort((a, b) => b.pos - a.pos);
   if (!re.photoSlowMo && sorted[0].pos > 955 && sorted[0].pos < 999 && (sorted[0].pos - sorted[1].pos) < 14) {
     re.photoSlowMo = true;
+    re.wasPhotoFinish = true;
     re.photoFlash = 1.0;
     SFX.updateHoofRate(0.35);
     addHarlan(`"NECK AND NECK AT THE WIRE! PHOTO FINISH — HOLD YOUR BREATH!"`, 'gold');
@@ -10619,6 +11965,41 @@ function resolveInquiryDecision(action, houseId = null) {
   btn.style.display = 'inline-flex';
 }
 
+function evalSingleTicketPayout(b, orderLanes, getOdds, carryObj = null) {
+  const [p1, p2, p3, p4] = orderLanes;
+  let pay = 0;
+  let ddCarryOut = false;
+  if (b.type === 'WIN' && b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
+  if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) pay += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
+  if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
+  if (b.type === 'ATB') {
+    if (b.picks[0] === p1) pay += b.stake * (getOdds(p1) + 1);
+    if ([p1, p2].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
+    if ([p1, p2, p3].includes(b.picks[0])) pay += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
+  }
+  if (b.type === 'QUIN' && b.picks.includes(p1) && b.picks.includes(p2)) pay += b.stake * (getOdds(p1) + getOdds(p2)) * 1.4;
+  if (b.type === 'EXA') {
+    const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2)) : (b.picks[0] === p1 && b.picks[1] === p2);
+    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 0.75;
+  }
+  if (b.type === 'TRI') {
+    const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2) && b.picks.includes(p3)) : (b.picks[0] === p1 && b.picks[1] === p2 && b.picks[2] === p3);
+    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 2.2;
+  }
+  if (b.type === 'SUP') {
+    const hit = b.box ? [p1,p2,p3,p4].every(x => b.picks.includes(x)) : (b.picks[0]===p1 && b.picks[1]===p2 && b.picks[2]===p3 && b.picks[3]===p4);
+    if (hit) pay += b.stake * getOdds(p1) * getOdds(p2) * 6.5;
+  }
+  if (b.type === 'DD' && b.picks[0] === p1) {
+    if (carryObj) {
+      pay += carryObj.stake * carryObj.leg1Odds * getOdds(p1);
+    } else {
+      ddCarryOut = true;
+    }
+  }
+  return { pay: Math.round(pay), ddCarryOut };
+}
+
 function calcTicketPayout(orderLanes, isPreview) {
   let total = 0;
   const wr = G.weeklyRace;
@@ -10626,34 +12007,10 @@ function calcTicketPayout(orderLanes, isPreview) {
   const getOdds = lane => (entries.find(e => e.lane === lane)?.odds || 3.0);
 
   wr.bets.forEach(b => {
-    const [p1, p2, p3, p4] = orderLanes;
-    if (b.type === 'WIN' && b.picks[0] === p1) total += b.stake * (getOdds(p1) + 1);
-    if (b.type === 'PLACE' && (b.picks[0] === p1 || b.picks[0] === p2)) total += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
-    if (b.type === 'SHOW' && [p1, p2, p3].includes(b.picks[0])) total += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
-    if (b.type === 'ATB') {
-      if (b.picks[0] === p1) total += b.stake * (getOdds(p1) + 1);
-      if ([p1, p2].includes(b.picks[0])) total += b.stake * (getOdds(b.picks[0]) * 0.45 + 1);
-      if ([p1, p2, p3].includes(b.picks[0])) total += b.stake * (getOdds(b.picks[0]) * 0.25 + 1);
-    }
-    if (b.type === 'QUIN' && b.picks.includes(p1) && b.picks.includes(p2)) total += b.stake * (getOdds(p1) + getOdds(p2)) * 1.4;
-    if (b.type === 'EXA') {
-      const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2)) : (b.picks[0] === p1 && b.picks[1] === p2);
-      if (hit) total += b.stake * getOdds(p1) * getOdds(p2) * 0.75;
-    }
-    if (b.type === 'TRI') {
-      const hit = b.box ? (b.picks.includes(p1) && b.picks.includes(p2) && b.picks.includes(p3)) : (b.picks[0] === p1 && b.picks[1] === p2 && b.picks[2] === p3);
-      if (hit) total += b.stake * getOdds(p1) * getOdds(p2) * 2.2;
-    }
-    if (b.type === 'SUP') {
-      const hit = b.box ? [p1,p2,p3,p4].every(x => b.picks.includes(x)) : (b.picks[0]===p1 && b.picks[1]===p2 && b.picks[2]===p3 && b.picks[3]===p4);
-      if (hit) total += b.stake * getOdds(p1) * getOdds(p2) * 6.5;
-    }
-    if (b.type === 'DD' && b.picks[0] === p1) {
-      if (G.dailyDoubleCarry) {
-        total += G.dailyDoubleCarry.stake * G.dailyDoubleCarry.leg1Odds * getOdds(p1);
-      } else if (!isPreview) {
-        G.dailyDoubleCarry = { stake: b.stake, leg1Odds: getOdds(p1) };
-      }
+    const res = evalSingleTicketPayout(b, orderLanes, getOdds, G.dailyDoubleCarry);
+    total += res.pay;
+    if (res.ddCarryOut && !isPreview) {
+      G.dailyDoubleCarry = { stake: b.stake, leg1Odds: getOdds(orderLanes[0]) };
     }
   });
   return Math.round(total);
@@ -10662,11 +12019,21 @@ function calcTicketPayout(orderLanes, isPreview) {
 function settleRaceResults(sorted, dqLane = null) {
   const wr = G.weeklyRace;
   const orderLanes = sorted.map(r => r.lane);
+  const preCarry = G.dailyDoubleCarry ? { ...G.dailyDoubleCarry } : null;
+  const entries = getFullRaceEntries();
+  const getOdds = lane => (entries.find(e => e.lane === lane)?.odds || 3.0);
+  const settledTicketResults = (wr.bets || []).map(b => {
+    const r = evalSingleTicketPayout(b, orderLanes, getOdds, preCarry);
+    return { bet: b, pay: r.pay, carried: r.ddCarryOut, hitDQ: dqLane !== null && (b.picks || []).includes(dqLane) };
+  });
   const betWin = calcTicketPayout(orderLanes, false);
   if (G.dailyDoubleCarry && !wr.bets.some(b => b.type === 'DD' && b.picks[0] === orderLanes[0])) {
     G.dailyDoubleCarry = null; // missed Leg 2
   }
   G.cash += betWin;
+
+  // Passive Track Familiarity scouting (racesSeen >= 1 -> Tier 1, racesSeen >= 3 -> Tier 2)
+  resolvePostRace(sorted);
 
   // Purse & Championship Season Points (Weeks 1-11 determine Top-8 Derby cut; W4/W8 award 1.5x points)
   const pts = [10, 6, 4, 2, 1];
@@ -10841,41 +12208,93 @@ function settleRaceResults(sorted, dqLane = null) {
     }
   }
 
-  // Render Official Post-Race Box Score with color-coded saddle-cloth post badges
+  // Render Official Post-Race Box Score with vintage rubber-ink seal & settled tote tickets
   const board = document.getElementById('race-board');
   if (board) {
     const ordinals = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
-    board.innerHTML = `
-      ${crownBannerHtml}
-      <div class="box-score-hdr">
-        <span>${esIcon('trophy')} Official Box Score</span>
-        <span class="mono">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}</span>
-      </div>
-      ${sorted.map((r, idx) => {
-        const isDQ = dqLane !== null && r.lane === dqLane;
-        const baseP = idx < 3 ? Math.round(wr.purse * purseSplit[idx]) : 0;
-        const earned = r.isPlayer ? playerPurse : baseP;
-        const earnedPts = awardSeasonPts ? Math.round((pts[idx] || 0) * ptsMult) : 0;
-        const hasTicket = wr.bets.some(b => b.picks.includes(r.lane));
-        const rightLbl = isDQ
-          ? '<span class="crimson">DQ</span>'
-          : (earned > 0 ? `<span class="gold">${fmt$(earned)}</span>` : (earnedPts > 0 ? `+${earnedPts}pt` : `${r.odds.toFixed(1)}-1`));
-        return `
-          <div class="rb-row ${r.isPlayer ? 'mine' : ''}">
-            <span class="mono ${idx === 0 ? 'gold' : 'muted'}" style="font-weight:800;">${isDQ ? 'DQ' : (ordinals[idx] || (idx + 1))}</span>
-            ${renderPostBadge(r.lane, null, true)}
-            <div class="row" style="gap:5px; min-width:0;">
-              <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg,${r.c1} 50%,${r.c2} 50%);"></span>
-              <div style="min-width:0;">
-                <div style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.horse.name} ${hasTicket ? '<span class="badge badge-gold" style="padding:1px 5px; font-size:8.5px;">TICKET</span>' : ''}</div>
-                <div class="xs muted" style="font-size:10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.houseName}</div>
+    const tightMargin = sorted.length >= 2 && Math.abs((sorted[1].finishTime || 0) - (sorted[0].finishTime || 0)) <= 0.45;
+    const isPhoto = Boolean((raceEngine && raceEngine.wasPhotoFinish) || tightMargin);
+    let sealCls = 'seal-official';
+    let sealTxt = 'OFFICIAL';
+    if (isTrueTripleCrown) {
+      sealCls = 'seal-triple';
+      sealTxt = '★ TRIPLE CROWN ★';
+    } else if (isHouseSweep) {
+      sealCls = 'seal-sweep';
+      sealTxt = 'HOUSE SWEEP';
+    } else if (dqLane !== null) {
+      sealCls = 'seal-dq';
+      sealTxt = 'INQUIRY — DQ';
+    } else if (isPhoto) {
+      sealCls = 'seal-photo';
+      sealTxt = 'PHOTO FINISH';
+    }
+
+    const settledStubsHtml = settledTicketResults.length ? `
+      <div style="margin-top:8px; padding-top:6px; border-top:1px dashed rgba(212,162,76,0.28);">
+        <div class="xs muted mono" style="margin-bottom:4px; letter-spacing:0.06em;">SETTLED TOTE TICKETS (${settledTicketResults.length})</div>
+        ${settledTicketResults.map(tr => {
+          const b = tr.bet;
+          const bLbl = (BET_TYPE_INFO[b.type]?.lbl || b.type).toUpperCase();
+          const isWin = tr.pay > 0 || tr.carried;
+          const stampCls = isWin ? 'stamp-cashed' : 'stamp-burned';
+          const stampTxt = tr.carried ? 'CARRIED' : (isWin ? 'CASHED' : 'BURNED');
+          const resLine = tr.carried
+            ? `<strong class="gold">Leg 1 Alive → Next Week</strong>`
+            : (isWin
+              ? `<strong class="green">+${fmt$(tr.pay)}</strong>`
+              : `<span class="crimson">${tr.hitDQ ? 'DQ Void · $0' : '$0'}</span>`);
+          return `
+            <div class="settled-ticket-stub">
+              <span class="ticket-stamp ${stampCls}">${stampTxt}</span>
+              <div class="between xs" style="padding-right:70px;">
+                <span class="mono gold" style="font-weight:800;">${bLbl}${b.box ? ' · BOX' : ''}</span>
+                <span class="mono">${resLine}</span>
               </div>
+              <div class="ticket-picks" style="margin-top:2px;">${formatTicketPicks(b)}</div>
             </div>
-            <span class="xs mono muted" style="text-align:right;">${earnedPts > 0 && !isDQ ? `+${earnedPts}pt` : ''}</span>
-            <span class="xs mono" style="text-align:right; font-weight:700;">${rightLbl}</span>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
+    board.innerHTML = `
+      <div class="box-score-wrap">
+        ${crownBannerHtml}
+        <div class="postrace-seal-row">
+          <div style="min-width:0;">
+            <div class="gold" style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">${esIcon('trophy')} Official Box Score</div>
+            <div class="xs mono muted">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}</div>
           </div>
-        `;
-      }).join('')}
+          <span class="postrace-ink-seal ${sealCls}">${sealTxt}</span>
+        </div>
+        ${sorted.map((r, idx) => {
+          const isDQ = dqLane !== null && r.lane === dqLane;
+          const baseP = idx < 3 ? Math.round(wr.purse * purseSplit[idx]) : 0;
+          const earned = r.isPlayer ? playerPurse : baseP;
+          const earnedPts = awardSeasonPts ? Math.round((pts[idx] || 0) * ptsMult) : 0;
+          const hasTicket = wr.bets.some(b => b.picks.includes(r.lane));
+          const rightLbl = isDQ
+            ? '<span class="crimson">DQ</span>'
+            : (earned > 0 ? `<span class="gold">${fmt$(earned)}</span>` : (earnedPts > 0 ? `+${earnedPts}pt` : `${r.odds.toFixed(1)}-1`));
+          return `
+            <div class="rb-row ${r.isPlayer ? 'mine' : ''}">
+              <span class="mono ${idx === 0 ? 'gold' : 'muted'}" style="font-weight:800;">${isDQ ? 'DQ' : (ordinals[idx] || (idx + 1))}</span>
+              ${renderPostBadge(r.lane, null, true)}
+              <div class="row" style="gap:5px; min-width:0;">
+                <span class="silk" style="width:12px; height:12px; background:linear-gradient(135deg,${r.c1} 50%,${r.c2} 50%);"></span>
+                <div style="min-width:0;">
+                  <div style="font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.horse.name} ${hasTicket ? '<span class="badge badge-gold" style="padding:1px 5px; font-size:8.5px;">TICKET</span>' : ''}</div>
+                  <div class="xs muted" style="font-size:10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${r.houseName}</div>
+                </div>
+              </div>
+              <span class="xs mono muted" style="text-align:right;">${earnedPts > 0 && !isDQ ? `+${earnedPts}pt` : ''}</span>
+              <span class="xs mono" style="text-align:right; font-weight:700;">${rightLbl}</span>
+            </div>
+          `;
+        }).join('')}
+        ${settledStubsHtml}
+      </div>
     `;
   }
 
