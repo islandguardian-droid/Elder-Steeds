@@ -2521,7 +2521,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.7.0';
+const APP_VERSION = 'v1.8.0';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -2557,6 +2557,7 @@ const ES_ICONS = {
   temple: '<polygon points="12 3 3 8 21 8 12 3"/><line x1="5" y1="19" x2="19" y2="19"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="6.5" y1="8" x2="6.5" y2="19"/><line x1="10.2" y1="8" x2="10.2" y2="19"/><line x1="13.8" y1="8" x2="13.8" y2="19"/><line x1="17.5" y1="8" x2="17.5" y2="19"/>',
   trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a2 2 0 0 0 0 4h3"/><path d="M16 6h3a2 2 0 0 1 0 4h-3"/><line x1="12" y1="13" x2="12" y2="18"/><path d="M8 20h8l-1-2H9l-1 2z"/>',
   weather: '<path d="M6.5 15a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 16.8 6a3.8 3.8 0 0 1 .7 7.5H6.5z"/><line x1="8.5" y1="18" x2="7.5" y2="20.5"/><line x1="12.5" y1="18" x2="11.5" y2="20.5"/><line x1="16.5" y1="18" x2="15.5" y2="20.5"/>',
+  cattle: '<path d="M3.5 6.5C4.5 9.5 6.8 11 9 11h6c2.2 0 4.5-1.5 5.5-4.5"/><path d="M7 11l1.2 6.2L12 20l3.8-2.8L17 11"/><path d="M6 12.2l-2.2 1.3 1.4 2.1L7.3 14"/><path d="M18 12.2l2.2 1.3-1.4 2.1L16.7 14"/><circle cx="10" cy="14" r="0.8" fill="currentColor"/><circle cx="14" cy="14" r="0.8" fill="currentColor"/>',
   soundOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/>',
   soundOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
   check: '<polyline points="20 6 9 17 4 12"/>',
@@ -3171,61 +3172,61 @@ const SFX = (() => {
 
 const HOUSES_DEF = [
   { id:'whateley', name:'House Whateley', ranch:'Whateley Ridge Farms', type:'shadow', patron:'Yog-Sothoth',
-    headName:'Silas Whateley', headTitle:'Patriarch of the Ridge', headImg:'./assets/portraits/head_whateley.jpg',
+    headName:'Silas Whateley', headGender:'M', headTitle:'Patriarch of the Ridge', headImg:'./assets/portraits/head_whateley.jpg',
     headAge:64, headStance:'Generational Gatekeeper', headTell:'Trades forbidden rites for fresh blood.',
     headBio:"Silas didn't seek the Mythos—he inherited the key to it. In 1898, his great-grandfather opened a stone cellar beneath Whateley Ridge after a drought killed his entire mare band, bargaining with Yog-Sothoth for bloodlines that run slightly outside normal time. Gaunt and soft-spoken, Silas still treats horse racing as an exercise in angles and intervals rather than speed, keeping the iron skeleton key on his watch chain warm for the next crossing.",
     c1:'#d4a44a', c2:'#2b2927', brand:'Phase-Step', brandDesc:'Slips pack traffic & surges late',
     playbook:'Secretive hill-country breeders trading spatial rites for outside blood.' },
   { id:'delapore', name:'House Delapore', ranch:'Delapore Timber & Stud', type:'shadow', patron:'Shub-Niggurath',
-    headName:'Maren Delapore', headTitle:'Matriarch of Timberline', headImg:'./assets/portraits/head_delapore.jpg',
+    headName:'Maren Delapore', headGender:'F', headTitle:'Matriarch of Timberline', headImg:'./assets/portraits/head_delapore.jpg',
     headAge:54, headStance:'Blood-Grafting Pragmatist', headTell:'Dominates auctions and Chimera bloodlines.',
     headBio:"When a winter blight wiped out Delapore's timber mills and prized broodmares twenty years ago, Maren walked into the blackened spruce gorge alone and poured mare's blood over the deadwood roots. Shub-Niggurath answered with foals born broader, hungrier, and heavier than nature allows. Maren has no romantic reverence for the Old Ones—to her, the Black Goat is simply the finest stud book in the valley, and she treats rival ranchers like livestock waiting to be culled.",
     c1:'#2d5a3c', c2:'#e8dfd1', brand:'Deep Brood', brandDesc:'Deep Slot unlocked; massive frame & baseline Taint',
     playbook:'Deep-forest breeding barons pushing lopsided Breeding Pacts.' },
   { id:'marsh', name:'House Marsh', ranch:'Marsh Creek Stables', type:'shadow', patron:'Cthulhu',
-    headName:'Obed Marsh Jr.', headTitle:'Master of the Floodplain', headImg:'./assets/portraits/head_marsh.jpg',
+    headName:'Obed Marsh Jr.', headGender:'M', headTitle:'Master of the Floodplain', headImg:'./assets/portraits/head_marsh.jpg',
     headAge:51, headStance:'Sunken Covenant', headTell:'Thrives in mud; never forgets a slight.',
     headBio:"The Marshes were broke river-bottom squatters until Obed's father dragged a barnacle-crusted iron anchor out of a sinkhole in Marsh Creek—and walked back into the floodwaters ten years later, never to surface. Obed Jr. stepped into his father's oilskin coat and kept the Cthulhu vigil alive, singing low drowning-hymns over his wet-track foals. Clannish and vindictive, he keeps his barn gates chained and prays for rain before every post call so the rest of the field chokes in the slop.",
     c1:'#23595c', c2:'#b89242', brand:'Dread Aura', brandDesc:'Drains nearby horses’ Grit; thrives in mud',
     playbook:'Patient, vindictive river-bottom barons who intimidate rival jockeys.' },
   { id:'blake', name:'House Blake', ranch:'Blake Basin Syndicate', type:'shadow', patron:'Nyarlathotep',
-    headName:'Victor Blake', headTitle:'Basin Syndicate Broker', headImg:'./assets/portraits/head_blake.jpg',
-    headAge:43, headStance:'Backroom Conspirator', headTell:'Moves tote odds and controls the Whisper Wire.',
-    headBio:"A sharp-suited city bookmaker who drifted into Caldera chasing a rumor about a seven-sided ember buried beneath the old telegraph office, Victor shook hands with a smiling stranger in a burned-out betting parlor and walked out sworn to Nyarlathotep. He doesn't care about ranch honor or ancient blood—he treats the Crawling Chaos as an insider trading desk. If Blake's runner loses by a nose, it's only because he already cashed twice as much laying the odds against it.",
+    headName:'Vera Blake', headGender:'F', headTitle:'Basin Syndicate Broker', headImg:'./assets/portraits/head_blake.jpg',
+    headAge:36, headStance:'Backroom Conspirator', headTell:'Moves tote odds and controls the Whisper Wire.',
+    headBio:"A razor-sharp city bookmaker who drifted into Caldera chasing a rumor about a seven-sided ember buried beneath the old telegraph office, Vera shook hands with a smiling stranger in a burned-out betting parlor and walked out sworn to Nyarlathotep. She doesn't care about ranch honor or ancient blood—she treats the Crawling Chaos as an insider trading desk. If Blake's runner loses by a nose, it's only because Vera already cashed twice as much laying the odds against it.",
     c1:'#6f42c1', c2:'#1c1921', brand:'Veiled Odds', brandDesc:'Versatile stats; masks scouting & rigs betting lines',
     playbook:'Masters of the Whisper Wire who frame rival Houses.' },
   { id:'castaigne', name:'House Castaigne', ranch:'Castaigne Manor Turf', type:'shadow', patron:'Hastur',
-    headName:'Evelyn Castaigne', headTitle:'Heiress of the Yellow Manor', headImg:'./assets/portraits/head_castaigne.jpg',
+    headName:'Evelyn Castaigne', headGender:'F', headTitle:'Heiress of the Yellow Manor', headImg:'./assets/portraits/head_castaigne.jpg',
     headAge:34, headStance:'Decadent Devotee', headTell:'Breeds blinding front-runners with fragile nerves.',
     headBio:"The last daughter of an old-money silver dynasty, Evelyn grew up hearing her grandfather recite verses from a tattered yellow play while the family mines ran dry. Desperate to keep the manor out of foreclosure, she bound her remaining thoroughbreds to Hastur, trading their sanity for blinding, hypnotic speed out of the gate. Draped in faded ochre and black riding gloves, she speaks in half-riddles and pours her dwindling fortune into brilliant runners that burn too bright to last.",
     c1:'#d9a726', c2:'#171512', brand:'Pale Frenzy', brandDesc:'Blistering gate burst; spooks adjacent runners',
     playbook:'Decadent gentry using psychological sabotage & madness tinctures.' },
   { id:'danforth', name:'House Danforth', ranch:'Danforth High-Pass Ranch', type:'shadow', patron:'Ithaqua',
-    headName:'Callum Danforth', headTitle:'Lord of the High Pass', headImg:'./assets/portraits/head_danforth.jpg',
+    headName:'Callum Danforth', headGender:'M', headTitle:'Lord of the High Pass', headImg:'./assets/portraits/head_danforth.jpg',
     headAge:61, headStance:'Winter Survivor', headTell:'Breaks rival stamina in brutal pace wars.',
     headBio:"Trapped for six days in a killing blizzard above the timberline after a stampede left his face scarred and his herd dying, Callum swore his ranch to the howling wind rather than freeze in the dark. Ithaqua spared him and left his surviving mares with ice-cold lungs that never tire in sleet or mud. Danforth has little use for paddock gossip or soft turf—he conditions his string in thin mountain air and wants long miles that turn every race into a test of survival.",
     c1:'#5b768c', c2:'#c93b3b', brand:'Snow-Lung', brandDesc:'Ignores mud/weather penalties; iron stamina',
     playbook:'High-altitude runners who set brutal paces in bad weather.' },
   { id:'zamacona', name:'House Zamacona', ranch:'Zamacona Mesa Ranch', type:'shadow', patron:'Yig',
-    headName:'Mateo Zamacona', headTitle:'Red Mesa Boss', headImg:'./assets/portraits/head_zamacona.jpg',
-    headAge:44, headStance:'Desert Blood-Oath', headTell:'Strikes fast on dirt and hits back twice as hard.',
-    headBio:"Long before bringing his quarter-mile sprinters to Caldera Downs, Mateo's clan grazed cattle beside the rattlesnake dens of the southern mesas, honoring Yig through old desert taboos and venom-laced tonics. When big-money stables tried to push him off the circuit, Mateo deepened the blood-oath, giving his horses coiled, explosive acceleration off the dirt. He smiles easily over bourbon, but every trainer on the backside knows crossing the Red Mesa means waking up to a poisoned feed bucket.",
+    headName:'Camila Zamacona', headGender:'F', headTitle:'Red Mesa Boss', headImg:'./assets/portraits/head_zamacona.jpg',
+    headAge:32, headStance:'Desert Blood-Oath', headTell:'Strikes fast on dirt and hits back twice as hard.',
+    headBio:"Long before bringing her quarter-mile sprinters to Caldera Downs, Camila's clan grazed cattle beside the rattlesnake dens of the southern mesas, honoring Yig through old desert taboos and venom-laced tonics. When big-money stables tried to push her family off the circuit, Camila took the reins herself and deepened the blood-oath, giving her horses coiled, explosive acceleration off the dirt. She carries an easy, dangerous grin over bourbon, but every trainer on the backside knows crossing the Red Mesa means waking up to a poisoned feed bucket.",
     c1:'#b85432', c2:'#37a39b', brand:'Venom Strike', brandDesc:'Explosive mid-race strike; deadly pocket stims',
     playbook:'Proud desert barons brewing lethal late-stretch stims.' },
   { id:'callahan', name:'House Callahan', ranch:'Callahan Cross-Bar Ranch', type:'pure', patron:'Pureblood (Old Guard)',
-    headName:'Garrett Callahan', headTitle:'Pureblood Commissioner', headImg:'./assets/portraits/head_callahan.jpg',
+    headName:'Garrett Callahan', headGender:'M', headTitle:'Pureblood Commissioner', headImg:'./assets/portraits/head_callahan.jpg',
     headAge:58, headStance:'Aware & Hostile (Pureblood)', headTell:'Weaponizes surprise Taint sweeps when crossed.',
     headBio:"Third-generation cattle baron who helped draft Caldera Downs' bylaws thirty years ago, Callahan knows exactly what crawls beneath the Shadow Houses' floorboards—his own father lost a prized stud to a Whateley cellar-rite along the ridge fence in '79. Garrett refuses the Mythos out of genuine frontier fury and ironclad pride, viewing eldritch blood as a coward's cheat that desecrates honest stock. He guards the Racing Commission like a watchtower, using surprise Taint sweeps to keep the abyss buried—and his own purebred empire on top.",
     c1:'#9e4422', c2:'#4a3325', brand:'Iron Quarter', brandDesc:'Spotless Grit; controls the Racing Commission',
     playbook:'Traditional cattle & turf titans who weaponize Taint inspections.' },
   { id:'vance', name:'House Vance', ranch:'Vance Valley Thoroughbreds', type:'pure', patron:'Pureblood (Corporate)',
-    headName:'Victoria Vance', headTitle:'Managing Partner, Vance Turf', headImg:'./assets/portraits/head_vance.jpg',
+    headName:'Victoria Vance', headGender:'F', headTitle:'Managing Partner, Vance Turf', headImg:'./assets/portraits/head_vance.jpg',
     headAge:26, headStance:'Aware & Dismissive (Pureblood)', headTell:'Poaches top riders and buys out debt.',
     headBio:"A razor-sharp prodigy who outmaneuvered three older uncles to inherit Vance Valley straight out of her grandfather's stud-book library. Victoria has read the sealed vet reports and anomalous blood panels—she knows the Shadow Houses are dabbling in something unnatural, yet she dismisses the Old Ones as theatrical cellar-rot and an uninsurable liability. Behind the black-rimmed glasses and polite turf-club smile sits the coldest ledger mind in Caldera: clean genetics, airtight contracts, and owning her rivals' jockeys will always outlast a cursed horse on a ten-year balance sheet.",
     c1:'#25467a', c2:'#c9d1d9', brand:'Clinic Edge', brandDesc:'Elite speed & nutrition; poaches top jockeys',
     playbook:'Deep-pocketed agro-business buying out debts and star riders.' },
   { id:'mcallister', name:'House McAllister', ranch:'McAllister Iron & Spur', type:'pure', patron:'Pureblood (Bruisers)',
-    headName:'Declan McAllister', headTitle:'Foreman of the Yard', headImg:'./assets/portraits/head_mcallister.jpg',
+    headName:'Declan McAllister', headGender:'M', headTitle:'Foreman of the Yard', headImg:'./assets/portraits/head_mcallister.jpg',
     headAge:47, headStance:'Unaware & Grounded (Pureblood)', headTell:'Loyal to allies; ruthless on the rail.',
     headBio:"Raised shoeing draft stock beside the freight yards, McAllister has no idea ancient gods actually sleep under Caldera County—as far as Declan is concerned, the Shadow Houses are just running crooked mountain tonics, experimental stims, and spooky rich-folk club nonsense to dodge honest barn work. He stays Pureblood out of stubborn blue-collar pride and old horsemen's superstition: never put anything in a thoroughbred's veins that you wouldn't drink yourself. He may be blind to the true horror around him, but a handshake from Declan still buys the toughest stall guards in the basin.",
     c1:'#616970', c2:'#9c3535', brand:'Rail Brawler', brandDesc:'Tough Grit; cheap Stall Guards & rail-pinchers',
@@ -3317,6 +3318,7 @@ function getHouseHead(houseOrId) {
   const src = live || (typeof houseOrId === 'object' ? houseOrId : null) || def;
   return {
     name: (src && src.headName) || (def && def.headName) || 'House Steward',
+    gender: (src && src.headGender) || (def && def.headGender) || 'M',
     title: (src && src.headTitle) || (def && def.headTitle) || 'Caldera Great Stable',
     img: (src && src.headImg) || (def && def.headImg) || '',
     age: (src && src.headAge) || (def && def.headAge) || 45,
@@ -3418,11 +3420,11 @@ const HOUSE_FAVORS = {
   },
   zamacona: {
     title: 'Mesa Cut-Out Network',
-    desc: '25% cheaper Shadow/Dirty Ops and +10% sabotage execution reliability.'
+    desc: '25% cheaper Shadow/Dirty Ops, +10% sabotage reliability, and boosted Midnight Rustle hauls.'
   },
   callahan: {
-    title: 'Stewards’ Bench Shield',
-    desc: '-20% Steward’s Inquiry trigger weight and advance Whisper Wire warning of surprise Taint sweeps.'
+    title: 'Stewards’ Bench & Railhead',
+    desc: '-20% Steward’s Inquiry weight, Taint sweep warnings, and +20% weekly cattle beef margins.'
   },
   vance: {
     title: 'Syndicate Rider Charter',
@@ -3430,9 +3432,450 @@ const HOUSE_FAVORS = {
   },
   mcallister: {
     title: 'Rail-Yard Watchmen',
-    desc: 'Provides free Stall Guards every race week automatically (blocks 1 incoming rival barn hit without spending cash).'
+    desc: 'Free weekly Stall Guards, 0% Stockyards cattle sale fee, and armed yard hands intercept rival rustlers.'
   }
 };
+
+/* ==========================================================================
+   1C. CATTLE & STOCKYARDS ECONOMY + SILENT CORE ETHOS ENGINE (v1.8.0)
+   ========================================================================== */
+const CATTLE_MARKETS = {
+  slump: {
+    id: 'slump',
+    label: 'Slump',
+    badgeCls: 'badge-crimson',
+    yieldPerHead: 14,
+    buyLot10: 1280,
+    sellPerHead: 128,
+    ticker: 'STOCKYARDS TICKER: Railhead glut — Beef Market in SLUMP ($14/hd weekly · $1,280/10hd).'
+  },
+  steady: {
+    id: 'steady',
+    label: 'Steady',
+    badgeCls: 'badge-gold',
+    yieldPerHead: 18,
+    buyLot10: 1600,
+    sellPerHead: 160,
+    ticker: 'STOCKYARDS TICKER: Caldera cattle trade holding STEADY ($18/hd weekly · $1,600/10hd).'
+  },
+  boom: {
+    id: 'boom',
+    label: 'Rail Boom',
+    badgeCls: 'badge-green',
+    yieldPerHead: 24,
+    buyLot10: 2000,
+    sellPerHead: 200,
+    ticker: 'STOCKYARDS TICKER: Eastern freight surge — RAIL BOOM ($24/hd weekly · $2,000/10hd)!'
+  },
+  drought: {
+    id: 'drought',
+    label: 'Drought',
+    badgeCls: 'badge-crimson',
+    yieldPerHead: 12,
+    buyLot10: 1120,
+    sellPerHead: 112,
+    ticker: 'STOCKYARDS TICKER: Basin grass scorched — DROUGHT ($12/hd weekly · distressed $1,120/10hd).'
+  }
+};
+
+const PASTURE_LEVELS = {
+  1: { lv: 1, name: 'Home Corral', maxHead: 20, cost: 0, desc: 'Max 20 head. Baseline Red Hollow fencing.' },
+  2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Halves Drought weekly yield penalties ($15/hd instead of $12/hd).' },
+  3: { lv: 3, name: 'High-Basin Open Range', maxHead: 100, cost: 7500, desc: 'Max 100 head. Unlocks Caldera Prime contracts (+15% weekly beef yield & sale value).' }
+};
+
+const HOLLOW_SYNERGY_PATRONS = ['shub_niggurath', 'yig', 'ithaqua'];
+
+function ensureCattleState(st = G) {
+  if (!st) return null;
+  if (!st.cattle || typeof st.cattle !== 'object') {
+    st.cattle = { head: 0, pastureLv: 1, market: 'steady', hollowFed: false, leaseBonusCap: 0, seasonEarned: 0, lastWeeklyIncome: 0 };
+  }
+  st.cattle.head = Math.max(0, Math.round(Number(st.cattle.head) || 0));
+  st.cattle.pastureLv = clamp(Math.round(Number(st.cattle.pastureLv) || 1), 1, 3);
+  if (!CATTLE_MARKETS[st.cattle.market]) st.cattle.market = 'steady';
+  st.cattle.hollowFed = Boolean(st.cattle.hollowFed);
+  st.cattle.leaseBonusCap = Math.max(0, Math.round(Number(st.cattle.leaseBonusCap) || 0));
+  st.cattle.seasonEarned = Math.max(0, Math.round(Number(st.cattle.seasonEarned) || 0));
+  st.cattle.lastWeeklyIncome = Math.max(0, Math.round(Number(st.cattle.lastWeeklyIncome) || 0));
+  return st.cattle;
+}
+
+function ensureEthosState(st = G) {
+  if (!st) return null;
+  if (!st.ethos || typeof st.ethos !== 'object') {
+    st.ethos = { blood: 0, code: 0, ranch: 0 };
+  }
+  st.ethos.blood = clamp(Math.round(Number(st.ethos.blood) || 0), -100, 100);
+  st.ethos.code = clamp(Math.round(Number(st.ethos.code) || 0), -100, 100);
+  st.ethos.ranch = clamp(Math.round(Number(st.ethos.ranch) || 0), -100, 100);
+  return st.ethos;
+}
+
+function nudgeEthos(deltas = {}) {
+  if (!G) return;
+  const e = ensureEthosState(G);
+  if (!e) return;
+  if (deltas.blood) e.blood = clamp(e.blood + deltas.blood, -100, 100);
+  if (deltas.code) e.code = clamp(e.code + deltas.code, -100, 100);
+  if (deltas.ranch) e.ranch = clamp(e.ranch + deltas.ranch, -100, 100);
+}
+
+function getPastureCap(st = G) {
+  const c = ensureCattleState(st);
+  if (!c) return 20;
+  const tier = PASTURE_LEVELS[c.pastureLv] || PASTURE_LEVELS[1];
+  return tier.maxHead + (c.leaseBonusCap || 0);
+}
+
+function getCattleMarketObj(st = G) {
+  const c = ensureCattleState(st);
+  return CATTLE_MARKETS[(c && c.market) || 'steady'] || CATTLE_MARKETS.steady;
+}
+
+function canUnlockHollowFed(st = G) {
+  if (!st) return false;
+  const hasCellar = (st.upgrades && (st.upgrades.cellar || 0) >= 1);
+  const hasOldOne = Boolean(st.playerPatron && st.playerPatron.patronId);
+  return hasCellar || hasOldOne;
+}
+
+function rollCattleMarket(postMode = 'wire') {
+  if (!G) return getCattleMarketObj();
+  const c = ensureCattleState(G);
+  const roll = Math.random();
+  let nextKey = 'steady';
+  if (roll < 0.22) nextKey = 'boom';
+  else if (roll < 0.42) nextKey = 'slump';
+  else if (roll < 0.60) nextKey = 'drought';
+  else nextKey = 'steady';
+  c.market = nextKey;
+  const mkt = CATTLE_MARKETS[nextKey];
+  if (postMode === 'wire' && Array.isArray(G.whisperWire)) {
+    G.whisperWire.push({ id: uid(), verified: true, text: mkt.ticker, vague: '' });
+  } else if (postMode === 'news') {
+    pushPantheonNews(mkt.ticker);
+  }
+  return mkt;
+}
+
+function getCattleYieldBreakdown(st = G) {
+  const c = ensureCattleState(st);
+  const mkt = getCattleMarketObj(st);
+  if (!c) return { total: 0, perHeadEff: 0, basePerHead: mkt.yieldPerHead, mult: 1, modifiers: [] };
+  const droughtMitigated = mkt.id === 'drought' && c.pastureLv >= 2;
+  const basePerHead = droughtMitigated ? 15 : mkt.yieldPerHead;
+  let mult = 1.0;
+  const modifiers = [];
+
+  if (droughtMitigated) {
+    modifiers.push({ label: 'Creekside Lease (Halved Drought)', cls: 'teal' });
+  }
+  if (c.pastureLv >= 3) {
+    mult *= 1.15;
+    modifiers.push({ label: 'Caldera Prime (+15%)', cls: 'gold' });
+  }
+  const calH = Array.isArray(st.houses) ? st.houses.find(h => h.id === 'callahan') : null;
+  if (calH && calH.standing >= 60) {
+    mult *= 1.20;
+    modifiers.push({ label: 'Callahan Sworn Pact (+20%)', cls: 'green' });
+  } else if (calH && calH.standing <= -55) {
+    mult *= 0.80;
+    modifiers.push({ label: 'Callahan Railhead Embargo (-20%)', cls: 'crimson' });
+  }
+  if (c.hollowFed) {
+    const pid = (st.playerPatron && st.playerPatron.patronId) || null;
+    const isSyn = pid && HOLLOW_SYNERGY_PATRONS.includes(pid);
+    mult *= isSyn ? 1.50 : 1.40;
+    modifiers.push({ label: isSyn ? 'Hollow-Fed Patron Synergy (+50%)' : 'Hollow-Fed Cattle (+40%)', cls: 'violet' });
+  }
+
+  const perHeadEff = basePerHead * mult;
+  const total = c.head > 0 ? Math.round(c.head * perHeadEff) : 0;
+  return { total, perHeadEff, basePerHead, mult, modifiers };
+}
+
+function getCattleSellQuote(count, st = G) {
+  const c = ensureCattleState(st);
+  const mkt = getCattleMarketObj(st);
+  const qty = Math.max(0, Math.min(count, c ? c.head : 0));
+  const primeMult = (c && c.pastureLv >= 3) ? 1.15 : 1.0;
+  const perHeadGross = mkt.sellPerHead * primeMult;
+  const gross = Math.round(qty * perHeadGross);
+  const mcallisterWaived = hasHouseFavor('mcallister');
+  const feeRate = mcallisterWaived ? 0 : 0.10;
+  const fee = Math.round(gross * feeRate);
+  const net = Math.max(0, gross - fee);
+  return { qty, gross, fee, net, feeRate, mcallisterWaived, primeBonus: primeMult > 1 };
+}
+
+function openStockyardsModal() {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  const mkt = getCattleMarketObj(G);
+  const cap = getPastureCap(G);
+  const tier = PASTURE_LEVELS[c.pastureLv] || PASTURE_LEVELS[1];
+  const spaceLeft = Math.max(0, cap - c.head);
+  const buyQty = spaceLeft >= 10 ? 10 : spaceLeft;
+  const buyCost = buyQty === 10 ? mkt.buyLot10 : Math.round((mkt.buyLot10 / 10) * buyQty);
+  const sellQty = c.head >= 10 ? 10 : c.head;
+  const sellQ = getCattleSellQuote(sellQty, G);
+  const yld = getCattleYieldBreakdown(G);
+  const hollowUnlocked = canUnlockHollowFed(G);
+  const pPid = getHousePatronId('player');
+  const hollowBonusPct = (pPid && HOLLOW_SYNERGY_PATRONS.includes(pPid)) ? 50 : 40;
+  const calH = G.houses.find(h => h.id === 'callahan');
+  const mcH = G.houses.find(h => h.id === 'mcallister');
+  const vanceH = G.houses.find(h => h.id === 'vance');
+  const vanceDistress = G.cash < 1500 && c.head >= 10;
+  const distressQty = Math.min(10, c.head);
+  const distressCash = Math.round(distressQty * mkt.sellPerHead * 0.85);
+  const leaseCashCost = (vanceH && vanceH.standing >= 15) ? 650 : 900;
+  const cullCount = Math.max(1, Math.ceil(c.head / 2));
+
+  activeSheet = { type: 'stockyards' };
+
+  openModal(`
+    ${sheetHeader(`${esIcon('cattle')} Caldera Stockyards & Range`, `${tier.name} (Lv.${c.pastureLv}) · Cash ${fmt$(G.cash)}`)}
+
+    <div class="grid4" style="margin-bottom:10px;">
+      <div class="stat-box"><div class="k">Herd</div><div class="v gold">${c.head}/${cap}</div></div>
+      <div class="stat-box"><div class="k">Market</div><div class="v" style="font-size:12px;">${mkt.label}</div></div>
+      <div class="stat-box"><div class="k">Est/Wk</div><div class="v green">+${fmt$(yld.total)}</div></div>
+      <div class="stat-box"><div class="k">Season</div><div class="v">${fmt$(c.seasonEarned)}</div></div>
+    </div>
+
+    <div class="card card-leather" style="padding:11px; margin-bottom:10px;">
+      <div class="between" style="gap:6px; margin-bottom:6px;">
+        <strong class="gold">${esIcon('ledger')} Live Stockyards Ticker</strong>
+        <span class="badge ${mkt.badgeCls}">${mkt.label.toUpperCase()}</span>
+      </div>
+      <div class="xs" style="color:var(--cream);">${mkt.ticker}</div>
+      <div class="xs muted" style="margin-top:5px;">
+        Weekly Yield: <strong class="green">${fmt$(Math.round(yld.perHeadEff))}/head</strong> (${fmt$(yld.basePerHead)} base) ·
+        Buy 10 Head: <strong class="gold">${fmt$(mkt.buyLot10)}</strong> ·
+        Brokerage Fee: <strong class="${sellQ.mcallisterWaived ? 'teal' : ''}">${sellQ.mcallisterWaived ? '0% (McAllister Pact)' : '10%'}</strong>
+        ${c.pastureLv >= 3 ? ' · <strong class="gold">Caldera Prime +15%</strong>' : ''}
+      </div>
+      ${yld.modifiers.length ? `
+        <div class="row wrap" style="gap:5px; margin-top:7px;">
+          ${yld.modifiers.map(m => `<span class="badge badge-${m.cls === 'green' ? 'green' : (m.cls === 'crimson' ? 'crimson' : (m.cls === 'violet' ? 'violet' : (m.cls === 'teal' ? 'teal' : 'gold')))}">${m.label}</span>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="card" style="padding:11px; margin-bottom:10px;">
+      <div class="between" style="margin-bottom:7px;">
+        <strong class="small">${esIcon('coin', 'gold')} Livestock Trade Desk (0 AP)</strong>
+        <span class="xs muted">${spaceLeft} pasture space open</span>
+      </div>
+      <div class="grid2">
+        <button type="button" class="btn btn-sm btn-gold" ${buyQty <= 0 || G.cash < buyCost ? 'disabled' : ''} onclick="ES.buyCattle(${buyQty})">
+          ${buyQty > 0 ? `Buy ${buyQty} Head (${fmt$(buyCost)})` : 'Pasture Full'}
+        </button>
+        <button type="button" class="btn btn-sm btn-teal" ${sellQty <= 0 ? 'disabled' : ''} onclick="ES.sellCattle(${sellQty})">
+          ${sellQty > 0 ? `${c.head < 10 ? `Sell Remaining (${sellQty})` : 'Sell 10 Head'} (+${fmt$(sellQ.net)})` : 'No Cattle'}
+        </button>
+      </div>
+      ${sellQty > 0 ? `<div class="xs muted" style="margin-top:6px;">Sale quote for ${sellQty} head: Gross ${fmt$(sellQ.gross)} ${sellQ.fee > 0 ? `− ${fmt$(sellQ.fee)} (10% brokerage)` : '(0% McAllister fee waiver)'} = <strong class="green">+${fmt$(sellQ.net)}</strong>.</div>` : ''}
+      <div class="xs muted" style="margin-top:4px;">Passive Range Income credits automatically at the end of every Race Week (0 AP). Upgrade Pastures in Off-Season Ranch Upgrades.</div>
+    </div>
+
+    <div class="card" style="padding:11px; margin-bottom:10px;">
+      <div class="between" style="margin-bottom:5px;">
+        <strong class="small">${esIcon('temple', 'teal')} Fence-Line House Modifiers</strong>
+        <span class="xs muted">${c.leaseBonusCap > 0 ? `<span class="teal">+${c.leaseBonusCap} Vance Lease Active</span>` : 'Live Politics'}</span>
+      </div>
+      <div class="xs muted" style="line-height:1.5;">
+        • <strong>House Callahan:</strong> ${calH && calH.standing >= 60 ? '<span class="green">Sworn Pact (+20% weekly beef yield)</span>' : (calH && calH.standing <= -55 ? '<span class="crimson">Blood Feud Railhead Embargo (-20% yield)</span>' : 'Sworn Pact (60+) gives +20% beef margins; Blood Feud (-55) triggers -20% embargo.')}<br>
+        • <strong>House McAllister:</strong> ${mcH && mcH.standing >= 60 ? '<span class="teal">Sworn Pact (0% sale fee + armed anti-rustling watch)</span>' : 'Sworn Pact (60+) waives the 10% Stockyards fee &amp; intercepts rival rustlers.'}<br>
+        • <strong>House Vance:</strong> ${c.leaseBonusCap > 0 ? '<span class="teal">Seasonal +10 Grazing Lease active through end of season.</span>' : 'Offers a seasonal +10 head Grazing Lease or instant distress buyouts when cash runs dry.'}
+      </div>
+
+      ${c.leaseBonusCap === 0 ? `
+        <div class="explainer-box xs" style="margin:8px 0 0;">
+          <div style="margin-bottom:6px;"><strong class="gold">Vance Seasonal Grazing Lease (+10 Head Capacity):</strong> Expand your fence line through Season ${G.season} by owing Victoria Vance 1 Favor ($0) or paying cash.</div>
+          <div class="grid2">
+            <button type="button" class="btn btn-xs btn-teal" onclick="ES.takeVanceLease('favor')">Lease for 1 Favor ($0)</button>
+            <button type="button" class="btn btn-xs btn-gold" ${G.cash < leaseCashCost ? 'disabled' : ''} onclick="ES.takeVanceLease('cash')">Cash Lease (${fmt$(leaseCashCost)})</button>
+          </div>
+        </div>
+      ` : ''}
+
+      ${vanceDistress ? `
+        <div class="card card-crimson" style="padding:9px 10px; margin:8px 0 0;">
+          <div class="between" style="margin-bottom:4px;">
+            <strong class="crimson">${esIcon('alert')} Vance Predatory Buyout Offer</strong>
+            <span class="badge badge-crimson">-15% MARKET</span>
+          </div>
+          <div class="xs muted" style="margin-bottom:6px;">Cash is tight below $1,500. Victoria Vance’s rail agents offer instant cash at 15% below market (no fee) for 10 head right now.</div>
+          <button type="button" class="btn btn-xs btn-crimson btn-block" onclick="ES.acceptVanceCattleBuyout()">Sell 10 Head to Vance (+${fmt$(distressCash)} Instant Cash)</button>
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="card ${c.hollowFed ? 'card-violet' : ''}" style="padding:11px; margin-bottom:10px;">
+      <div class="between" style="margin-bottom:5px;">
+        <strong class="${c.hollowFed ? 'violet' : 'small'}">${esIcon('vial', c.hollowFed ? 'violet' : '')} Hollow-Fed Cattle (Mythos Feed)</strong>
+        <span class="badge ${c.hollowFed ? 'badge-violet' : (hollowUnlocked ? 'badge-green' : '')}">${c.hollowFed ? 'HOLLOW-FED ACTIVE' : (hollowUnlocked ? 'CLEAN RANGE' : 'LOCKED')}</span>
+      </div>
+      ${!hollowUnlocked ? `
+        <div class="xs muted">Unlocks once Red Hollow owns a <strong>Rite Cellar (Lv.1+)</strong> or holds an active <strong>Great Old One Patron</strong>.</div>
+      ` : (!c.hollowFed ? `
+        <div class="xs muted" style="margin-bottom:8px;">
+          Lace the stock troughs with cellar run-off: <strong class="violet">+${hollowBonusPct}% weekly cattle income</strong> and <strong class="violet">+5 free calves</strong> every Off-Season transition.<br>
+          <span class="crimson">Warning:</span> Generates <strong>+4% Commission Heat</strong> per race week and attracts dangerous Federal &amp; St. Louis backroom Dilemmas.
+        </div>
+        <button type="button" class="btn btn-sm btn-violet btn-block" onclick="ES.toggleHollowFed(true)">${esIcon('vial')} Switch to Hollow-Fed Cattle (+${hollowBonusPct}% Yield · +4% Heat/Wk)</button>
+      ` : `
+        <div class="xs" style="color:var(--cream); margin-bottom:8px;">
+          Your steers graze in dead silence and cast thin shadows. Earning <strong class="violet">+${hollowBonusPct}% weekly yield</strong> &amp; <strong>+5 calves/Off-Season</strong>, while generating <strong class="crimson">+4% Heat/week</strong>.
+        </div>
+        <div class="grid2">
+          <button type="button" class="btn btn-xs btn-teal" ${G.cash < 1000 ? 'disabled' : ''} onclick="ES.purgeHollowFed('cleanse')">Purge &amp; Cleanse ($1,000 · -10% Heat)</button>
+          <button type="button" class="btn btn-xs btn-crimson" onclick="ES.purgeHollowFed('cull')">Purge &amp; Cull ${c.head > 0 ? `${cullCount} Hd` : 'Troughs'} ($0 · -10% Heat)</button>
+        </div>
+      `)}
+    </div>
+
+    <button class="btn btn-block" onclick="closeModal()">Done</button>
+  `);
+}
+
+function buyCattle(qty = 10) {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  const mkt = getCattleMarketObj(G);
+  const cap = getPastureCap(G);
+  const space = Math.max(0, cap - c.head);
+  const count = Math.min(Math.max(1, Number(qty) || 10), space);
+  if (count <= 0) return toast('Pasture is at full capacity. Upgrade Pasture or lease grazing land.');
+  const cost = count === 10 ? mkt.buyLot10 : Math.round((mkt.buyLot10 / 10) * count);
+  if (G.cash < cost) return toast(`Need ${fmt$(cost)} to buy ${count} head.`);
+  G.cash -= cost;
+  c.head += count;
+  nudgeEthos({ ranch: -4 });
+  SFX.ticketPunch();
+  saveGame(false);
+  renderAll();
+  openStockyardsModal();
+  toast(`Bought ${count} head of cattle for ${fmt$(cost)} (${c.head}/${cap} head).`);
+}
+
+function sellCattle(qty = 10) {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  const count = Math.min(Math.max(1, Number(qty) || 10), c.head);
+  if (count <= 0) return toast('No cattle in your herd to sell.');
+  const q = getCattleSellQuote(count, G);
+  c.head = Math.max(0, c.head - count);
+  G.cash += q.net;
+  SFX.payoutChime();
+  saveGame(false);
+  renderAll();
+  openStockyardsModal();
+  toast(`Sold ${count} head for ${fmt$(q.net)}${q.fee > 0 ? ` (${fmt$(q.fee)} brokerage fee)` : ' (0% McAllister fee)'}.`);
+}
+
+function toggleHollowFed(enable) {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  if (enable) {
+    if (!canUnlockHollowFed(G)) return toast('Requires Rite Cellar Lv.1+ or an active Great Old One Patron.');
+    c.hollowFed = true;
+    nudgeEthos({ blood: 6 });
+    SFX.mythosChime();
+    saveGame(false);
+    renderAll();
+    openStockyardsModal();
+    toast('Hollow-Fed Cattle enabled — yields surge, but Commission Heat rises +4%/week.');
+  }
+}
+
+function purgeHollowFed(mode = 'cleanse') {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  if (!c.hollowFed) return toast('Herd is already on Clean Range feed.');
+  if (mode === 'cleanse') {
+    if (G.cash < 1000) return toast('Need $1,000 to cleanse the troughs and stock.');
+    G.cash -= 1000;
+    c.hollowFed = false;
+    G.heat = Math.max(0, G.heat - 10);
+    nudgeEthos({ blood: -6, code: -3 });
+    SFX.ticketPunch();
+    saveGame(false);
+    renderAll();
+    openStockyardsModal();
+    toast('Purged Hollow-Fed troughs for $1,000! Herd returned to Clean Range (-10% Heat).');
+  } else {
+    const culled = c.head > 0 ? Math.ceil(c.head / 2) : 0;
+    c.head = Math.max(0, c.head - culled);
+    c.hollowFed = false;
+    G.heat = Math.max(0, G.heat - 10);
+    nudgeEthos({ blood: -8, code: -2 });
+    SFX.ticketPunch();
+    saveGame(false);
+    renderAll();
+    openStockyardsModal();
+    toast(`Purged Hollow-Fed herd (${culled} head culled). Returned to Clean Range (-10% Heat).`);
+  }
+}
+
+function takeVanceLease(method = 'favor') {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  if (c.leaseBonusCap > 0) return toast('Vance Grazing Lease is already active this season.');
+  const vance = G.houses.find(h => h.id === 'vance');
+  if (method === 'cash') {
+    const cost = (vance && vance.standing >= 15) ? 650 : 900;
+    if (G.cash < cost) return toast(`Need ${fmt$(cost)} for the seasonal grazing lease.`);
+    G.cash -= cost;
+    c.leaseBonusCap = 10;
+    if (vance) {
+      vance.standing = clamp(vance.standing + 4, -100, 100);
+      vance.grudgeLog.unshift(`S${G.season} W${G.week}: Leased +10 grazing acreage to Red Hollow for ${fmt$(cost)}.`);
+    }
+    nudgeEthos({ ranch: -2 });
+    SFX.ticketPunch();
+    saveGame(false);
+    renderAll();
+    openStockyardsModal();
+    toast(`Vance Grazing Lease signed (${fmt$(cost)}) — +10 pasture capacity for Season ${G.season}!`);
+  } else {
+    c.leaseBonusCap = 10;
+    if (vance) {
+      vance.favorsOwedByPlayer = (vance.favorsOwedByPlayer || 0) + 1;
+      vance.grudgeLog.unshift(`S${G.season} W${G.week}: Granted Red Hollow a +10 seasonal grazing lease in exchange for 1 Favor.`);
+    }
+    nudgeEthos({ ranch: 2 });
+    SFX.ticketPunch();
+    saveGame(false);
+    renderAll();
+    openStockyardsModal();
+    toast('Vance Grazing Lease active (+10 pasture capacity). You now owe House Vance 1 Favor.');
+  }
+}
+
+function acceptVanceCattleBuyout() {
+  if (!G) return;
+  const c = ensureCattleState(G);
+  if (c.head < 10) return toast('Need at least 10 head for Vance’s railhead buyout.');
+  const mkt = getCattleMarketObj(G);
+  const cashOut = Math.round(10 * mkt.sellPerHead * 0.85);
+  c.head = Math.max(0, c.head - 10);
+  G.cash += cashOut;
+  const vance = G.houses.find(h => h.id === 'vance');
+  if (vance) {
+    vance.standing = clamp(vance.standing + 5, -100, 100);
+    vance.grudgeLog.unshift(`S${G.season} W${G.week}: Bought 10 Red Hollow steers at distress pricing (${fmt$(cashOut)}).`);
+  }
+  nudgeEthos({ ranch: 3 });
+  SFX.payoutChime();
+  saveGame(false);
+  renderAll();
+  openStockyardsModal();
+  toast(`Victoria Vance wired ${fmt$(cashOut)} instant cash for 10 head (15% below market).`);
+}
 
 const PATRONS = {
   // === ORIGINAL 7 (START BOUND TO THEIR STARTING HOUSES) ===
@@ -5235,6 +5678,7 @@ function pledgePatron(patronId) {
   });
 
   pushPantheonNews(`COVENANT SWORN: Red Hollow Ranch pledged an altar to ${p.name} (${p.epithet}). Pureblood Houses are furious!`);
+  nudgeEthos({ blood: 12 });
   SFX.mythosChime();
   recalcOdds();
   saveGame(false);
@@ -5268,6 +5712,7 @@ function renouncePatron(patronId) {
   renounceConfirmPatronId = null;
 
   pushPantheonNews(`ALTAR RENOUNCED: Red Hollow walked out on ${p.name}! The Old One returns to Free Agents as a Spite Curse settles over the barn.`);
+  nudgeEthos({ blood: -10 });
   SFX.mythosChime();
   recalcOdds();
   saveGame(false);
@@ -5600,13 +6045,32 @@ function migrateState(st) {
     st.houses.forEach(h => {
       const def = HOUSES_DEF.find(d => d.id === h.id);
       if (def) {
-        if (!h.headName) h.headName = def.headName;
-        if (!h.headTitle) h.headTitle = def.headTitle;
-        if (!h.headImg) h.headImg = def.headImg;
-        if (!h.headAge) h.headAge = def.headAge;
-        if (!h.headStance) h.headStance = def.headStance;
-        if (!h.headTell) h.headTell = def.headTell;
-        if (!h.headBio) h.headBio = def.headBio;
+        if (h.id === 'blake' || h.id === 'zamacona') {
+          h.headName = def.headName;
+          h.headGender = def.headGender;
+          h.headAge = def.headAge;
+          h.headTitle = def.headTitle;
+          h.headStance = def.headStance;
+          h.headTell = def.headTell;
+          h.headImg = def.headImg;
+          h.headBio = def.headBio;
+        } else {
+          if (!h.headName) h.headName = def.headName;
+          h.headGender = def.headGender;
+          if (!h.headTitle) h.headTitle = def.headTitle;
+          if (!h.headImg) h.headImg = def.headImg;
+          if (!h.headAge) h.headAge = def.headAge;
+          if (!h.headStance) h.headStance = def.headStance;
+          if (!h.headTell) h.headTell = def.headTell;
+          if (!h.headBio) h.headBio = def.headBio;
+        }
+      }
+      if (Array.isArray(h.grudgeLog)) {
+        h.grudgeLog = h.grudgeLog.map(entry =>
+          typeof entry === 'string'
+            ? entry.replace(/\bVictor Blake\b/g, 'Vera Blake').replace(/\bMateo Zamacona\b/g, 'Camila Zamacona')
+            : entry
+        );
       }
       if (h.seasonPoints === undefined) h.seasonPoints = h.points || 0;
       if (h.points === undefined) h.points = h.seasonPoints;
@@ -5627,6 +6091,22 @@ function migrateState(st) {
     });
     if (!hasAnyRel) seedHouseRelationships(st.houses);
   }
+  if (Array.isArray(st.whisperWire)) {
+    st.whisperWire.forEach(w => {
+      if (w && typeof w.text === 'string') {
+        w.text = w.text.replace(/\bVictor Blake\b/g, 'Vera Blake').replace(/\bMateo Zamacona\b/g, 'Camila Zamacona');
+      }
+    });
+  }
+  if (st.chronicle && Array.isArray(st.chronicle.derbyHistory)) {
+    st.chronicle.derbyHistory.forEach(d => {
+      if (d && typeof d.ownerName === 'string') {
+        d.ownerName = d.ownerName.replace(/\bVictor Blake\b/g, 'Vera Blake').replace(/\bMateo Zamacona\b/g, 'Camila Zamacona');
+      }
+    });
+  }
+  ensureCattleState(st);
+  ensureEthosState(st);
   syncPantheon(st);
   if (!st.scoutBook || typeof st.scoutBook !== 'object') {
     st.scoutBook = { horses: {}, jockeys: {} };
@@ -5638,6 +6118,7 @@ function migrateState(st) {
     if (st.weeklyRace.playerQualified === undefined) st.weeklyRace.playerQualified = true;
     if (st.weeklyRace.weatherTack === undefined) st.weeklyRace.weatherTack = false;
     if (st.weeklyRace.taintSweep === undefined) st.weeklyRace.taintSweep = null;
+    if (st.weeklyRace.incomingRustle === undefined) st.weeklyRace.incomingRustle = null;
     if (st.weeklyRace.mcallisterFreeGuard === undefined) st.weeklyRace.mcallisterFreeGuard = false;
     if (st.weeklyRace.clockerSweepUsed === undefined) st.weeklyRace.clockerSweepUsed = false;
     if (st.weeklyRace.crownLeg === undefined) st.weeklyRace.crownLeg = st.week === 4 ? 1 : (st.week === 8 ? 2 : (st.week === 12 ? 3 : 0));
@@ -5702,7 +6183,7 @@ function startNewCareer(origin) {
     if (hb) hb.grudgeLog.unshift(`Pre-S1: ${msg}`);
   };
   logFeud('callahan', 'whateley', 'Land & Blood War — Garrett Callahan demanded Commission sweeps on Silas Whateley’s Ridge.');
-  logFeud('blake', 'castaigne', 'Shadow Cold War — Victor Blake and Evelyn Castaigne clashed over rigged odds at last winter’s Caldera Cup.');
+  logFeud('blake', 'castaigne', 'Shadow Cold War — Vera Blake and Evelyn Castaigne clashed over rigged odds at last winter’s Caldera Cup.');
   logFeud('mcallister', 'vance', 'Old Dirt vs. New Money — Victoria Vance attempted a hostile buyout of Declan McAllister’s yard.');
 
   // Generate 26 procedural jockeys (10 assigned to houses, 16 free/pool)
@@ -5715,8 +6196,12 @@ function startNewCareer(origin) {
   for (let i = 0; i < 15; i++) freeJockeys.push(generateJockey(null));
 
   let cash = 6000, heat = 0, cellar = 0, horses = [], jockeys = [], tinctures = [];
+  let startCattleHead = 0;
+  let startEthos = { blood: 0, code: 0, ranch: 0 };
   if (origin === 'homestead') {
     cash = 6000;
+    startCattleHead = 10;
+    startEthos = { blood: -10, code: -5, ranch: -10 };
     horses = [
       generateHorse({ baseStat: 56, taint: 0, patronId: null }),
       generateHorse({ baseStat: 52, taint: 0, patronId: null })
@@ -5724,10 +6209,12 @@ function startNewCareer(origin) {
     jockeys = [generateJockey('player', 'Pragmatic')];
   } else if (origin === 'bookie') {
     cash = 8500;
+    startEthos = { blood: 0, code: 10, ranch: 10 };
     horses = [generateHorse({ baseStat: 55, taint: 8, quirk: QUIRKS[0], patronId: null })];
     jockeys = [generateJockey('player', 'Crooked')];
   } else {
     cash = 4500; heat = 15; cellar = 1;
+    startEthos = { blood: 15, code: 0, ranch: 0 };
     horses = [generateHorse({ sex: 'Filly', baseStat: 55, taint: 34, deepUnlocked: true, patronId: null })];
     jockeys = [generateJockey('player', 'Pragmatic')];
     tinctures = [TINCTURES[0], TINCTURES[2]];
@@ -5762,6 +6249,16 @@ function startNewCareer(origin) {
     ap: 2,
     commissionRule: COMMISSION_RULES[0],
     upgrades: { stalls: 1, security: 1, track: 1, cellar },
+    cattle: {
+      head: startCattleHead,
+      pastureLv: 1,
+      market: 'steady',
+      hollowFed: false,
+      leaseBonusCap: 0,
+      seasonEarned: 0,
+      lastWeeklyIncome: 0
+    },
+    ethos: startEthos,
     horses,
     breedingBarn: [],
     jockeys,
@@ -6190,7 +6687,7 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
           <strong class="violet">${esIcon('eye')} Scrambled by Blake (Shifting Odds)</strong>
           <span class="badge badge-violet">MASKED</span>
         </div>
-        <p class="xs muted" style="margin:0 0 8px;">Victor Blake’s touts fed contradictory barn sheets to the paddock clockers. Reach a <strong>Blake Sworn Pact (60+ Standing)</strong> or burn <strong>1 Blake Favor</strong> to unmask this runner’s traits, fatigue, and Taint.</p>
+        <p class="xs muted" style="margin:0 0 8px;">Vera Blake’s touts fed contradictory barn sheets to the paddock clockers. Reach a <strong>Blake Sworn Pact (60+ Standing)</strong> or burn <strong>1 Blake Favor</strong> to unmask this runner’s traits, fatigue, and Taint.</p>
         <button type="button" class="btn btn-xs btn-violet btn-block" ${blakeFavors < 1 ? 'disabled' : ''} onclick="ES.unmaskBlakeRunner('${horse.id}', '${jid}', ${laneVal !== null ? laneVal : 'null'})">
           ${esIcon('waxSeal')} Burn 1 Blake Favor to Unmask (${blakeFavors} Favor${blakeFavors === 1 ? '' : 's'} Owed)
         </button>
@@ -6326,7 +6823,7 @@ function unmaskBlakeRunner(horseId, jockeyId, lane = null) {
 }
 
 function resolvePostRace(sorted) {
-  if (!G || !Array.isArray(sorted)) return;
+  if (!G || !Array.isArray(sorted)) return { cattleIncome: 0, hollowFedHeat: 0 };
   ensureScoutBook();
   sorted.forEach(r => {
     if (!r || r.isPlayer) return;
@@ -6343,6 +6840,28 @@ function resolvePostRace(sorted) {
       else if (je.racesSeen >= 1) je.tier = Math.max(je.tier || 0, 1);
     }
   });
+
+  // Weekly Passive Cattle Range Income (0 AP; executes cleanly even if Week 12 pEntry == null)
+  const c = ensureCattleState(G);
+  let cattleIncome = 0;
+  let hollowFedHeat = 0;
+  if (c && c.head > 0) {
+    const breakdown = getCattleYieldBreakdown(G);
+    cattleIncome = breakdown.total;
+    G.cash += cattleIncome;
+    c.seasonEarned = (c.seasonEarned || 0) + cattleIncome;
+    c.lastWeeklyIncome = cattleIncome;
+    if (c.hollowFed) {
+      hollowFedHeat = 4;
+      G.heat = clamp((G.heat || 0) + hollowFedHeat, 0, 100);
+      nudgeEthos({ blood: 3, ranch: -1 });
+    } else {
+      nudgeEthos({ blood: -2, ranch: -2 });
+    }
+  } else if (c) {
+    c.lastWeeklyIncome = 0;
+  }
+  return { cattleIncome, hollowFedHeat };
 }
 
 function renderTripleCrownTracker(compact = false) {
@@ -6587,6 +7106,7 @@ function lobbyRuleWithCash(ruleId) {
     const swung = lobby.votes[otherCand].pop();
     if (swung && !lobby.votes[ruleId].includes(swung)) lobby.votes[ruleId].push(swung);
   }
+  nudgeEthos({ ranch: 4 });
   SFX.ticketPunch();
   saveGame(false);
   renderAll();
@@ -6613,6 +7133,7 @@ function lobbyRuleWithFavor(ruleId) {
   lobby.votes[ruleId].push(h.id);
   if (lobby.playerChoice === ruleId) lobby.playerVotes = (lobby.playerVotes || 0) + 2;
   else { lobby.playerChoice = ruleId; lobby.playerVotes = 2; }
+  nudgeEthos({ ranch: 4 });
   SFX.ticketPunch();
   saveGame(false);
   renderAll();
@@ -6746,6 +7267,10 @@ function setupRaceWeek() {
 
   // Simulate AI-vs-AI politics & Whisper Wire (and update House Allies/Enemies)
   G.whisperWire = [];
+  const cattleSt = ensureCattleState(G);
+  if (G.week === 1 || G.week === 5 || G.week === 9) {
+    rollCattleMarket('wire');
+  }
   if (tripleCrownOnTheLine) {
     G.whisperWire.push({
       id: uid(), verified: true,
@@ -6802,6 +7327,25 @@ function setupRaceWeek() {
   const hostileHouses = G.houses.filter(h => h.standing <= -20);
   const coalActive = Boolean(G.coalition && G.coalition.active && (G.coalition.members || []).length);
   let incomingPlot = null;
+  let incomingRustle = null;
+
+  // Rival Night-Rider Rustling Raid if Red Hollow holds 10+ cattle & has any Blood Feud rival
+  if (cattleSt && cattleSt.head >= 10 && feudHouses.length > 0 && Math.random() < (feudHouses.length >= 2 ? 0.42 : 0.30)) {
+    const rCulprit = pick(feudHouses);
+    const rHead = getHouseHead(rCulprit);
+    const headAtRisk = rand(5, Math.min(10, cattleSt.head));
+    incomingRustle = {
+      culpritId: rCulprit.id,
+      culpritName: rCulprit.name,
+      headAtRisk,
+      resolved: false
+    };
+    G.whisperWire.push({
+      id: uid(), verified: G.origin === 'bookie' || hasHouseFavor('mcallister'),
+      text: `NIGHT-RIDER RUSTLING ALERT: ${rHead.name}’s (${rCulprit.name}) outriders are probing Red Hollow’s pasture wire for ${headAtRisk} steers! Stall Guards, Security Lv.2+, or McAllister’s Pact will catch them red-handed.`,
+      vague: `Unverified tip: Unbranded riders were spotted near Red Hollow’s south pasture fence after sundown.`
+    });
+  }
 
   if (playerQualified && tripleCrownOnTheLine && tripleCrownOnTheLine.isPlayer && Math.random() < 0.75) {
     const spoilerPool = G.houses.filter(h => h.standing < 55);
@@ -6941,11 +7485,12 @@ function setupRaceWeek() {
     if (firstUnv) firstUnv.verified = true;
   }
 
-  // Interactive Weekly Intrigue Dilemma (Council Bribe, Triple Crown Spoiler Plot, Favor Demand, or Joint Sabotage Pitch)
+  // Interactive Weekly Intrigue Dilemma (Council Bribe, Triple Crown Spoiler, Hollow-Fed / Fence-Line Cattle, Favor Demand, or Joint Sabotage)
   G.weeklyDilemma = null;
   const friendlyHouses = G.houses.filter(h => h.standing >= 15);
   const owedHouse = G.houses.find(h => h.favorsOwedByPlayer > 0);
   const lobby = (G.week >= 9 && G.week <= 11) ? ensureCommissionLobby() : null;
+  const vanceH = G.houses.find(h => h.id === 'vance');
 
   if (G.sovereign.commissionSeat && lobby && !lobby.councilBribeOffered && Math.random() < 0.65) {
     lobby.councilBribeOffered = true;
@@ -6986,6 +7531,57 @@ function setupRaceWeek() {
         resolved: false
       };
     }
+  } else if (cattleSt && cattleSt.hollowFed && cattleSt.head > 0 && Math.random() < 0.42) {
+    const hPick = pick(['hollow_shadowless', 'hollow_butcher', 'hollow_quarantine']);
+    if (hPick === 'hollow_shadowless') {
+      G.weeklyDilemma = {
+        type: 'hollow_shadowless',
+        title: 'Shadowless Steers at the Chute',
+        houseId: 'callahan',
+        houseName: 'House Callahan',
+        desc: `A state rail inspector at the Stockyards chutes froze under the loading lamps—your Hollow-Fed steers cast no shadows on the timber planks. He’s reaching for a federal quarantine clipboard unless you bribe him ($900), burn 1 House Favor, or eat a heavy Commission Heat spike.`,
+        resolved: false
+      };
+    } else if (hPick === 'hollow_butcher') {
+      G.weeklyDilemma = {
+        type: 'hollow_butcher',
+        title: 'The St. Louis Butcher',
+        houseId: 'blake',
+        houseName: 'House Blake',
+        desc: `An out-of-state meat broker slipped past the telegraph shed with Vera Blake’s courier pass, quietly offering $3,000 cash under the table for "a private railcar of the dark-marbled cuts—no USDA stamp, no questions." Take the blood money (+12% Heat, +5 Patron Devotion) or decline cleanly.`,
+        resolved: false
+      };
+    } else {
+      G.weeklyDilemma = {
+        type: 'hollow_quarantine',
+        title: 'Callahan’s Federal Quarantine',
+        houseId: 'callahan',
+        houseName: 'House Callahan',
+        desc: `Garrett Callahan rode up to Red Hollow’s gate with county deputies, threatening a full federal quarantine on your pastures over "unnatural stock" unless you burn 1 Callahan/Blake Favor, pay a $2,000 inspection fine, or purge the Hollow-Fed herd right now.`,
+        resolved: false
+      };
+    }
+  } else if (callahanH && callahanH.standing <= -55 && cattleSt && cattleSt.head > 0 && Math.random() < 0.35) {
+    G.weeklyDilemma = {
+      type: 'callahan_water',
+      title: 'Fence-Line Water Dispute',
+      houseId: 'callahan',
+      houseName: 'House Callahan',
+      desc: `Garrett Callahan’s Cross-Bar riders chained the upper creek headgate, cutting off water to Red Hollow’s cattle flats under his Blood Feud Railhead Embargo. Pay a $1,000 water-rights tariff, burn 1 Callahan/Vance Favor to force the gate open, or cut the chain yourself.`,
+      resolved: false
+    };
+  } else if (vanceH && G.cash < 1500 && cattleSt && cattleSt.head >= 10 && Math.random() < 0.45) {
+    const mkt = getCattleMarketObj(G);
+    const distressCash = Math.round(10 * mkt.sellPerHead * 0.85);
+    G.weeklyDilemma = {
+      type: 'vance_cattle_buyout',
+      title: 'Vance Distress Cattle Offer',
+      houseId: 'vance',
+      houseName: 'House Vance',
+      cashOffer: distressCash,
+      desc: `Victoria Vance noticed Red Hollow’s cash ledger dipped below $1,500. Her buyers rolled up to the corral offering ${fmt$(distressCash)} instant cash for 10 head (15% below market, zero fees)—or a +10 seasonal Grazing Lease in exchange for 1 Favor owed.`,
+      resolved: false
+    };
   } else if (owedHouse && Math.random() < 0.45) {
     const owedHead = getHouseHead(owedHouse);
     G.weeklyDilemma = {
@@ -7033,6 +7629,7 @@ function setupRaceWeek() {
     clockerSweepUsed: false,
     entries,
     incomingPlot,
+    incomingRustle,
     taintSweep,
     stallGuards: mcallisterFreeGuard ? 1 : 0,
     mcallisterFreeGuard,
@@ -7167,6 +7764,7 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'legends') openHallOfLegendsModal(activeSheet.tab || 'derby');
   else if (activeSheet.type === 'blackmail') openBlackmailModal();
   else if (activeSheet.type === 'commission-lobby') openCommissionLobbyModal();
+  else if (activeSheet.type === 'stockyards') openStockyardsModal();
   else if (activeSheet.type === 'scout') openScoutModal(activeSheet.horseId, activeSheet.jockeyId, activeSheet.lane);
 }
 
@@ -7182,6 +7780,7 @@ function openSheet(name) {
   if (name === 'taint-sweep') return openModal(buildTaintSweepSheet());
   if (name === 'blackmail') return openBlackmailModal();
   if (name === 'commission-lobby') return openCommissionLobbyModal();
+  if (name === 'stockyards') return openStockyardsModal();
   if (name === 'os-poach') return openModal(buildOffSeasonPoachSheet());
   if (name === 'whisper') {
     if (G && G.agendaFlags) { G.agendaFlags.whisperReviewed = true; saveGame(false); }
@@ -7368,7 +7967,7 @@ function renderTitleScreen() {
 
     <div class="card card-leather">
       <div class="between"><strong>1. The Foreclosed Homestead</strong><span class="badge badge-green">Balanced / Clean</span></div>
-      <p class="xs muted" style="margin:6px 0;">$6,000 cash · 2 clean mid-tier horses · 1 Pragmatic jockey · +15 Standing with Pureblood Houses · 0 Heat.</p>
+      <p class="xs muted" style="margin:6px 0;">$6,000 cash · 2 clean mid-tier horses · 10 head of range cattle · 1 Pragmatic jockey · +15 Standing with Pureblood Houses · 0 Heat.</p>
       <button class="btn btn-gold btn-sm btn-block" onclick="startNewCareer('homestead')">Claim the Homestead</button>
     </div>
 
@@ -7511,16 +8110,30 @@ function renderAgenda() {
   // Incoming Dilemma (only when active)
   if (hasDilemma) {
     const dHead = getHouseHead(G.weeklyDilemma.houseId);
-    const isCouncilBribe = G.weeklyDilemma.type === 'commission_bribe';
+    const dType = G.weeklyDilemma.type;
+    const isCouncilBribe = dType === 'commission_bribe';
+    const isHollowDil = dType === 'hollow_shadowless' || dType === 'hollow_butcher' || dType === 'hollow_quarantine';
+    const isRangeDil = dType === 'callahan_water' || dType === 'vance_cattle_buyout';
+    const dHeading = G.weeklyDilemma.title
+      ? G.weeklyDilemma.title
+      : (isCouncilBribe ? 'Council Vote Pitch' : 'Incoming Dilemma');
+    const dSub = isCouncilBribe
+      ? `${G.weeklyDilemma.houseName} wants to buy your Commission Council vote before Post Time.`
+      : (isHollowDil
+        ? `Hollow-Fed cattle incident involving ${escapeHtml(dHead.name)} — decide before Post Time.`
+        : (isRangeDil
+          ? `Fence-line cattle dispute with ${escapeHtml(dHead.name)} (${G.weeklyDilemma.houseName}) — resolve before Post Time.`
+          : `${G.weeklyDilemma.houseName} backroom proposition requires your decision before Post Time.`));
+    const dBadge = isCouncilBribe ? 'COUNCIL' : (isHollowDil ? 'HOLLOW-FED' : (isRangeDil ? 'STOCKYARDS' : 'ACTION NEEDED'));
     html += `
       <button class="checklist-card alert" onclick="openSheet('dilemma')">
         ${renderPersonPortrait(dHead.img, dHead.name, dHead.accent, 'portrait-xs')}
         <div class="check-body">
-          <div class="check-title crimson">${isCouncilBribe ? 'Council Vote Pitch' : 'Incoming Dilemma'} · ${escapeHtml(dHead.name)}</div>
-          <div class="check-sub">${G.weeklyDilemma.houseName} ${isCouncilBribe ? 'wants to buy your Commission Council vote' : 'backroom proposition requires your decision'} before Post Time.</div>
+          <div class="check-title crimson">${escapeHtml(dHeading)} · ${escapeHtml(dHead.name)}</div>
+          <div class="check-sub">${dSub}</div>
         </div>
         <div class="check-right">
-          <span class="badge badge-crimson">${isCouncilBribe ? 'COUNCIL' : 'ACTION NEEDED'}</span>
+          <span class="badge ${isHollowDil ? 'badge-violet' : 'badge-crimson'}">${dBadge}</span>
           <span class="check-chev">›</span>
         </div>
       </button>
@@ -7885,12 +8498,77 @@ function buildDilemmaSheet() {
     return `${sheetHeader('Backroom Intrigue')}<p class="small muted">This week’s dilemma has been resolved.</p><button class="btn btn-gold btn-block" onclick="closeModal()">Return to Agenda</button>`;
   }
   const heatCls = G.heat >= 60 ? 'crimson' : (G.heat >= 30 ? 'gold' : 'green');
-  const needsCash = d.type === 'favor_call' ? 800 : 0;
+  const needsCash = d.type === 'favor_call' ? 800
+    : (d.type === 'hollow_shadowless' ? 900
+      : (d.type === 'hollow_quarantine' ? 2000
+        : (d.type === 'callahan_water' ? 1000 : 0)));
   const canAfford = needsCash === 0 || G.cash >= needsCash;
   const dHead = getHouseHead(d.houseId);
+  const anyFavorHouse = (G.houses || []).find(h => (h.favorsOwedToPlayer || 0) >= 1);
+  const calBlakeFavor = (G.houses || []).find(h => (h.id === 'callahan' || h.id === 'blake') && (h.favorsOwedToPlayer || 0) >= 1);
+  const calVanceFavor = (G.houses || []).find(h => (h.id === 'callahan' || h.id === 'vance') && (h.favorsOwedToPlayer || 0) >= 1);
+  const dSubtitle = d.title
+    ? `${d.houseName} · ${d.title}`
+    : `${d.houseName} · ${d.type === 'commission_bribe' ? 'Commission Council Pitch' : 'Backroom Intrigue'}`;
+
+  let actionsHtml = '';
+  if (d.type === 'favor_call') {
+    actionsHtml = `
+      <div class="grid2">
+        <button class="btn btn-sm btn-gold" ${!canAfford ? 'disabled' : ''} onclick="resolveDilemma('pay')">Pay $800 (Clear Favor)</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('refuse')">Refuse (Blood Feud!)</button>
+      </div>`;
+  } else if (d.type === 'commission_bribe') {
+    actionsHtml = `
+      <div class="grid2">
+        <button class="btn btn-sm btn-gold" onclick="resolveDilemma('accept_bribe')">${d.rewardType === 'favor' ? 'Back Rule (+1 Favor · +6% Heat)' : `Back Rule (+${fmt$(d.cashOffer || 3000)} · +6% Heat)`}</button>
+        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('reject_bribe')">Hold Council Line (-5% Heat)</button>
+      </div>`;
+  } else if (d.type === 'hollow_shadowless') {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-gold" ${G.cash < 900 ? 'disabled' : ''} onclick="resolveDilemma('bribe_inspector')">Bribe ($900)</button>
+        <button class="btn btn-sm btn-teal" ${!anyFavorHouse ? 'disabled' : ''} onclick="resolveDilemma('burn_favor')">Burn 1 Favor</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('take_heat')">Eat +16% Heat</button>
+      </div>`;
+  } else if (d.type === 'hollow_butcher') {
+    actionsHtml = `
+      <div class="grid2">
+        <button class="btn btn-sm btn-violet" onclick="resolveDilemma('sell_dark_cuts')">Sell Railcar (+$3,000 · +12% Heat)</button>
+        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('decline_butcher')">Decline Cleanly (-4% Heat)</button>
+      </div>`;
+  } else if (d.type === 'hollow_quarantine') {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-teal" ${!calBlakeFavor ? 'disabled' : ''} onclick="resolveDilemma('quarantine_favor')">Burn Cal/Blk Favor</button>
+        <button class="btn btn-sm btn-gold" ${G.cash < 2000 ? 'disabled' : ''} onclick="resolveDilemma('quarantine_fine')">Pay Fine ($2,000)</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('quarantine_purge')">Purge Herd (-10% Heat)</button>
+      </div>`;
+  } else if (d.type === 'callahan_water') {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-gold" ${G.cash < 1000 ? 'disabled' : ''} onclick="resolveDilemma('water_pay')">Pay Tariff ($1,000)</button>
+        <button class="btn btn-sm btn-teal" ${!calVanceFavor ? 'disabled' : ''} onclick="resolveDilemma('water_favor')">Burn Cal/Vance Favor</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('water_defy')">Cut the Chain</button>
+      </div>`;
+  } else if (d.type === 'vance_cattle_buyout') {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-gold" onclick="resolveDilemma('vance_sell10')">Sell 10 Hd (+${fmt$(d.cashOffer || 1000)})</button>
+        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('vance_lease')">+10 Lease (1 Favor)</button>
+        <button class="btn btn-sm" onclick="resolveDilemma('vance_decline')">Decline</button>
+      </div>`;
+  } else {
+    actionsHtml = `
+      <div class="grid3">
+        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('join')">Join Plot</button>
+        <button class="btn btn-sm" onclick="resolveDilemma('decline')">Stay Out</button>
+        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('betray')">Sell Out (+$1.4k)</button>
+      </div>`;
+  }
 
   return `
-    ${sheetHeader(`${esIcon('alert')} ${dHead.name}`, `${d.houseName} · ${d.type === 'commission_bribe' ? 'Commission Council Pitch' : 'Backroom Intrigue'}`)}
+    ${sheetHeader(`${esIcon('alert')} ${dHead.name}`, dSubtitle)}
 
     <div class="dilemma-status-strip">
       <span>${esIcon('coin', 'gold')} Cash: <strong class="gold mono">${fmt$(G.cash)}</strong></span>
@@ -7918,23 +8596,7 @@ function buildDilemmaSheet() {
       <p class="small" style="margin:0;">${d.desc}</p>
     </div>
 
-    ${d.type === 'favor_call' ? `
-      <div class="grid2">
-        <button class="btn btn-sm btn-gold" ${!canAfford ? 'disabled' : ''} onclick="resolveDilemma('pay')">Pay $800 (Clear Favor)</button>
-        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('refuse')">Refuse (Blood Feud!)</button>
-      </div>
-    ` : (d.type === 'commission_bribe' ? `
-      <div class="grid2">
-        <button class="btn btn-sm btn-gold" onclick="resolveDilemma('accept_bribe')">${d.rewardType === 'favor' ? 'Back Rule (+1 Favor · +6% Heat)' : `Back Rule (+${fmt$(d.cashOffer || 3000)} · +6% Heat)`}</button>
-        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('reject_bribe')">Hold Council Line (-5% Heat)</button>
-      </div>
-    ` : `
-      <div class="grid3">
-        <button class="btn btn-sm btn-teal" onclick="resolveDilemma('join')">Join Plot</button>
-        <button class="btn btn-sm" onclick="resolveDilemma('decline')">Stay Out</button>
-        <button class="btn btn-sm btn-crimson" onclick="resolveDilemma('betray')">Sell Out (+$1.4k)</button>
-      </div>
-    `)}
+    ${actionsHtml}
 
     <div class="intel-tabs" role="tablist" aria-label="Dilemma Intel Desk">
       <button type="button" class="intel-tab ${dilemmaIntelTab === 'involved' ? 'active' : ''}" data-intel-tab="involved" onclick="setDilemmaIntelTab('involved')">Involved</button>
@@ -7978,13 +8640,15 @@ function openBlackmailModal() {
             <span class="badge ${st.cls}">${st.label}${h ? ` (${h.standing})` : ''}</span>
             <span class="xs muted">${cs.culpritName}</span>
           </div>
-          <div class="xs muted" style="margin-top:4px;">Intercepted by <strong class="teal">${cs.source}</strong> in S${cs.season} W${cs.week}. Your runner raced unharmed.</div>
+          <div class="xs muted" style="margin-top:4px;">Intercepted by <strong class="teal">${cs.source}</strong> in S${cs.season} W${cs.week}. ${cs.hitType === 'rustling' ? 'Your cattle herd stayed safe behind the fence line.' : 'Your runner raced unharmed.'}</div>
         </div>
       </div>
     </div>
 
     <p class="small" style="margin:6px 0 10px;">
-      Your guards pinned ${escapeHtml(csHead.name)}’s night-man outside the feed room with incriminating vials and signed ${cs.culpritName} tack slips. How do you play this hand?
+      ${cs.hitType === 'rustling'
+        ? `Your guards pinned ${escapeHtml(csHead.name)}’s night-riders cutting Red Hollow’s pasture wire with wire-shears and ${cs.culpritName} saddle brands. How do you play this hand?`
+        : `Your guards pinned ${escapeHtml(csHead.name)}’s night-man outside the feed room with incriminating vials and signed ${cs.culpritName} tack slips. How do you play this hand?`}
     </p>
 
     <div class="card" style="padding:11px; border-left:3px solid var(--gold);">
@@ -8017,24 +8681,26 @@ function resolveCaughtSaboteur(choice) {
     if (culprit) {
       culprit.favorsOwedToPlayer = (culprit.favorsOwedToPlayer || 0) + 1;
       culprit.grudgeLog = culprit.grudgeLog || [];
-      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Blackmail] Caught red-handed sabotaging Red Hollow — ${csHead.name} forced to owe +1 Favor.`);
+      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Blackmail] Caught red-handed ${cs.hitType === 'rustling' ? 'rustling Red Hollow cattle' : 'sabotaging Red Hollow'} — ${csHead.name} forced to owe +1 Favor.`);
     }
+    nudgeEthos({ code: 5 });
     SFX.ticketPunch();
     toast(`Blackmail secured! ${csHead.name} (${cs.culpritName}) now owes you +1 Favor.`);
   } else if (choice === 'leak') {
     if (culprit) {
       culprit.commissionHeat = clamp((culprit.commissionHeat || 0) + 25, 0, 100);
       culprit.grudgeLog = culprit.grudgeLog || [];
-      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Exposed] Red Hollow leaked barn sabotage to Commission (+25 Commission Heat, -15 Standing with Pureblood Houses).`);
+      culprit.grudgeLog.unshift(`S${cs.season} W${cs.week}: [Exposed] Red Hollow leaked ${cs.hitType === 'rustling' ? 'cattle rustling' : 'barn sabotage'} to Commission (+25 Commission Heat, -15 Standing with Pureblood Houses).`);
       G.houses.forEach(other => {
         if (!other.patronId && other.id !== culprit.id) {
           addHouseEnemy(other.id, culprit.id);
           other.grudgeLog = other.grudgeLog || [];
-          other.grudgeLog.unshift(`S${cs.season} W${cs.week}: Condemned ${csHead.name} (${culprit.name}) over exposed barn sabotage (-15 Pureblood Standing).`);
+          other.grudgeLog.unshift(`S${cs.season} W${cs.week}: Condemned ${csHead.name} (${culprit.name}) over exposed ${cs.hitType === 'rustling' ? 'cattle rustling' : 'barn sabotage'} (-15 Pureblood Standing).`);
         }
       });
     }
-    pushPantheonNews(`SCANDAL: Red Hollow leaked caught-red-handed sabotage evidence against ${csHead.name} (${cs.culpritName})! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
+    nudgeEthos({ code: -4 });
+    pushPantheonNews(`SCANDAL: Red Hollow leaked caught-red-handed ${cs.hitType === 'rustling' ? 'rustling' : 'sabotage'} evidence against ${csHead.name} (${cs.culpritName})! Commission slapped them with +25 Heat as Pureblood Houses cut ties (-15 Standing).`);
     SFX.inquiryBuzzer();
     toast(`Leaked ${csHead.name}’s plot! +25 House Heat & Whisper Wire scandal.`);
   }
@@ -8356,6 +9022,16 @@ function buildOpsSheet() {
       <button class="btn btn-sm btn-crimson btn-block" ${G.ap<1?'disabled':''} onclick="executeSabotage()">${esIcon('skull')} Execute Sabotage (1 AP · ${sabRelPct}%)</button>
     </div>
 
+    <div class="section-title"><span>${esIcon('cattle', 'crimson')} Midnight Rustle (Shadow Op · 1 AP)</span><span class="xs ${zamaActive ? 'teal' : 'muted'}">${zamaActive ? 'Zamacona +15% Haul' : '$400 Outlay'}</span></div>
+    <div class="card" style="padding:11px; margin-bottom:10px;">
+      <p class="xs muted" style="margin:0 0 8px;">Send masked range-riders to cut a rival House’s fence line for <strong>$1,000–$1,800</strong> in quick cash${zamaActive ? ' <strong class="teal">(boosted by Zamacona Pact)</strong>' : ''} and drain their standing/prestige. Detection risks <strong>-20 Standing</strong>, <strong>+15% Heat</strong> &amp; Blood Feud.</p>
+      <label class="xs muted">Target Rival Ranch</label>
+      <select id="rustle-target" style="margin-bottom:9px;">
+        ${G.houses.map(h => `<option value="${h.id}">${h.name} · ${escapeHtml(getHouseHead(h).name)} (St:${h.standing})</option>`).join('')}
+      </select>
+      <button class="btn btn-sm btn-crimson btn-block" ${G.ap<1 || G.cash < 400 ? 'disabled' : ''} onclick="ES.executeMidnightRustle()">${esIcon('cattle')} Launch Midnight Rustle ($400 · 1 AP)</button>
+    </div>
+
     <div class="section-title"><span>${esIcon('waxSeal', 'teal')} Ally Ops (1 AP)</span></div>
     <div class="card" style="padding:11px; margin-bottom:10px;">
       <div style="margin-bottom:10px;">
@@ -8620,6 +9296,7 @@ function doBloodPurge() {
   if (getHousePatronId('player')) {
     shiftDevotion('player', -8, 'Performed Cellar Blood Purge.');
   }
+  nudgeEthos({ blood: -6 });
   SFX.ticketPunch();
   recalcOdds();
   saveGame(false);
@@ -8675,10 +9352,12 @@ function resolveDilemma(choice) {
       if (G.cash < 800) return toast('Not enough cash ($800 needed).');
       G.cash -= 800; h.favorsOwedByPlayer = Math.max(0, h.favorsOwedByPlayer - 1);
       h.standing = clamp(h.standing + 8, -100, 100);
+      nudgeEthos({ code: -2 });
       toast(`Paid ${h.name}. Debt cleared.`);
     } else {
       h.standing = clamp(h.standing - 40, -100, 100);
       h.grudgeLog.unshift(`S${G.season} W${G.week}: Refused to honor a sworn Favor!`);
+      nudgeEthos({ code: 4 });
       toast(`${h.name} swore a Blood Feud!`);
     }
   } else if (d.type === 'joint_plot') {
@@ -8690,6 +9369,7 @@ function resolveDilemma(choice) {
       h.standing = clamp(h.standing + 14, -100, 100);
       h.favorsOwedToPlayer++;
       G.heat = clamp(G.heat + 8, 0, 100);
+      nudgeEthos({ code: 5 });
       SFX.sabotageThud();
       toast(`Joined ${h.name}! ${t.name}’s runner has been sabotaged.`);
     } else if (choice === 'betray') {
@@ -8700,8 +9380,10 @@ function resolveDilemma(choice) {
       h.standing = clamp(h.standing - 45, -100, 100);
       h.grudgeLog.unshift(`S${G.season} W${G.week}: Double-crossed them and sold their plot to ${t.name}!`);
       t.grudgeLog.unshift(`S${G.season} W${G.week}: Warned them of ${h.name}’s sabotage plot.`);
+      nudgeEthos({ code: 6, ranch: 3 });
       toast(`Double-cross complete! +$1,400 and ${t.name} owes you a Favor.`);
     } else {
+      nudgeEthos({ code: -3 });
       toast('Politely declined the backroom offer.');
     }
   } else if (d.type === 'commission_bribe') {
@@ -8720,6 +9402,7 @@ function resolveDilemma(choice) {
       lobby.playerChoice = ruleObj.id;
       lobby.playerVotes = (lobby.playerVotes || 0) + 2;
       G.heat = clamp(G.heat + 6, 0, 100);
+      nudgeEthos({ code: 5, ranch: 4 });
       SFX.ticketPunch();
       toast(d.rewardType === 'favor'
         ? `Backed ${ruleObj.name} for ${h.name}: +1 Favor & +12 Standing (+6% Heat).`
@@ -8730,7 +9413,134 @@ function resolveDilemma(choice) {
         h.grudgeLog.unshift(`S${G.season} W${G.week}: Rejected their Council vote pitch on ${ruleObj.name}.`);
       }
       G.heat = Math.max(0, G.heat - 5);
+      nudgeEthos({ code: -4 });
       toast(`Held your Council vote independent! -5% Heat (-12 Standing with ${h.name}).`);
+    }
+  } else if (d.type === 'hollow_shadowless') {
+    if (choice === 'bribe_inspector') {
+      if (G.cash < 900) return toast('Need $900 to bribe the rail inspector.');
+      G.cash -= 900;
+      G.heat = Math.max(0, G.heat - 2);
+      nudgeEthos({ code: 4, blood: 2 });
+      SFX.ticketPunch();
+      toast('Slipped $900 into the rail inspector’s ledger — the chute report vanished.');
+    } else if (choice === 'burn_favor') {
+      const fHouse = G.houses.find(x => (x.id === 'callahan' || x.id === 'blake') && (x.favorsOwedToPlayer || 0) >= 1)
+        || G.houses.find(x => (x.favorsOwedToPlayer || 0) >= 1);
+      if (!fHouse) return toast('No House Favor available to burn.');
+      fHouse.favorsOwedToPlayer = Math.max(0, fHouse.favorsOwedToPlayer - 1);
+      fHouse.grudgeLog.unshift(`S${G.season} W${G.week}: Burned 1 Favor to bury a rail inspector’s Hollow-Fed cattle report.`);
+      G.heat = clamp(G.heat + 2, 0, 100);
+      nudgeEthos({ code: 3 });
+      SFX.ticketPunch();
+      toast(`Burned 1 ${fHouse.name} Favor — inspector quietly reassigned.`);
+    } else {
+      G.heat = clamp(G.heat + 16, 0, 100);
+      nudgeEthos({ blood: 4 });
+      SFX.inquiryBuzzer();
+      toast('Inspector filed an emergency anomaly report! +16% Commission Heat.');
+    }
+  } else if (d.type === 'hollow_butcher') {
+    if (choice === 'sell_dark_cuts') {
+      G.cash += 3000;
+      G.heat = clamp(G.heat + 12, 0, 100);
+      if (getHousePatronId('player')) {
+        shiftDevotion('player', 5, 'Shipped dark-marbled Hollow-Fed beef to St. Louis.');
+      }
+      nudgeEthos({ blood: 6, code: 6, ranch: 4 });
+      SFX.payoutChime();
+      toast('Shipped the unmarked railcar to St. Louis: +$3,000 cash, +12% Heat (+5 Devotion).');
+    } else {
+      G.heat = Math.max(0, G.heat - 4);
+      nudgeEthos({ blood: -3, code: -4 });
+      toast('Turned the St. Louis butcher away from Red Hollow (-4% Heat).');
+    }
+  } else if (d.type === 'hollow_quarantine') {
+    const c = ensureCattleState(G);
+    if (choice === 'quarantine_favor') {
+      const fHouse = G.houses.find(x => (x.id === 'callahan' || x.id === 'blake') && (x.favorsOwedToPlayer || 0) >= 1);
+      if (!fHouse) return toast('Need 1 Favor owed by Callahan or Blake.');
+      fHouse.favorsOwedToPlayer = Math.max(0, fHouse.favorsOwedToPlayer - 1);
+      fHouse.grudgeLog.unshift(`S${G.season} W${G.week}: Burned 1 Favor to block Callahan’s Federal Cattle Quarantine.`);
+      G.heat = clamp(G.heat + 2, 0, 100);
+      nudgeEthos({ code: 4 });
+      SFX.ticketPunch();
+      toast(`Burned 1 ${fHouse.name} Favor — county quarantine order squashed!`);
+    } else if (choice === 'quarantine_fine') {
+      if (G.cash < 2000) return toast('Need $2,000 to pay the county inspection fine.');
+      G.cash -= 2000;
+      G.heat = clamp(G.heat + 4, 0, 100);
+      nudgeEthos({ ranch: 2 });
+      SFX.ticketPunch();
+      toast('Paid $2,000 county inspection fine to lift Callahan’s quarantine threat.');
+    } else {
+      const culled = c.head > 0 ? Math.ceil(c.head / 2) : 0;
+      c.head = Math.max(0, c.head - culled);
+      c.hollowFed = false;
+      G.heat = Math.max(0, G.heat - 10);
+      if (h) h.standing = clamp(h.standing + 8, -100, 100);
+      nudgeEthos({ blood: -8, code: -3 });
+      SFX.ticketPunch();
+      toast(`Purged Hollow-Fed stock (${culled} head culled). Herd is Clean Range (-10% Heat, +8 Callahan Standing).`);
+    }
+  } else if (d.type === 'callahan_water') {
+    const c = ensureCattleState(G);
+    if (choice === 'water_pay') {
+      if (G.cash < 1000) return toast('Need $1,000 for Callahan’s creek tariff.');
+      G.cash -= 1000;
+      if (h) {
+        h.standing = clamp(h.standing + 10, -100, 100);
+        h.grudgeLog.unshift(`S${G.season} W${G.week}: Paid $1,000 creek water-rights tariff to settle Fence-Line Dispute.`);
+      }
+      G.heat = Math.max(0, G.heat - 2);
+      nudgeEthos({ code: -2, ranch: -2 });
+      SFX.ticketPunch();
+      toast('Paid $1,000 water-rights tariff — creek headgate opened (+10 Callahan Standing).');
+    } else if (choice === 'water_favor') {
+      const fHouse = G.houses.find(x => (x.id === 'callahan' || x.id === 'vance') && (x.favorsOwedToPlayer || 0) >= 1);
+      if (!fHouse) return toast('Need 1 Favor owed by Callahan or Vance.');
+      fHouse.favorsOwedToPlayer = Math.max(0, fHouse.favorsOwedToPlayer - 1);
+      fHouse.grudgeLog.unshift(`S${G.season} W${G.week}: Burned 1 Favor to force open the upper creek headgate.`);
+      SFX.ticketPunch();
+      toast(`Burned 1 ${fHouse.name} Favor — creek flows back into Red Hollow’s flats!`);
+    } else {
+      if (h) {
+        h.standing = clamp(h.standing - 10, -100, 100);
+        h.grudgeLog.unshift(`S${G.season} W${G.week}: Cut Callahan’s creek headgate chain during Blood Feud.`);
+      }
+      G.heat = clamp(G.heat + 6, 0, 100);
+      const lost = c.head >= 5 ? 2 : 0;
+      if (lost > 0) c.head = Math.max(0, c.head - lost);
+      nudgeEthos({ code: 4, ranch: -4 });
+      SFX.sabotageThud();
+      toast(`Cut the headgate chain! -10 Callahan Standing, +6% Heat${lost ? `, lost ${lost} steers in the dry-spell` : ''}.`);
+    }
+  } else if (d.type === 'vance_cattle_buyout') {
+    const c = ensureCattleState(G);
+    if (choice === 'vance_sell10') {
+      const qty = Math.min(10, c.head);
+      const cashOut = d.cashOffer || Math.round(qty * getCattleMarketObj(G).sellPerHead * 0.85);
+      c.head = Math.max(0, c.head - qty);
+      G.cash += cashOut;
+      if (h) {
+        h.standing = clamp(h.standing + 6, -100, 100);
+        h.grudgeLog.unshift(`S${G.season} W${G.week}: Bought ${qty} Red Hollow steers at distress pricing (${fmt$(cashOut)}).`);
+      }
+      nudgeEthos({ ranch: 3 });
+      SFX.payoutChime();
+      toast(`Sold ${qty} head to Victoria Vance for ${fmt$(cashOut)} instant cash.`);
+    } else if (choice === 'vance_lease') {
+      c.leaseBonusCap = Math.max(c.leaseBonusCap || 0, 10);
+      if (h) {
+        h.favorsOwedByPlayer = (h.favorsOwedByPlayer || 0) + 1;
+        h.grudgeLog.unshift(`S${G.season} W${G.week}: Granted Red Hollow a +10 seasonal grazing lease for 1 Favor.`);
+      }
+      nudgeEthos({ ranch: 2 });
+      SFX.ticketPunch();
+      toast('Signed Vance Grazing Lease (+10 pasture cap for Season ' + G.season + '). You owe Vance 1 Favor.');
+    } else {
+      nudgeEthos({ ranch: -3 });
+      toast('Turned Victoria Vance’s rail buyers away from the gate.');
     }
   }
   d.resolved = true;
@@ -8751,18 +9561,21 @@ function doPaddockOp(op) {
     h[stat] = clamp(h[stat] + 3, 1, 99);
     const fatHeal = hasHouseFavor('danforth') ? 13 : 10;
     h.fatigue = Math.max(0, h.fatigue - fatHeal);
+    nudgeEthos({ code: -2, ranch: -1 });
     toast(`${h.name} gained +3 ${stat.toUpperCase()} & -${fatHeal}% fatigue!`);
   } else if (op === 'guards') {
     const cost = getUpkeepCost(400);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     G.cash -= cost; G.ap--;
     G.weeklyRace.stallGuards++;
+    nudgeEthos({ code: -2 });
     toast('Armed Stall Guards posted at Red Hollow.');
   } else if (op === 'tack') {
     const cost = getUpkeepCost(300);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     G.cash -= cost; G.ap--;
     G.weeklyRace.weatherTack = true;
+    nudgeEthos({ code: -2 });
     toast('Weather Tack fitted — improved traction in Mud/Rain/Fog.');
   } else if (op === 'bribe') {
     const cost = getHeatCoolCost(750);
@@ -8770,6 +9583,7 @@ function doPaddockOp(op) {
     G.cash -= cost; G.ap--;
     G.weeklyRace.commissionBribed = true;
     G.heat = Math.max(0, G.heat - 12);
+    nudgeEthos({ code: 4, ranch: 2 });
     toast('Steward bribed. Post-race lab checks will look the other way.');
   } else if (op === 'clocker_sweep') {
     if (G.weeklyRace.clockerSweepUsed) return toast('Morning Clocker Sweep already used this week.');
@@ -8791,6 +9605,7 @@ function doPaddockOp(op) {
         je.staleGraft = false;
       }
     });
+    nudgeEthos({ code: -1 });
     SFX.ticketPunch();
     toast(`Morning Clocker Sweep complete! +1 Intel Tier & stale rites refreshed on ${upgraded} rival runners.`);
   }
@@ -8807,6 +9622,7 @@ function doAllyOp(kind) {
   const ok = houseAction(el.value, kind, true, targetLane);
   if (ok) {
     G.ap--;
+    if (kind === 'cutout') nudgeEthos({ code: 5 });
     saveGame(false);
     renderAll();
     refreshActiveSheet();
@@ -8827,6 +9643,7 @@ function executeSabotage() {
   const target = G.weeklyRace.entries.find(e => e.lane === lane);
   if (!target) return;
   G.cash -= cost; G.ap--;
+  nudgeEthos({ code: frameId ? 8 : 6 });
   if (Math.random() > getSabotageReliability()) {
     G.heat = clamp(G.heat + 6, 0, 100);
     saveGame(false); renderAll(); refreshActiveSheet();
@@ -8845,6 +9662,57 @@ function executeSabotage() {
     toast(`Laced #${lane} ${target.horse.name}’s feed bin.`);
   }
   saveGame(false); renderAll(); refreshActiveSheet();
+}
+
+function executeMidnightRustle() {
+  if (!G) return;
+  if (G.ap < 1) return toast('No Action Points left this week.');
+  const cost = 400;
+  if (G.cash < cost) return toast('Need $400 to outfit a Midnight Rustle crew.');
+  const sel = document.getElementById('rustle-target');
+  const targetId = sel ? sel.value : (G.houses[0] && G.houses[0].id);
+  const targetH = G.houses.find(h => h.id === targetId);
+  if (!targetH) return;
+  const targetHead = getHouseHead(targetH);
+  const zamaBoost = hasHouseFavor('zamacona');
+
+  G.cash -= cost;
+  G.ap--;
+  nudgeEthos({ code: 7, ranch: -2 });
+
+  const baseHaul = rand(1000, 1800);
+  const haul = zamaBoost ? Math.round(baseHaul * 1.15) : baseHaul;
+  G.cash += haul;
+
+  // Drain rival prestige / season standing
+  targetH.seasonPoints = Math.max(0, (targetH.seasonPoints || 0) - 3);
+  targetH.points = targetH.seasonPoints;
+  targetH.threat = clamp((targetH.threat || 20) + 6, 0, 100);
+
+  const detectChance = zamaBoost ? 0.25 : 0.38;
+  const caught = Math.random() < detectChance;
+  if (caught) {
+    targetH.standing = clamp(targetH.standing - 20, -100, 100);
+    G.heat = clamp(G.heat + 15, 0, 100);
+    targetH.grudgeLog = targetH.grudgeLog || [];
+    targetH.grudgeLog.unshift(`S${G.season} W${G.week}: Caught Red Hollow riders rustling their range stock (-20 Standing)!`);
+    G.whisperWire.unshift({
+      id: uid(), verified: true,
+      text: `RANGE RAID EXPOSED: ${targetHead.name} (${targetH.name}) traced a midnight cattle raid back to Red Hollow! (-20 Standing, +15% Heat${targetH.standing <= -55 ? ' · BLOOD FEUD!' : ''})`,
+      vague: ''
+    });
+    SFX.inquiryBuzzer();
+    toast(`Rustled +${fmt$(haul)}, but ${targetHead.name} spotted your riders! -20 Standing, +15% Heat${targetH.standing <= -55 ? ' (BLOOD FEUD!)' : ''}.`);
+  } else {
+    G.heat = clamp(G.heat + 4, 0, 100);
+    targetH.grudgeLog = targetH.grudgeLog || [];
+    targetH.grudgeLog.unshift(`S${G.season} W${G.week}: Unidentified night-riders cut their fence and ran off steers.`);
+    SFX.sabotageThud();
+    toast(`Clean Midnight Rustle on ${targetH.name}! Pocketed +${fmt$(haul)} range cash (net +${fmt$(haul - cost)}).`);
+  }
+  saveGame(false);
+  renderAll();
+  refreshActiveSheet();
 }
 
 function toggleBetPick(lane, maxN) {
@@ -8869,6 +9737,9 @@ function placeBet(cost) {
     estPayout: est.ready ? est.pay : null,
     stake: betDraft.stake, box: betDraft.box, cost
   });
+  if (['EXA','TRI','SUP','QUIN','DD'].includes(betDraft.type) && cost >= 300) {
+    nudgeEthos({ ranch: 3 });
+  }
   betDraft.picks = [];
   SFX.ticketPunch();
   saveGame(false); renderAll(); refreshActiveSheet();
@@ -8895,10 +9766,12 @@ function applyGraft(tincId) {
     else h.deepTrait = t.trait;
     h.grafted = t.trait;
     G.heat = clamp(G.heat + 5, 0, 100);
+    nudgeEthos({ blood: 5 });
     SFX.mythosChime();
     shiftDevotion('player', 6, 'Performed Cellar graft rite.');
   } else {
     h.grafted = t.trait;
+    nudgeEthos({ blood: -5 });
     shiftDevotion('player', -12, 'Purged Taint with Pureblood Liniment.');
   }
   saveGame(false); renderAll(); refreshActiveSheet();
@@ -8920,6 +9793,10 @@ function renderOffSeasonAgenda() {
   const poachBonded = poach ? getJockeyBondedHorses(poach.jockeyId) : [];
   const lobbyTallies = !cl.reckoningDone ? getCommissionLobbyTallies() : null;
   const lobbyLeader = lobbyTallies && lobbyTallies[0] ? lobbyTallies[0].rule : null;
+  const cattleSt = ensureCattleState(G);
+  const cattleMkt = getCattleMarketObj(G);
+  const cattleCap = getPastureCap(G);
+  const cattleYld = getCattleYieldBreakdown(G);
 
   let html = `
     <div class="card card-gold">
@@ -8935,6 +9812,7 @@ function renderOffSeasonAgenda() {
         Resolve the <strong>Land Note</strong> first to unlock Season ${G.season + 1}. You can inspect Stable, Houses, and Standings anytime below.
       </div>
       ${G.houseSweepDiscount ? `<div class="xs gold" style="margin-top:6px;">${esIcon('trophy')} <strong>House Sweep Bonus Active:</strong> 15% off all Off-Season Auction &amp; Breeding deals!</div>` : ''}
+      ${cattleSt.lastOffSeasonNote ? `<div class="xs violet" style="margin-top:6px;">${esIcon('vial')} <strong>Range Omen:</strong> ${escapeHtml(cattleSt.lastOffSeasonNote)}</div>` : ''}
     </div>
 
     <div class="section-title"><span>${esIcon('ledger', 'gold')} Off-Season Checklist</span><span class="xs muted">Non-Linear Hub</span></div>
@@ -9046,10 +9924,22 @@ function renderOffSeasonAgenda() {
       <div class="check-num">5</div>
       <div class="check-body">
         <div class="check-title">${esIcon('temple', 'teal')} Ranch Upgrades &amp; Council Seat <span class="xs muted">(Optional)</span></div>
-        <div class="check-sub">Expand Stalls, Security, Cellar, Track (Lv.3 Payoffs) or claim Council Seat</div>
+        <div class="check-sub">Expand Stalls, Security, Cellar, Track, Pastures (Lv.3 Payoffs) or claim Council Seat</div>
       </div>
       <div class="check-right">
         <span class="badge ${G.sovereign.commissionSeat ? 'badge-green' : 'badge-teal'}">${G.sovereign.commissionSeat ? `${esIcon('check')} Seat Won` : `${totalFavors}/5 Favors`}</span>
+        <span class="check-chev">›</span>
+      </div>
+    </button>
+
+    <button class="checklist-card" onclick="ES.openStockyardsModal()">
+      <div class="check-num">6</div>
+      <div class="check-body">
+        <div class="check-title">${esIcon('cattle', 'gold')} Stockyards &amp; Herd <span class="xs muted">(Optional)</span></div>
+        <div class="check-sub">${cattleSt.head}/${cattleCap} head · Market: <strong>${cattleMkt.label}</strong> · ${cattleSt.hollowFed ? '<span class="violet">Hollow-Fed</span>' : 'Clean Range'} · Est. +${fmt$(cattleYld.total)}/wk</div>
+      </div>
+      <div class="check-right">
+        <span class="badge ${cattleMkt.badgeCls}">${cattleMkt.label}</span>
         <span class="check-chev">›</span>
       </div>
     </button>
@@ -9445,6 +10335,12 @@ function buildOffSeasonAuctionSheet() {
 }
 
 function buildOffSeasonUpgradesSheet() {
+  const c = ensureCattleState(G);
+  const pLv = c.pastureLv || 1;
+  const pCur = PASTURE_LEVELS[pLv] || PASTURE_LEVELS[1];
+  const pNext = PASTURE_LEVELS[pLv + 1] || null;
+  const pCost = pNext ? getUpkeepCost(pNext.cost) : 0;
+
   const upgs = [
     {
       k:'stalls', name:'Barn Stalls',
@@ -9456,14 +10352,14 @@ function buildOffSeasonUpgradesSheet() {
     {
       k:'security', name:'Barn Security',
       lv: G.upgrades.security || 1,
-      desc:'Stronger passive defense against rival barn sabotage.',
+      desc:'Stronger passive defense against rival barn sabotage (Lv.2+ also intercepts cattle rustlers).',
       lv3: 'Lv. 3 Payoff — Iron-Clad Barn: Guarantees every intercepted rival sabotage attempt automatically triggers the Caught Red-Handed Blackmail choice (+1 Blackmail Favor or Commission Leak).',
       cost: getUpkeepCost(1800 * ((G.upgrades.security || 1) + 1))
     },
     {
       k:'cellar', name:'Rite Cellar',
       lv: G.upgrades.cellar || 0,
-      desc:'Reduces Taint gained from Eldritch Grafting (-4 Taint/Lv).',
+      desc:'Reduces Taint gained from Eldritch Grafting (-4 Taint/Lv) & unlocks Hollow-Fed Cattle.',
       lv3: 'Lv. 3 Payoff — Blood Purge: Unlocks Blood Purge inside Rite Cellar ($2,000) to strip -25 Taint at the cost of +30% fatigue.',
       cost: getUpkeepCost(2200 * ((G.upgrades.cellar || 0) + 1))
     },
@@ -9473,6 +10369,16 @@ function buildOffSeasonUpgradesSheet() {
       desc:'Lower post-race fatigue (-3%/Lv). Lv. 2 cuts Clocker’s Book cash scouting fees by 35%.',
       lv3: 'Lv. 3 Payoff — Backside Clockers: Automatically reveals Tier 1 intel for free on every rival entered in the week’s race, plus hidden Stamina, Fatigue & Taint tier tells in Betting, Ops & Dilemma Desk.',
       cost: getUpkeepCost(1900 * ((G.upgrades.track || 1) + 1))
+    },
+    {
+      k:'pasture', name:`Cattle Pastures · ${pCur.name}`,
+      lv: pLv,
+      maxed: pLv >= 3,
+      desc: pNext
+        ? `Current: Max ${pCur.maxHead} head. Next — ${pNext.name}: ${pNext.desc}`
+        : `Maxed (${pCur.maxHead} head). Halves Drought yield penalties & unlocks Caldera Prime (+15% beef yield & sale value).`,
+      lv3: 'Lv. 3 Payoff — High-Basin Open Range (100 Head): Unlocks Caldera Prime contracts (+15% weekly beef yield & cattle sale value).',
+      cost: pCost
     }
   ];
   const totalFavors = G.houses.reduce((s, h) => s + h.favorsOwedToPlayer, 0);
@@ -9491,7 +10397,9 @@ function buildOffSeasonUpgradesSheet() {
             ${lv3Active ? `<span class="badge badge-green" style="margin-left:5px;">LV.3 ACTIVE</span>` : ''}
             <div class="xs muted" style="margin-top:2px;">${u.desc}</div>
           </div>
-          <button class="btn btn-xs btn-gold" onclick="buyUpgrade('${u.k}', ${u.cost})">${fmt$(u.cost)}</button>
+          ${u.maxed
+            ? `<span class="badge badge-green" style="flex-shrink:0;">MAX</span>`
+            : `<button class="btn btn-xs btn-gold" onclick="buyUpgrade('${u.k}', ${u.cost})">${fmt$(u.cost)}</button>`}
         </div>
         ${u.lv3 ? `<div class="xs ${lv3Active ? 'teal' : 'muted'}" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);">${lv3Active ? esIcon('check') + ' ' : ''}${u.lv3}</div>` : ''}
       </div>
@@ -9521,6 +10429,11 @@ function renderStable() {
   const freeCount = getFreeAgentOldOnes().length;
   const owner = getOwnerState();
   const ownerPortrait = getOwnerPortraitObj(owner.portraitId);
+  const cattleSt = ensureCattleState(G);
+  const cattleCap = getPastureCap(G);
+  const cattleMkt = getCattleMarketObj(G);
+  const cattleYld = getCattleYieldBreakdown(G);
+  const pastureTier = PASTURE_LEVELS[cattleSt.pastureLv] || PASTURE_LEVELS[1];
 
   let html = `
     <div class="owner-header-card">
@@ -9552,6 +10465,23 @@ function renderStable() {
         <button class="btn btn-xs btn-violet" style="flex-shrink:0;" onclick="ES.openPantheonModal()">${esIcon('temple')} Pantheon (${freeCount})</button>
       </div>
       ${pp.patronId ? renderDevotionBar(pp.devotion, pObj.accent) : `<div class="xs muted" style="margin-top:5px;">${G.origin === 'cellar' && !pp.firstPledgeDiscountUsed ? '<span class="violet">Inherited Cellar perk: 35% off your first Old One Pledge!</span> ' : ''}<button type="button" class="btn btn-xs" style="padding:2px 8px; font-size:10px; margin-left:2px;" onclick="ES.openPatronModal('pureblood')">Pureblood Folio ↗</button></div>`}
+    </div>
+
+    <div class="card card-leather" style="padding:10px 12px; margin-bottom:10px;">
+      <div class="between" style="gap:6px;">
+        <div style="min-width:0;">
+          <div class="row wrap" style="gap:5px; align-items:center;">
+            <strong class="gold" style="font-size:13px;">${esIcon('cattle')} Cattle &amp; Range</strong>
+            <span class="badge ${cattleMkt.badgeCls}">${cattleMkt.label}</span>
+            <span class="badge ${cattleSt.hollowFed ? 'badge-violet' : 'badge-green'}">${cattleSt.hollowFed ? 'Hollow-Fed' : 'Clean Range'}</span>
+          </div>
+          <div class="xs muted" style="margin-top:4px;">
+            Herd: <strong style="color:var(--cream);">${cattleSt.head} / ${cattleCap} head</strong> (${pastureTier.name}) ·
+            Est. Weekly: <strong class="green">+${fmt$(cattleYld.total)}/wk</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-xs btn-gold" style="flex-shrink:0;" onclick="ES.openStockyardsModal()">Open Stockyards</button>
+      </div>
     </div>
 
     <div class="subtabs">
@@ -9602,6 +10532,10 @@ function renderStable() {
           <div class="stat-box"><div class="k">Security</div><div class="v">Lv.${G.upgrades.security}</div></div>
           <div class="stat-box"><div class="k">Track</div><div class="v">Lv.${G.upgrades.track || 1}</div></div>
           <div class="stat-box"><div class="k">Cellar</div><div class="v violet">Lv.${G.upgrades.cellar}</div></div>
+        </div>
+        <div class="between xs muted" style="margin-top:8px; padding-top:7px; border-top:1px solid var(--border);">
+          <span>${esIcon('cattle', 'gold')} Pastures: <strong style="color:var(--cream);">Lv.${cattleSt.pastureLv} · ${pastureTier.name}</strong> (${cattleSt.head}/${cattleCap} hd)</span>
+          <button type="button" class="btn btn-xs" onclick="ES.openStockyardsModal()">Stockyards</button>
         </div>
       </div>
     `;
@@ -10604,10 +11538,12 @@ function claimCommissionSeat(totalFavors) {
       h.favorsOwedToPlayer -= take; left -= take;
     });
     G.sovereign.commissionSeat = true;
+    nudgeEthos({ ranch: 8 });
     checkSovereignCrown(); evaluateCalderaCoalition(false); saveGame(false); renderAll(); refreshActiveSheet();
     toast('Cashed in 5 Favors — You now hold a permanent Racing Commission Seat (Council Tie-Breaker Active)!');
   } else if (G.cash >= 25000) {
     G.cash -= 25000; G.sovereign.commissionSeat = true;
+    nudgeEthos({ ranch: 10 });
     checkSovereignCrown(); evaluateCalderaCoalition(false); saveGame(false); renderAll(); refreshActiveSheet();
     toast('Bought out a Racing Commission charter for $25,000 (Council Tie-Breaker Active)!');
   } else {
@@ -10684,7 +11620,15 @@ const ES = {
   getJockeyScoutTier,
   renderTrackBannerSVG,
   renderStandingWaxSealSVG,
-  resolvePostRace
+  resolvePostRace,
+  openStockyardsModal,
+  buyCattle,
+  sellCattle,
+  toggleHollowFed,
+  purgeHollowFed,
+  takeVanceLease,
+  acceptVanceCattleBuyout,
+  executeMidnightRustle
 };
 window.ES = ES;
 
@@ -10734,6 +11678,43 @@ function startRaceBroadcast() {
       toast(`${interceptSource} caught ${wr.incomingPlot.culpritName}’s saboteur red-handed! Choose leverage after the race.`);
     } else if (pEntry) {
       pEntry.sabotaged = wr.incomingPlot.hitType || 'feed';
+    }
+  }
+
+  // Resolve incoming Night-Rider Cattle Rustling Raid (safe when Week 12 pEntry == null)
+  if (wr.incomingRustle && !wr.incomingRustle.resolved) {
+    const c = ensureCattleState(G);
+    const secLv = G.upgrades?.security || 1;
+    const mcPact = hasHouseFavor('mcallister');
+    let rustleIntercept = null;
+    if (mcPact) rustleIntercept = 'McAllister Armed Yard Hands';
+    else if (secLv >= 2) rustleIntercept = `Barn Security Lv.${secLv}`;
+    else if ((wr.stallGuards || 0) > 0) rustleIntercept = 'Stall Guards';
+
+    wr.incomingRustle.resolved = true;
+    if (rustleIntercept) {
+      if (!G.caughtSaboteur) {
+        G.caughtSaboteur = {
+          culpritId: wr.incomingRustle.culpritId,
+          culpritName: wr.incomingRustle.culpritName,
+          season: G.season,
+          week: G.week,
+          source: rustleIntercept,
+          hitType: 'rustling'
+        };
+      }
+      toast(`${rustleIntercept} caught ${wr.incomingRustle.culpritName}’s cattle rustlers red-handed! Choose leverage after the race.`);
+    } else if (c && c.head > 0) {
+      const stolen = Math.min(c.head, wr.incomingRustle.headAtRisk || 5);
+      c.head = Math.max(0, c.head - stolen);
+      const rHouse = G.houses.find(h => h.id === wr.incomingRustle.culpritId);
+      if (rHouse) {
+        rHouse.grudgeLog = rHouse.grudgeLog || [];
+        rHouse.grudgeLog.unshift(`S${G.season} W${G.week}: Night-riders rustled ${stolen} head of cattle from Red Hollow’s pasture.`);
+      }
+      pushPantheonNews(`NIGHT-RIDER RAID: ${wr.incomingRustle.culpritName} rustled ${stolen} head of cattle from Red Hollow’s unguarded pastures!`);
+      SFX.sabotageThud();
+      toast(`Night-Rider Rustlers from ${wr.incomingRustle.culpritName} stole ${stolen} head of cattle!`);
     }
   }
 
@@ -12032,8 +13013,8 @@ function settleRaceResults(sorted, dqLane = null) {
   }
   G.cash += betWin;
 
-  // Passive Track Familiarity scouting (racesSeen >= 1 -> Tier 1, racesSeen >= 3 -> Tier 2)
-  resolvePostRace(sorted);
+  // Passive Track Familiarity scouting + Weekly Passive Cattle Range Income (safe when Week 12 pEntry == null)
+  const postRaceRange = resolvePostRace(sorted) || { cattleIncome: 0, hollowFedHeat: 0 };
 
   // Purse & Championship Season Points (Weeks 1-11 determine Top-8 Derby cut; W4/W8 award 1.5x points)
   const pts = [10, 6, 4, 2, 1];
@@ -12068,6 +13049,12 @@ function settleRaceResults(sorted, dqLane = null) {
           if (realH.brandTier >= 3 || realH.taint >= 85) G.sovereign.apexWin = true;
         }
         recordHorseRaceResult(realH, idx, playerPurse, wr.isDerby, G.season);
+        // Silent Core Ethos pre-wiring (blood, code, ranch)
+        nudgeEthos({
+          blood: (realH.taint || 0) >= 60 ? 3 : ((realH.taint || 0) < 25 ? -2 : 0),
+          code: wr.dirtyOrder && wr.dirtyOrder !== 'None' ? 4 : -2,
+          ranch: (r.jockey && isHorseJockeyBonded(realH, r.jockey.id)) ? -3 : 0
+        });
         // Horse + Jockey Bond ride tracking (3+ rides together)
         if (r.jockey && r.jockey.id) {
           realH.jockeyRides = realH.jockeyRides || {};
@@ -12265,6 +13252,7 @@ function settleRaceResults(sorted, dqLane = null) {
           <div style="min-width:0;">
             <div class="gold" style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">${esIcon('trophy')} Official Box Score</div>
             <div class="xs mono muted">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}</div>
+            ${postRaceRange.cattleIncome > 0 ? `<div class="xs mono green" style="margin-top:2px;">Range Income: +${fmt$(postRaceRange.cattleIncome)}${postRaceRange.hollowFedHeat ? ' <span class="violet">(Hollow-Fed · +4% Heat)</span>' : ''}</div>` : ''}
           </div>
           <span class="postrace-ink-seal ${sealCls}">${sealTxt}</span>
         </div>
@@ -12350,6 +13338,21 @@ function closeRaceOverlay() {
   if (G.week >= 12) {
     G.offSeasonPhase = 1;
     G.offSeasonChecklist = { reckoningDone: false, bredCount: 0 };
+    const c = ensureCattleState(G);
+    rollCattleMarket('news');
+    c.lastOffSeasonNote = '';
+    if (c.hollowFed && c.head > 0) {
+      const cap = getPastureCap(G);
+      const added = Math.min(5, Math.max(0, cap - c.head));
+      if (added > 0) {
+        c.head += added;
+        const note = `Five silent, pale-eyed calves appeared in the north pasture overnight (+${added} free Hollow-Fed head; now ${c.head}/${cap}).`;
+        c.lastOffSeasonNote = note;
+        pushPantheonNews(`HOLLOW-FED CALVING: ${note}`);
+      } else {
+        c.lastOffSeasonNote = `Your Hollow-Fed steers paced the fence all winter, but the pasture (${c.head}/${cap}) had no room for new calves.`;
+      }
+    }
     ensureCommissionLobby();
     currentTab = 'agenda';
     generateAuctionLots();
@@ -12603,11 +13606,24 @@ function buyAuction(i) {
   G.cash -= finalCost; lot.sold = true;
   lot.horse.houseId = 'player';
   G.horses.push(lot.horse);
+  nudgeEthos({ ranch: 4 });
   saveGame(false); renderAll(); refreshActiveSheet();
   toast(`Purchased ${lot.horse.name} for ${fmt$(finalCost)}!`);
 }
 
 function buyUpgrade(key, cost) {
+  if (key === 'pasture') {
+    const c = ensureCattleState(G);
+    if (c.pastureLv >= 3) return toast('Cattle Pastures are already at Lv. 3 (High-Basin Open Range).');
+    if (G.cash < cost) return toast(`Not enough cash (${fmt$(cost)} needed).`);
+    G.cash -= cost;
+    c.pastureLv = clamp(c.pastureLv + 1, 1, 3);
+    nudgeEthos({ ranch: -6 });
+    const tier = PASTURE_LEVELS[c.pastureLv];
+    SFX.ticketPunch();
+    saveGame(false); renderAll(); refreshActiveSheet();
+    return toast(`Pastures upgraded to Lv.${c.pastureLv} — ${tier.name} (Max ${tier.maxHead} head)!`);
+  }
   if (G.cash < cost) return toast('Not enough cash.');
   G.cash -= cost;
   G.upgrades[key] = (G.upgrades[key] || 0) + 1;
@@ -12627,6 +13643,12 @@ function startNextSeason() {
   G.seasonCrown = { leg1: null, leg2: null, leg3: null };
   G.houseSweepDiscount = false;
   G.commissionLobby = null;
+  const c = ensureCattleState(G);
+  c.leaseBonusCap = 0;
+  c.seasonEarned = 0;
+  c.lastOffSeasonNote = '';
+  const baseCap = getPastureCap(G);
+  if (c.head > baseCap) c.head = baseCap;
   G.houses.forEach(h => { h.points = 0; h.seasonPoints = 0; h.seasonWins = 0; });
   G.offSeasonChecklist = { reckoningDone: false, bredCount: 0 };
   evaluateCalderaCoalition(true);
