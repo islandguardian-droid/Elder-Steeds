@@ -2022,8 +2022,77 @@ button.rel-chip:active { transform: scale(0.96); }
 .clocker-tell {
   font-size: 10px;
   color: #82dfd3;
-  margin-top: 2px;
+  margin-top: 3px;
   font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+.tell-fat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+.tell-fat-fresh {
+  background: rgba(78, 154, 103, 0.18);
+  color: #8be08e;
+  border-color: rgba(78, 154, 103, 0.45);
+}
+.tell-fat-tired {
+  background: rgba(212, 162, 76, 0.18);
+  color: #f0c975;
+  border-color: rgba(212, 162, 76, 0.48);
+}
+.tell-fat-gassed {
+  background: rgba(184, 58, 58, 0.22);
+  color: #ff8080;
+  border-color: rgba(184, 58, 58, 0.55);
+}
+.trackside-tell-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+.trackside-warn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(217, 154, 43, 0.2);
+  color: #f5c35c;
+  border: 1px solid rgba(217, 154, 43, 0.58);
+}
+.race-card-drawer {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+}
+.race-card-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cream);
+  user-select: none;
+}
+.race-card-drawer summary::-webkit-details-marker { display: none; }
+.race-card-drawer-list {
+  margin-top: 7px;
+  background: rgba(14, 13, 12, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px 7px;
 }
 #inquiry-banner {
   padding: 10px 12px;
@@ -2543,7 +2612,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.7</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.8</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2625,7 +2694,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.7';
+const APP_VERSION = 'v1.8.8';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -3535,11 +3604,11 @@ const HOUSE_FAVORS = {
   },
   marsh: {
     title: 'Levee Mudcraft',
-    desc: '+3 Grit bonus for Red Hollow runners in Rain or Muddy track conditions.'
+    desc: '+1 Stamina for Red Hollow runners on all tracks, plus +3 Grit in Rain or Muddy conditions.'
   },
   blake: {
     title: 'Verified Wire Tap',
-    desc: 'First Whisper Wire tip each week is guaranteed 100% verified (never a decoy rumor).'
+    desc: 'First Whisper Wire tip each week is guaranteed 100% verified, and unmasks Blake’s scrambled Clocker’s Book dossiers.'
   },
   castaigne: {
     title: 'Manor Patronage',
@@ -3547,7 +3616,7 @@ const HOUSE_FAVORS = {
   },
   danforth: {
     title: 'High-Pass Conditioning',
-    desc: 'Red Hollow horses recover +25% faster from post-race fatigue.'
+    desc: '+25% faster weekly fatigue recovery, and Red Hollow runners resist heavy-pace / Burn Early stamina-wall burnout.'
   },
   zamacona: {
     title: 'Mesa Cut-Out Network',
@@ -3563,7 +3632,7 @@ const HOUSE_FAVORS = {
   },
   mcallister: {
     title: 'Rail-Yard Watchmen',
-    desc: 'Free weekly Stall Guards, 0% Stockyards cattle sale fee, and armed yard hands intercept rival rustlers.'
+    desc: '50% off Stall Guards ($200 at 0 AP), 0% Stockyards cattle sale fee, and armed yard hands intercept rival rustlers.'
   }
 };
 
@@ -3731,7 +3800,8 @@ function getCattleYieldBreakdown(st = G) {
     modifiers.push({ label: 'Caldera Prime (+15%)', cls: 'gold' });
   }
   const calH = Array.isArray(st.houses) ? st.houses.find(h => h.id === 'callahan') : null;
-  if (calH && calH.standing >= 60) {
+  const calSworn = Boolean((st.romance && st.romance.spouseId === 'callahan') || (calH && calH.standing >= 60));
+  if (calSworn) {
     mult *= 1.20;
     modifiers.push({ label: 'Callahan Sworn Pact (+20%)', cls: 'green' });
   } else if (calH && calH.standing <= -55) {
@@ -3843,8 +3913,8 @@ function openStockyardsModal() {
         <span class="xs muted">${c.leaseBonusCap > 0 ? `<span class="teal">+${c.leaseBonusCap} Vance Lease Active</span>` : 'Live Politics'}</span>
       </div>
       <div class="xs muted" style="line-height:1.5;">
-        • <strong>House Callahan:</strong> ${calH && calH.standing >= 60 ? '<span class="green">Sworn Pact (+20% weekly beef yield)</span>' : (calH && calH.standing <= -55 ? '<span class="crimson">Blood Feud Railhead Embargo (-20% yield)</span>' : 'Sworn Pact (60+) gives +20% beef margins; Blood Feud (-55) triggers -20% embargo.')}<br>
-        • <strong>House McAllister:</strong> ${mcH && mcH.standing >= 60 ? '<span class="teal">Sworn Pact (0% sale fee + armed anti-rustling watch)</span>' : 'Sworn Pact (60+) waives the 10% Stockyards fee &amp; intercepts rival rustlers.'}<br>
+        • <strong>House Callahan:</strong> ${hasHouseFavor('callahan') ? '<span class="green">Sworn Pact (+20% weekly beef yield)</span>' : (calH && calH.standing <= -55 ? '<span class="crimson">Blood Feud Railhead Embargo (-20% yield)</span>' : 'Sworn Pact (60+) gives +20% beef margins; Blood Feud (-55) triggers -20% embargo.')}<br>
+        • <strong>House McAllister:</strong> ${hasHouseFavor('mcallister') ? '<span class="teal">Sworn Pact (0% sale fee + armed anti-rustling watch)</span>' : 'Sworn Pact (60+) waives the 10% Stockyards fee &amp; intercepts rival rustlers.'}<br>
         • <strong>House Vance:</strong> ${c.leaseBonusCap > 0 ? '<span class="teal">Seasonal +10 Grazing Lease active through end of season.</span>' : 'Offers a seasonal +10 head Grazing Lease or instant distress buyouts when cash runs dry.'}
       </div>
 
@@ -6193,7 +6263,7 @@ function computePairingSynergy(horse, jockey, dist, weather, houseId = 'player')
     }
     if (isPlayerHouse && hasHouseFavor('marsh')) {
       score += 1;
-      reasons.push('House Marsh Sworn Pact: +3 Grit in Rain/Mud conditions.');
+      reasons.push('House Marsh Sworn Pact: +1 Stamina & +3 Grit in Rain/Mud conditions.');
     }
   } else if (weather === 'Fast Dirt' && (pPatron === 'cthulhu' || pPatron === 'dagon')) {
     score -= 1;
@@ -6424,6 +6494,10 @@ function getShadowOpCost(base) {
 
 function getSabotageReliability() {
   return hasHouseFavor('zamacona') ? 0.92 : 0.82;
+}
+
+function getStallGuardCost() {
+  return getUpkeepCost(hasHouseFavor('mcallister') ? 200 : 400);
 }
 
 function getJockeySignCost(j) {
@@ -7066,6 +7140,7 @@ function migrateState(st) {
     if (Array.isArray(st.weeklyRace.entries)) {
       st.weeklyRace.entries.forEach(e => {
         if (e && e.horse) ensureHorseSchema(e.horse, e.houseId || 'player');
+        if (e && e.freshGraft === undefined) e.freshGraft = false;
       });
     }
   }
@@ -7290,11 +7365,41 @@ function hasBacksideClockers() {
   return Boolean(G && G.upgrades && (G.upgrades.track || 1) >= 3);
 }
 
+function getRivalFatigueBadgeInfo(fatigue) {
+  const fat = clamp(Math.round(Number(fatigue) || 0), 0, 100);
+  if (fat >= 60) return { label: `Gassed ${fat}%`, cls: 'tell-fat-gassed', fat };
+  if (fat >= 30) return { label: `Tired ${fat}%`, cls: 'tell-fat-tired', fat };
+  return { label: fat <= 10 ? 'Fresh' : `Fresh ${fat}%`, cls: 'tell-fat-fresh', fat };
+}
+
+function getBacksideSuspicionFlags(e) {
+  if (!e || e.isPlayer || !e.horse) return [];
+  const flags = [];
+  if (e.dirtyOrder && e.dirtyOrder !== 'None') {
+    flags.push({ key: 'dirty', label: 'Trackside Tell: Dirty Order?' });
+  }
+  const sbEntry = getHorseScoutEntry(e.horse.id);
+  const hasFreshGraft = Boolean(e.freshGraft || (sbEntry && sbEntry.staleGraft && sbEntry.staleReason !== 'offseason'));
+  if (hasFreshGraft) {
+    flags.push({ key: 'graft', label: 'Trackside Tell: Fresh Graft?' });
+  }
+  return flags;
+}
+
+function clearEntryFreshGraft(horseId) {
+  if (!horseId || !G || !G.weeklyRace || !Array.isArray(G.weeklyRace.entries)) return;
+  G.weeklyRace.entries.forEach(e => {
+    if (e && e.horse && e.horse.id === horseId) e.freshGraft = false;
+  });
+}
+
 function renderClockerTell(e) {
-  if (!e || !e.horse) return '';
+  if (!e || !e.horse || e.isPlayer) return '';
   const tt = getTaintTier(e.horse.taint || 0);
-  const fat = e.horse.fatigue || 0;
-  return `<div class="clocker-tell">${esIcon('eye')} Clockers: Sta <strong>${e.horse.stamina}</strong> · Fat <strong class="${fat >= 40 ? 'crimson' : 'green'}">${fat}%</strong> · <strong style="color:${tt.color};">${tt.label} (${e.horse.taint})</strong></div>`;
+  const fatInfo = getRivalFatigueBadgeInfo(e.horse.fatigue || 0);
+  const flags = getBacksideSuspicionFlags(e);
+  const flagHtml = flags.map(f => `<span class="trackside-warn-pill">${esIcon('alert')} ${f.label}</span>`).join('');
+  return `<div class="clocker-tell">${esIcon('eye')} Sta <strong>${e.horse.stamina}</strong> · <span class="tell-fat-pill ${fatInfo.cls}">${fatInfo.label}</span> · <strong style="color:${tt.color};">${tt.label} (${e.horse.taint || 0})</strong>${flagHtml ? `<div class="trackside-tell-flags">${flagHtml}</div>` : ''}</div>`;
 }
 
 /* ==========================================================================
@@ -7589,10 +7694,24 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
       ${(isBlake || trackLv >= 2) ? `
         <div class="xs muted" style="margin-top:4px;">
           ${isBlake ? `<span class="violet"><strong>House Blake Shifting Odds:</strong> 2× cash clocking fees${blakeScr ? ' &amp; Tier 2 traits scrambled until Blake Sworn Pact (60+) or 1 Favor burned.' : ' (Unmasked).'}</span>` : ''}
-          ${trackLv >= 2 ? `${isBlake ? '<br>' : ''}<span class="teal"><strong>Training Track Lv.${trackLv}:</strong> -35% Clocker cash fees${trackLv >= 3 ? ' + Free Tier 1 on race card' : ''}.</span>` : ''}
+          ${trackLv >= 2 ? `${isBlake ? '<br>' : ''}<span class="teal"><strong>Training Track Lv.${trackLv}:</strong> -35% Clocker cash fees${trackLv >= 3 ? ' + Free Tier 1, Live Fatigue &amp; Backside Tells on race card' : ''}.</span>` : ''}
         </div>
       ` : ''}
     </div>
+
+    ${clockersAutoT1 && entry && !entry.isPlayer ? (() => {
+      const tellFlags = getBacksideSuspicionFlags(entry);
+      return `
+        <div class="card" style="padding:9px 11px; margin-bottom:10px; border-color:${tellFlags.length ? 'rgba(217,154,43,0.55)' : 'rgba(70,168,155,0.45)'}; background:${tellFlags.length ? 'linear-gradient(155deg, rgba(217,154,43,0.12) 0%, var(--panel) 65%)' : 'linear-gradient(155deg, rgba(47,143,131,0.12) 0%, var(--panel) 65%)'};">
+          <div class="between xs" style="margin-bottom:4px;">
+            <strong class="${tellFlags.length ? 'gold' : 'teal'}" style="text-transform:uppercase; letter-spacing:0.05em;">${esIcon('eye')} Live Trackside Tells · Track Lv.3</strong>
+            <span class="badge ${tellFlags.length ? 'badge-gold' : 'badge-teal'}">${tellFlags.length ? `${tellFlags.length} Suspicion Tell${tellFlags.length > 1 ? 's' : ''}` : 'All Clear'}</span>
+          </div>
+          ${renderClockerTell(entry)}
+          ${tellFlags.length ? `<div class="xs muted" style="margin-top:4px;">Backside clockers flagged suspicious pre-race barn activity — adjust pacing, tack, or betting tickets accordingly.</div>` : ''}
+        </div>
+      `;
+    })() : ''}
 
     <!-- Tier 1: Clocked (Stats & Pairing Synergy) -->
     <div class="section-title" style="margin-top:2px;">
@@ -7693,7 +7812,6 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
     `) : `
       <div class="scout-locked-box">
         <div class="xs muted">${esIcon('eye')} <strong>Clock to reveal</strong> all 4 Trait Slots (Brand, Quirk, Grafted, Deep), Jockey Signature Ability &amp; Flaw, Current Fatigue, and Taint Tier.</div>
-        ${clockersAutoT1 && entry ? `<div style="margin-top:6px;">${renderClockerTell(entry)}</div>` : ''}
       </div>
     `}
 
@@ -7746,6 +7864,7 @@ function clockRivalTarget(horseId, jockeyId, targetTier, lane = null) {
   hEntry.tier = Math.max(hEntry.tier || 0, clamp(targetTier, 1, 2));
   hEntry.staleGraft = false;
   hEntry.staleReason = null;
+  clearEntryFreshGraft(horse.id);
   if (jEntry) {
     jEntry.tier = Math.max(jEntry.tier || 0, clamp(targetTier, 1, 2));
     jEntry.staleGraft = false;
@@ -7772,6 +7891,7 @@ function unmaskBlakeRunner(horseId, jockeyId, lane = null) {
   hEntry.blakeUnmasked = true;
   hEntry.staleGraft = false;
   hEntry.staleReason = null;
+  clearEntryFreshGraft(horseId);
   SFX.ticketPunch();
   saveGame(false);
   renderAll();
@@ -8182,7 +8302,8 @@ function setupRaceWeek() {
     }
   }
 
-  // Occasional AI Shadow House cellar graft/rite activity (triggers Stale Graft Detection on scouted runners)
+  // Occasional AI Shadow House cellar graft/rite activity (triggers Stale Graft Detection & Lv.3 Fresh Graft Tell)
+  const freshlyGraftedIds = new Set();
   const aiShadowHouses = fieldHouses.filter(h => h && h.patronId && Array.isArray(h.horses) && h.horses.length);
   if (aiShadowHouses.length && Math.random() < 0.36) {
     const graftHouse = pick(aiShadowHouses);
@@ -8197,6 +8318,7 @@ function setupRaceWeek() {
       targetH.taint = clamp((targetH.taint || 0) + Math.round(tinc.taint * 0.45), 0, 100);
       targetH[tinc.stat] = clamp((targetH[tinc.stat] || 50) + Math.min(2, tinc.val), 1, 99);
       markHorseStaleGraft(targetH.id, 'rite');
+      freshlyGraftedIds.add(targetH.id);
     }
   }
 
@@ -8229,11 +8351,34 @@ function setupRaceWeek() {
       sabotaged: null,
       framedBy: null,
       fixedBoost: false,
+      freshGraft: freshlyGraftedIds.has(horse.id),
       pace: pick(['Burn Early', 'Stalk & Draft', 'Save for the Wire']),
       dirtyOrder: 'None',
       dirtyTarget: null
     };
   });
+
+  // Occasional AI rival dirty pre-race order (non-Clean jockeys; detectable via Lv. 3 Training Track Backside Tell)
+  const dirtyEligible = entries.filter(e => e.jockey && e.jockey.morality !== 'Clean');
+  if (dirtyEligible.length && Math.random() < (isMarquee || isDerby ? 0.48 : 0.34)) {
+    const preferred = dirtyEligible.filter(e => {
+      const hh = G.houses.find(x => x.id === e.houseId);
+      return (hh && hh.standing <= -20) || ['zamacona', 'mcallister', 'blake', 'marsh'].includes(e.houseId);
+    });
+    const schemer = pick(preferred.length ? preferred : dirtyEligible);
+    const schemerPatron = getHousePatronId(schemer.houseId);
+    const schemerHouse = G.houses.find(x => x.id === schemer.houseId);
+    if (schemer.jockey.morality === 'Crooked' && (schemerPatron === 'yig' || Math.random() < 0.52)) {
+      schemer.dirtyOrder = 'Pocket Stim';
+    } else if (Math.random() < 0.68) {
+      schemer.dirtyOrder = 'Rail-Pinch';
+      const otherEntries = entries.filter(x => x.lane !== schemer.lane).sort((a, b) => b.power - a.power);
+      const targetPlayer = playerQualified && schemerHouse && schemerHouse.standing <= -20 && Math.random() < 0.55;
+      schemer.dirtyTarget = targetPlayer ? 1 : (otherEntries[0] ? otherEntries[0].lane : (playerQualified ? 1 : null));
+    } else {
+      schemer.dirtyOrder = 'Cut the Line';
+    }
+  }
 
   // Week 12 "TRIPLE CROWN ON THE LINE" Detection
   let tripleCrownOnTheLine = null;
@@ -8716,7 +8861,6 @@ function setupRaceWeek() {
     }
   }
   const pJockey = playerQualified ? (G.jockeys[0] || null) : null;
-  const mcallisterFreeGuard = hasHouseFavor('mcallister');
 
   const raceName = isDerby
     ? `Grand Caldera Derby (S${G.season})`
@@ -8735,8 +8879,8 @@ function setupRaceWeek() {
     incomingPlot,
     incomingRustle,
     taintSweep,
-    stallGuards: mcallisterFreeGuard ? 1 : 0,
-    mcallisterFreeGuard,
+    stallGuards: 0,
+    mcallisterFreeGuard: false,
     allyGuardId: null,
     allyEscortId: null,
     commissionBribed: false,
@@ -8762,7 +8906,7 @@ function getFullRaceEntries() {
       const fatPen = (pPatron === 'ithaqua' || pPatron === 'rhan_tegoth') ? 0 : ph.fatigue * 0.18;
       const patronPower = pPatron === 'shub_niggurath' ? 2.5 : (pPatron === 'shudde_mell' ? 1.0 : 0);
       const isSloppy = wr.weather === 'Muddy' || wr.weather === 'Driving Rain';
-      const marshPower = (isSloppy && hasHouseFavor('marsh')) ? 0.75 : 0;
+      const marshPower = hasHouseFavor('marsh') ? (isSloppy ? 1.0 : 0.25) : 0;
       const bondPower = isHorseJockeyBonded(ph, pj.id) ? 0.6 : 0;
       const power = (ph.burst + ph.speed + ph.stamina + ph.grit) / 4 + (pj.hands + pj.whip) / 14 - fatPen + (wr.weatherTack ? 1.5 : 0) + patronPower + marshPower + bondPower;
       const livePlayerOdds = (typeof wr.playerOdds === 'number' && !isNaN(wr.playerOdds)) ? wr.playerOdds : 3.5;
@@ -9233,6 +9377,53 @@ function renderAgenda() {
       </div>
       ${renderTripleCrownTracker(true)}
       <div class="xs muted" style="margin-top:6px;">${esIcon('gavel')} Commission Rule: <strong style="color:var(--cream);">${G.commissionRule.name}</strong> — ${G.commissionRule.desc}</div>
+      ${(() => {
+        const cardEntries = getFullRaceEntries().sort((a, b) => a.odds - b.odds);
+        const favOdds = getFavoriteOdds();
+        const clockersOn = hasBacksideClockers();
+        const tellCount = clockersOn
+          ? cardEntries.reduce((n, e) => n + (!e.isPlayer ? getBacksideSuspicionFlags(e).length : 0), 0)
+          : 0;
+        return `
+          <details class="race-card-drawer"${clockersOn && tellCount > 0 ? ' open' : ''}>
+            <summary>
+              <span>${esIcon('horseshoe', 'gold')} Race Card &amp; Field (${cardEntries.length} Runners)</span>
+              <span class="row" style="gap:4px;">
+                ${clockersOn ? `<span class="badge badge-teal" style="font-size:9px; padding:1px 6px;">Clockers Lv.3</span>` : ''}
+                ${tellCount > 0 ? `<span class="trackside-warn-pill">${esIcon('alert')} ${tellCount} Tell${tellCount > 1 ? 's' : ''}</span>` : ''}
+                <span class="xs muted">▾</span>
+              </span>
+            </summary>
+            <div class="race-card-drawer-list">
+              ${cardEntries.map(e => {
+                const isFav = favOdds !== null && Math.abs(e.odds - favOdds) < 0.01;
+                const ovrLbl = e.isPlayer ? horseOVR(e.horse) : formatHorseOvrLabel(e.horse);
+                const scoutPip = e.isPlayer ? '' : renderScoutPip(e.horse, e.jockey, e.lane);
+                const rowClick = e.isPlayer ? '' : `onclick="ES.openScoutModal('${e.horse.id}', '${e.jockey ? e.jockey.id : ''}', ${e.lane})" style="cursor:pointer;"`;
+                return `
+                  <div class="intel-race-row ${e.isPlayer ? 'hl-player' : ''}" ${rowClick}>
+                    <div class="row" style="gap:6px; min-width:0; flex:1;">
+                      ${renderPostBadge(e.lane, null, true)}
+                      <span class="silk" style="background:linear-gradient(135deg, ${e.c1} 50%, ${e.c2} 50%);"></span>
+                      <div style="min-width:0; flex:1;">
+                        <div class="row wrap" style="gap:4px; font-size:12px; font-weight:700;">
+                          <span>${escapeHtml(e.horse.name)}</span>
+                          <span class="ovr-badge" style="padding:1px 5px; font-size:9px;">${ovrLbl}</span>
+                          ${scoutPip}
+                          ${e.isPlayer ? '<span class="badge badge-gold">YOU</span>' : ''}
+                        </div>
+                        <div class="xs muted">${escapeHtml(e.houseName)}${isFav ? ' · <strong class="teal">FAV</strong>' : ''}${e.oddsMoved ? ' · <span class="odds-flash">SHARP ↓</span>' : ''}</div>
+                        ${(!e.isPlayer && clockersOn) ? renderClockerTell(e) : ''}
+                      </div>
+                    </div>
+                    <span class="tote-odds">${e.odds.toFixed(1)}-1</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        `;
+      })()}
     </div>
   `;
 
@@ -9404,7 +9595,7 @@ function renderAgenda() {
   // 3. Weekly Ops (Unified Legal Prep + Shadow/Ally Ops)
   const opsSummary = [
     (G.upgrades.security || 1) >= 3 ? 'Iron-Clad Barn Lv.3' : null,
-    wr.stallGuards > 0 ? (wr.mcallisterFreeGuard && wr.stallGuards === 1 ? 'McAllister Free Guard' : `Guards x${wr.stallGuards}`) : null,
+    wr.stallGuards > 0 ? `Guards x${wr.stallGuards}` : null,
     wr.weatherTack ? 'Weather Tack' : null,
     wr.clockerSweepUsed ? 'Clockers Swept' : null,
     wr.commissionBribed ? 'Steward Bribed' : null
@@ -10208,7 +10399,7 @@ function buildOpsSheet() {
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
   const trainCost = getUpkeepCost(350);
-  const guardCost = getUpkeepCost(400);
+  const guardCost = getStallGuardCost();
   const tackCost = getUpkeepCost(300);
   const bribeCost = getHeatCoolCost(750);
   const sabBase = getShadowOpCost(600);
@@ -10217,6 +10408,7 @@ function buildOpsSheet() {
   const sabRelPct = Math.round(getSabotageReliability() * 100);
   const zamaActive = hasHouseFavor('zamacona');
   const castaigneActive = hasHouseFavor('castaigne');
+  const mcActive = hasHouseFavor('mcallister');
   const ironCladActive = (G.upgrades?.security || 1) >= 3;
   const clockersOn = hasBacksideClockers();
   const romanceSt = ensureRomanceState(G);
@@ -10225,7 +10417,7 @@ function buildOpsSheet() {
   return `
     ${sheetHeader(`${esIcon('shield')} Weekly Ops`, `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
     ${ironCladActive ? `<div class="explainer-box xs" style="border-color:rgba(70,168,155,0.52); margin-top:0;"><strong class="teal">${esIcon('shield')} Iron-Clad Barn (Security Lv. 3):</strong> Every incoming rival sabotage attempt is automatically intercepted and triggers the Caught Red-Handed Blackmail choice!</div>` : ''}
-    ${wr.mcallisterFreeGuard ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">${esIcon('shield')} House McAllister Sworn Pact:</strong> 1 Free Stall Guard is automatically stationed at Red Hollow this week (blocks 1 rival hit &amp; catches them red-handed).</div>` : ''}
+    ${mcActive ? `<div class="explainer-box xs" style="border-color:rgba(47,143,131,0.45); margin-top:0;"><strong class="teal">${esIcon('shield')} House McAllister Sworn Pact:</strong> Stall Guards are <strong>50% off (${fmt$(guardCost)} · 0 AP)</strong> — one-tap barn protection without spending an Action Point!</div>` : ''}
 
     ${courtshipIds.length ? `
       <div class="section-title" style="margin-top:2px;"><span>${esIcon('vow', 'gold')} Dynastic Courtship (0 AP · 1/Week)</span><span class="xs ${romanceSt.weeklyVisitUsed ? 'muted' : 'gold'}">${romanceSt.weeklyVisitUsed ? 'Done This Week' : `${courtshipIds.length} Prospect${courtshipIds.length > 1 ? 's' : ''}`}</span></div>
@@ -10234,10 +10426,10 @@ function buildOpsSheet() {
       </button>
     ` : ''}
 
-    <div class="section-title" style="margin-top:2px;"><span>Legal Prep (1 AP Each)</span></div>
+    <div class="section-title" style="margin-top:2px;"><span>Legal Prep (${mcActive ? '1 AP · Guards 0 AP' : '1 AP Each'})</span></div>
     <div class="grid2" style="margin-bottom:8px;">
       <button class="btn btn-sm" ${G.ap<1 || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} Train Runner (${fmt$(trainCost)})</button>
-      <button class="btn btn-sm" ${G.ap<1?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)})</button>
+      <button class="btn btn-sm ${mcActive ? 'btn-teal' : ''}" ${(!mcActive && G.ap<1)?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)}${mcActive ? ' · 0 AP' : ''})</button>
       <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">${esIcon('weather')} Weather Tack (${fmt$(tackCost)})</button>
       <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">${esIcon('gavel')} Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
     </div>
@@ -10473,7 +10665,8 @@ function buildCellarSheet() {
       ? ' <span class="crimson">Pureblood Oath: +20% cost to force open a locked Deep Slot.</span>'
       : ''))
     + (whateleyActive ? ' <strong class="teal">House Whateley Sworn Pact: -25% all Cellar rites!</strong>' : '');
-  const canBloodPurge = Boolean(cellarLv >= 3 && selHorse && selHorse.taint > 0 && G.cash >= 2000);
+  const purgeCost = whateleyActive ? 1500 : 2000;
+  const canBloodPurge = Boolean(cellarLv >= 3 && selHorse && selHorse.taint > 0 && G.cash >= purgeCost);
   return `
     ${sheetHeader(`${esIcon('vial')} Clandestine Rite Cellar`, `Lv. ${cellarLv} (-${cellarLv * 4} Taint/Rite) · Cash ${fmt$(G.cash)}`)}
     ${renderModalSceneHeaderSVG('cellar')}
@@ -10495,12 +10688,12 @@ function buildCellarSheet() {
             <div style="font-weight:700;" class="teal">${esIcon('vial')} Blood Purge <span class="badge badge-teal">CELLAR LV.3</span></div>
             <div class="xs muted" style="margin-top:2px;">Strips <strong>-25 Taint</strong> cleanly from the selected horse at the cost of <strong>+30% Fatigue</strong>. Ideal throttle before Marquee Stakes or Derby week.</div>
           </div>
-          <button type="button" class="btn btn-xs btn-teal" ${!canBloodPurge ? 'disabled' : ''} onclick="ES.doBloodPurge()">$2,000</button>
+          <button type="button" class="btn btn-xs btn-teal" ${!canBloodPurge ? 'disabled' : ''} onclick="ES.doBloodPurge()">${fmt$(purgeCost)}</button>
         </div>
       </div>
     ` : `
       <div class="explainer-box xs" style="margin:0 0 10px;">
-        <strong class="violet">Cellar Lv. 3 Mastery — Blood Purge:</strong> Upgrade Rite Cellar to Lv. 3 in the Off-Season to unlock Blood Purge ($2,000 · -25 Taint · +30% Fatigue).
+        <strong class="violet">Cellar Lv. 3 Mastery — Blood Purge:</strong> Upgrade Rite Cellar to Lv. 3 in the Off-Season to unlock Blood Purge (${fmt$(purgeCost)} · -25 Taint · +30% Fatigue).
       </div>
     `}
 
@@ -10526,8 +10719,9 @@ function doBloodPurge() {
   const h = G.horses.find(x => x.id === (sel ? sel.value : (G._cellarHorseId || G.horses[0]?.id)));
   if (!h) return;
   if ((h.taint || 0) <= 0) return toast(`${h.name} already has 0 Taint.`);
-  if (G.cash < 2000) return toast('Need $2,000 for Blood Purge.');
-  G.cash -= 2000;
+  const purgeCost = hasHouseFavor('whateley') ? 1500 : 2000;
+  if (G.cash < purgeCost) return toast(`Need ${fmt$(purgeCost)} for Blood Purge.`);
+  G.cash -= purgeCost;
   h.taint = Math.max(0, (h.taint || 0) - 25);
   h.fatigue = clamp((h.fatigue || 0) + 30, 0, 100);
   if (getHousePatronId('player')) {
@@ -10842,7 +11036,8 @@ function resolveDilemma(choice) {
 }
 
 function doPaddockOp(op) {
-  if (G.ap < 1) return toast('No Action Points left this week.');
+  const mcGuardFreeAP = op === 'guards' && hasHouseFavor('mcallister');
+  if (!mcGuardFreeAP && G.ap < 1) return toast('No Action Points left this week.');
   if (op === 'train') {
     const cost = getUpkeepCost(350);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
@@ -10863,12 +11058,15 @@ function doPaddockOp(op) {
       ? `${h.name} gained +${actualGain} ${stat.toUpperCase()} (${nextVal}/${statCap}) & -${fatHeal}% fatigue!`
       : `${h.name}’s ${stat.toUpperCase()} is at peak cap (${statCap}) — recovered -${fatHeal}% fatigue!`);
   } else if (op === 'guards') {
-    const cost = getUpkeepCost(400);
+    const cost = getStallGuardCost();
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
-    G.cash -= cost; G.ap--;
+    G.cash -= cost;
+    if (!mcGuardFreeAP) G.ap--;
     G.weeklyRace.stallGuards++;
     nudgeEthos({ code: -1 });
-    toast('Armed Stall Guards posted at Red Hollow.');
+    toast(mcGuardFreeAP
+      ? `McAllister Rail-Yard Guards posted (${fmt$(cost)} · 0 AP)!`
+      : 'Armed Stall Guards posted at Red Hollow.');
   } else if (op === 'tack') {
     const cost = getUpkeepCost(300);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
@@ -10896,6 +11094,7 @@ function doPaddockOp(op) {
         he.tier = Math.min(2, Math.max(he.tier || 0, curTier) + 1);
         he.staleGraft = false;
         he.staleReason = null;
+        e.freshGraft = false;
         upgraded++;
       }
       if (e.jockey && e.jockey.id && isRivalJockey(e.jockey)) {
@@ -11759,7 +11958,7 @@ function buildOffSeasonUpgradesSheet() {
       k:'track', name:'Training Track',
       lv: G.upgrades.track || 1,
       desc:'Lower post-race fatigue (-3%/Lv). Lv. 2 cuts Clocker’s Book cash scouting fees by 35%.',
-      lv3: 'Lv. 3 Payoff — Backside Clockers: Automatically reveals Tier 1 intel for free on every rival entered in the week’s race, plus hidden Stamina, Fatigue & Taint tier tells in Betting, Ops & Dilemma Desk.',
+      lv3: 'Lv. 3 Payoff — Backside Clockers: Free Tier 1 intel on every race-day rival plus Live Trackside Tells (live Fatigue badges & amber Backside Suspicion flags for rival Dirty Orders or Fresh Grafts) across Race Card, Betting, Ops & Clocker’s Book.',
       cost: getUpkeepCost(1900 * ((G.upgrades.track || 1) + 1))
     },
     {
@@ -13165,7 +13364,7 @@ function startRaceBroadcast() {
     if (isIronClad) {
       interceptSource = wr.stallGuards > 0 ? 'Iron-Clad Barn & Stall Guards' : 'Iron-Clad Barn (Security Lv.3)';
     } else if (wr.stallGuards > 0) {
-      interceptSource = (wr.mcallisterFreeGuard && wr.stallGuards === 1) ? 'McAllister Sworn Guard' : 'Stall Guards';
+      interceptSource = (wr.mcallisterFreeGuard || hasHouseFavor('mcallister')) ? 'McAllister Rail-Yard Guards' : 'Stall Guards';
     } else if (secChance > 0 && Math.random() < secChance) {
       interceptSource = `Ranch Security Lv.${secLv}`;
     }
@@ -13228,7 +13427,8 @@ function startRaceBroadcast() {
     const ownerId = e.isPlayer ? 'player' : e.houseId;
     const syn = computePairingSynergy(e.horse, e.jockey, wr.distance, wr.weather, ownerId);
     const extraRib = hasHorseTrait(e.horse, 'Extra Rib');
-    const maxStamina = Math.round(72 + (e.horse.stamina || 50) * 0.56 + (extraRib ? 16 : 0));
+    const effInitStamina = clamp((e.horse.stamina || 50) + (e.isPlayer && hasHouseFavor('marsh') ? 1 : 0), 1, 99);
+    const maxStamina = Math.round(72 + effInitStamina * 0.56 + (extraRib ? 16 : 0));
     return {
       ...e,
       patronId: getHousePatronId(ownerId),
@@ -13438,8 +13638,10 @@ function updateRacePhysics(dt) {
       1, 99
     );
 
-    // Stamina drain scaled from horse Stamina, race distance, Patron, Synergy & Traits
-    let drainMult = clamp(1.22 - ((r.horse.stamina || 50) * 0.0045), 0.76, 1.12);
+    const effStamina = clamp((r.horse.stamina || 50) + (r.isPlayer && hasHouseFavor('marsh') ? 1 : 0), 1, 99);
+
+    // Stamina drain scaled from horse Stamina (incl. Marsh +1), race distance, Patron, Synergy & Traits
+    let drainMult = clamp(1.22 - (effStamina * 0.0045), 0.76, 1.12);
     if (isSprint) drainMult *= 0.80;
     else if (isEndurance) drainMult *= 1.24;
     else if (isClassic) drainMult *= 1.16;
@@ -13463,7 +13665,7 @@ function updateRacePhysics(dt) {
     if (isSprint) {
       spd += (effBurst - 60) * 0.026 + (r.horse.speed - 60) * 0.018;
     } else if (isLong && progress >= 0.48) {
-      spd += (r.horse.stamina - 60) * 0.022 + (effGrit - 60) * 0.020;
+      spd += (effStamina - 60) * 0.022 + (effGrit - 60) * 0.020;
     }
 
     // Pairing Synergy on-track pace & drift modifier
@@ -13686,8 +13888,14 @@ function updateRacePhysics(dt) {
 
     // Stamina wall (scales with runner's real maxStamina pool and bites harder in Classic/Endurance)
     if (r.stamina <= maxSta * 0.14) {
-      spd -= ((isLong ? 3.4 : 2.8) - effGrit * 0.022);
-      r.status = 'TIRED';
+      const wallPen = Math.max(0.35, (isLong ? 3.4 : 2.8) - effGrit * 0.022);
+      if (r.isPlayer && hasHouseFavor('danforth')) {
+        // Danforth Sworn Pact: shields Red Hollow runners against heavy-pace / Burn Early stamina-wall burnout
+        spd -= (r.pace === 'Burn Early' ? wallPen * 0.20 : wallPen * 0.45);
+      } else {
+        spd -= wallPen;
+        r.status = 'TIRED';
+      }
     }
 
     // 1. Sabotage trigger (~18-26s)
