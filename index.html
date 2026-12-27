@@ -2844,6 +2844,211 @@ button.rel-chip:active { transform: scale(0.96); }
   background: rgba(124, 92, 191, 0.14);
   border-color: rgba(124, 92, 191, 0.42);
 }
+
+/* ==========================================================================
+   FOREMAN'S LEDGER & IRON DIRT DIFFICULTY UI
+   ========================================================================== */
+.iron-dirt-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: #f4d5ce;
+  background: linear-gradient(135deg, rgba(132, 34, 34, 0.92), rgba(74, 20, 24, 0.96));
+  border: 1px solid rgba(218, 122, 108, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 210, 0.16), 0 1px 3px rgba(0, 0, 0, 0.45);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 390px) {
+  .diff-grid { grid-template-columns: 1fr; }
+}
+.diff-card {
+  text-align: left;
+  background: linear-gradient(180deg, rgba(31, 24, 20, 0.95), rgba(20, 16, 14, 0.98));
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  cursor: pointer;
+  color: var(--cream);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.diff-card:hover { border-color: rgba(212, 162, 76, 0.55); }
+.diff-card.active {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(50, 38, 22, 0.95), rgba(26, 20, 15, 0.98));
+  box-shadow: 0 0 0 1px rgba(212, 162, 76, 0.28), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.diff-card.hard.active {
+  border-color: #c8524b;
+  background: linear-gradient(180deg, rgba(54, 22, 24, 0.95), rgba(26, 15, 16, 0.98));
+  box-shadow: 0 0 0 1px rgba(200, 82, 75, 0.3), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.diff-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.diff-card-title {
+  font-family: var(--serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.diff-card.hard .diff-card-title { color: #e89b91; }
+.diff-card-desc {
+  font-size: 11px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+.foreman-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(28, 23, 20, 0.96), rgba(18, 15, 14, 0.98));
+  border: 1px solid rgba(212, 162, 76, 0.34);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  color: var(--cream);
+  cursor: pointer;
+  text-align: left;
+}
+.foreman-strip.sev-red { border-color: rgba(208, 72, 72, 0.58); }
+.foreman-strip.sev-amber { border-color: rgba(245, 158, 11, 0.5); }
+.foreman-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.foreman-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #5ca878;
+  box-shadow: 0 0 6px rgba(92, 168, 120, 0.55);
+}
+.foreman-dot.red { background: #e05252; box-shadow: 0 0 7px rgba(224, 82, 82, 0.72); }
+.foreman-dot.amber { background: #f59e0b; box-shadow: 0 0 7px rgba(245, 158, 11, 0.65); }
+.foreman-dot.gold { background: #d4a24c; box-shadow: 0 0 6px rgba(212, 162, 76, 0.55); }
+.foreman-strip-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.foreman-strip-pill {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(212, 162, 76, 0.14);
+  border: 1px solid rgba(212, 162, 76, 0.45);
+  color: var(--gold);
+  white-space: nowrap;
+}
+.foreman-item {
+  border-radius: 9px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  background: rgba(22, 18, 16, 0.92);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+}
+.foreman-item.sev-red { border-left-color: #e05252; background: rgba(184, 58, 58, 0.1); }
+.foreman-item.sev-amber { border-left-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
+.foreman-item.sev-gold { border-left-color: #d4a24c; background: rgba(212, 162, 76, 0.07); }
+.foreman-sev-pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.foreman-sev-pill.red { background: rgba(224, 82, 82, 0.22); color: #f6a6a6; border: 1px solid rgba(224, 82, 82, 0.5); }
+.foreman-sev-pill.amber { background: rgba(245, 158, 11, 0.2); color: #fcd37c; border: 1px solid rgba(245, 158, 11, 0.48); }
+.foreman-sev-pill.gold { background: rgba(212, 162, 76, 0.2); color: #efd092; border: 1px solid rgba(212, 162, 76, 0.48); }
+.foreman-outlook-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+@media (max-width: 390px) {
+  .foreman-outlook-grid { grid-template-columns: 1fr; }
+}
+.foreman-outlook-card {
+  background: rgba(20, 16, 15, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 9px;
+}
+.foreman-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  margin: 5px 0 4px;
+}
+.foreman-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b88435, #e2b963);
+}
+.foreman-bar-fill.full { background: linear-gradient(90deg, #3e8e66, #65c290); }
+.foreman-bar-fill.low { background: linear-gradient(90deg, #b83a3a, #e26d5a); }
+.settings-ledger-box {
+  background: rgba(22, 18, 16, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+}
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+.settings-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.settings-toggle-row input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
 </style>
 </head>
 <body>
@@ -2851,7 +3056,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.12</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.13</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2933,7 +3138,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.12';
+const APP_VERSION = 'v1.8.13';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -6488,7 +6693,8 @@ function archiveLegendIfEligible(horse) {
     honors: [...(horse.honors || [])],
     tripleCrown: Boolean(horse.tripleCrown),
     crownedBlood: Boolean(horse.crownedBlood),
-    seasonRetired: G.season
+    seasonRetired: G.season,
+    ironDirt: Boolean(G && G.difficulty === 'hard')
   };
   const idx = G.chronicle.legends.findIndex(x => x.id === horse.id);
   if (idx >= 0) G.chronicle.legends[idx] = entry;
@@ -7307,6 +7513,14 @@ function generateJockey(houseId = null, moralityOverride = null) {
    ========================================================================== */
 function migrateState(st) {
   if (!st || typeof st !== 'object') return st;
+  if (st.difficulty !== 'hard' && st.difficulty !== 'normal') st.difficulty = 'normal';
+  if (st.difficulty === 'hard') {
+    st.showForeman = false;
+  } else if (st.showForeman === undefined) {
+    st.showForeman = true;
+  } else {
+    st.showForeman = Boolean(st.showForeman);
+  }
   st.owner = normalizeOwner(st.owner);
   st.owner.gender = getOwnerGender(st);
   if (st.playerSeasonPoints === undefined) st.playerSeasonPoints = st.playerPoints || 0;
@@ -7353,9 +7567,14 @@ function migrateState(st) {
     if (!Array.isArray(st.chronicle.seasons)) st.chronicle.seasons = [];
     if (!Array.isArray(st.chronicle.unions)) st.chronicle.unions = [];
   }
-  if (st.sovereign && st.sovereign.crowned && !st.sovereign.crownedOwner) {
-    st.sovereign.crownedOwner = st.owner.name;
-    st.sovereign.crownedPortraitId = st.owner.portraitId;
+  if (st.sovereign && st.sovereign.crowned) {
+    if (!st.sovereign.crownedOwner) {
+      st.sovereign.crownedOwner = st.owner.name;
+      st.sovereign.crownedPortraitId = st.owner.portraitId;
+    }
+    if (st.sovereign.ironDirt === undefined) {
+      st.sovereign.ironDirt = st.difficulty === 'hard';
+    }
   }
   if (st.caughtSaboteur === undefined) st.caughtSaboteur = null;
   if (st.offSeasonPoach === undefined) st.offSeasonPoach = null;
@@ -7492,13 +7711,17 @@ function migrateState(st) {
   return st;
 }
 
-function startNewCareer(origin) {
+function startNewCareer(origin, difficultyOverride = null) {
   const originNameEl = document.getElementById('owner-name-input-origin');
   const chosenOwner = normalizeOwner({
     name: originNameEl ? originNameEl.value : ownerDraft.name,
     portraitId: ownerDraft.portraitId
   });
   ownerDraft = { ...chosenOwner };
+  const chosenDifficulty = (difficultyOverride === 'hard' || difficultyOverride === 'normal')
+    ? difficultyOverride
+    : (newGameDifficulty === 'hard' ? 'hard' : 'normal');
+  const chosenShowForeman = chosenDifficulty !== 'hard';
 
   const houses = HOUSES_DEF.map(def => {
     let standing = rand(-8, 12);
@@ -7590,6 +7813,8 @@ function startNewCareer(origin) {
   G = {
     started: true,
     origin,
+    difficulty: chosenDifficulty,
+    showForeman: chosenShowForeman,
     owner: chosenOwner,
     season: 1,
     week: 1,
@@ -9888,6 +10113,8 @@ function renderAll() {
   document.getElementById('hud-sw').textContent = G.offSeasonPhase > 0
     ? `S${G.season} · OFF-SEASON`
     : `S${G.season} · W${G.week}/12`;
+  const ironHud = document.getElementById('hud-iron-dirt');
+  if (ironHud) ironHud.style.display = G.difficulty === 'hard' ? 'inline-flex' : 'none';
   document.getElementById('hud-cash').textContent = fmt$(G.cash);
   document.getElementById('hud-debt').textContent = fmt$(G.debt);
   const heatEl = document.getElementById('hud-heat');
@@ -9942,12 +10169,14 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'auction-gala') openAuctionGalaModal();
   else if (activeSheet.type === 'marital-ultimatum') openMaritalUltimatumModal();
   else if (activeSheet.type === 'scout') openScoutModal(activeSheet.horseId, activeSheet.jockeyId, activeSheet.lane);
+  else if (activeSheet.type === 'foreman') openForemanModal();
 }
 
 let dilemmaIntelTab = 'involved';
 let legendsModalTab = 'derby';
 
 function openSheet(name) {
+  if (name === 'foreman') return openForemanModal();
   activeSheet = name;
   if (name === 'dilemma') {
     dilemmaIntelTab = 'involved';
@@ -10138,15 +10367,61 @@ function randomizeOwnerName(mode) {
   }
 }
 
+let newGameDifficulty = 'normal';
+
+function selectNewGameDifficulty(mode) {
+  newGameDifficulty = mode === 'hard' ? 'hard' : 'normal';
+  const normBtn = document.getElementById('diff-opt-normal');
+  const hardBtn = document.getElementById('diff-opt-hard');
+  if (normBtn) {
+    normBtn.classList.toggle('active', newGameDifficulty === 'normal');
+    normBtn.setAttribute('aria-pressed', newGameDifficulty === 'normal' ? 'true' : 'false');
+  }
+  if (hardBtn) {
+    hardBtn.classList.toggle('active', newGameDifficulty === 'hard');
+    hardBtn.setAttribute('aria-pressed', newGameDifficulty === 'hard' ? 'true' : 'false');
+  }
+}
+
+function setShowForeman(enabled) {
+  if (!G) return;
+  if (G.difficulty === 'hard') {
+    G.showForeman = false;
+    return;
+  }
+  G.showForeman = Boolean(enabled);
+  const lbl = document.getElementById('foreman-toggle-status');
+  if (lbl) lbl.textContent = G.showForeman ? 'Visible on Agenda' : 'Hidden on Agenda';
+  saveGame(false);
+  renderAll();
+}
+
 function openEditOwnerModal() {
   if (!G) return;
   const cur = getOwnerState();
   ownerDraft = { name: cur.name, portraitId: cur.portraitId };
   ownerPortraitFilter = (G.romance && G.romance.spouseId) ? getOwnerGender(G) : 'all';
   ownerGenderSwitchPending = false;
+  const isHard = G.difficulty === 'hard';
+  const showForeman = !isHard && G.showForeman !== false;
   activeSheet = { type: 'edit-owner' };
   openModal(`
-    ${sheetHeader('Ranch Profile & Ethos', 'Update Red Hollow Proprietor & inspect Core Values')}
+    ${sheetHeader('Ranch Profile & Settings', 'Update Red Hollow Proprietor, Ethos & Ledger Settings')}
+    <div class="settings-ledger-box">
+      <div class="between" style="gap:6px;">
+        <strong class="xs gold" style="text-transform:uppercase; letter-spacing:0.06em;">${esIcon('ledger', 'gold')} Difficulty &amp; Foreman’s Ledger</strong>
+        ${isHard
+          ? '<span class="iron-dirt-stamp">★ IRON DIRT</span>'
+          : '<span class="badge badge-gold">Normal — Guided Ranch</span>'}
+      </div>
+      <div class="settings-toggle-row">
+        <div style="min-width:0;">
+          <div class="small" style="font-weight:700;">Show Foreman’s Brief</div>
+          <div id="foreman-toggle-status" class="xs ${isHard ? 'crimson' : 'muted'}">${isHard ? 'Locked Off — Iron Dirt Mode' : (showForeman ? 'Visible on Agenda' : 'Hidden on Agenda')}</div>
+        </div>
+        <input id="setting-show-foreman" type="checkbox" ${showForeman ? 'checked' : ''} ${isHard ? 'disabled' : ''} aria-label="Show Foreman's Brief" onchange="ES.setShowForeman(this.checked)">
+      </div>
+    </div>
     ${renderEthosBarsHTML(G)}
     ${renderOwnerPickerHTML('modal')}
     <div class="grid2" style="margin-top:12px;">
@@ -10192,6 +10467,7 @@ function saveOwnerProfile() {
 function renderTitleScreen() {
   const hasSave = !!localStorage.getItem(SAVE_KEY);
   ownerDraft = normalizeOwner(ownerDraft);
+  const diff = newGameDifficulty === 'hard' ? 'hard' : 'normal';
   document.getElementById('main').innerHTML = `
     <div class="title-hero">
       <div class="badge badge-violet">Neo-Western Occult Racing Dynasty · ${APP_VERSION}</div>
@@ -10207,7 +10483,25 @@ function renderTitleScreen() {
       ${renderOwnerPickerHTML('origin')}
     </div>
 
-    <div class="section-title">2. Choose Your Red Hollow Ranch Origin</div>
+    <div class="section-title">2. Choose Difficulty</div>
+    <div class="diff-grid" role="group" aria-label="Difficulty Mode">
+      <button id="diff-opt-normal" type="button" class="diff-card ${diff === 'normal' ? 'active' : ''}" aria-pressed="${diff === 'normal' ? 'true' : 'false'}" onclick="ES.selectNewGameDifficulty('normal')">
+        <div class="diff-card-head">
+          <span class="diff-card-title">Normal — Guided Ranch</span>
+          <span class="badge badge-gold">DEFAULT</span>
+        </div>
+        <div class="diff-card-desc">Includes the Foreman’s Ledger weekly planner and Land Note reserve warnings. Toggleable anytime in Settings.</div>
+      </button>
+      <button id="diff-opt-hard" type="button" class="diff-card hard ${diff === 'hard' ? 'active' : ''}" aria-pressed="${diff === 'hard' ? 'true' : 'false'}" onclick="ES.selectNewGameDifficulty('hard')">
+        <div class="diff-card-head">
+          <span class="diff-card-title">Hard — Iron Dirt</span>
+          <span class="iron-dirt-stamp">★ IRON DIRT</span>
+        </div>
+        <div class="diff-card-desc">Foreman’s Ledger and Betting Window reserve warnings are permanently hidden. Track your own books. Earns the ★ IRON DIRT wax stamp on Hall of Legends &amp; Sovereign Brand records.</div>
+      </button>
+    </div>
+
+    <div class="section-title">3. Choose Your Red Hollow Ranch Origin</div>
     <p class="xs muted" style="margin-bottom:10px;">Every ranch starts with a <strong>$25,000 Land Note</strong> (graduated $2.5k → $5k/yr due each Off-Season) under the Pureblood Oath.</p>
 
     <div class="card card-leather">
@@ -10228,6 +10522,564 @@ function renderTitleScreen() {
       <button class="btn btn-violet btn-sm btn-block" onclick="startNewCareer('cellar')">Unseal the Cellar</button>
     </div>
   `;
+}
+
+/* ==========================================================================
+   5B. FOREMAN'S LEDGER — PURE STATE-AWARE PLANNER ENGINE & UI
+   ========================================================================== */
+function buildForemanBrief(st) {
+  if (!st || typeof st !== 'object') {
+    return {
+      urgentCount: 0,
+      items: [],
+      outlook: {
+        landNote: { cash: 0, due: 0, upkeep: 0, totalDue: 0, pct: 100, weeksLeft: 12, debtFree: true, extensionEligible: false, shortfall: 0, cooldownOk: true },
+        nextMajor: null,
+        derbyCut: { rank: 1, totalRanches: 1, inCut: true, spotsOut: 0, label: '#1 of 8 — Safe' },
+        cattle: { show: false, head: 0, cap: 20, marketId: 'steady', marketLabel: 'Steady', marketBadgeCls: 'badge-gold', hollowFed: false, grazingOverhead: 0 }
+      }
+    };
+  }
+
+  const offSeason = (Number(st.offSeasonPhase) || 0) > 0;
+  const week = Math.max(1, Math.round(Number(st.week) || 1));
+  const cash = Math.max(0, Math.round(Number(st.cash) || 0));
+  const debt = Math.max(0, Math.round(Number(st.debt) || 0));
+  const heat = clamp(Math.round(Number(st.heat) || 0), 0, 100);
+  const ap = Math.max(0, Math.round(Number(st.ap) || 0));
+  const horses = Array.isArray(st.horses) ? st.horses : [];
+  const breedingBarn = Array.isArray(st.breedingBarn) ? st.breedingBarn : [];
+  const houses = Array.isArray(st.houses) ? st.houses : [];
+  const upgrades = (st.upgrades && typeof st.upgrades === 'object') ? st.upgrades : {};
+  const wr = (!offSeason && st.weeklyRace && typeof st.weeklyRace === 'object') ? st.weeklyRace : null;
+  const qualified = wr ? (wr.playerQualified !== false) : false;
+
+  // Safely resolve player's entered runner without crashing when pEntry == null (e.g., Week 12 missed cut)
+  const pEntryFromList = (wr && qualified && Array.isArray(wr.entries))
+    ? (wr.entries.find(e => e && e.isPlayer && e.horse) || null)
+    : null;
+  const activeHorse = (wr && qualified)
+    ? (horses.find(h => h && h.id === wr.playerHorseId) || (pEntryFromList ? pEntryFromList.horse : null) || null)
+    : null;
+
+  // Pure house Sworn Pact check (standing >= 60 or married spouse)
+  const romance = (st.romance && typeof st.romance === 'object') ? st.romance : {};
+  const hasFavorPure = (hid) => {
+    if (romance.spouseId === hid) return true;
+    const h = houses.find(x => x && x.id === hid);
+    return Boolean(h && (Number(h.standing) || 0) >= 60);
+  };
+
+  // Pure cattle snapshot (no mutation of st)
+  const cattleRaw = (st.cattle && typeof st.cattle === 'object') ? st.cattle : {};
+  const cattleHead = Math.max(0, Math.round(Number(cattleRaw.head) || 0));
+  const pastureLv = clamp(Math.round(Number(cattleRaw.pastureLv) || 1), 1, 3);
+  const pastureTier = PASTURE_LEVELS[pastureLv] || PASTURE_LEVELS[1];
+  const pastureCap = pastureTier.maxHead + Math.max(0, Math.round(Number(cattleRaw.leaseBonusCap) || 0));
+  const cattleMarket = CATTLE_MARKETS[cattleRaw.market] || CATTLE_MARKETS.steady;
+  const hollowFed = Boolean(cattleRaw.hollowFed);
+  const grazingOverhead = getCattleGrazingOverhead(cattleHead);
+
+  // Land Note & recovery levers
+  const noteDue = getLandNoteDue(st);
+  const upkeep = getAnnualRanchUpkeep(st);
+  const totalDue = noteDue + upkeep;
+  const weeksLeft = offSeason ? 0 : Math.max(1, 13 - week);
+  const extInfo = getNoteExtensionInfo(st);
+  const noteShortfall = Math.max(0, noteDue - cash);
+  const noteExtEligible = Boolean(noteDue > 0 && noteShortfall > 0 && noteShortfall <= 1500 && extInfo.cooldownOk);
+  const hustlesUsed = Math.max(0, Math.round(Number(st.seasonHustlesUsed) || 0));
+  const hustlesLeft = Math.max(0, SEASON_HUSTLE_CAP - hustlesUsed);
+
+  // Pure standings computation for Derby Top-8 cut-line
+  const standingRows = [
+    {
+      id: 'player',
+      name: 'Red Hollow Ranch (You)',
+      seasonPoints: st.playerSeasonPoints ?? st.playerPoints ?? 0,
+      seasonWins: st.playerSeasonWins || 0,
+      isPlayer: true
+    },
+    ...houses.map(h => ({
+      id: h.id,
+      name: h.name || h.id,
+      seasonPoints: h.seasonPoints ?? h.points ?? 0,
+      seasonWins: h.seasonWins || 0,
+      isPlayer: false
+    }))
+  ].sort((a, b) =>
+    (b.seasonPoints - a.seasonPoints) ||
+    (b.seasonWins - a.seasonWins) ||
+    (a.isPlayer ? -1 : b.isPlayer ? 1 : String(a.name).localeCompare(String(b.name)))
+  );
+  const playerRankIdx = standingRows.findIndex(r => r.isPlayer);
+  const playerRank = playerRankIdx >= 0 ? playerRankIdx + 1 : standingRows.length;
+  const inDerbyCut = playerRank <= 8;
+  const spotsOut = Math.max(0, playerRank - 8);
+  const cut8Pts = standingRows[7] ? standingRows[7].seasonPoints : 0;
+  const playerPts = standingRows[playerRankIdx >= 0 ? playerRankIdx : 0]?.seasonPoints || 0;
+
+  // Triple Crown legs
+  const crownLegs = [
+    { week: 4, name: 'The Red Dirt Stakes', distance: '6F Sprint', emphasis: 'Burst / Speed' },
+    { week: 8, name: 'The Miskatonic', distance: '1M Mile', emphasis: 'Speed / Stamina' },
+    { week: 12, name: 'Grand Caldera Derby', distance: '1¼M Classic', emphasis: 'Stamina / Grit' }
+  ];
+  const nextMajorBase = offSeason
+    ? crownLegs[0]
+    : (crownLegs.find(leg => leg.week >= week) || crownLegs[2]);
+  const nextMajor = nextMajorBase ? {
+    week: nextMajorBase.week,
+    name: nextMajorBase.name,
+    distance: nextMajorBase.distance,
+    emphasis: nextMajorBase.emphasis,
+    weeksAway: offSeason ? null : Math.max(0, nextMajorBase.week - week)
+  } : null;
+
+  const items = [];
+
+  // ---------------- RED — RUN-SAVING WARNINGS ----------------
+  // 1. Land Note Shortfall
+  if (!offSeason && noteDue > 0 && weeksLeft <= 5 && cash < noteDue) {
+    const levers = [];
+    if (hustlesLeft > 0) levers.push(`Side-Hustle Ops (${hustlesLeft} left)`);
+    if (cattleHead >= 10) levers.push(`sell cattle (${cattleHead} hd)`);
+    if (horses.length >= 2) levers.push(`Private Barn Sale (${horses.length} active horses)`);
+    if (noteExtEligible) levers.push('Off-Season Note Extension (shortfall ≤ $1,500)');
+    const leverText = levers.length ? ` Available levers: ${levers.join(', ')}.` : '';
+    const jumpToStock = cattleHead >= 10 && (hustlesLeft === 0 || ap === 0);
+    items.push({
+      id: 'land_note_shortfall',
+      severity: 'red',
+      badge: 'LAND NOTE',
+      title: `Land Note Shortfall: ${fmt$(noteShortfall)} short (${weeksLeft} ${weeksLeft === 1 ? 'wk' : 'wks'} left)`,
+      body: `Cash is ${fmt$(cash)} against ${fmt$(noteDue)} due at Off-Season Reckoning.${leverText}`,
+      actionLabel: jumpToStock ? 'Stockyards →' : 'Weekly Ops →',
+      actionTarget: jumpToStock ? 'stockyards' : 'ops'
+    });
+  }
+
+  // 2. Commission Audit Warning
+  if (heat >= 42) {
+    const drivers = [];
+    if (hollowFed && cattleHead > 0) {
+      drivers.push(`Hollow-Fed herd adds +${getHollowFedWeeklyHeat(cattleHead)}% Heat/wk`);
+    }
+    if (!offSeason && hustlesLeft > 0) {
+      drivers.push('avoid Book Side Action (+6% Heat)');
+    }
+    const detail = drivers.length ? ` Watch: ${drivers.join('; ')}.` : '';
+    items.push({
+      id: 'commission_audit_warn',
+      severity: 'red',
+      badge: 'HEAT AUDIT',
+      title: heat >= 50
+        ? `High-Heat Audit Active (${heat}% Heat)`
+        : `Approaching 50% Audit Line (${heat}% Heat)`,
+      body: heat >= 50
+        ? `Commission auditors scrutinize Red Hollow at 50%+ Heat — cool heat or bribe the Steward before Post Time.${detail}`
+        : `Crossing 50% Commission Heat triggers High-Heat Audits and fines.${detail}`,
+      actionLabel: !offSeason ? 'Weekly Ops →' : 'Houses →',
+      actionTarget: !offSeason ? 'ops' : 'houses'
+    });
+  }
+
+  // 3. Wet Track & No Weather Tack (safe when activeHorse == null)
+  if (!offSeason && wr && activeHorse && !wr.weatherTack && /rain|mud|wet/i.test(String(wr.weather || ''))) {
+    items.push({
+      id: 'wet_track_no_tack',
+      severity: 'red',
+      badge: 'FOOTING',
+      title: `${wr.weather} Track — No Weather Tack`,
+      body: `${activeHorse.name} is entered on ${wr.weather} footing without Weather Tack. Fit Weather Tack in Weekly Ops or check a mud-suited runner in Stable.`,
+      actionLabel: 'Stable →',
+      actionTarget: 'stable'
+    });
+  }
+
+  // 4. Winded Starter With Fresh Backup
+  if (!offSeason && wr && activeHorse && (Number(activeHorse.fatigue) || 0) >= 55) {
+    const freshBackups = horses
+      .filter(h => h && h.id !== activeHorse.id && (Number(h.fatigue) || 0) <= 25)
+      .sort((a, b) => (Number(a.fatigue) || 0) - (Number(b.fatigue) || 0));
+    if (freshBackups.length) {
+      const fb = freshBackups[0];
+      items.push({
+        id: 'winded_starter',
+        severity: 'red',
+        badge: 'FATIGUE',
+        title: `Winded Starter (${activeHorse.fatigue}% Fatigue) — Fresh Backup Ready`,
+        body: `${activeHorse.name} enters at ${activeHorse.fatigue}% fatigue while ${fb.name} is fresh at ${fb.fatigue || 0}% fatigue. Consider rotating starters.`,
+        actionLabel: 'Stable →',
+        actionTarget: 'stable'
+      });
+    }
+  }
+
+  // 5. Unshielded Tainted Runner
+  if (!offSeason && wr && activeHorse && (Number(activeHorse.taint) || 0) >= 25) {
+    const calH = houses.find(h => h && h.id === 'callahan');
+    const blkH = houses.find(h => h && h.id === 'blake');
+    const hasBuryShield = Boolean(
+      (calH && (Number(calH.favorsOwedToPlayer) || 0) >= 1) ||
+      (blkH && (Number(blkH.favorsOwedToPlayer) || 0) >= 1) ||
+      wr.commissionBribed
+    );
+    if (!hasBuryShield) {
+      const hasCleanBackup = horses.some(h => h && h.id !== activeHorse.id && (Number(h.taint) || 0) < 25);
+      items.push({
+        id: 'unshielded_taint',
+        severity: 'red',
+        badge: 'STEWARD RISK',
+        title: `Unshielded Tainted Runner (${activeHorse.taint} Taint)`,
+        body: `${activeHorse.name} carries ${activeHorse.taint} Taint with no Callahan/Blake Steward Bury favor or bribe shield active.`,
+        actionLabel: hasCleanBackup ? 'Stable →' : 'Houses →',
+        actionTarget: hasCleanBackup ? 'stable' : 'houses'
+      });
+    }
+  }
+
+  // ---------------- AMBER — WEEKLY PREP ----------------
+  // 1. Unused 0 AP Actions (Courtship Visit / McAllister Stall Guards)
+  if (!offSeason && wr) {
+    const prospects = (romance.prospects && typeof romance.prospects === 'object') ? romance.prospects : {};
+    const activeProspectIds = Object.keys(prospects).filter(hid => {
+      const p = prospects[hid];
+      return p && (p.stage === 'sparked' || p.stage === 'affair') && isOppositeSexHouseHead(hid, st);
+    });
+    const freeCourtshipAvail = !romance.weeklyVisitUsed && activeProspectIds.length > 0;
+    const freeMcGuardsAvail = hasFavorPure('mcallister') && (Number(wr.stallGuards) || 0) === 0 && !wr.mcallisterFreeGuard && (Number(upgrades.security) || 1) < 3;
+    if (freeCourtshipAvail || freeMcGuardsAvail) {
+      const parts = [];
+      if (freeCourtshipAvail) parts.push(`0 AP Courtship Visit (${activeProspectIds.length} prospect${activeProspectIds.length > 1 ? 's' : ''})`);
+      if (freeMcGuardsAvail) parts.push('0 AP McAllister Stall Guards');
+      items.push({
+        id: 'unused_free_actions',
+        severity: 'amber',
+        badge: '0 AP OPEN',
+        title: `Unused 0 AP Actions Available`,
+        body: `Free weekly action${parts.length > 1 ? 's' : ''} ready before Post Time: ${parts.join(' & ')}.`,
+        actionLabel: 'Houses →',
+        actionTarget: 'houses'
+      });
+    }
+  }
+
+  // 2. Weekly Training Open (1x/wk) or 90 Training Ceiling Gold Note
+  if (!offSeason && wr && activeHorse) {
+    const coreStats = ['burst', 'speed', 'stamina', 'grit'];
+    const allAtCap = coreStats.every(k => (Number(activeHorse[k]) || 0) >= 90);
+    if (allAtCap) {
+      items.push({
+        id: 'training_ceiling_90',
+        severity: 'gold',
+        badge: 'STAT CAP',
+        title: `${activeHorse.name} Reached the 90 Training Ceiling`,
+        body: `All 4 core stats are 90+. Push 91–99 through Breeding, Crowned Blood, or Rite Cellar Grafts.`,
+        actionLabel: 'Stable →',
+        actionTarget: 'stable'
+      });
+    } else if (!st.weeklyTrained && ap >= 1 && cash >= 320) {
+      items.push({
+        id: 'weekly_training_open',
+        severity: 'amber',
+        badge: 'TRAINING',
+        title: `Weekly Training Open (1×/wk) — ${activeHorse.name}`,
+        body: `You have ${ap} AP and cash on hand for this week’s training session and -10% fatigue recovery.`,
+        actionLabel: 'Weekly Ops →',
+        actionTarget: 'ops'
+      });
+    }
+  }
+
+  // 3. Blind Field / Stale Intel (COUNTS ONLY — NEVER LEAKS HIDDEN RIVAL STATS/TRAITS/GRAFTS/TELLS)
+  if (!offSeason && wr && Array.isArray(wr.entries)) {
+    const sbHorses = (st.scoutBook && st.scoutBook.horses && typeof st.scoutBook.horses === 'object') ? st.scoutBook.horses : {};
+    const clockersAutoT1 = (Number(upgrades.track) || 1) >= 3;
+    let unclockedCount = 0;
+    let staleCount = 0;
+    wr.entries.forEach(e => {
+      if (!e || e.isPlayer || !e.horse || !e.horse.id) return;
+      const he = sbHorses[e.horse.id];
+      const baseTier = he ? clamp(Number(he.tier) || 0, 0, 2) : 0;
+      const effTier = Math.max(baseTier, clockersAutoT1 ? 1 : 0);
+      if (effTier === 0) unclockedCount++;
+      if (he && he.staleGraft && baseTier >= 1) staleCount++;
+    });
+    if (unclockedCount > 0 || staleCount > 0) {
+      const intelParts = [];
+      if (unclockedCount > 0) intelParts.push(`${unclockedCount} unclocked rival${unclockedCount > 1 ? 's' : ''}`);
+      if (staleCount > 0) intelParts.push(`${staleCount} stale dossier${staleCount > 1 ? 's' : ''}`);
+      items.push({
+        id: 'blind_field_intel',
+        severity: 'amber',
+        badge: 'CLOCKER INTEL',
+        title: `Paddock Intel Gaps (${intelParts.join(' · ')})`,
+        body: `Today’s card has ${intelParts.join(' and ')}. Review the Racing Form or run a Morning Clocker Sweep.`,
+        actionLabel: 'Racing Form →',
+        actionTarget: 'race-form'
+      });
+    }
+  }
+
+  // 4. Unspent AP Before Post Time
+  if (!offSeason && wr && ap > 0) {
+    items.push({
+      id: 'unspent_ap',
+      severity: 'amber',
+      badge: `${ap} AP LEFT`,
+      title: `${ap} Unspent Action Point${ap > 1 ? 's' : ''} Before Post Time`,
+      body: `Unused AP does not roll over between race weeks. Spend it on prep, clocking, or ops if helpful.`,
+      actionLabel: 'Weekly Ops →',
+      actionTarget: 'ops'
+    });
+  }
+
+  // ---------------- GOLD — SEASON PLANNING ----------------
+  // 1. Upcoming Triple Crown Leg (1–2 wks out)
+  if (!offSeason && nextMajor && nextMajor.weeksAway >= 1 && nextMajor.weeksAway <= 2) {
+    items.push({
+      id: 'upcoming_triple_crown',
+      severity: 'gold',
+      badge: 'TRIPLE CROWN',
+      title: `${nextMajor.name} in ${nextMajor.weeksAway} ${nextMajor.weeksAway === 1 ? 'wk' : 'wks'} (W${nextMajor.week})`,
+      body: `${nextMajor.distance} — favors ${nextMajor.emphasis}. Keep your distance-fitted runner fresh for post time.`,
+      actionLabel: 'Stable →',
+      actionTarget: 'stable'
+    });
+  }
+
+  // 2. Cattle Market & Grazing Window
+  const boomSell = cattleMarket.id === 'boom' && cattleHead >= 10;
+  const slumpLotCost = (CATTLE_MARKETS.slump && CATTLE_MARKETS.slump.buyLot10) || 1280;
+  const slumpBuy = cattleMarket.id === 'slump' && (pastureCap - cattleHead) >= 10 && cash >= (noteDue + slumpLotCost);
+  const highGrazing = cattleHead > 30 && grazingOverhead > 0;
+  if (boomSell || slumpBuy || highGrazing) {
+    const cNotes = [];
+    if (boomSell) cNotes.push(`Rail Boom sell window open (${cattleHead} hd at peak sale value)`);
+    if (slumpBuy) cNotes.push(`Slump buy window open (${fmt$(slumpLotCost)}/10 hd, ${pastureCap - cattleHead} pasture slots free)`);
+    if (highGrazing) cNotes.push(`grazing overhead active (-${fmt$(grazingOverhead)}/wk above 30 hd)`);
+    items.push({
+      id: 'cattle_market_window',
+      severity: 'gold',
+      badge: 'STOCKYARDS',
+      title: boomSell
+        ? `Rail Boom — Cattle Sell Window (${cattleHead} hd)`
+        : (slumpBuy ? `Cattle Slump — Discount Buy Window` : `Pasture Grazing Overhead (-${fmt$(grazingOverhead)}/wk)`),
+      body: `${cNotes.join('. ')}.`,
+      actionLabel: 'Stockyards →',
+      actionTarget: 'stockyards'
+    });
+  }
+
+  // 3. Derby Cut-Line Push (Weeks 7–11, Rank 9–10)
+  if (!offSeason && week >= 7 && week <= 11 && (playerRank === 9 || playerRank === 10)) {
+    const ptsGap = Math.max(0, cut8Pts - playerPts);
+    items.push({
+      id: 'derby_cutline_push',
+      severity: 'gold',
+      badge: 'DERBY CUT',
+      title: `Derby Cut-Line Push — Ranked #${playerRank} of ${standingRows.length}`,
+      body: `Red Hollow sits ${spotsOut} ${spotsOut === 1 ? 'spot' : 'spots'} outside the Top-8 Grand Caldera Derby cut (${ptsGap > 0 ? `${ptsGap} pts behind #8` : 'tied on points with #8'}).`,
+      actionLabel: 'Standings →',
+      actionTarget: 'standings'
+    });
+  }
+
+  // 4. Off-Season Breeding Slot Open
+  const maxStalls = 2 + (Number(upgrades.stalls) || 1);
+  const ownStockBred = Boolean(st.offSeasonChecklist && st.offSeasonChecklist.ownStockBred);
+  if (offSeason && horses.length < maxStalls && !ownStockBred && (horses.length + breedingBarn.length) >= 1) {
+    const openStalls = maxStalls - horses.length;
+    items.push({
+      id: 'offseason_breeding_open',
+      severity: 'gold',
+      badge: 'BREEDING',
+      title: `Off-Season Breeding Slot Open (${openStalls} Stall${openStalls > 1 ? 's' : ''} Free)`,
+      body: `Your 1/season own-stock breeding cap is unused and you have room in the active barn (${horses.length}/${maxStalls} stalls).`,
+      actionLabel: 'Stable →',
+      actionTarget: 'stable'
+    });
+  }
+
+  // Sort red -> amber -> gold and cap at top 5 items
+  const sevOrder = { red: 0, amber: 1, gold: 2 };
+  const sortedItems = items
+    .map((item, idx) => ({ item, idx }))
+    .sort((a, b) => ((sevOrder[a.item.severity] ?? 9) - (sevOrder[b.item.severity] ?? 9)) || (a.idx - b.idx))
+    .map(x => x.item);
+
+  const urgentCount = sortedItems.filter(x => x.severity === 'red').length;
+  const topItems = sortedItems.slice(0, 5);
+
+  const fundedPct = noteDue > 0 ? clamp(Math.round((cash / noteDue) * 100), 0, 100) : 100;
+  const outlook = {
+    landNote: {
+      cash,
+      due: noteDue,
+      upkeep,
+      totalDue,
+      pct: fundedPct,
+      weeksLeft,
+      debtFree: debt <= 0,
+      shortfall: noteShortfall,
+      extensionEligible: noteExtEligible,
+      cooldownOk: Boolean(extInfo.cooldownOk)
+    },
+    nextMajor,
+    derbyCut: {
+      rank: playerRank,
+      totalRanches: standingRows.length,
+      inCut: inDerbyCut,
+      spotsOut,
+      label: inDerbyCut
+        ? `#${playerRank} of 8 — Safe`
+        : `#${playerRank} · ${spotsOut} ${spotsOut === 1 ? 'spot' : 'spots'} out`
+    },
+    cattle: {
+      show: cattleHead > 0 || pastureLv >= 1,
+      head: cattleHead,
+      cap: pastureCap,
+      marketId: cattleMarket.id,
+      marketLabel: cattleMarket.label,
+      marketBadgeCls: cattleMarket.badgeCls,
+      hollowFed,
+      grazingOverhead
+    }
+  };
+
+  return { urgentCount, items: topItems, outlook };
+}
+
+function renderForemanStripHTML(st = G) {
+  if (!st || st.difficulty === 'hard' || st.showForeman === false) return '';
+  const brief = buildForemanBrief(st);
+  const top = brief.items[0] || null;
+  const dotCls = top ? top.severity : 'ok';
+  const stripCls = top ? `sev-${top.severity}` : '';
+  const headline = top ? top.title : 'Barn’s squared away. Ready for Post Time.';
+  const count = brief.items.length;
+  return `
+    <button id="foreman-strip" type="button" class="foreman-strip ${stripCls}" onclick="ES.openForemanModal()">
+      <span class="foreman-strip-left">
+        <span class="foreman-dot ${dotCls}" aria-hidden="true"></span>
+        <span class="foreman-strip-title">${escapeHtml(headline)}</span>
+      </span>
+      <span class="foreman-strip-pill">Foreman’s Brief (${count}) ▾</span>
+    </button>
+  `;
+}
+
+function foremanJump(target) {
+  closeModal(true);
+  if (target === 'ops') {
+    currentTab = 'agenda';
+    renderAll();
+    if (G && G.offSeasonPhase > 0) openSheet('os-reckoning');
+    else openSheet('ops');
+    return;
+  }
+  if (target === 'race-form') {
+    currentTab = 'agenda';
+    renderAll();
+    openRaceFormModal();
+    return;
+  }
+  if (target === 'stockyards') {
+    openStockyardsModal();
+    return;
+  }
+  if (target === 'stable' || target === 'houses' || target === 'standings') {
+    switchTab(target);
+    return;
+  }
+  renderAll();
+}
+
+function openForemanModal() {
+  if (!G || G.difficulty === 'hard') return;
+  const brief = buildForemanBrief(G);
+  const offSeason = (G.offSeasonPhase || 0) > 0;
+  const wr = (!offSeason && G.weeklyRace) ? G.weeklyRace : null;
+  const subtitle = offSeason
+    ? `S${G.season} · OFF-SEASON LEDGER`
+    : `S${G.season} · WEEK ${G.week} · ${String(wr ? wr.weather : 'FAST DIRT').toUpperCase()} · ${String(wr ? wr.distance : '').toUpperCase()}`;
+
+  const ln = brief.outlook.landNote;
+  const nm = brief.outlook.nextMajor;
+  const dc = brief.outlook.derbyCut;
+  const ct = brief.outlook.cattle;
+  const barCls = ln.debtFree || ln.pct >= 100 ? 'full' : (ln.pct < 50 && ln.weeksLeft <= 5 ? 'low' : '');
+
+  activeSheet = { type: 'foreman' };
+  openModal(`
+    ${sheetHeader(`${esIcon('ledger', 'gold')} Foreman’s Ledger`, subtitle)}
+
+    <div class="section-title" style="margin-top:0;">
+      <span>Before Post Time</span>
+      <span class="xs ${brief.urgentCount > 0 ? 'crimson' : 'muted'}">${brief.items.length ? `${brief.items.length} item${brief.items.length > 1 ? 's' : ''}${brief.urgentCount > 0 ? ` · ${brief.urgentCount} urgent` : ''}` : 'All Clear'}</span>
+    </div>
+
+    ${brief.items.length ? brief.items.map(it => `
+      <div class="foreman-item sev-${it.severity}">
+        <div class="between" style="gap:6px; align-items:flex-start;">
+          <div style="min-width:0; flex:1;">
+            <div class="row wrap" style="gap:5px; margin-bottom:3px;">
+              <span class="foreman-sev-pill ${it.severity}">${escapeHtml(it.badge || it.severity)}</span>
+              <strong style="font-size:12.5px; color:var(--cream);">${escapeHtml(it.title)}</strong>
+            </div>
+            <div class="xs muted" style="line-height:1.4;">${escapeHtml(it.body)}</div>
+          </div>
+          <button type="button" class="btn btn-xs ${it.severity === 'red' ? 'btn-crimson' : 'btn-gold'}" style="flex-shrink:0;" onclick="ES.foremanJump('${it.actionTarget}')">${escapeHtml(it.actionLabel)}</button>
+        </div>
+      </div>
+    `).join('') : `
+      <div class="card xs" style="padding:10px 12px; border-color:rgba(92,168,120,0.45); color:#b9e4c9;">
+        ${esIcon('check', 'green')} Barn’s squared away. No urgent ledger issues before Post Time.
+      </div>
+    `}
+
+    <div class="section-title" style="margin-top:12px;"><span>Season Outlook</span><span class="xs muted">Advisory Only</span></div>
+    <div class="foreman-outlook-grid">
+      <div class="foreman-outlook-card">
+        <div class="between xs">
+          <span class="muted">Land Note Reserve</span>
+          <span class="mono ${ln.debtFree || ln.pct >= 100 ? 'green' : (ln.weeksLeft <= 5 && ln.pct < 100 ? 'crimson' : 'gold')}">${ln.debtFree ? 'PAID' : `${ln.pct}%`}</span>
+        </div>
+        <div class="foreman-bar"><div class="foreman-bar-fill ${barCls}" style="width:${ln.debtFree ? 100 : ln.pct}%;"></div></div>
+        <div class="xs" style="color:var(--cream);">${ln.debtFree ? 'Debt Free' : `${fmt$(ln.cash)} / ${fmt$(ln.due)}${offSeason ? ' due now' : ` · ${ln.weeksLeft}w left`}`}</div>
+        ${ln.extensionEligible ? `<div class="xs gold" style="margin-top:3px; font-weight:700;">Note Extension eligible</div>` : ''}
+      </div>
+
+      <div class="foreman-outlook-card">
+        <div class="xs muted">Next Major Leg</div>
+        ${nm ? `
+          <div class="small gold" style="font-weight:700; margin-top:3px;">${escapeHtml(nm.name)}</div>
+          <div class="xs muted" style="margin-top:2px;">W${nm.week} · ${escapeHtml(nm.distance)} · ${escapeHtml(nm.emphasis)}</div>
+        ` : `<div class="xs muted" style="margin-top:4px;">Season Complete</div>`}
+      </div>
+
+      <div class="foreman-outlook-card">
+        <div class="xs muted">Derby Top-8 Cut-Line</div>
+        <div class="small ${dc.inCut ? 'green' : 'crimson'}" style="font-weight:700; margin-top:3px;">${escapeHtml(dc.label)}</div>
+        <div class="xs muted" style="margin-top:2px;">Top 8 qualify for Week 12 Derby</div>
+      </div>
+
+      ${ct.show ? `
+        <div class="foreman-outlook-card">
+          <div class="between xs">
+            <span class="muted">Cattle Market</span>
+            <span class="badge ${ct.marketBadgeCls}" style="padding:1px 6px; font-size:9px;">${escapeHtml(ct.marketLabel)}</span>
+          </div>
+          <div class="small" style="font-weight:700; margin-top:4px; color:var(--cream);">${ct.head} / ${ct.cap} head</div>
+          <div class="xs muted" style="margin-top:2px;">${ct.grazingOverhead > 0 ? `Overhead: -${fmt$(ct.grazingOverhead)}/wk` : (ct.hollowFed ? 'Hollow-Fed active' : 'Clean range')}</div>
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="xs muted" style="text-align:center; margin-top:12px;">Hide anytime in Ranch Settings — permanently off in Iron Dirt Mode</div>
+    <button type="button" class="btn btn-block" style="margin-top:8px;" onclick="closeModal()">Close Ledger</button>
+  `);
 }
 
 /* ==========================================================================
@@ -10259,7 +11111,7 @@ function renderAgenda() {
     : (wr.crownLeg === 1 ? `${esIcon('crown')} 1ST JEWEL` : (wr.crownLeg === 2 ? `${esIcon('crown')} 2ND JEWEL` : 'WEEK ' + G.week));
   const weekBadgeCls = wr.isDerby ? 'badge-crimson' : (wr.isMarquee ? 'badge-gold' : 'badge-gold');
 
-  let html = '';
+  let html = renderForemanStripHTML(G);
 
   if (wr.isDerby && wr.tripleCrownOnTheLine) {
     const tc = wr.tripleCrownOnTheLine;
@@ -11454,14 +12306,15 @@ function buildBettingSheet() {
   const clockersOn = hasBacksideClockers();
   const noteDue = getLandNoteDue(G);
   const wksLeft = Math.max(1, 13 - (G.week || 1));
-  const reserveAtRisk = noteDue > 0 && (G.cash < noteDue || (G.cash - totalCost) < noteDue);
+  const showNoteReserve = noteDue > 0 && G.difficulty !== 'hard';
+  const reserveAtRisk = showNoteReserve && (G.cash < noteDue || (G.cash - totalCost) < noteDue);
 
   return `
     <div class="sheet-header">
       <div style="min-width:0;">
         <h3 class="gold" style="font-size:16px;">${esIcon('ticket')} Betting Window</h3>
         <div class="xs muted" style="margin-top:2px;">${wr.name} · Cash ${fmt$(G.cash)}</div>
-        ${noteDue > 0 ? `<div id="bet-note-reserve" class="xs ${reserveAtRisk ? '' : 'muted'}" style="margin-top:2px;${reserveAtRisk ? ' color:#f59e0b; font-weight:700;' : ''}">Land Note Reserve: ${fmt$(noteDue)} due in ${wksLeft} ${wksLeft === 1 ? 'wk' : 'wks'}</div>` : ''}
+        ${showNoteReserve ? `<div id="bet-note-reserve" class="xs ${reserveAtRisk ? '' : 'muted'}" style="margin-top:2px;${reserveAtRisk ? ' color:#f59e0b; font-weight:700;' : ''}">Land Note Reserve: ${fmt$(noteDue)} due in ${wksLeft} ${wksLeft === 1 ? 'wk' : 'wks'}</div>` : ''}
       </div>
       <div class="row" style="gap:6px; flex-shrink:0;">
         <button type="button" class="btn btn-xs btn-gold" onclick="openRaceFormModal()">📋 Racing Form</button>
@@ -12300,6 +13153,7 @@ function renderOffSeasonAgenda() {
   const osUltimatum = (romanceSt && romanceSt.pendingUltimatum && !romanceSt.pendingUltimatum.resolved) ? romanceSt.pendingUltimatum : null;
 
   let html = `
+    ${renderForemanStripHTML(G)}
     <div class="card card-gold">
       ${renderModalSceneHeaderSVG('auction')}
       <div class="between">
@@ -13044,10 +13898,11 @@ function renderStable() {
             <div class="xs muted" style="margin-top:2px;">Red Hollow Ranch · <span style="color:var(--cream);">${escapeHtml(ownerPortrait.label)}</span></div>
             <div class="row wrap" style="gap:5px; align-items:center;">
               <span class="ethos-tag-pill">${escapeHtml(ethosTag)}</span>
+              ${G.difficulty === 'hard' ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
               ${spouseHead ? `<button type="button" class="spouse-chip-btn" onclick="ES.openHeadModal('${spouseId}')" title="Open Spouse Folio">${renderPersonPortrait(spouseHead.img, spouseHead.name, spouseHead.accent, 'portrait-xs')}<span>${esIcon('vow', 'gold')} Spouse: ${escapeHtml(spouseHead.name)}</span></button>` : ''}
             </div>
           </div>
-          <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="ES.openEditOwnerModal()">Profile / Ethos</button>
+          <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="ES.openEditOwnerModal()">Profile / Settings</button>
         </div>
       </div>
     </div>
@@ -13110,7 +13965,7 @@ function renderStable() {
   } else {
     html += `
       <div class="card card-gold">
-        <div class="between"><strong class="serif gold" style="font-size:16px;">${esIcon('crown')} The Sovereign Brand</strong><span class="badge badge-gold">${G.sovereign.crowned?'CROWNED':'ENDGAME GOAL'}</span></div>
+        <div class="between" style="gap:6px;"><strong class="serif gold" style="font-size:16px;">${esIcon('crown')} The Sovereign Brand</strong><span class="row wrap" style="gap:4px;">${(G.sovereign.ironDirt || G.difficulty === 'hard') ? '<span class="iron-dirt-stamp">★ IRON DIRT</span>' : ''}<span class="badge badge-gold">${G.sovereign.crowned?'CROWNED':'ENDGAME GOAL'}</span></span></div>
         <p class="xs muted" style="margin:5px 0 9px;">${G.sovereign.crowned ? `Held by <strong class="gold">${escapeHtml(G.sovereign.crownedOwner || owner.name)}</strong> of Red Hollow Ranch — ruling Caldera Downs in Endless Sovereign Mode.` : 'Claim all 3 pillars to rule Caldera Downs—then continue in Endless Sovereign Mode.'}</p>
         <div class="explainer-box" style="margin:0 0 8px;">
           <div style="margin-bottom:4px;"><strong>1. Own the Track:</strong> <span class="gold">${G.sovereign.derbiesWon} / 3</span> Grand Caldera Derbies</div>
@@ -14084,6 +14939,7 @@ function renderLegendsTabBody(tab) {
                   <strong class="serif" style="font-size:14px;">${d.horseName}</strong>
                   ${d.tripleCrown ? `<span class="honor-pill">${esIcon('crown')} Triple Crown</span>` : ''}
                   ${d.houseSweep ? `<span class="badge badge-violet">House Sweep</span>` : ''}
+                  ${d.ironDirt ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
                 </div>
                 <div class="xs muted" style="margin-top:2px;">
                   ${d.houseName} · Owner: <strong class="${isPlayerWin ? 'gold' : ''}" style="${isPlayerWin ? '' : 'color:var(--cream);'}">${escapeHtml(creditOwner)}</strong> · Jockey: <strong style="color:var(--cream);">${d.jockeyName || 'Unknown'}</strong>
@@ -14136,6 +14992,7 @@ function renderLegendsTabBody(tab) {
               <div class="row wrap" style="gap:5px; margin-top:4px;">
                 <span class="badge ${tierCls[tIdx]}">Peak: ${tierNames[tIdx]}</span>
                 ${lg.tripleCrown ? `<span class="honor-pill">${esIcon('crown')} Triple Crown</span>` : ''}
+                ${lg.ironDirt ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
               </div>
             </div>
           </div>
@@ -14155,7 +15012,10 @@ function renderLegendsTabBody(tab) {
     return `
       <div class="legend-row">
         <div class="between" style="gap:6px;">
-          <strong class="serif gold">Season ${s.season}</strong>
+          <div class="row wrap" style="gap:5px; align-items:center;">
+            <strong class="serif gold">Season ${s.season}</strong>
+            ${s.ironDirt ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
+          </div>
           <span class="badge ${s.playerRank <= 8 ? 'badge-green' : 'badge-crimson'}">Rank #${s.playerRank} · ${s.playerPoints} pts</span>
         </div>
         <div class="xs" style="margin-top:4px;">
@@ -14205,6 +15065,7 @@ function openHallOfLegendsModal(tab = 'derby') {
         <div style="flex:1; min-width:0;">
           <div class="row wrap" style="gap:5px;">
             <span class="badge badge-gold">${esIcon('crown')} SOVEREIGN BRAND</span>
+            ${(G.sovereign.ironDirt || G.difficulty === 'hard') ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
             ${G.sovereign.crownedSeason ? `<span class="xs muted mono">Season ${G.sovereign.crownedSeason}</span>` : ''}
           </div>
           <div class="serif gold" style="font-size:14.5px; margin-top:3px;">${escapeHtml(sovOwnerName)} · Red Hollow Ranch</div>
@@ -14347,6 +15208,7 @@ function checkSovereignCrown() {
     G.sovereign.crownedSeason = G.season;
     G.sovereign.crownedOwner = owner.name;
     G.sovereign.crownedPortraitId = owner.portraitId;
+    G.sovereign.ironDirt = Boolean(G.difficulty === 'hard');
     G.houses.forEach(h => { h.threat = clamp(h.threat + 30, 0, 100); });
     evaluateCalderaCoalition(true);
     activeSheet = null;
@@ -14355,7 +15217,10 @@ function checkSovereignCrown() {
         ${renderPersonPortrait(op.img, owner.name, '#d4a24c', 'portrait-md')}
         <div>
           <h2 class="gold" style="margin-bottom:4px;">${esIcon('crown')} SOVEREIGN OF CALDERA DOWNS</h2>
-          <div class="xs gold" style="font-weight:700;">${escapeHtml(owner.name)} · Red Hollow Ranch (Season ${G.season})</div>
+          <div class="row wrap" style="gap:6px; align-items:center;">
+            <span class="xs gold" style="font-weight:700;">${escapeHtml(owner.name)} · Red Hollow Ranch (Season ${G.season})</span>
+            ${G.sovereign.ironDirt ? `<span class="iron-dirt-stamp">★ IRON DIRT</span>` : ''}
+          </div>
         </div>
       </div>
       <p class="small"><strong>${escapeHtml(owner.name)}</strong> of Red Hollow Ranch has claimed the Sovereign Brand! The valley bows—for now. In Endless Sovereign Mode, the 10 Houses will now form coalitions to topple your dynasty.</p>
@@ -14391,6 +15256,12 @@ const ES = {
   selectOwnerPortrait,
   randomizeOwnerName,
   updateOwnerNameDraft,
+  selectNewGameDifficulty,
+  setShowForeman,
+  buildForemanBrief,
+  renderForemanStripHTML,
+  openForemanModal,
+  foremanJump,
   getHouseHead,
   getOwnerState,
   openSheet,
@@ -16446,6 +17317,7 @@ function settleRaceResults(sorted, dqLane = null) {
       patronId: w.patronId || 'pureblood',
       tripleCrown: Boolean(isTrueTripleCrown || w.horse.tripleCrown),
       houseSweep: Boolean(isHouseSweep),
+      ironDirt: Boolean(w.isPlayer && G && G.difficulty === 'hard'),
       legs: {
         leg1: G.seasonCrown?.leg1?.horseName || null,
         leg2: G.seasonCrown?.leg2?.horseName || null,
@@ -16692,7 +17564,8 @@ function completeReckoning(mode) {
     derbyWinner: derbyEntry ? `${derbyEntry.horseName} (${derbyEntry.houseName})` : 'Unrecorded',
     notableShift: (pantheonSummary && pantheonSummary[0]) || `Commission voted in ${G.commissionRule.name}.`,
     tripleCrownWinner: derbyEntry?.tripleCrown ? derbyEntry.horseName : null,
-    houseSweepHouse: derbyEntry?.houseSweep ? derbyEntry.houseName : null
+    houseSweepHouse: derbyEntry?.houseSweep ? derbyEntry.houseName : null,
+    ironDirt: Boolean(G && G.difficulty === 'hard')
   };
   const sIdx = G.chronicle.seasons.findIndex(s => s.season === G.season);
   if (sIdx >= 0) G.chronicle.seasons[sIdx] = seasonRec;
@@ -16948,9 +17821,13 @@ function startNextSeason() {
 }
 
 function renderGameOver() {
+  const owner = getOwnerState();
+  const isHard = Boolean(G && G.difficulty === 'hard');
   document.getElementById('main').innerHTML = `
     <div class="card card-crimson" style="text-align:center; padding:24px;">
+      ${isHard ? `<div style="margin-bottom:8px;"><span class="iron-dirt-stamp">★ IRON DIRT</span></div>` : ''}
       <h2 class="crimson">FORECLOSURE AT RED HOLLOW</h2>
+      <div class="xs muted" style="margin-top:4px;">${escapeHtml(owner.name)} · Season ${G ? G.season : 1} · Derbies Won: ${G && G.sovereign ? G.sovereign.derbiesWon : 0}</div>
       <p class="small muted" style="margin:10px 0;">The Valley Syndicate seized the ranch after a second default. Your bloodlines were auctioned off to the Great Stables.</p>
       <button class="btn btn-gold btn-block" onclick="localStorage.removeItem('${SAVE_KEY}'); G=null; renderAll();">Start a New Dynasty</button>
     </div>
