@@ -2851,7 +2851,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.11</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.12</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -2933,7 +2933,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.11';
+const APP_VERSION = 'v1.8.12';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -3878,48 +3878,50 @@ const HOUSE_FAVORS = {
 /* ==========================================================================
    1C. CATTLE & STOCKYARDS ECONOMY + SILENT CORE ETHOS ENGINE (v1.8.0)
    ========================================================================== */
+const SEASON_HUSTLE_CAP = 3;
+
 const CATTLE_MARKETS = {
   slump: {
     id: 'slump',
     label: 'Slump',
     badgeCls: 'badge-crimson',
-    yieldPerHead: 11,
+    yieldPerHead: 9,
     buyLot10: 1280,
     sellPerHead: 128,
-    ticker: 'STOCKYARDS TICKER: Railhead glut — Beef Market in SLUMP ($11/hd weekly · $1,280/10hd).'
+    ticker: 'STOCKYARDS TICKER: Railhead glut — Beef Market in SLUMP ($9/hd weekly · $1,280/10hd).'
   },
   steady: {
     id: 'steady',
     label: 'Steady',
     badgeCls: 'badge-gold',
-    yieldPerHead: 15,
+    yieldPerHead: 12,
     buyLot10: 1600,
     sellPerHead: 160,
-    ticker: 'STOCKYARDS TICKER: Caldera cattle trade holding STEADY ($15/hd weekly · $1,600/10hd).'
+    ticker: 'STOCKYARDS TICKER: Caldera cattle trade holding STEADY ($12/hd weekly · $1,600/10hd).'
   },
   boom: {
     id: 'boom',
     label: 'Rail Boom',
     badgeCls: 'badge-green',
-    yieldPerHead: 20,
+    yieldPerHead: 16,
     buyLot10: 2000,
     sellPerHead: 200,
-    ticker: 'STOCKYARDS TICKER: Eastern freight surge — RAIL BOOM ($20/hd weekly · $2,000/10hd)!'
+    ticker: 'STOCKYARDS TICKER: Eastern freight surge — RAIL BOOM ($16/hd weekly · $2,000/10hd)!'
   },
   drought: {
     id: 'drought',
     label: 'Drought',
     badgeCls: 'badge-crimson',
-    yieldPerHead: 9,
+    yieldPerHead: 8,
     buyLot10: 1120,
     sellPerHead: 112,
-    ticker: 'STOCKYARDS TICKER: Basin grass scorched — DROUGHT ($9/hd weekly · distressed $1,120/10hd).'
+    ticker: 'STOCKYARDS TICKER: Basin grass scorched — DROUGHT ($8/hd weekly · distressed $1,120/10hd).'
   }
 };
 
 const PASTURE_LEVELS = {
   1: { lv: 1, name: 'Home Corral', maxHead: 20, cost: 0, desc: 'Max 20 head. Baseline Red Hollow fencing.' },
-  2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Softens Drought weekly yield penalties ($12/hd instead of $9/hd).' },
+  2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Softens Drought weekly yield penalties ($10/hd instead of $8/hd).' },
   3: { lv: 3, name: 'High-Basin Open Range', maxHead: 100, cost: 7500, desc: 'Max 100 head. Unlocks Caldera Prime contracts (+15% weekly beef yield & sale value).' }
 };
 
@@ -3931,6 +3933,11 @@ function getHollowFedWeeklyHeat(head) {
   if (n <= 20) return 1;
   if (n <= 50) return 3;
   return 6;
+}
+
+function getCattleGrazingOverhead(head) {
+  const n = Math.max(0, Math.round(Number(head) || 0));
+  return Math.max(0, n - 30) * 2;
 }
 
 function getLandNoteDue(st = G) {
@@ -3968,7 +3975,7 @@ function getAnnualRanchUpkeep(st = G) {
   if ((st.season || 1) <= 1) return 0;
   const activeHorses = Array.isArray(st.horses) ? st.horses.length : 0;
   const pastureLv = (st.cattle && st.cattle.pastureLv) || 1;
-  return 300 + (200 * activeHorses) + (150 * pastureLv);
+  return 300 + (200 * activeHorses) + (200 * pastureLv);
 }
 
 function ensureCattleState(st = G) {
@@ -4047,14 +4054,14 @@ function rollCattleMarket(postMode = 'wire') {
 function getCattleYieldBreakdown(st = G) {
   const c = ensureCattleState(st);
   const mkt = getCattleMarketObj(st);
-  if (!c) return { total: 0, perHeadEff: 0, basePerHead: mkt.yieldPerHead, mult: 1, modifiers: [] };
+  if (!c) return { total: 0, gross: 0, grazingOverhead: 0, perHeadEff: 0, basePerHead: mkt.yieldPerHead, mult: 1, modifiers: [] };
   const droughtMitigated = mkt.id === 'drought' && c.pastureLv >= 2;
-  const basePerHead = droughtMitigated ? 12 : mkt.yieldPerHead;
+  const basePerHead = droughtMitigated ? 10 : mkt.yieldPerHead;
   let mult = 1.0;
   const modifiers = [];
 
   if (droughtMitigated) {
-    modifiers.push({ label: 'Creekside Lease ($12/hd Drought)', cls: 'teal' });
+    modifiers.push({ label: 'Creekside Lease ($10/hd Drought)', cls: 'teal' });
   }
   if (c.pastureLv >= 3) {
     mult *= 1.15;
@@ -4077,8 +4084,13 @@ function getCattleYieldBreakdown(st = G) {
   }
 
   const perHeadEff = basePerHead * mult;
-  const total = c.head > 0 ? Math.round(c.head * perHeadEff) : 0;
-  return { total, perHeadEff, basePerHead, mult, modifiers };
+  const gross = c.head > 0 ? Math.round(c.head * perHeadEff) : 0;
+  const grazingOverhead = getCattleGrazingOverhead(c.head);
+  const total = Math.max(0, gross - grazingOverhead);
+  if (grazingOverhead > 0) {
+    modifiers.push({ label: `Grazing Overhead (-${fmt$(grazingOverhead)}/wk)`, cls: 'crimson' });
+  }
+  return { total, gross, grazingOverhead, perHeadEff, basePerHead, mult, modifiers };
 }
 
 function getCattleSellQuote(count, st = G) {
@@ -4144,6 +4156,7 @@ function openStockyardsModal() {
         Brokerage Fee: <strong class="${sellQ.mcallisterWaived ? 'teal' : ''}">${sellQ.mcallisterWaived ? '0% (McAllister Pact)' : '10%'}</strong>
         ${c.pastureLv >= 3 ? ' · <strong class="gold">Caldera Prime +15%</strong>' : ''}
       </div>
+      ${yld.grazingOverhead > 0 ? `<div class="xs muted" style="margin-top:4px;">Supplemental Feed / Grazing Overhead (>30 head): <strong class="crimson">-${fmt$(yld.grazingOverhead)}/wk</strong> ($2/hd above 30 · Gross ${fmt$(yld.gross)} → Net <strong class="green">+${fmt$(yld.total)}/wk</strong>)</div>` : ''}
       ${yld.modifiers.length ? `
         <div class="row wrap" style="gap:5px; margin-top:7px;">
           ${yld.modifiers.map(m => `<span class="badge badge-${m.cls === 'green' ? 'green' : (m.cls === 'crimson' ? 'crimson' : (m.cls === 'violet' ? 'violet' : (m.cls === 'teal' ? 'teal' : 'gold')))}">${m.label}</span>`).join('')}
@@ -6096,18 +6109,18 @@ function formatTargetRunnerOptions(selectedLane = null, excludeHouseId = null) {
   }).join('');
 }
 
-const TOTE_WIN_POOL = 0.87;    // ~13% straight takeout (Win / Place / Show / ATB)
-const TOTE_EXOTIC_POOL = 0.81; // ~19% exotic takeout (Quinella / Exacta / Trifecta / Superfecta / DD)
+const TOTE_WIN_POOL = 0.905;   // ~9.5% straight takeout (1.09–1.12 overround target band)
+const TOTE_EXOTIC_POOL = 0.855; // ~14.5% exotic takeout (Quinella / Exacta / Trifecta / Superfecta / DD)
 const PLACE_ODDS_MULT = 0.44;
-const SHOW_ODDS_MULT = 0.25;
-const DD_POOL_MULT = 1.07;     // Removes double-takeout across 2 legs: 0.87 * 0.87 * 1.07 ≈ 0.81 (19% takeout)
+const SHOW_ODDS_MULT = 0.26;
+const DD_POOL_MULT = 1.05;     // Removes double-takeout across 2 legs: 0.905 * 0.905 * 1.05 ≈ 0.86 (14% takeout)
 
 function calcPlaceMultiplier(odds) {
-  return Math.max(1.15, (Math.max(0.2, Number(odds) || 3.0) * PLACE_ODDS_MULT) + 1);
+  return Math.max(1.18, (Math.max(0.3, Number(odds) || 3.0) * PLACE_ODDS_MULT) + 1);
 }
 
 function calcShowMultiplier(odds) {
-  return Math.max(1.10, (Math.max(0.2, Number(odds) || 3.0) * SHOW_ODDS_MULT) + 1);
+  return Math.max(1.12, (Math.max(0.3, Number(odds) || 3.0) * SHOW_ODDS_MULT) + 1);
 }
 
 function applyBookieVigRebate(rawPayout, principal, isBookie = Boolean(G && G.origin === 'bookie')) {
@@ -6116,11 +6129,11 @@ function applyBookieVigRebate(rawPayout, principal, isBookie = Boolean(G && G.or
   if (!isBookie) return Math.round(raw * 100) / 100;
   const cost = Math.max(0, Number(principal) || 0);
   const profit = Math.max(0, raw - cost);
-  return Math.round((raw + profit * 0.15) * 100) / 100;
+  return Math.round((raw + profit * 0.20) * 100) / 100;
 }
 
 function impliedWinProbFromOdds(odds) {
-  return clamp(TOTE_WIN_POOL / (Math.max(0.2, Number(odds) || 3.0) + 1), 0.02, 0.78);
+  return clamp(TOTE_WIN_POOL / (Math.max(0.3, Number(odds) || 3.0) + 1), 0.015, 0.77);
 }
 
 function calcExoticMultiplier(type, oddsArr) {
@@ -6128,22 +6141,22 @@ function calcExoticMultiplier(type, oddsArr) {
   if (type === 'QUIN' && ps.length >= 2) {
     const [p1, p2] = ps;
     const prob = (p1 * p2 / Math.max(0.15, 1 - p1)) + (p2 * p1 / Math.max(0.15, 1 - p2));
-    return Math.max(1.5, Math.min(250, TOTE_EXOTIC_POOL / Math.max(0.001, prob)));
+    return Math.max(1.5, Math.min(300, TOTE_EXOTIC_POOL / Math.max(0.001, prob)));
   }
   if (type === 'EXA' && ps.length >= 2) {
     const [p1, p2] = ps;
     const prob = p1 * p2 / Math.max(0.15, 1 - p1);
-    return Math.max(1.8, Math.min(500, TOTE_EXOTIC_POOL / Math.max(0.0005, prob)));
+    return Math.max(1.8, Math.min(600, TOTE_EXOTIC_POOL / Math.max(0.0005, prob)));
   }
   if (type === 'TRI' && ps.length >= 3) {
     const [p1, p2, p3] = ps;
     const prob = (p1 * p2 * p3) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2));
-    return Math.max(3.5, Math.min(2500, TOTE_EXOTIC_POOL / Math.max(0.0001, prob)));
+    return Math.max(3.5, Math.min(3000, TOTE_EXOTIC_POOL / Math.max(0.0001, prob)));
   }
   if (type === 'SUP' && ps.length >= 4) {
     const [p1, p2, p3, p4] = ps;
     const prob = (p1 * p2 * p3 * p4) / (Math.max(0.15, 1 - p1) * Math.max(0.08, 1 - p1 - p2) * Math.max(0.05, 1 - p1 - p2 - p3));
-    return Math.max(8.0, Math.min(8000, TOTE_EXOTIC_POOL / Math.max(0.00005, prob)));
+    return Math.max(8.0, Math.min(10000, TOTE_EXOTIC_POOL / Math.max(0.00005, prob)));
   }
   return 1;
 }
@@ -6168,7 +6181,7 @@ function estimateBetPayout(bet) {
   const o3 = picks.length > 2 ? getOdds(picks[2]) : 0;
   const o4 = picks.length > 3 ? getOdds(picks[3]) : 0;
   const isBookie = Boolean(G && G.origin === 'bookie');
-  const vigTag = isBookie ? ' (+15% Profit Rebate)' : '';
+  const vigTag = isBookie ? ' (+20% Profit Rebate)' : '';
 
   if (type === 'WIN') {
     const pay = Math.round(applyBookieVigRebate(stake * (o1 + 1), stake, isBookie));
@@ -6177,12 +6190,12 @@ function estimateBetPayout(bet) {
   if (type === 'PLACE') {
     const pMult = calcPlaceMultiplier(o1);
     const pay = Math.round(applyBookieVigRebate(stake * pMult, stake, isBookie));
-    return { ready: true, pay, formula: `${fmt$(stake)} × ${pMult.toFixed(2)}x (min 1.15x)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${pMult.toFixed(2)}x (min 1.18x)${vigTag}`, note: 'Lower multiplier than Win in exchange for safer Top-2 coverage.' };
   }
   if (type === 'SHOW') {
     const sMult = calcShowMultiplier(o1);
     const pay = Math.round(applyBookieVigRebate(stake * sMult, stake, isBookie));
-    return { ready: true, pay, formula: `${fmt$(stake)} × ${sMult.toFixed(2)}x (min 1.10x)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
+    return { ready: true, pay, formula: `${fmt$(stake)} × ${sMult.toFixed(2)}x (min 1.12x)${vigTag}`, note: 'Lowest multiplier for the safest Top-3 cash window.' };
   }
   if (type === 'ATB') {
     const wLeg = applyBookieVigRebate(stake * (o1 + 1), stake, isBookie);
@@ -7349,6 +7362,8 @@ function migrateState(st) {
   if (st.noteExtensionLastSeason === undefined || isNaN(Number(st.noteExtensionLastSeason))) st.noteExtensionLastSeason = 0;
   if (st.noteRollover === undefined || isNaN(Number(st.noteRollover))) st.noteRollover = 0;
   if (st.weeklyTrained === undefined) st.weeklyTrained = false;
+  if (st.seasonHustlesUsed === undefined || isNaN(Number(st.seasonHustlesUsed))) st.seasonHustlesUsed = 0;
+  else st.seasonHustlesUsed = Math.max(0, Math.round(Number(st.seasonHustlesUsed)));
   if (!st.playerPatron || typeof st.playerPatron !== 'object') {
     st.playerPatron = {
       patronId: null,
@@ -7593,6 +7608,7 @@ function startNewCareer(origin) {
     heat,
     ap: 2,
     weeklyTrained: false,
+    seasonHustlesUsed: 0,
     commissionRule: COMMISSION_RULES[0],
     upgrades: { stalls: 1, security: 1, track: 1, cellar },
     cattle: {
@@ -8757,7 +8773,7 @@ function unmaskBlakeFromForm(horseId, jockeyId, lane = null) {
 }
 
 function resolvePostRace(sorted) {
-  if (!G || !Array.isArray(sorted)) return { cattleIncome: 0, hollowFedHeat: 0 };
+  if (!G || !Array.isArray(sorted)) return { cattleIncome: 0, grazingOverhead: 0, hollowFedHeat: 0 };
   ensureScoutBook();
   sorted.forEach(r => {
     if (!r || r.isPlayer) return;
@@ -8778,12 +8794,14 @@ function resolvePostRace(sorted) {
   // Weekly Passive Cattle Range Income (0 AP; executes cleanly even if Week 12 pEntry == null)
   const c = ensureCattleState(G);
   let cattleIncome = 0;
+  let grazingOverhead = 0;
   let hollowFedHeat = 0;
   if (c && c.head > 0) {
     const breakdown = getCattleYieldBreakdown(G);
-    cattleIncome = breakdown.total;
-    G.cash += cattleIncome;
-    c.seasonEarned = (c.seasonEarned || 0) + cattleIncome;
+    grazingOverhead = Math.max(0, Math.round(Number(breakdown.grazingOverhead) || 0));
+    cattleIncome = Math.max(0, Math.round(Number(breakdown.total) || 0));
+    G.cash = Math.max(0, Math.round((Number(G.cash) || 0) + cattleIncome));
+    c.seasonEarned = Math.max(0, Math.round((Number(c.seasonEarned) || 0) + cattleIncome));
     c.lastWeeklyIncome = cattleIncome;
     if (c.hollowFed) {
       hollowFedHeat = getHollowFedWeeklyHeat(c.head);
@@ -8795,7 +8813,7 @@ function resolvePostRace(sorted) {
   } else if (c) {
     c.lastWeeklyIncome = 0;
   }
-  return { cattleIncome, hollowFedHeat };
+  return { cattleIncome, grazingOverhead, hollowFedHeat };
 }
 
 function renderTripleCrownTracker(compact = false) {
@@ -9797,11 +9815,45 @@ function recalcOdds() {
     return Math.max(0.015, w);
   });
   const totalW = weights.reduce((s, w) => s + w, 0) || 1;
+  // Normalize implied probabilities to target 1.09–1.12 overround (~8%–11% straight takeout)
+  // while clamping heavy favorites at 0.3-1 (1.3x return) and longshots smoothly at 50.0-1.
+  const TARGET_OVERROUND = 1.105;
+  const MIN_ODDS = 0.3;
+  const MAX_ODDS = 50.0;
+  const MAX_P = 1 / (MIN_ODDS + 1);
+  const MIN_P = 1 / (MAX_ODDS + 1);
+  let loS = 0;
+  let hiS = (MAX_P / Math.min(...weights)) * 2;
+  for (let pass = 0; pass < 30; pass++) {
+    const midS = (loS + hiS) / 2;
+    const sumP = weights.reduce((s, w) => s + clamp(w * midS, MIN_P, MAX_P), 0);
+    if (sumP < TARGET_OVERROUND) loS = midS;
+    else hiS = midS;
+  }
+  const bestS = (loS + hiS) / 2;
+  const probs = weights.map(w => clamp(w * bestS, MIN_P, MAX_P));
+  const oddsArr = probs.map(p => Math.round(clamp((1 / p) - 1, MIN_ODDS, MAX_ODDS) * 10) / 10);
+  for (let iter = 0; iter < 8; iter++) {
+    const overround = oddsArr.reduce((s, o) => s + (1 / (o + 1)), 0);
+    if (overround >= 1.09 && overround <= 1.12) break;
+    const needLower = overround > 1.12;
+    let bestIdx = -1;
+    let bestErr = Math.abs(overround - TARGET_OVERROUND);
+    for (let i = 0; i < oddsArr.length; i++) {
+      const cand = Math.round((oddsArr[i] + (needLower ? 0.1 : -0.1)) * 10) / 10;
+      if (cand < MIN_ODDS || cand > MAX_ODDS) continue;
+      const nextSum = overround - (1 / (oddsArr[i] + 1)) + (1 / (cand + 1));
+      const err = Math.abs(nextSum - TARGET_OVERROUND);
+      if (err < bestErr) {
+        bestErr = err;
+        bestIdx = i;
+      }
+    }
+    if (bestIdx < 0) break;
+    oddsArr[bestIdx] = Math.round((oddsArr[bestIdx] + (needLower ? 0.1 : -0.1)) * 10) / 10;
+  }
   list.forEach((e, i) => {
-    const share = weights[i] / totalW;
-    // Target ~13% straight-pool takeout (TOTE_WIN_POOL = 0.87) with authentic 0.2-1 chalk floor & 35.0-1 longshot ceiling
-    const raw = (TOTE_WIN_POOL / share) - 1;
-    e.odds = Math.round(clamp(raw, 0.2, 35.0) * 10) / 10;
+    e.odds = oddsArr[i];
   });
   // Persist calculated odds onto wr.entries and wr.playerOdds
   list.filter(e => !e.isPlayer).forEach(e => {
@@ -10166,7 +10218,7 @@ function renderTitleScreen() {
 
     <div class="card card-leather">
       <div class="between"><strong>2. The Back-Alley Bookie</strong><span class="badge badge-gold">Betting &amp; Intrigue</span></div>
-      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+15% winning ticket payouts)</strong> · <strong>House Comp (10% weekly net-loss rebate, cap $300/wk)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees)</strong> · Purebloods start Wary.</p>
+      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+20% net profit on winning tickets)</strong> · <strong>House Comp (10% weekly net-loss rebate, cap $350/wk)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees)</strong> · Purebloods start Wary.</p>
       <button class="btn btn-gold btn-sm btn-block" onclick="startNewCareer('bookie')">Open the Book</button>
     </div>
 
@@ -11288,8 +11340,11 @@ function buildOpsSheet() {
   const courtshipIds = getActiveCourtshipProspectIds(G);
   const cattleMkt = getCattleMarketObj(G);
   const isBoomMkt = Boolean(cattleMkt && cattleMkt.id === 'boom');
-  const haulPay = isBoomMkt ? 750 : 600;
-  const sideActionPay = G.origin === 'bookie' ? 1150 : 950;
+  const haulPay = isBoomMkt ? 700 : 550;
+  const sideActionPay = G.origin === 'bookie' ? 1050 : 850;
+  const hustlesUsed = Math.max(0, Math.round(Number(G.seasonHustlesUsed) || 0));
+  const hustlesLeft = Math.max(0, SEASON_HUSTLE_CAP - hustlesUsed);
+  const hustleCapped = hustlesUsed >= SEASON_HUSTLE_CAP;
 
   return `
     ${sheetHeader(`${esIcon('shield')} Weekly Ops`, `Unified Action Points · ${G.ap} / 2 AP Remaining · Cash ${fmt$(G.cash)}`)}
@@ -11315,15 +11370,15 @@ function buildOpsSheet() {
     </button>
     ${castaigneActive ? `<div class="xs teal" style="margin:-4px 0 8px;">* House Castaigne Sworn Pact: 20% off reputation/heat cooling applied.</div>` : ''}
 
-    <div class="section-title"><span>${esIcon('coin', 'gold')} Side-Hustle Ops ($0 · 1 AP Each)</span><span class="xs muted">Cash Recovery</span></div>
+    <div class="section-title"><span>${esIcon('coin', 'gold')} Side-Hustle Ops ($0 · 1 AP Each)</span><span class="xs ${hustleCapped ? 'crimson' : 'gold'}">${hustleCapped ? `Season Limit Reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP})` : `${hustlesLeft}/${SEASON_HUSTLE_CAP} left this season`}</span></div>
     <div class="card" style="padding:10px 11px; margin-bottom:10px;">
       <div class="grid2" style="gap:8px;">
         <div>
-          <button type="button" class="btn btn-sm btn-teal btn-block" ${G.ap<1?'disabled':''} onclick="doPaddockOp('haul_stock')">${esIcon('cattle')} Break Colts &amp; Haul Stock (+${fmt$(haulPay)})</button>
+          <button type="button" class="btn btn-sm btn-teal btn-block" ${G.ap<1 || hustleCapped?'disabled':''} onclick="doPaddockOp('haul_stock')">${esIcon('cattle')} ${hustleCapped ? `Season Limit Reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP})` : `Break Colts &amp; Haul Stock (+${fmt$(haulPay)})`}</button>
           <div class="xs muted" style="margin-top:4px;">Clean · $0 · 1 AP · Old Dirt (-2 Ranch)${isBoomMkt ? ' · <strong class="green">Boom +$150</strong>' : ''}</div>
         </div>
         <div>
-          <button type="button" class="btn btn-sm btn-gold btn-block" ${G.ap<1?'disabled':''} onclick="doPaddockOp('side_action')">${esIcon('ticket')} Book Side Action (+${fmt$(sideActionPay)})</button>
+          <button type="button" class="btn btn-sm btn-gold btn-block" ${G.ap<1 || hustleCapped?'disabled':''} onclick="doPaddockOp('side_action')">${esIcon('ticket')} ${hustleCapped ? `Season Limit Reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP})` : `Book Side Action (+${fmt$(sideActionPay)})`}</button>
           <div class="xs muted" style="margin-top:4px;">Backroom · $0 · 1 AP · <span class="crimson">+6% Heat</span> · +3 Crooked${G.origin === 'bookie' ? ' · <strong class="gold">Bookie +$200</strong>' : ''}</div>
         </div>
       </div>
@@ -12013,23 +12068,33 @@ function doPaddockOp(op) {
     SFX.ticketPunch();
     toast(`Morning Clocker Sweep complete! +1 Intel Tier & stale forms refreshed on ${upgraded} rival runners.`);
   } else if (op === 'haul_stock') {
+    const hustlesUsed = Math.max(0, Math.round(Number(G.seasonHustlesUsed) || 0));
+    if (hustlesUsed >= SEASON_HUSTLE_CAP) {
+      return toast(`Side-hustle season limit reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP}).`);
+    }
     const mkt = getCattleMarketObj(G);
     const isBoom = Boolean(mkt && mkt.id === 'boom');
-    const pay = isBoom ? 750 : 600;
+    const pay = isBoom ? 700 : 550;
     G.ap--;
     G.cash += pay;
+    G.seasonHustlesUsed = hustlesUsed + 1;
     nudgeEthos({ ranch: -2 });
     SFX.payoutChime();
-    toast(`Broke colts & hauled stock for +${fmt$(pay)}${isBoom ? ' (Boom cattle market bonus!)' : ''}.`);
+    toast(`Broke colts & hauled stock for +${fmt$(pay)}${isBoom ? ' (Boom cattle market bonus!)' : ''} (${G.seasonHustlesUsed}/${SEASON_HUSTLE_CAP} season hustles used).`);
   } else if (op === 'side_action') {
+    const hustlesUsed = Math.max(0, Math.round(Number(G.seasonHustlesUsed) || 0));
+    if (hustlesUsed >= SEASON_HUSTLE_CAP) {
+      return toast(`Side-hustle season limit reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP}).`);
+    }
     const isBookie = G.origin === 'bookie';
-    const pay = isBookie ? 1150 : 950;
+    const pay = isBookie ? 1050 : 850;
     G.ap--;
     G.cash += pay;
+    G.seasonHustlesUsed = hustlesUsed + 1;
     G.heat = clamp((G.heat || 0) + 6, 0, 100);
     nudgeEthos({ code: 3 });
     SFX.ticketPunch();
-    toast(`Booked backroom side action for +${fmt$(pay)}${isBookie ? ' (Bookie house edge!)' : ''} (+6% Heat).`);
+    toast(`Booked backroom side action for +${fmt$(pay)}${isBookie ? ' (Bookie house edge!)' : ''} (+6% Heat · ${G.seasonHustlesUsed}/${SEASON_HUSTLE_CAP} season hustles used).`);
   }
   recalcOdds(); saveGame(false); renderAll(); refreshActiveSheet();
 }
@@ -12589,7 +12654,7 @@ function buildOffSeasonReckoningSheet() {
     <div class="card">
       <div class="explainer-box xs" style="margin:0 0 10px;">
         <div class="between"><span>Season ${G.season} Land Note Installment <span class="muted">(Graduated: S1 $2.5k → S4+ $5k${rolloverAmt > 0 ? ` + ${fmt$(rolloverAmt)} rolled` : ''})</span></span><strong class="mono gold">${fmt$(due)}</strong></div>
-        <div class="between" style="margin-top:4px;"><span>Annual Ranch Upkeep <span class="muted">${(G.season || 1) <= 1 ? '(Waived in Season 1)' : `($300 + $200×${activeCount} horses + $150×Lv.${pLv} pasture)`}</span></span><strong class="mono">${fmt$(upkeep)}</strong></div>
+        <div class="between" style="margin-top:4px;"><span>Annual Ranch Upkeep <span class="muted">${(G.season || 1) <= 1 ? '(Waived in Season 1)' : `($300 + $200×${activeCount} horses + $200×Lv.${pLv} pasture)`}</span></span><strong class="mono">${fmt$(upkeep)}</strong></div>
         <div class="between" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);"><strong style="color:var(--cream);">Total Reckoning Due</strong><strong class="mono gold">${fmt$(totalDue)}</strong></div>
         <div class="between" style="margin-top:4px;"><span class="muted">Current Cash / Remaining Land Note</span><span class="mono">${fmt$(G.cash)} / ${fmt$(G.debt)}</span></div>
       </div>
@@ -16062,11 +16127,11 @@ function settleRaceResults(sorted, dqLane = null) {
   }));
   G.cash += betWin;
 
-  // Back-Alley Bookie "House Comp": 10% weekly net-loss rebate on settled tickets (capped at $300/wk)
+  // Back-Alley Bookie "House Comp": 10% weekly net-loss rebate on settled tickets (capped at $350/wk)
   const settledWager = ticketRes.details.reduce((s, d) => s + (d.carried ? 0 : (d.bet.cost || 0)), 0);
   let bookieHouseComp = 0;
   if (G.origin === 'bookie' && settledWager > 0 && betWin < settledWager) {
-    bookieHouseComp = Math.min(300, Math.round((settledWager - betWin) * 0.10));
+    bookieHouseComp = Math.min(350, Math.round((settledWager - betWin) * 0.10));
     if (bookieHouseComp > 0) {
       G.cash += bookieHouseComp;
       addHarlan(`House Comp credited +${fmt$(bookieHouseComp)} (10% Bookie net-loss rebate).`, 'gold');
@@ -16074,7 +16139,7 @@ function settleRaceResults(sorted, dqLane = null) {
   }
 
   // Passive Track Familiarity scouting + Weekly Passive Cattle Range Income (safe when Week 12 pEntry == null)
-  const postRaceRange = resolvePostRace(sorted) || { cattleIncome: 0, hollowFedHeat: 0 };
+  const postRaceRange = resolvePostRace(sorted) || { cattleIncome: 0, grazingOverhead: 0, hollowFedHeat: 0 };
 
   // Natural Weekly Clean-Week Heat Decay (-2 when horse Taint < 25, no dirty order, no Hollow-Fed cattle)
   const pRunner = sorted.find(r => r.isPlayer) || null;
@@ -16331,8 +16396,8 @@ function settleRaceResults(sorted, dqLane = null) {
           <div style="min-width:0;">
             <div class="gold" style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">${esIcon('trophy')} Official Box Score</div>
             <div class="xs mono muted">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}${cleanHeatDecayed > 0 ? ` · <span class="teal">-${cleanHeatDecayed}% Clean Heat</span>` : ''}</div>
-            ${bookieHouseComp > 0 ? `<div class="xs mono gold" style="margin-top:2px;">House Comp Rebate: +${fmt$(bookieHouseComp)} (10% Bookie loss comp, cap $300)</div>` : ''}
-            ${postRaceRange.cattleIncome > 0 ? `<div class="xs mono green" style="margin-top:2px;">Range Income: +${fmt$(postRaceRange.cattleIncome)}${postRaceRange.hollowFedHeat ? ` <span class="violet">(Hollow-Fed · +${postRaceRange.hollowFedHeat}% Heat)</span>` : ''}</div>` : ''}
+            ${bookieHouseComp > 0 ? `<div class="xs mono gold" style="margin-top:2px;">House Comp Rebate: +${fmt$(bookieHouseComp)} (10% Bookie loss comp, cap $350)</div>` : ''}
+            ${postRaceRange.cattleIncome > 0 ? `<div class="xs mono green" style="margin-top:2px;">Range Income: +${fmt$(postRaceRange.cattleIncome)}${postRaceRange.grazingOverhead > 0 ? ` <span class="muted">(after -${fmt$(postRaceRange.grazingOverhead)} grazing)</span>` : ''}${postRaceRange.hollowFedHeat ? ` <span class="violet">(Hollow-Fed · +${postRaceRange.hollowFedHeat}% Heat)</span>` : ''}</div>` : ''}
           </div>
           <span class="postrace-ink-seal ${sealCls}">${sealTxt}</span>
         </div>
@@ -16546,7 +16611,8 @@ function completeReckoning(mode) {
     }
   }
 
-  // Decay player & AI Commission Heat off-season (-10)
+  // Decay player & AI Commission Heat off-season (-10) and reset seasonal side-hustle cap
+  G.seasonHustlesUsed = 0;
   if ((G.heat || 0) > 0) G.heat = Math.max(0, G.heat - 10);
   G.houses.forEach(h => {
     if ((h.commissionHeat || 0) > 0) h.commissionHeat = Math.max(0, h.commissionHeat - 10);
@@ -16841,6 +16907,7 @@ function startNextSeason() {
   }
   G.season++;
   G.week = 1;
+  G.seasonHustlesUsed = 0;
   G.playerPoints = 0;
   G.playerSeasonPoints = 0;
   G.playerSeasonWins = 0;
