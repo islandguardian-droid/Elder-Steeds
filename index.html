@@ -3056,7 +3056,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.13</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.14</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3138,7 +3138,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.13';
+const APP_VERSION = 'v1.8.14';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -4127,7 +4127,7 @@ const CATTLE_MARKETS = {
 const PASTURE_LEVELS = {
   1: { lv: 1, name: 'Home Corral', maxHead: 20, cost: 0, desc: 'Max 20 head. Baseline Red Hollow fencing.' },
   2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Softens Drought weekly yield penalties ($10/hd instead of $8/hd).' },
-  3: { lv: 3, name: 'High-Basin Open Range', maxHead: 100, cost: 7500, desc: 'Max 100 head. Unlocks Caldera Prime contracts (+15% weekly beef yield & sale value).' }
+  3: { lv: 3, name: 'High-Basin Open Range', maxHead: 100, cost: 7500, desc: 'Max 100 head. Unlocks Caldera Prime contracts (+15% weekly beef yield; Lv. 3 Prime +15% applies to Off-Season finished sales).' }
 };
 
 const HOLLOW_SYNERGY_PATRONS = ['shub_niggurath', 'yig', 'ithaqua'];
@@ -4186,7 +4186,7 @@ function getAnnualRanchUpkeep(st = G) {
 function ensureCattleState(st = G) {
   if (!st) return null;
   if (!st.cattle || typeof st.cattle !== 'object') {
-    st.cattle = { head: 0, pastureLv: 1, market: 'steady', hollowFed: false, leaseBonusCap: 0, seasonEarned: 0, lastWeeklyIncome: 0 };
+    st.cattle = { head: 0, pastureLv: 1, market: 'steady', hollowFed: false, leaseBonusCap: 0, seasonEarned: 0, lastWeeklyIncome: 0, spotMult: 1.0, boughtThisWeek: 0, boughtEthosThisWeek: false };
   }
   st.cattle.head = Math.max(0, Math.round(Number(st.cattle.head) || 0));
   st.cattle.pastureLv = clamp(Math.round(Number(st.cattle.pastureLv) || 1), 1, 3);
@@ -4195,6 +4195,12 @@ function ensureCattleState(st = G) {
   st.cattle.leaseBonusCap = Math.max(0, Math.round(Number(st.cattle.leaseBonusCap) || 0));
   st.cattle.seasonEarned = Math.max(0, Math.round(Number(st.cattle.seasonEarned) || 0));
   st.cattle.lastWeeklyIncome = Math.max(0, Math.round(Number(st.cattle.lastWeeklyIncome) || 0));
+  const rawSpot = Number(st.cattle.spotMult);
+  st.cattle.spotMult = Number.isFinite(rawSpot) && rawSpot > 0
+    ? Math.round(clamp(rawSpot, 0.92, 1.08) * 100) / 100
+    : 1.0;
+  st.cattle.boughtThisWeek = Math.max(0, Math.round(Number(st.cattle.boughtThisWeek) || 0));
+  st.cattle.boughtEthosThisWeek = Boolean(st.cattle.boughtEthosThisWeek);
   return st.cattle;
 }
 
@@ -4256,6 +4262,31 @@ function rollCattleMarket(postMode = 'wire') {
   return mkt;
 }
 
+function rollCattleSpot(st = G) {
+  if (!st) return 1.0;
+  const c = ensureCattleState(st);
+  const prev = (typeof c.spotMult === 'number' && Number.isFinite(c.spotMult)) ? c.spotMult : 1.0;
+  const target = 0.92 + Math.random() * 0.16;
+  const blended = prev + (target - prev) * 0.65 + (Math.random() - 0.5) * 0.04;
+  c.spotMult = Math.round(clamp(blended, 0.92, 1.08) * 100) / 100;
+  return c.spotMult;
+}
+
+function getLiveCattleUnitPrice(st = G) {
+  const c = ensureCattleState(st);
+  const mkt = getCattleMarketObj(st);
+  const mult = (c && typeof c.spotMult === 'number' && Number.isFinite(c.spotMult))
+    ? clamp(c.spotMult, 0.92, 1.08)
+    : 1.0;
+  return Math.round(mkt.sellPerHead * mult);
+}
+
+function getSellableCattleHead(st = G) {
+  const c = ensureCattleState(st);
+  if (!c) return 0;
+  return Math.max(0, (c.head || 0) - (c.boughtThisWeek || 0));
+}
+
 function getCattleYieldBreakdown(st = G) {
   const c = ensureCattleState(st);
   const mkt = getCattleMarketObj(st);
@@ -4300,16 +4331,20 @@ function getCattleYieldBreakdown(st = G) {
 
 function getCattleSellQuote(count, st = G) {
   const c = ensureCattleState(st);
-  const mkt = getCattleMarketObj(st);
-  const qty = Math.max(0, Math.min(count, c ? c.head : 0));
-  const primeMult = (c && c.pastureLv >= 3) ? 1.15 : 1.0;
-  const perHeadGross = mkt.sellPerHead * primeMult;
+  const sellableHead = getSellableCattleHead(st);
+  const qty = Math.max(0, Math.min(count, sellableHead));
+  const unitPrice = getLiveCattleUnitPrice(st);
+  const isOffSeason = Boolean(st && (Number(st.offSeasonPhase) || 0) > 0);
+  const primeMult = (c && c.pastureLv >= 3 && isOffSeason) ? 1.15 : 1.0;
+  const perHeadGross = unitPrice * primeMult;
   const gross = Math.round(qty * perHeadGross);
-  const mcallisterWaived = hasHouseFavor('mcallister');
+  const mcallisterWaived = (st === G)
+    ? hasHouseFavor('mcallister')
+    : Boolean((st && st.romance && st.romance.spouseId === 'mcallister') || (st && Array.isArray(st.houses) && st.houses.some(h => h && h.id === 'mcallister' && h.standing >= 60)));
   const feeRate = mcallisterWaived ? 0 : 0.10;
   const fee = Math.round(gross * feeRate);
   const net = Math.max(0, gross - fee);
-  return { qty, gross, fee, net, feeRate, mcallisterWaived, primeBonus: primeMult > 1 };
+  return { qty, gross, fee, net, feeRate, mcallisterWaived, primeBonus: primeMult > 1, unitPrice, sellableHead, isOffSeason };
 }
 
 function openStockyardsModal() {
@@ -4318,10 +4353,16 @@ function openStockyardsModal() {
   const mkt = getCattleMarketObj(G);
   const cap = getPastureCap(G);
   const tier = PASTURE_LEVELS[c.pastureLv] || PASTURE_LEVELS[1];
+  const unitPrice = getLiveCattleUnitPrice(G);
+  const lot10Cost = unitPrice * 10;
+  const spotPct = Math.round(((c.spotMult || 1.0) - 1.0) * 100);
+  const spotDeltaLbl = spotPct > 0 ? `+${spotPct}% wk` : (spotPct < 0 ? `${spotPct}% wk` : '0% wk');
+  const spotCls = spotPct > 0 ? 'green' : (spotPct < 0 ? 'crimson' : 'muted');
   const spaceLeft = Math.max(0, cap - c.head);
   const buyQty = spaceLeft >= 10 ? 10 : spaceLeft;
-  const buyCost = buyQty === 10 ? mkt.buyLot10 : Math.round((mkt.buyLot10 / 10) * buyQty);
-  const sellQty = c.head >= 10 ? 10 : c.head;
+  const buyCost = buyQty === 10 ? lot10Cost : Math.round(unitPrice * buyQty);
+  const sellableHead = getSellableCattleHead(G);
+  const sellQty = sellableHead >= 10 ? 10 : (c.boughtThisWeek > 0 ? 0 : sellableHead);
   const sellQ = getCattleSellQuote(sellQty, G);
   const yld = getCattleYieldBreakdown(G);
   const hollowUnlocked = canUnlockHollowFed(G);
@@ -4331,9 +4372,9 @@ function openStockyardsModal() {
   const calH = G.houses.find(h => h.id === 'callahan');
   const mcH = G.houses.find(h => h.id === 'mcallister');
   const vanceH = G.houses.find(h => h.id === 'vance');
-  const vanceDistress = G.cash < 1500 && c.head >= 10;
-  const distressQty = Math.min(10, c.head);
-  const distressCash = Math.round(distressQty * mkt.sellPerHead * 0.85);
+  const vanceDistress = G.cash < 1500 && sellableHead >= 10;
+  const distressQty = Math.min(10, sellableHead);
+  const distressCash = Math.round(distressQty * unitPrice * 0.85);
   const leaseCashCost = (vanceH && vanceH.standing >= 15) ? 650 : 900;
   const cullCount = Math.max(1, Math.ceil(c.head / 2));
 
@@ -4352,15 +4393,19 @@ function openStockyardsModal() {
     <div class="card card-leather" style="padding:11px; margin-bottom:10px;">
       <div class="between" style="gap:6px; margin-bottom:6px;">
         <strong class="gold">${esIcon('ledger')} Live Stockyards Ticker</strong>
-        <span class="badge ${mkt.badgeCls}">${mkt.label.toUpperCase()}</span>
+        <span class="row wrap" style="gap:5px; align-items:center;">
+          <span class="badge ${mkt.badgeCls}">${mkt.label.toUpperCase()}</span>
+          <span id="stockyards-spot-tag" class="xs mono ${spotCls}" style="font-weight:700;">$${unitPrice}/hd (${spotDeltaLbl})</span>
+        </span>
       </div>
       <div class="xs" style="color:var(--cream);">${mkt.ticker}</div>
       <div class="xs muted" style="margin-top:5px;">
         Weekly Yield: <strong class="green">${fmt$(Math.round(yld.perHeadEff))}/head</strong> (${fmt$(yld.basePerHead)} base) ·
-        Buy 10 Head: <strong class="gold">${fmt$(mkt.buyLot10)}</strong> ·
+        Buy 10 Head: <strong class="gold">${fmt$(lot10Cost)}</strong> ·
         Brokerage Fee: <strong class="${sellQ.mcallisterWaived ? 'teal' : ''}">${sellQ.mcallisterWaived ? '0% (McAllister Pact)' : '10%'}</strong>
-        ${c.pastureLv >= 3 ? ' · <strong class="gold">Caldera Prime +15%</strong>' : ''}
+        ${c.pastureLv >= 3 ? ` · <strong class="gold">Caldera Prime +15%${G.offSeasonPhase > 0 ? ' Active' : ' (Off-Season)'}</strong>` : ''}
       </div>
+      ${c.pastureLv >= 3 ? `<div class="xs muted" style="margin-top:4px;">Lv. 3 Prime (+15%) applies to Off-Season finished sales.</div>` : ''}
       ${yld.grazingOverhead > 0 ? `<div class="xs muted" style="margin-top:4px;">Supplemental Feed / Grazing Overhead (>30 head): <strong class="crimson">-${fmt$(yld.grazingOverhead)}/wk</strong> ($2/hd above 30 · Gross ${fmt$(yld.gross)} → Net <strong class="green">+${fmt$(yld.total)}/wk</strong>)</div>` : ''}
       ${yld.modifiers.length ? `
         <div class="row wrap" style="gap:5px; margin-top:7px;">
@@ -4379,11 +4424,12 @@ function openStockyardsModal() {
           ${buyQty > 0 ? `Buy ${buyQty} Head (${fmt$(buyCost)})` : 'Pasture Full'}
         </button>
         <button type="button" class="btn btn-sm btn-teal" ${sellQty <= 0 ? 'disabled' : ''} onclick="ES.sellCattle(${sellQty})">
-          ${sellQty > 0 ? `${c.head < 10 ? `Sell Remaining (${sellQty})` : 'Sell 10 Head'} (+${fmt$(sellQ.net)})` : 'No Cattle'}
+          ${sellQty > 0 ? `${sellableHead < 10 ? `Sell Remaining (${sellQty})` : 'Sell 10 Head'} (+${fmt$(sellQ.net)})` : (c.head > 0 && c.boughtThisWeek > 0 ? 'Settling in Pasture' : 'No Cattle')}
         </button>
       </div>
-      ${sellQty > 0 ? `<div class="xs muted" style="margin-top:6px;">Sale quote for ${sellQty} head: Gross ${fmt$(sellQ.gross)} ${sellQ.fee > 0 ? `− ${fmt$(sellQ.fee)} (10% brokerage)` : '(0% McAllister fee waiver)'} = <strong class="green">+${fmt$(sellQ.net)}</strong>.</div>` : ''}
-      <div class="xs muted" style="margin-top:4px;">Sell 10-head lots during any active Race Week or Off-Season at live seasonal market prices (0% fee with McAllister Sworn Pact). Passive Range Income credits after every Race Week.</div>
+      ${c.boughtThisWeek > 0 ? `<div id="stockyards-hold-note" class="xs muted" style="margin-top:5px;">${c.boughtThisWeek} head settling in pasture — sellable next week${sellableHead > 0 ? ` (${sellableHead} settled head available now)` : ''}.</div>` : ''}
+      ${sellQty > 0 ? `<div class="xs muted" style="margin-top:6px;">Sale quote for ${sellQty} head: Gross ${fmt$(sellQ.gross)}${sellQ.primeBonus ? ' (incl. Lv. 3 Off-Season Prime +15%)' : ''} ${sellQ.fee > 0 ? `− ${fmt$(sellQ.fee)} (10% brokerage)` : '(0% McAllister fee waiver)'} = <strong class="green">+${fmt$(sellQ.net)}</strong>.</div>` : ''}
+      <div class="xs muted" style="margin-top:4px;">Sell settled lots during any Race Week or Off-Season at live weekly spot prices (0% fee with McAllister Sworn Pact). Newly bought cattle settle in pasture for 1 week. Passive Range Income credits after every Race Week.</div>
     </div>
 
     <div class="card" style="padding:11px; margin-bottom:10px;">
@@ -4450,28 +4496,39 @@ function openStockyardsModal() {
 function buyCattle(qty = 10) {
   if (!G) return;
   const c = ensureCattleState(G);
-  const mkt = getCattleMarketObj(G);
   const cap = getPastureCap(G);
   const space = Math.max(0, cap - c.head);
   const count = Math.min(Math.max(1, Number(qty) || 10), space);
   if (count <= 0) return toast('Pasture is at full capacity. Upgrade Pasture or lease grazing land.');
-  const cost = count === 10 ? mkt.buyLot10 : Math.round((mkt.buyLot10 / 10) * count);
+  const unitPrice = getLiveCattleUnitPrice(G);
+  const cost = count === 10 ? (unitPrice * 10) : Math.round(unitPrice * count);
   if (G.cash < cost) return toast(`Need ${fmt$(cost)} to buy ${count} head.`);
   G.cash -= cost;
   c.head += count;
-  nudgeEthos({ ranch: -2 });
+  c.boughtThisWeek = (c.boughtThisWeek || 0) + count;
+  if (!c.boughtEthosThisWeek) {
+    nudgeEthos({ ranch: -2 });
+    c.boughtEthosThisWeek = true;
+  }
   SFX.ticketPunch();
   saveGame(false);
   renderAll();
   openStockyardsModal();
-  toast(`Bought ${count} head of cattle for ${fmt$(cost)} (${c.head}/${cap} head).`);
+  toast(`Bought ${count} head of cattle for ${fmt$(cost)} (${c.head}/${cap} head · settling in pasture until next week).`);
 }
 
 function sellCattle(qty = 10) {
   if (!G) return;
   const c = ensureCattleState(G);
-  const count = Math.min(Math.max(1, Number(qty) || 10), c.head);
-  if (count <= 0) return toast('No cattle in your herd to sell.');
+  if (c.head <= 0) return toast('No cattle in your herd to sell.');
+  const sellableHead = getSellableCattleHead(G);
+  const reqQty = Math.max(1, Math.round(Number(qty) || 10));
+  if (sellableHead <= 0 || (reqQty >= 10 && sellableHead < 10)) {
+    return toast(c.boughtThisWeek > 0
+      ? `${c.boughtThisWeek} head settling in pasture — sellable next week.`
+      : `Need at least 10 settled head to sell a 10-head lot (${sellableHead} available).`);
+  }
+  const count = Math.min(reqQty, sellableHead);
   const q = getCattleSellQuote(count, G);
   c.head = Math.max(0, c.head - count);
   G.cash += q.net;
@@ -7843,7 +7900,10 @@ function startNewCareer(origin, difficultyOverride = null) {
       hollowFed: false,
       leaseBonusCap: 0,
       seasonEarned: 0,
-      lastWeeklyIncome: 0
+      lastWeeklyIncome: 0,
+      spotMult: 1.0,
+      boughtThisWeek: 0,
+      boughtEthosThisWeek: false
     },
     ethos: startEthos,
     romance: {
@@ -9506,9 +9566,14 @@ function setupRaceWeek() {
   // Simulate AI-vs-AI politics & Whisper Wire (and update House Allies/Enemies)
   G.whisperWire = [];
   const cattleSt = ensureCattleState(G);
+  if (cattleSt) {
+    cattleSt.boughtThisWeek = 0;
+    cattleSt.boughtEthosThisWeek = false;
+  }
   if (G.week === 1 || G.week === 5 || G.week === 9) {
     rollCattleMarket('wire');
   }
+  rollCattleSpot(G);
   if (tripleCrownOnTheLine) {
     G.whisperWire.push({
       id: uid(), verified: true,
@@ -10851,7 +10916,10 @@ function buildForemanBrief(st) {
 
   // 2. Cattle Market & Grazing Window
   const boomSell = cattleMarket.id === 'boom' && cattleHead >= 10;
-  const slumpLotCost = (CATTLE_MARKETS.slump && CATTLE_MARKETS.slump.buyLot10) || 1280;
+  const rawSpotMult = Number(cattleRaw.spotMult);
+  const spotMult = Number.isFinite(rawSpotMult) && rawSpotMult > 0 ? clamp(rawSpotMult, 0.92, 1.08) : 1.0;
+  const slumpUnit = Math.round(((CATTLE_MARKETS.slump && CATTLE_MARKETS.slump.sellPerHead) || 128) * spotMult);
+  const slumpLotCost = slumpUnit * 10;
   const slumpBuy = cattleMarket.id === 'slump' && (pastureCap - cattleHead) >= 10 && cash >= (noteDue + slumpLotCost);
   const highGrazing = cattleHead > 30 && grazingOverhead > 0;
   if (boomSell || slumpBuy || highGrazing) {
@@ -13826,7 +13894,7 @@ function buildOffSeasonUpgradesSheet() {
       desc: pNext
         ? `Current: Max ${pCur.maxHead} head. Next — ${pNext.name}: ${pNext.desc}`
         : `Maxed (${pCur.maxHead} head). Halves Drought yield penalties & unlocks Caldera Prime (+15% beef yield & sale value).`,
-      lv3: 'Lv. 3 Payoff — High-Basin Open Range (100 Head): Unlocks Caldera Prime contracts (+15% weekly beef yield & cattle sale value).',
+      lv3: 'Lv. 3 Payoff — High-Basin Open Range (100 Head): Unlocks Caldera Prime contracts (+15% weekly beef yield; Lv. 3 Prime +15% applies to Off-Season finished sales).',
       cost: pCost
     }
   ];
@@ -15285,6 +15353,9 @@ const ES = {
   renderStandingWaxSealSVG,
   resolvePostRace,
   openStockyardsModal,
+  rollCattleSpot,
+  getLiveCattleUnitPrice,
+  getSellableCattleHead,
   buyCattle,
   sellCattle,
   toggleHollowFed,
@@ -17368,7 +17439,10 @@ function closeRaceOverlay() {
     G.offSeasonPhase = 1;
     G.offSeasonChecklist = { reckoningDone: false, bredCount: 0, ownStockBred: false };
     const c = ensureCattleState(G);
+    c.boughtThisWeek = 0;
+    c.boughtEthosThisWeek = false;
     rollCattleMarket('news');
+    rollCattleSpot(G);
     c.lastOffSeasonNote = '';
     if (c.hollowFed && c.head > 0) {
       const cap = getPastureCap(G);
