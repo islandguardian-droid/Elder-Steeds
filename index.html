@@ -3056,7 +3056,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.14</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.15</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3138,7 +3138,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.14';
+const APP_VERSION = 'v1.8.15';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -4083,50 +4083,50 @@ const HOUSE_FAVORS = {
 /* ==========================================================================
    1C. CATTLE & STOCKYARDS ECONOMY + SILENT CORE ETHOS ENGINE (v1.8.0)
    ========================================================================== */
-const SEASON_HUSTLE_CAP = 3;
+const SEASON_HUSTLE_CAP = 5;
 
 const CATTLE_MARKETS = {
   slump: {
     id: 'slump',
     label: 'Slump',
     badgeCls: 'badge-crimson',
-    yieldPerHead: 9,
+    yieldPerHead: 10,
     buyLot10: 1280,
     sellPerHead: 128,
-    ticker: 'STOCKYARDS TICKER: Railhead glut — Beef Market in SLUMP ($9/hd weekly · $1,280/10hd).'
+    ticker: 'STOCKYARDS TICKER: Railhead glut — Beef Market in SLUMP ($10/hd weekly · $1,280/10hd).'
   },
   steady: {
     id: 'steady',
     label: 'Steady',
     badgeCls: 'badge-gold',
-    yieldPerHead: 12,
+    yieldPerHead: 14,
     buyLot10: 1600,
     sellPerHead: 160,
-    ticker: 'STOCKYARDS TICKER: Caldera cattle trade holding STEADY ($12/hd weekly · $1,600/10hd).'
+    ticker: 'STOCKYARDS TICKER: Caldera cattle trade holding STEADY ($14/hd weekly · $1,600/10hd).'
   },
   boom: {
     id: 'boom',
     label: 'Rail Boom',
     badgeCls: 'badge-green',
-    yieldPerHead: 16,
+    yieldPerHead: 18,
     buyLot10: 2000,
     sellPerHead: 200,
-    ticker: 'STOCKYARDS TICKER: Eastern freight surge — RAIL BOOM ($16/hd weekly · $2,000/10hd)!'
+    ticker: 'STOCKYARDS TICKER: Eastern freight surge — RAIL BOOM ($18/hd weekly · $2,000/10hd)!'
   },
   drought: {
     id: 'drought',
     label: 'Drought',
     badgeCls: 'badge-crimson',
-    yieldPerHead: 8,
+    yieldPerHead: 9,
     buyLot10: 1120,
     sellPerHead: 112,
-    ticker: 'STOCKYARDS TICKER: Basin grass scorched — DROUGHT ($8/hd weekly · distressed $1,120/10hd).'
+    ticker: 'STOCKYARDS TICKER: Basin grass scorched — DROUGHT ($9/hd weekly · distressed $1,120/10hd).'
   }
 };
 
 const PASTURE_LEVELS = {
   1: { lv: 1, name: 'Home Corral', maxHead: 20, cost: 0, desc: 'Max 20 head. Baseline Red Hollow fencing.' },
-  2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Softens Drought weekly yield penalties ($10/hd instead of $8/hd).' },
+  2: { lv: 2, name: 'Creekside Grazing Lease', maxHead: 50, cost: 3500, desc: 'Max 50 head. Softens Drought weekly yield penalties ($11/hd instead of $9/hd).' },
   3: { lv: 3, name: 'High-Basin Open Range', maxHead: 100, cost: 7500, desc: 'Max 100 head. Unlocks Caldera Prime contracts (+15% weekly beef yield; Lv. 3 Prime +15% applies to Off-Season finished sales).' }
 };
 
@@ -4142,7 +4142,7 @@ function getHollowFedWeeklyHeat(head) {
 
 function getCattleGrazingOverhead(head) {
   const n = Math.max(0, Math.round(Number(head) || 0));
-  return Math.max(0, n - 30) * 2;
+  return Math.max(0, n - 45) * 1;
 }
 
 function getLandNoteDue(st = G) {
@@ -4169,8 +4169,8 @@ function getNoteExtensionInfo(st = G) {
     return { eligible: false, due, upkeep, totalDue, cash, shortfall: 0, vig: 0, rollover: 0, cooldownOk };
   }
   const shortfall = cash < due ? (due - cash) : (totalDue - cash);
-  const eligible = shortfall > 0 && shortfall <= 1500 && cooldownOk;
-  const vig = Math.round(shortfall * 0.15);
+  const eligible = shortfall > 0 && shortfall <= 2500 && cooldownOk;
+  const vig = Math.round(shortfall * 0.10);
   const rollover = shortfall + vig;
   return { eligible, due, upkeep, totalDue, cash, shortfall, vig, rollover, cooldownOk };
 }
@@ -4180,7 +4180,7 @@ function getAnnualRanchUpkeep(st = G) {
   if ((st.season || 1) <= 1) return 0;
   const activeHorses = Array.isArray(st.horses) ? st.horses.length : 0;
   const pastureLv = (st.cattle && st.cattle.pastureLv) || 1;
-  return 300 + (200 * activeHorses) + (200 * pastureLv);
+  return 300 + (200 * activeHorses) + (150 * pastureLv);
 }
 
 function ensureCattleState(st = G) {
@@ -4292,12 +4292,12 @@ function getCattleYieldBreakdown(st = G) {
   const mkt = getCattleMarketObj(st);
   if (!c) return { total: 0, gross: 0, grazingOverhead: 0, perHeadEff: 0, basePerHead: mkt.yieldPerHead, mult: 1, modifiers: [] };
   const droughtMitigated = mkt.id === 'drought' && c.pastureLv >= 2;
-  const basePerHead = droughtMitigated ? 10 : mkt.yieldPerHead;
+  const basePerHead = droughtMitigated ? 11 : mkt.yieldPerHead;
   let mult = 1.0;
   const modifiers = [];
 
   if (droughtMitigated) {
-    modifiers.push({ label: 'Creekside Lease ($10/hd Drought)', cls: 'teal' });
+    modifiers.push({ label: 'Creekside Lease ($11/hd Drought)', cls: 'teal' });
   }
   if (c.pastureLv >= 3) {
     mult *= 1.15;
@@ -4406,7 +4406,7 @@ function openStockyardsModal() {
         ${c.pastureLv >= 3 ? ` · <strong class="gold">Caldera Prime +15%${G.offSeasonPhase > 0 ? ' Active' : ' (Off-Season)'}</strong>` : ''}
       </div>
       ${c.pastureLv >= 3 ? `<div class="xs muted" style="margin-top:4px;">Lv. 3 Prime (+15%) applies to Off-Season finished sales.</div>` : ''}
-      ${yld.grazingOverhead > 0 ? `<div class="xs muted" style="margin-top:4px;">Supplemental Feed / Grazing Overhead (>30 head): <strong class="crimson">-${fmt$(yld.grazingOverhead)}/wk</strong> ($2/hd above 30 · Gross ${fmt$(yld.gross)} → Net <strong class="green">+${fmt$(yld.total)}/wk</strong>)</div>` : ''}
+      ${yld.grazingOverhead > 0 ? `<div class="xs muted" style="margin-top:4px;">Supplemental Feed / Grazing Overhead (>45 head): <strong class="crimson">-${fmt$(yld.grazingOverhead)}/wk</strong> ($1/hd above 45 · Gross ${fmt$(yld.gross)} → Net <strong class="green">+${fmt$(yld.total)}/wk</strong>)</div>` : ''}
       ${yld.modifiers.length ? `
         <div class="row wrap" style="gap:5px; margin-top:7px;">
           ${yld.modifiers.map(m => `<span class="badge badge-${m.cls === 'green' ? 'green' : (m.cls === 'crimson' ? 'crimson' : (m.cls === 'violet' ? 'violet' : (m.cls === 'teal' ? 'teal' : 'gold')))}">${m.label}</span>`).join('')}
@@ -6373,16 +6373,16 @@ function formatTargetRunnerOptions(selectedLane = null, excludeHouseId = null) {
 
 const TOTE_WIN_POOL = 0.905;   // ~9.5% straight takeout (1.09–1.12 overround target band)
 const TOTE_EXOTIC_POOL = 0.855; // ~14.5% exotic takeout (Quinella / Exacta / Trifecta / Superfecta / DD)
-const PLACE_ODDS_MULT = 0.44;
-const SHOW_ODDS_MULT = 0.26;
+const PLACE_ODDS_MULT = 0.48;
+const SHOW_ODDS_MULT = 0.30;
 const DD_POOL_MULT = 1.05;     // Removes double-takeout across 2 legs: 0.905 * 0.905 * 1.05 ≈ 0.86 (14% takeout)
 
 function calcPlaceMultiplier(odds) {
-  return Math.max(1.18, (Math.max(0.3, Number(odds) || 3.0) * PLACE_ODDS_MULT) + 1);
+  return Math.max(1.20, (Math.max(0.3, Number(odds) || 3.0) * PLACE_ODDS_MULT) + 1);
 }
 
 function calcShowMultiplier(odds) {
-  return Math.max(1.12, (Math.max(0.3, Number(odds) || 3.0) * SHOW_ODDS_MULT) + 1);
+  return Math.max(1.14, (Math.max(0.3, Number(odds) || 3.0) * SHOW_ODDS_MULT) + 1);
 }
 
 function applyBookieVigRebate(rawPayout, principal, isBookie = Boolean(G && G.origin === 'bookie')) {
@@ -6391,7 +6391,7 @@ function applyBookieVigRebate(rawPayout, principal, isBookie = Boolean(G && G.or
   if (!isBookie) return Math.round(raw * 100) / 100;
   const cost = Math.max(0, Number(principal) || 0);
   const profit = Math.max(0, raw - cost);
-  return Math.round((raw + profit * 0.20) * 100) / 100;
+  return Math.round((raw + profit * 0.25) * 100) / 100;
 }
 
 function impliedWinProbFromOdds(odds) {
@@ -8135,11 +8135,12 @@ function isBlakeScrambled(houseId, horseId) {
   return !entry.blakeUnmasked;
 }
 
-function getClockerCost(baseCost, houseId = null) {
+function getClockerCost(baseCost, houseId = null, isOffSeasonRefresh = false) {
+  if (isOffSeasonRefresh && G && G.origin === 'bookie') return 0; // Backside Wire: free Off-Season T2 refreshes (incl. vs. Blake)
   let cost = Number(baseCost) || 100;
-  if (houseId === 'blake') cost *= 2; // Shifting Odds 2x cost ($200 T1 / $550 T2 / $300 refresh)
+  if (houseId === 'blake') cost *= 2; // Shifting Odds 2x cost ($200 T1 / $550 T2 / $150 Off-Season refresh / $300 Rite refresh)
   if (G && G.origin === 'bookie') {
-    cost = Math.floor((cost * 0.5) / 5) * 5; // Backside Wire: 50% off Clocker's Book fees ($50 T1 / $135 T2 / $75 refresh; $100/$275/$150 vs. Blake)
+    cost = Math.floor((cost * 0.5) / 5) * 5; // Backside Wire: 50% off Clocker's Book fees ($50 T1 / $135 T2; $100/$275 vs. Blake; $0 Off-Season refresh)
   }
   if (G && G.upgrades && (G.upgrades.track || 1) >= 2) {
     cost = Math.round((cost * 0.65) / 5) * 5; // Training Track Lv. 2+ 35% discount
@@ -8271,7 +8272,7 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
 
   const costT1 = getClockerCost(100, houseId);
   const costT2 = getClockerCost(275, houseId);
-  const costRefresh = getClockerCost(150, houseId);
+  const costRefresh = getClockerCost(isOffSeasonShift ? 75 : 150, houseId, isOffSeasonShift);
 
   const rec = horse.record || { starts: 0, wins: 0, places: 0, shows: 0, earnings: 0 };
   const wr = G.weeklyRace;
@@ -8426,7 +8427,7 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
           <div class="trait-slot graft">
             <div class="t-lbl">Trained / Grafted Slot</div>
             ${staleGraft
-              ? `<div class="t-name gold">${esIcon('alert')} ${staleTitle}</div><div class="t-desc">${isOffSeasonShift ? 'Winter conditioning & cellar work may have altered form' : 'Shadow cellar activity detected'} — re-clock (${fmt$(costRefresh)}) or run Morning Clocker Sweep (1 AP) to reveal.</div>`
+              ? `<div class="t-name gold">${esIcon('alert')} ${staleTitle}</div><div class="t-desc">${isOffSeasonShift ? 'Winter conditioning & cellar work may have altered form' : 'Shadow cellar activity detected'} — re-clock (${costRefresh === 0 ? 'FREE' : fmt$(costRefresh)}) or run Morning Clocker Sweep (1 AP) to reveal.</div>`
               : `<div class="t-name green">${horse.grafted || 'Unassigned'}</div><div class="t-desc">${horse.grafted ? getTraitDesc(horse.grafted) : 'No active cellar graft detected.'}</div>`}
           </div>
           <div class="trait-slot deep">
@@ -8463,7 +8464,7 @@ function openScoutModal(horseId, jockeyId = null, raceEntry = null) {
       ` : ''}
       ${(hTier >= 2 && staleGraft) ? `
         <button type="button" class="btn btn-sm btn-gold btn-block" ${G.cash < costRefresh ? 'disabled' : ''} onclick="ES.clockRivalTarget('${horse.id}', '${jid}', 2, ${laneVal !== null ? laneVal : 'null'})">
-          ${esIcon('eye')} ${isOffSeasonShift ? 'Refresh Off-Season Shift' : 'Re-Clock New Rite'} (${fmt$(costRefresh)} · 0 AP)
+          ${esIcon('eye')} ${isOffSeasonShift ? 'Refresh Off-Season Shift' : 'Re-Clock New Rite'} (${costRefresh === 0 ? 'FREE' : fmt$(costRefresh)} · 0 AP)
         </button>
       ` : ''}
     </div>
@@ -8490,8 +8491,9 @@ function clockRivalTarget(horseId, jockeyId, targetTier, lane = null) {
   const hEntry = ensureHorseScoutEntry(horse.id);
   const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
   const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
-  const baseCost = targetTier === 1 ? 100 : (isRefreshOnly ? 150 : 275);
-  const cost = getClockerCost(baseCost, houseId);
+  const isOffSeasonRefresh = isRefreshOnly && hEntry.staleReason === 'offseason';
+  const baseCost = targetTier === 1 ? 100 : (isOffSeasonRefresh ? 75 : (isRefreshOnly ? 150 : 275));
+  const cost = getClockerCost(baseCost, houseId, isOffSeasonRefresh);
   if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
 
   G.cash -= cost;
@@ -8706,7 +8708,7 @@ function buildRaceFormSheet() {
 
     const costT1 = isPlayer ? 0 : getClockerCost(100, e.houseId);
     const costT2 = isPlayer ? 0 : getClockerCost(275, e.houseId);
-    const costRefresh = isPlayer ? 0 : getClockerCost(150, e.houseId);
+    const costRefresh = isPlayer ? 0 : getClockerCost(isOffSeasonShift ? 75 : 150, e.houseId, isOffSeasonShift);
 
     // Public Patron / Azathoth 5.0+ check (public Pantheon ledger or player's own horse)
     const patronId = getHousePatronId(ownerId);
@@ -8811,7 +8813,7 @@ function buildRaceFormSheet() {
           </div>
           <div class="rf-unknown-row">
             <span class="rf-stale-pill">${esIcon('alert')} Grafts &amp; Taint: Stale (${isOffSeasonShift ? 'Off-Season Shift?' : 'New Rite?'})</span>
-            <button type="button" class="btn btn-xs btn-gold" ${G.cash < costRefresh ? 'disabled' : ''} onclick="ES.clockRivalFromForm('${h.id}', '${jid}', 2, ${e.lane})">${esIcon('eye')} Refresh (${fmt$(costRefresh)})</button>
+            <button type="button" class="btn btn-xs btn-gold" ${G.cash < costRefresh ? 'disabled' : ''} onclick="ES.clockRivalFromForm('${h.id}', '${jid}', 2, ${e.lane})">${esIcon('eye')} Refresh (${costRefresh === 0 ? 'FREE' : fmt$(costRefresh)})</button>
           </div>
         </div>
       `;
@@ -9014,8 +9016,9 @@ function clockRivalFromForm(horseId, jockeyId, targetTier, lane = null) {
   const hEntry = ensureHorseScoutEntry(horse.id);
   const jEntry = jockey ? ensureJockeyScoutEntry(jockey.id) : null;
   const isRefreshOnly = hEntry.tier >= 2 && hEntry.staleGraft && targetTier >= 2;
-  const baseCost = targetTier === 1 ? 100 : (isRefreshOnly ? 150 : 275);
-  const cost = getClockerCost(baseCost, houseId);
+  const isOffSeasonRefresh = isRefreshOnly && hEntry.staleReason === 'offseason';
+  const baseCost = targetTier === 1 ? 100 : (isOffSeasonRefresh ? 75 : (isRefreshOnly ? 150 : 275));
+  const cost = getClockerCost(baseCost, houseId, isOffSeasonRefresh);
   if (G.cash < cost) return toast(`Need ${fmt$(cost)} to clock this runner.`);
 
   G.cash -= cost;
@@ -9418,8 +9421,8 @@ function setupRaceWeek() {
     : (isLeg2 ? 'Mile (1M)' : (isDerby ? 'Classic (1¼M)' : pick(distances)));
   const weather = pick(weathers);
   let purse = isDerby ? 16000 : rand(1600, 3600);
-  if (!isDerby && (G.season || 1) === 1) {
-    purse = Math.round(purse * 1.10);
+  if (!isDerby) {
+    purse = Math.round(purse * 1.12);
   }
   if (isMarquee) purse = Math.round(purse * 1.5);
   if (G.commissionRule.id === 'high_stakes') purse = Math.round(purse * 1.35);
@@ -10577,7 +10580,7 @@ function renderTitleScreen() {
 
     <div class="card card-leather">
       <div class="between"><strong>2. The Back-Alley Bookie</strong><span class="badge badge-gold">Betting &amp; Intrigue</span></div>
-      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+20% net profit on winning tickets)</strong> · <strong>House Comp (10% weekly net-loss rebate, cap $350/wk)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees)</strong> · Purebloods start Wary.</p>
+      <p class="xs muted" style="margin:6px 0;">$8,500 cash · 1 gritty Mudder · 1 Crooked jockey · 1 free verified Whisper Wire tip weekly · <strong>House Vig Rebate (+25% net profit on winning tickets)</strong> · <strong>House Comp (15% weekly net-loss rebate, cap $450/wk)</strong> · <strong>Backside Wire (50% off Clocker’s Book fees + free Off-Season T2 refreshes)</strong> · Purebloods start Wary.</p>
       <button class="btn btn-gold btn-sm btn-block" onclick="startNewCareer('bookie')">Open the Book</button>
     </div>
 
@@ -10710,7 +10713,7 @@ function buildForemanBrief(st) {
     if (hustlesLeft > 0) levers.push(`Side-Hustle Ops (${hustlesLeft} left)`);
     if (cattleHead >= 10) levers.push(`sell cattle (${cattleHead} hd)`);
     if (horses.length >= 2) levers.push(`Private Barn Sale (${horses.length} active horses)`);
-    if (noteExtEligible) levers.push('Off-Season Note Extension (shortfall ≤ $1,500)');
+    if (noteExtEligible) levers.push('Off-Season Note Extension (shortfall ≤ $2,500)');
     const leverText = levers.length ? ` Available levers: ${levers.join(', ')}.` : '';
     const jumpToStock = cattleHead >= 10 && (hustlesLeft === 0 || ap === 0);
     items.push({
@@ -10844,7 +10847,7 @@ function buildForemanBrief(st) {
         actionLabel: 'Stable →',
         actionTarget: 'stable'
       });
-    } else if (!st.weeklyTrained && ap >= 1 && cash >= 320) {
+    } else if (!st.weeklyTrained && ap >= 1 && cash >= 240) {
       items.push({
         id: 'weekly_training_open',
         severity: 'amber',
@@ -10921,12 +10924,12 @@ function buildForemanBrief(st) {
   const slumpUnit = Math.round(((CATTLE_MARKETS.slump && CATTLE_MARKETS.slump.sellPerHead) || 128) * spotMult);
   const slumpLotCost = slumpUnit * 10;
   const slumpBuy = cattleMarket.id === 'slump' && (pastureCap - cattleHead) >= 10 && cash >= (noteDue + slumpLotCost);
-  const highGrazing = cattleHead > 30 && grazingOverhead > 0;
+  const highGrazing = cattleHead > 45 && grazingOverhead > 0;
   if (boomSell || slumpBuy || highGrazing) {
     const cNotes = [];
     if (boomSell) cNotes.push(`Rail Boom sell window open (${cattleHead} hd at peak sale value)`);
     if (slumpBuy) cNotes.push(`Slump buy window open (${fmt$(slumpLotCost)}/10 hd, ${pastureCap - cattleHead} pasture slots free)`);
-    if (highGrazing) cNotes.push(`grazing overhead active (-${fmt$(grazingOverhead)}/wk above 30 hd)`);
+    if (highGrazing) cNotes.push(`grazing overhead active (-${fmt$(grazingOverhead)}/wk above 45 hd)`);
     items.push({
       id: 'cattle_market_window',
       severity: 'gold',
@@ -12242,7 +12245,7 @@ function buildOpsSheet() {
   const wr = G.weeklyRace;
   const cordialHouses = G.houses.filter(h => h.standing >= 20);
   const pincerHouses = G.houses.filter(h => h.favorsOwedToPlayer >= 1 || h.standing >= 35);
-  const trainCost = getUpkeepCost(320);
+  const trainCost = getUpkeepCost(240);
   const trainedThisWeek = Boolean(G.weeklyTrained);
   const guardCost = getStallGuardCost();
   const tackCost = getUpkeepCost(300);
@@ -12260,8 +12263,8 @@ function buildOpsSheet() {
   const courtshipIds = getActiveCourtshipProspectIds(G);
   const cattleMkt = getCattleMarketObj(G);
   const isBoomMkt = Boolean(cattleMkt && cattleMkt.id === 'boom');
-  const haulPay = isBoomMkt ? 700 : 550;
-  const sideActionPay = G.origin === 'bookie' ? 1050 : 850;
+  const haulPay = isBoomMkt ? 750 : 600;
+  const sideActionPay = G.origin === 'bookie' ? 1100 : 900;
   const hustlesUsed = Math.max(0, Math.round(Number(G.seasonHustlesUsed) || 0));
   const hustlesLeft = Math.max(0, SEASON_HUSTLE_CAP - hustlesUsed);
   const hustleCapped = hustlesUsed >= SEASON_HUSTLE_CAP;
@@ -12920,7 +12923,7 @@ function doPaddockOp(op) {
   if (!mcGuardFreeAP && G.ap < 1) return toast('No Action Points left this week.');
   if (op === 'train') {
     if (G.weeklyTrained) return toast('Already trained a runner this week (1×/week max).');
-    const cost = getUpkeepCost(320);
+    const cost = getUpkeepCost(240);
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     const h = G.horses.find(x => x.id === G.weeklyRace.playerHorseId);
     if (!h) return;
@@ -12995,7 +12998,7 @@ function doPaddockOp(op) {
     }
     const mkt = getCattleMarketObj(G);
     const isBoom = Boolean(mkt && mkt.id === 'boom');
-    const pay = isBoom ? 700 : 550;
+    const pay = isBoom ? 750 : 600;
     G.ap--;
     G.cash += pay;
     G.seasonHustlesUsed = hustlesUsed + 1;
@@ -13008,7 +13011,7 @@ function doPaddockOp(op) {
       return toast(`Side-hustle season limit reached (${SEASON_HUSTLE_CAP}/${SEASON_HUSTLE_CAP}).`);
     }
     const isBookie = G.origin === 'bookie';
-    const pay = isBookie ? 1050 : 850;
+    const pay = isBookie ? 1100 : 900;
     G.ap--;
     G.cash += pay;
     G.seasonHustlesUsed = hustlesUsed + 1;
@@ -13554,7 +13557,7 @@ function buildOffSeasonReckoningSheet() {
       <div class="card card-gold small">
         <strong>${esIcon('check')} ${recSum && recSum.extended ? 'Note Extension Granted' : 'Payment Complete'}</strong><br>
         ${recSum ? (recSum.extended
-          ? `Paid: <strong class="mono">${fmt$(recSum.totalDue)}</strong> cash toward Land Note · Rolled <strong class="mono gold">${fmt$(recSum.rollover)}</strong> (+15% vig) onto Season ${G.season + 1}<br>`
+          ? `Paid: <strong class="mono">${fmt$(recSum.totalDue)}</strong> cash toward Land Note · Rolled <strong class="mono gold">${fmt$(recSum.rollover)}</strong> (+10% vig) onto Season ${G.season + 1}<br>`
           : `Paid: <strong class="mono">${fmt$(recSum.due)}</strong> Land Note + <strong class="mono">${fmt$(recSum.upkeep)}</strong> Annual Upkeep<br>`) : ''}
         Remaining Land Note: <strong class="mono">${fmt$(G.debt)}</strong><br>
         Off-Season Heat Cooling: <strong class="teal">-10% Commission Heat</strong><br>
@@ -13576,7 +13579,7 @@ function buildOffSeasonReckoningSheet() {
     <div class="card">
       <div class="explainer-box xs" style="margin:0 0 10px;">
         <div class="between"><span>Season ${G.season} Land Note Installment <span class="muted">(Graduated: S1 $2.5k → S4+ $5k${rolloverAmt > 0 ? ` + ${fmt$(rolloverAmt)} rolled` : ''})</span></span><strong class="mono gold">${fmt$(due)}</strong></div>
-        <div class="between" style="margin-top:4px;"><span>Annual Ranch Upkeep <span class="muted">${(G.season || 1) <= 1 ? '(Waived in Season 1)' : `($300 + $200×${activeCount} horses + $200×Lv.${pLv} pasture)`}</span></span><strong class="mono">${fmt$(upkeep)}</strong></div>
+        <div class="between" style="margin-top:4px;"><span>Annual Ranch Upkeep <span class="muted">${(G.season || 1) <= 1 ? '(Waived in Season 1)' : `($300 + $200×${activeCount} horses + $150×Lv.${pLv} pasture)`}</span></span><strong class="mono">${fmt$(upkeep)}</strong></div>
         <div class="between" style="margin-top:6px; padding-top:6px; border-top:1px solid var(--border);"><strong style="color:var(--cream);">Total Reckoning Due</strong><strong class="mono gold">${fmt$(totalDue)}</strong></div>
         <div class="between" style="margin-top:4px;"><span class="muted">Current Cash / Remaining Land Note</span><span class="mono">${fmt$(G.cash)} / ${fmt$(G.debt)}</span></div>
       </div>
@@ -13596,10 +13599,10 @@ function buildOffSeasonReckoningSheet() {
           <div class="card card-gold small" style="margin:8px 0;">
             <div class="between" style="margin-bottom:4px;">
               <strong class="gold">${esIcon('ledger')} Valley Note Extension Available</strong>
-              <span class="badge badge-gold">15% VIG</span>
+              <span class="badge badge-gold">10% VIG</span>
             </div>
             <div class="xs muted" style="margin-bottom:8px;">
-              Pay all available cash (<strong class="mono">${fmt$(extInfo.cash)}</strong>) toward your Land Note now and roll the <strong class="mono">${fmt$(extInfo.shortfall)}</strong> shortfall onto Season ${G.season + 1}’s note as <strong class="mono gold">${fmt$(extInfo.rollover)}</strong> (+15% vig, 2-season cooldown) — avoiding bailout or foreclosure.
+              Pay all available cash (<strong class="mono">${fmt$(extInfo.cash)}</strong>) toward your Land Note now and roll the <strong class="mono">${fmt$(extInfo.shortfall)}</strong> shortfall (≤ $2,500) onto Season ${G.season + 1}’s note as <strong class="mono gold">${fmt$(extInfo.rollover)}</strong> (+10% vig, 2-season cooldown) — avoiding bailout or foreclosure.
             </div>
             <button type="button" class="btn btn-gold btn-block" onclick="completeReckoning('extension')">Take Note Extension (Pay ${fmt$(extInfo.cash)} · Roll ${fmt$(extInfo.rollover)})</button>
           </div>
@@ -17069,14 +17072,14 @@ function settleRaceResults(sorted, dqLane = null) {
   }));
   G.cash += betWin;
 
-  // Back-Alley Bookie "House Comp": 10% weekly net-loss rebate on settled tickets (capped at $350/wk)
+  // Back-Alley Bookie "House Comp": 15% weekly net-loss rebate on settled tickets (capped at $450/wk)
   const settledWager = ticketRes.details.reduce((s, d) => s + (d.carried ? 0 : (d.bet.cost || 0)), 0);
   let bookieHouseComp = 0;
   if (G.origin === 'bookie' && settledWager > 0 && betWin < settledWager) {
-    bookieHouseComp = Math.min(350, Math.round((settledWager - betWin) * 0.10));
+    bookieHouseComp = Math.min(450, Math.round((settledWager - betWin) * 0.15));
     if (bookieHouseComp > 0) {
       G.cash += bookieHouseComp;
-      addHarlan(`House Comp credited +${fmt$(bookieHouseComp)} (10% Bookie net-loss rebate).`, 'gold');
+      addHarlan(`House Comp credited +${fmt$(bookieHouseComp)} (15% Bookie net-loss rebate).`, 'gold');
     }
   }
 
@@ -17097,12 +17100,12 @@ function settleRaceResults(sorted, dqLane = null) {
   }
 
   // Purse & Championship Season Points (Weeks 1-11 determine Top-8 Derby cut; W4/W8 award 1.5x points)
-  // 4th & 5th place barn-feed checks: 10%/5% on Weeks 1-11, 8%/4% on Grand Caldera Derby
+  // 4th & 5th place barn-feed checks: 12%/6% on Weeks 1-11, 10%/5% on Grand Caldera Derby
   const pts = [10, 6, 4, 2, 1];
   const ptsMult = wr.ptsMult || 1;
   const purseSplit = wr.isDerby
-    ? [0.6, 0.25, 0.15, 0.08, 0.04]
-    : [0.6, 0.25, 0.15, 0.10, 0.05];
+    ? [0.6, 0.25, 0.15, 0.10, 0.05]
+    : [0.6, 0.25, 0.15, 0.12, 0.06];
   const awardSeasonPts = !wr.isDerby;
   let playerPurse = 0;
 
@@ -17338,7 +17341,7 @@ function settleRaceResults(sorted, dqLane = null) {
           <div style="min-width:0;">
             <div class="gold" style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">${esIcon('trophy')} Official Box Score</div>
             <div class="xs mono muted">Purse ${fmt$(playerPurse)} · Tickets ${fmt$(betWin)}${cleanHeatDecayed > 0 ? ` · <span class="teal">-${cleanHeatDecayed}% Clean Heat</span>` : ''}</div>
-            ${bookieHouseComp > 0 ? `<div class="xs mono gold" style="margin-top:2px;">House Comp Rebate: +${fmt$(bookieHouseComp)} (10% Bookie loss comp, cap $350)</div>` : ''}
+            ${bookieHouseComp > 0 ? `<div class="xs mono gold" style="margin-top:2px;">House Comp Rebate: +${fmt$(bookieHouseComp)} (15% Bookie loss comp, cap $450)</div>` : ''}
             ${postRaceRange.cattleIncome > 0 ? `<div class="xs mono green" style="margin-top:2px;">Range Income: +${fmt$(postRaceRange.cattleIncome)}${postRaceRange.grazingOverhead > 0 ? ` <span class="muted">(after -${fmt$(postRaceRange.grazingOverhead)} grazing)</span>` : ''}${postRaceRange.hollowFedHeat ? ` <span class="violet">(Hollow-Fed · +${postRaceRange.hollowFedHeat}% Heat)</span>` : ''}</div>` : ''}
           </div>
           <span class="postrace-ink-seal ${sealCls}">${sealTxt}</span>
@@ -17508,7 +17511,7 @@ function completeReckoning(mode) {
   if (mode === 'extension') {
     const ext = getNoteExtensionInfo(G);
     if (!ext.eligible) {
-      return toast('Note Extension unavailable (shortfall must be ≤ $1,500 with 2-season cooldown).');
+      return toast('Note Extension unavailable (shortfall must be ≤ $2,500 with 2-season cooldown).');
     }
     const cashPaid = ext.cash;
     const towardDebt = cashPaid < ext.due ? cashPaid : Math.max(0, cashPaid - ext.upkeep);
@@ -17686,7 +17689,7 @@ function completeReckoning(mode) {
   renderAll();
   refreshActiveSheet();
   if (extSummary) {
-    toast(`Note Extension granted! Paid ${fmt$(extSummary.totalDue)}; rolled ${fmt$(extSummary.rollover)} (+15% vig) onto S${G.season + 1} Land Note.`);
+    toast(`Note Extension granted! Paid ${fmt$(extSummary.totalDue)}; rolled ${fmt$(extSummary.rollover)} (+10% vig) onto S${G.season + 1} Land Note.`);
   } else {
     toast(`Reckoning settled (${fmt$(due)} Note + ${fmt$(upkeep)} Upkeep · -10% Heat)! Next rule: ${G.commissionRule.name}`);
   }
