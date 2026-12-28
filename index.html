@@ -3380,7 +3380,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.5</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.6</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3462,7 +3462,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.5';
+const APP_VERSION = 'v1.9.6';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -6463,6 +6463,8 @@ function getActiveCircuitHorseNames(st = G) {
   if (Array.isArray(st.auctionLots)) {
     st.auctionLots.forEach(lot => { if (lot && lot.horse) addName(lot.horse); });
   }
+  const ringHorses = (st.salesRing && Array.isArray(st.salesRing.horses)) ? st.salesRing.horses : [];
+  ringHorses.forEach(lot => { if (lot && lot.horse) addName(lot.horse); });
   return used;
 }
 
@@ -10428,18 +10430,19 @@ function scanRivalInterestForLot(st, lot, isJockey) {
   });
 
   needCandidates.sort((a, b) => (b.weight - a.weight) || (Math.random() - 0.5));
-  const maxInterest = isJockey ? 2 : 3;
+  const maxInterest = 2;
   const picked = [];
   const usedIds = new Set();
 
-  const needTarget = isJockey ? 1 : (Math.random() < 0.6 ? 2 : 1);
-  for (let i = 0; i < needCandidates.length && picked.length < needTarget; i++) {
-    const c = needCandidates[i];
-    if (usedIds.has(c.house.id)) continue;
+  const lotOvr = !isJockey && lot && lot.horse ? horseOVR(lot.horse) : 0;
+  const lotAge = !isJockey && lot && lot.horse ? (lot.horse.age || 4) : 4;
+  const isPrimeHorseLot = !isJockey && (lotOvr >= anchor + 3 || (lotAge <= 3 && lotOvr >= anchor));
+
+  if (needCandidates.length) {
+    const c = needCandidates[0];
     usedIds.add(c.house.id);
     picked.push({ houseId: c.house.id, motive: 'need', reason: c.reason, masked: false });
-  }
-  if (!picked.length) {
+  } else {
     const fallback = pick(eligible);
     if (fallback) {
       usedIds.add(fallback.id);
@@ -10449,30 +10452,42 @@ function scanRivalInterestForLot(st, lot, isJockey) {
 
   // Scan Block motives: enemy of a Need house, OR Blood Feud / targeting Red Hollow Hot Streak when player has Strong Fit
   const needIds = picked.map(x => x.houseId);
-  const blockCandidates = eligible.filter(h => {
-    if (usedIds.has(h.id)) return false;
+  const activeFeudBlockers = [];
+  const rivalEnemyBlockers = [];
+  eligible.forEach(h => {
+    if (usedIds.has(h.id)) return;
     const enemies = Array.isArray(h.enemies) ? h.enemies : [];
     const blocksNeedHouse = needIds.some(nid => enemies.includes(nid));
     const blocksPlayer = playerStrongFit && ((Number(h.standing) || 0) <= -55 || (playerBp.hasHotStreak && (Number(h.standing) || 0) <= -20));
-    return blocksNeedHouse || blocksPlayer;
-  }).sort(() => Math.random() - 0.5);
+    if (blocksPlayer) activeFeudBlockers.push(h);
+    else if (blocksNeedHouse) rivalEnemyBlockers.push(h);
+  });
+  activeFeudBlockers.sort(() => Math.random() - 0.5);
+  rivalEnemyBlockers.sort(() => Math.random() - 0.5);
 
-  if (blockCandidates.length && picked.length < maxInterest) {
-    const blocker = blockCandidates[0];
-    usedIds.add(blocker.id);
-    const isBlake = blocker.id === 'blake';
-    picked.push({
-      houseId: blocker.id,
-      motive: 'block',
-      reason: 'Spoiler Block',
-      masked: isBlake && Math.random() < 0.65
-    });
+  if (picked.length < maxInterest) {
+    let blocker = null;
+    if (activeFeudBlockers.length) {
+      blocker = activeFeudBlockers[0];
+    } else if (rivalEnemyBlockers.length && (isJockey || isPrimeHorseLot || Math.random() < 0.25)) {
+      blocker = rivalEnemyBlockers[0];
+    }
+    if (blocker) {
+      usedIds.add(blocker.id);
+      const isBlake = blocker.id === 'blake';
+      picked.push({
+        houseId: blocker.id,
+        motive: 'block',
+        reason: 'Spoiler Block',
+        masked: isBlake && Math.random() < 0.65
+      });
+    }
   }
 
-  // Optionally add 3rd horse suitor if space remains
-  if (!isJockey && picked.length < maxInterest && needCandidates.length > picked.length && Math.random() < 0.45) {
+  // Reserve a 2nd Need suitor on horse lots primarily for prime stars/prodigies
+  if (!isJockey && picked.length < maxInterest && needCandidates.length > 1) {
     const extra = needCandidates.find(c => !usedIds.has(c.house.id));
-    if (extra) {
+    if (extra && (isPrimeHorseLot ? Math.random() < 0.72 : (extra.weight >= 3 && Math.random() < 0.18))) {
       usedIds.add(extra.house.id);
       picked.push({ houseId: extra.house.id, motive: 'need', reason: extra.reason, masked: false });
     }
@@ -10517,6 +10532,7 @@ function generateSalesRingWindow(st = G, kind = 'flash') {
       allowDormant: false,
       isMythos: cons.id === 'hollow_keeper'
     });
+    if (h && h.name) usedNames.add(String(h.name).trim().toLowerCase());
     h.seasonOutlook = null;
     h.heavyWorkWeeks = 0;
     h.seasonHotStreakPeak = 0;
@@ -10525,7 +10541,7 @@ function generateSalesRingWindow(st = G, kind = 'flash') {
     const ovr = horseOVR(h);
     const rawFloor = 1050 + Math.max(0, ovr - 58) * 90 + (h.age <= 3 ? 250 : (h.age >= 7 ? -200 : 120));
     const floor = clamp(Math.round(rawFloor / 50) * 50, 1100, 4800);
-    const reserve = Math.round(floor * 1.05);
+    const reserve = Math.round(floor * 1.08);
     const lot = {
       id: `srh_${uid()}`,
       horse: h,
@@ -10682,10 +10698,10 @@ function resolveHorseLot(lot, playerBidOpts, st = G) {
       return;
     }
     const multRange = ent.motive === 'need'
-      ? (1.05 + Math.random() * 0.23)
-      : (0.95 + Math.random() * 0.23);
+      ? (0.94 + Math.random() * 0.30)
+      : (0.86 + Math.random() * 0.24);
     const variance = 0.96 + Math.random() * 0.08;
-    const rawCash = Math.max(Math.round(lot.floor * 0.92), Math.round((lot.floor * multRange * variance) / 25) * 25);
+    const rawCash = Math.max(Math.round(lot.floor * 0.84), Math.round((lot.floor * multRange * variance) / 25) * 25);
     const rHs = evalConsignorHandshake(lot.consignorId, getBarnProfile(h, st));
     envelopes.push({
       id: h.id,
@@ -10703,7 +10719,8 @@ function resolveHorseLot(lot, playerBidOpts, st = G) {
 
   const active = envelopes.filter(e => !e.folded);
   const maxRawCash = active.reduce((mx, e) => Math.max(mx, e.cashBid || 0), 0);
-  if (!active.length || maxRawCash < lot.reserve) {
+  const reserveFloor = lot.reserve || Math.round(lot.floor * 1.08);
+  if (!active.length || maxRawCash < reserveFloor) {
     lot.status = 'rna';
     lot.winnerId = null;
     lot.winnerName = 'RNA (Reserve Not Attained)';
