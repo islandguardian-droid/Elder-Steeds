@@ -3311,6 +3311,68 @@ button.rel-chip:active { transform: scale(0.96); }
   font-weight: 700;
   margin-left: 3px;
 }
+/* v1.9.2 — The Sales Ring & Two-Tier Jockey Market */
+.sr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream);
+  line-height: 1.35;
+}
+.sr-fit-strong {
+  color: #c8f3d4;
+  background: rgba(46, 134, 86, 0.28);
+  border-color: rgba(110, 198, 138, 0.65);
+}
+.sr-fit-neutral {
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border);
+}
+.sr-fit-cold {
+  color: #ffc5bf;
+  background: rgba(168, 48, 48, 0.25);
+  border-color: rgba(212, 86, 86, 0.6);
+}
+.sr-tag-need {
+  color: #f3d796;
+  background: rgba(212, 162, 76, 0.16);
+  border-color: rgba(212, 162, 76, 0.45);
+}
+.sr-tag-block {
+  color: #ffc5bf;
+  background: rgba(184, 58, 58, 0.22);
+  border-color: rgba(212, 86, 86, 0.55);
+}
+.sr-tag-pref {
+  color: #b7e4dc;
+  background: rgba(55, 163, 155, 0.14);
+  border-color: rgba(70, 168, 155, 0.45);
+}
+.sr-receipt {
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: rgba(12, 10, 9, 0.62);
+  border: 1px solid rgba(212, 162, 76, 0.35);
+}
+.sr-receipt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 0;
+  font-size: 11px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+.sr-receipt-row:last-child { border-bottom: none; }
 </style>
 </head>
 <body>
@@ -3318,7 +3380,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.1</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.2</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3400,7 +3462,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.1';
+const APP_VERSION = 'v1.9.2';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -6816,6 +6878,12 @@ function ensureJockeySchema(j, defaultHouseId = null, retainedId = null) {
       j.seasonOutlook.revealWeek = rand(7, 11);
     }
   }
+  if (!Array.isArray(j.prefs) || !j.prefs.length) {
+    j.prefs = rollJockeyPrefs(j);
+  } else {
+    j.prefs = j.prefs.filter(p => Boolean(JOCKEY_PREFS[p])).slice(0, 2);
+    if (!j.prefs.length) j.prefs = rollJockeyPrefs(j);
+  }
   return j;
 }
 
@@ -9854,8 +9922,1124 @@ function generateJockey(houseId = null, moralityOverride = null, opts = {}) {
     loyalty,
     salary: quirk.name === 'Debt-Ridden' ? rand(220, 340) : rand(350, 680),
     ability: pick(J_ABILITIES),
-    quirk
+    quirk,
+    prefs: rollJockeyPrefs({ morality })
   };
+}
+
+/* ==========================================================================
+   1F. v1.9.2 THE SALES RING — LIVING BACKSIDE WATCHLIST, SEALED ENVELOPE &
+       TWO-TIER VALUES-DRIVEN JOCKEY MARKET
+   ========================================================================== */
+const JOCKEY_PREFS = {
+  clean_barn: { id: 'clean_barn', label: 'Clean Barn', hint: '0 Taint & Heat < 30' },
+  old_dirt: { id: 'old_dirt', label: 'Old Dirt', hint: 'Working Ranch ethos (≤ -15)' },
+  win_now: { id: 'win_now', label: 'Win-Now', hint: 'Prestige ≥ 50 or 🔥 Hot Streak' },
+  backside: { id: 'backside', label: 'Backside Hustler', hint: 'Crooked ethos (≥ 20) or Bookie' },
+  cellar_steady: { id: 'cellar_steady', label: 'Cellar-Steady', hint: 'Occult ethos (≥ 20) or Mythos Patron' }
+};
+
+const SALES_RING_CONSIGNORS = [
+  { id: 'old_guard', name: 'Old-Guard Rancher', likes: 'Clean Barn + Old Dirt', dislikes: 'Occult/Heavy Taint or High Society' },
+  { id: 'mountain', name: 'Mountain Horseman', likes: 'Working Ranch + Low Heat', dislikes: 'High Heat (45+) or Crooked' },
+  { id: 'gentry', name: 'Gentry Breeder', likes: 'High Prestige (50+) + Society', dislikes: 'Crooked or High Heat (45+)' },
+  { id: 'syndicate', name: 'Backside Syndicate', likes: 'Crooked / Bookie + Prestige', dislikes: 'Strait-Laced Old Guard' },
+  { id: 'hollow_keeper', name: 'Hollow Bloodline Keeper', likes: 'Occult Ethos or Mythos Patron', dislikes: 'Strict Clean Pureblood' }
+];
+
+function rollJockeyPrefs(j) {
+  const m = (j && j.morality) || 'Pragmatic';
+  let pool;
+  if (m === 'Clean') pool = ['clean_barn', 'old_dirt', 'win_now'];
+  else if (m === 'Crooked') pool = ['backside', 'cellar_steady', 'win_now'];
+  else pool = ['win_now', 'old_dirt', 'clean_barn', 'backside'];
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const first = shuffled[0];
+  const wantTwo = Math.random() < 0.55;
+  if (!wantTwo) return [first];
+  const incompatible = (a, b) =>
+    (a === 'clean_barn' && (b === 'cellar_steady' || b === 'backside')) ||
+    (b === 'clean_barn' && (a === 'cellar_steady' || a === 'backside'));
+  const second = shuffled.find(p => p !== first && !incompatible(first, p));
+  return second ? [first, second] : [first];
+}
+
+function getBarnProfile(entityOrId, st = G) {
+  if (!st) {
+    return { id: 'player', ethos: { blood: 0, code: 0, ranch: 0 }, heat: 0, activeTaint: 0, isClean: true, prestige: 0, patronId: null, origin: '', purebloodStrict: false, hasHotStreak: false };
+  }
+  if (entityOrId === 'player' || !entityOrId) {
+    const horses = Array.isArray(st.horses) ? st.horses : [];
+    const activeTaint = horses.reduce((mx, h) => Math.max(mx, Number(h && h.taint) || 0), 0);
+    const patronId = getHousePatronId('player');
+    const ethos = (st.ethos && typeof st.ethos === 'object') ? st.ethos : { blood: 0, code: 0, ranch: 0 };
+    return {
+      id: 'player',
+      ethos: { blood: Number(ethos.blood) || 0, code: Number(ethos.code) || 0, ranch: Number(ethos.ranch) || 0 },
+      heat: Number(st.heat) || 0,
+      activeTaint,
+      isClean: activeTaint === 0 && !patronId,
+      prestige: Number(st.prestige) || 0,
+      patronId: patronId || null,
+      origin: st.origin || '',
+      purebloodStrict: false,
+      hasHotStreak: horses.some(h => h && (Number(h.winStreak) || 0) >= 2)
+    };
+  }
+  const h = typeof entityOrId === 'string'
+    ? (Array.isArray(st.houses) ? st.houses.find(x => x.id === entityOrId) : null)
+    : entityOrId;
+  if (!h) return getBarnProfile('player', st);
+  const hv = h.headValues || {};
+  const horses = Array.isArray(h.horses) ? h.horses : [];
+  const activeTaint = horses.reduce((mx, hh) => Math.max(mx, Number(hh && hh.taint) || 0), 0);
+  const prestigeBase = (h.id === 'vance' || h.id === 'castaigne' || h.id === 'callahan') ? 48 : 30;
+  const prestige = clamp(prestigeBase + (Number(h.seasonWins) || 0) * 14 + Math.round((Number(h.seasonPoints) || 0) * 0.9), 0, 100);
+  return {
+    id: h.id,
+    ethos: { blood: Number(hv.blood) || 0, code: Number(hv.code) || 0, ranch: Number(hv.ranch) || 0 },
+    heat: Number(h.commissionHeat) || 0,
+    activeTaint,
+    isClean: !h.patronId && activeTaint < 10,
+    prestige,
+    patronId: h.patronId || null,
+    origin: h.id === 'blake' ? 'bookie' : '',
+    purebloodStrict: Boolean(hv.purebloodStrict && !h.patronId),
+    hasHotStreak: horses.some(hh => hh && (Number(hh.winStreak) || 0) >= 2)
+  };
+}
+
+function evalConsignorHandshake(consignorId, barnProfile) {
+  const bp = barnProfile || getBarnProfile('player', G);
+  const e = bp.ethos || { blood: 0, code: 0, ranch: 0 };
+  let likes = false;
+  let dislikes = false;
+  if (consignorId === 'old_guard') {
+    likes = bp.isClean && (e.ranch <= -15 || e.blood <= -15);
+    dislikes = bp.activeTaint >= 35 || e.blood >= 35 || Boolean(bp.patronId) || e.ranch >= 35;
+  } else if (consignorId === 'mountain') {
+    likes = e.ranch <= -15 && bp.heat < 30;
+    dislikes = bp.heat >= 45 || e.code >= 30;
+  } else if (consignorId === 'gentry') {
+    likes = bp.prestige >= 50 && e.ranch >= 15;
+    dislikes = e.code >= 30 || bp.heat >= 45;
+  } else if (consignorId === 'syndicate') {
+    likes = (e.code >= 20 || bp.origin === 'bookie') && (bp.prestige >= 25 || e.code >= 35);
+    dislikes = e.code <= -25 && e.blood <= -25;
+  } else if (consignorId === 'hollow_keeper') {
+    likes = e.blood >= 25 || Boolean(bp.patronId);
+    dislikes = (e.blood <= -35 || bp.purebloodStrict) && bp.activeTaint === 0 && !bp.patronId;
+  }
+  if (dislikes && !likes) return { label: '✕ Cold Fit', tier: 'cold', mult: 0.85, cls: 'sr-fit-cold' };
+  if (likes && !dislikes) return { label: '★ Strong Fit', tier: 'strong', mult: 1.20, cls: 'sr-fit-strong' };
+  return { label: 'Neutral', tier: 'neutral', mult: 1.00, cls: 'sr-fit-neutral' };
+}
+
+function evalJockeyFit(jockey, barnProfile) {
+  const bp = barnProfile || getBarnProfile('player', G);
+  const e = bp.ethos || { blood: 0, code: 0, ranch: 0 };
+  const prefs = Array.isArray(jockey && jockey.prefs) ? jockey.prefs : [];
+  let matches = 0;
+  let clashes = 0;
+  prefs.forEach(pid => {
+    if (pid === 'clean_barn') {
+      if (bp.activeTaint === 0 && !bp.patronId && bp.heat < 30) matches++;
+      else if (bp.activeTaint >= 20 || Boolean(bp.patronId) || bp.heat >= 45) clashes++;
+    } else if (pid === 'old_dirt') {
+      if (e.ranch <= -15) matches++;
+      else if (e.ranch >= 30) clashes++;
+    } else if (pid === 'win_now') {
+      if (bp.prestige >= 50 || bp.hasHotStreak) matches++;
+      else if (bp.prestige < 15 && !bp.hasHotStreak) clashes++;
+    } else if (pid === 'backside') {
+      if (e.code >= 20 || bp.origin === 'bookie') matches++;
+      else if (e.code <= -25) clashes++;
+    } else if (pid === 'cellar_steady') {
+      if (e.blood >= 20 || Boolean(bp.patronId)) matches++;
+      else if ((e.blood <= -30 || bp.purebloodStrict) && bp.activeTaint === 0 && !bp.patronId) clashes++;
+    }
+  });
+  if ((matches >= 1 && clashes === 0) || matches >= 2) {
+    return { label: '★ Strong Fit', tier: 'strong', score: 35, cls: 'sr-fit-strong' };
+  }
+  if (clashes >= 1 && matches === 0) {
+    return { label: '✕ Poor Fit', tier: 'cold', score: -15, cls: 'sr-fit-cold' };
+  }
+  return { label: 'Neutral', tier: 'neutral', score: 12, cls: 'sr-fit-neutral' };
+}
+
+function hasTier2IntelOnBlake(st = G) {
+  if (!st || !Array.isArray(st.houses)) return false;
+  const blake = st.houses.find(h => h.id === 'blake');
+  if (blake && Array.isArray(blake.horses)) {
+    if (blake.horses.some(hh => hh && typeof getHorseScoutTier === 'function' && getHorseScoutTier(hh.id) >= 2)) {
+      return true;
+    }
+  }
+  const bj = st.houseJockeys && st.houseJockeys.blake;
+  if (bj && typeof getJockeyScoutTier === 'function' && getJockeyScoutTier(bj.id) >= 2) {
+    return true;
+  }
+  return false;
+}
+
+function ensureSalesRingState(st = G) {
+  if (!st) return null;
+  if (!st.salesRing || typeof st.salesRing !== 'object') {
+    st.salesRing = {
+      windowKey: '',
+      phase: 'closed',
+      horses: [],
+      jockeys: [],
+      spouseVouchSeason: 0,
+      lastResolvedNote: '',
+      seasonRivalWins: {},
+      seasonNum: st.season || 1
+    };
+  } else {
+    if (typeof st.salesRing.windowKey !== 'string') st.salesRing.windowKey = '';
+    if (!['closed', 'preview', 'open'].includes(st.salesRing.phase)) st.salesRing.phase = 'closed';
+    if (!Array.isArray(st.salesRing.horses)) st.salesRing.horses = [];
+    if (!Array.isArray(st.salesRing.jockeys)) st.salesRing.jockeys = [];
+    if (isNaN(Number(st.salesRing.spouseVouchSeason))) st.salesRing.spouseVouchSeason = 0;
+    if (typeof st.salesRing.lastResolvedNote !== 'string') st.salesRing.lastResolvedNote = '';
+    if (!st.salesRing.seasonRivalWins || typeof st.salesRing.seasonRivalWins !== 'object') st.salesRing.seasonRivalWins = {};
+    if (Number(st.salesRing.seasonNum) !== Number(st.season || 1)) {
+      st.salesRing.seasonNum = Number(st.season || 1);
+      st.salesRing.seasonRivalWins = {};
+    }
+  }
+  st.salesRing.jockeys.forEach(lot => {
+    if (lot && lot.jockey) ensureJockeySchema(lot.jockey, null, null);
+  });
+  st.salesRing.horses.forEach(lot => {
+    if (lot && lot.horse) ensureHorseSchema(lot.horse, 'player');
+  });
+  return st.salesRing;
+}
+
+function pushSalesRingNews(text, st = G) {
+  if (!st || !text) return;
+  if (typeof pushPantheonNews === 'function' && st === G) {
+    pushPantheonNews(text);
+  } else if (Array.isArray(st.whisperWire)) {
+    st.whisperWire.unshift({ id: uid(), verified: true, text, vague: '' });
+  }
+}
+
+function scanRivalInterestForLot(st, lot, isJockey) {
+  const sr = ensureSalesRingState(st);
+  const houses = Array.isArray(st.houses) ? st.houses : [];
+  const winsMap = (sr && sr.seasonRivalWins) || {};
+  const eligible = houses.filter(h => h && (winsMap[h.id] || 0) < 2);
+  if (!eligible.length) return [];
+
+  const anchor = getSeasonAnchorOvr(st.season || 1);
+  const playerBp = getBarnProfile('player', st);
+  const playerStrongFit = isJockey
+    ? evalJockeyFit(lot.jockey, playerBp).tier === 'strong'
+    : evalConsignorHandshake(lot.consignorId, playerBp).tier === 'strong';
+
+  const needCandidates = [];
+  eligible.forEach(h => {
+    const bp = getBarnProfile(h, st);
+    const fitTier = isJockey
+      ? evalJockeyFit(lot.jockey, bp).tier
+      : evalConsignorHandshake(lot.consignorId, bp).tier;
+    if (fitTier === 'cold' && Math.random() < 0.72) return;
+    let hasNeed = false;
+    let reason = '';
+    if (isJockey) {
+      const hj = st.houseJockeys && st.houseJockeys[h.id];
+      if (!hj || (hj.age || 28) >= 41) { hasNeed = true; reason = 'Aging Rider'; }
+      else if (hj.seasonOutlook && hj.seasonOutlook.type === 'regression') { hasNeed = true; reason = 'Declining Rider'; }
+      else if (jockeyOVR(hj) < jockeyOVR(lot.jockey) - 3) { hasNeed = true; reason = 'Rider Upgrade'; }
+    } else {
+      const roster = Array.isArray(h.horses) ? h.horses : [];
+      const avgOvr = roster.length ? roster.reduce((s, hh) => s + horseOVR(hh), 0) / roster.length : 0;
+      if (roster.some(hh => hh && (hh.age || 3) >= 7)) { hasNeed = true; reason = 'Aging Barn'; }
+      else if (roster.some(hh => hh && hh.seasonOutlook && hh.seasonOutlook.type === 'regression')) { hasNeed = true; reason = 'Regression Cover'; }
+      else if (roster.length < 3 || avgOvr < anchor + 1) { hasNeed = true; reason = 'OVR Depth'; }
+    }
+    if (hasNeed) {
+      needCandidates.push({ house: h, weight: fitTier === 'strong' ? 3 : 1, reason });
+    }
+  });
+
+  needCandidates.sort((a, b) => (b.weight - a.weight) || (Math.random() - 0.5));
+  const maxInterest = isJockey ? 2 : 3;
+  const picked = [];
+  const usedIds = new Set();
+
+  const needTarget = isJockey ? 1 : (Math.random() < 0.6 ? 2 : 1);
+  for (let i = 0; i < needCandidates.length && picked.length < needTarget; i++) {
+    const c = needCandidates[i];
+    if (usedIds.has(c.house.id)) continue;
+    usedIds.add(c.house.id);
+    picked.push({ houseId: c.house.id, motive: 'need', reason: c.reason, masked: false });
+  }
+  if (!picked.length) {
+    const fallback = pick(eligible);
+    if (fallback) {
+      usedIds.add(fallback.id);
+      picked.push({ houseId: fallback.id, motive: 'need', reason: isJockey ? 'Rider Depth' : 'Barn Depth', masked: false });
+    }
+  }
+
+  // Scan Block motives: enemy of a Need house, OR Blood Feud / targeting Red Hollow Hot Streak when player has Strong Fit
+  const needIds = picked.map(x => x.houseId);
+  const blockCandidates = eligible.filter(h => {
+    if (usedIds.has(h.id)) return false;
+    const enemies = Array.isArray(h.enemies) ? h.enemies : [];
+    const blocksNeedHouse = needIds.some(nid => enemies.includes(nid));
+    const blocksPlayer = playerStrongFit && ((Number(h.standing) || 0) <= -55 || (playerBp.hasHotStreak && (Number(h.standing) || 0) <= -20));
+    return blocksNeedHouse || blocksPlayer;
+  }).sort(() => Math.random() - 0.5);
+
+  if (blockCandidates.length && picked.length < maxInterest) {
+    const blocker = blockCandidates[0];
+    usedIds.add(blocker.id);
+    const isBlake = blocker.id === 'blake';
+    picked.push({
+      houseId: blocker.id,
+      motive: 'block',
+      reason: 'Spoiler Block',
+      masked: isBlake && Math.random() < 0.65
+    });
+  }
+
+  // Optionally add 3rd horse suitor if space remains
+  if (!isJockey && picked.length < maxInterest && needCandidates.length > picked.length && Math.random() < 0.45) {
+    const extra = needCandidates.find(c => !usedIds.has(c.house.id));
+    if (extra) {
+      usedIds.add(extra.house.id);
+      picked.push({ houseId: extra.house.id, motive: 'need', reason: extra.reason, masked: false });
+    }
+  }
+
+  return picked;
+}
+
+function generateSalesRingWindow(st = G, kind = 'flash') {
+  const sr = ensureSalesRingState(st);
+  if (!sr) return sr;
+  const season = Number(st.season) || 1;
+  const isGrand = kind === 'grand';
+  const windowKey = isGrand ? `S${season}_OFF` : `S${season}_W6`;
+  const targetSeason = isGrand ? season + 1 : season;
+  const usedNames = getActiveCircuitHorseNames(st);
+  (sr.horses || []).forEach(l => {
+    if (l && l.horse && l.horse.name) usedNames.add(String(l.horse.name).trim().toLowerCase());
+  });
+
+  const horseCount = isGrand ? 4 : 2;
+  const jockeyCount = isGrand ? 2 : 1;
+  const consignorOrder = [...SALES_RING_CONSIGNORS].sort(() => Math.random() - 0.5);
+  const ageTemplates = isGrand
+    ? [rand(2, 3), rand(3, 5), rand(4, 6), Math.random() < 0.45 ? rand(2, 3) : rand(6, 7)]
+    : [rand(2, 3), rand(4, 6)];
+
+  const horses = [];
+  for (let i = 0; i < horseCount; i++) {
+    const cons = consignorOrder[i % consignorOrder.length];
+    let taint = 0;
+    if (cons.id === 'hollow_keeper') taint = rand(22, 46);
+    else if (cons.id === 'syndicate') taint = rand(0, 22);
+    else if (cons.id === 'gentry') taint = Math.random() < 0.25 ? rand(4, 12) : 0;
+
+    const h = generateHorse({
+      houseId: 'player',
+      season: targetSeason,
+      age: ageTemplates[i],
+      taint,
+      usedNames,
+      allowDormant: false,
+      isMythos: cons.id === 'hollow_keeper'
+    });
+    h.seasonOutlook = null;
+    h.heavyWorkWeeks = 0;
+    h.seasonHotStreakPeak = 0;
+    h.dormant = null; // Never leak hidden ? Dormant Blood before purchase
+
+    const ovr = horseOVR(h);
+    const rawFloor = 1050 + Math.max(0, ovr - 58) * 90 + (h.age <= 3 ? 250 : (h.age >= 7 ? -200 : 120));
+    const floor = clamp(Math.round(rawFloor / 50) * 50, 1100, 4800);
+    const reserve = Math.round(floor * 1.05);
+    const lot = {
+      id: `srh_${uid()}`,
+      horse: h,
+      consignorId: cons.id,
+      floor,
+      reserve,
+      interest: [],
+      status: 'open', // open | won | sold_rival | rna
+      winnerId: null,
+      winnerName: '',
+      soldPrice: 0,
+      draftBidPct: 15,
+      draftKicker: 'none',
+      receipt: null
+    };
+    lot.interest = scanRivalInterestForLot(st, lot, false);
+    horses.push(lot);
+  }
+
+  const jockeys = [];
+  for (let i = 0; i < jockeyCount; i++) {
+    const isProdigy = (i === 1 && Math.random() < 0.55) || (i === 0 && Math.random() < 0.30);
+    const age = isProdigy ? rand(20, 26) : rand(27, 37);
+    const j = generateJockey(null, null, { season: targetSeason, age });
+    const targetOvr = isProdigy ? rand(75, 82) : rand(78, 86);
+    const curOvr = jockeyOVR(j);
+    if (curOvr < targetOvr) {
+      const bump = targetOvr - curOvr;
+      j.hands = clamp(j.hands + bump + rand(-2, 2), 45, 95);
+      j.nerve = clamp(j.nerve + bump + rand(-2, 2), 45, 95);
+      j.whip = clamp(j.whip + bump + rand(-2, 2), 45, 95);
+    }
+    ensureJockeySchema(j, null, null);
+    const ovr = jockeyOVR(j);
+    const baseFee = clamp(Math.round((800 + Math.max(0, ovr - 74) * 85) / 50) * 50, 800, 1800);
+    const jLot = {
+      id: `srj_${uid()}`,
+      jockey: j,
+      archetype: isProdigy ? 'Prodigy Apprentice' : 'Prime Star',
+      baseFee,
+      interest: [],
+      status: 'open', // open | won | sold_rival | unsigned
+      winnerId: null,
+      winnerName: '',
+      draftVouch: false,
+      receipt: null
+    };
+    jLot.interest = scanRivalInterestForLot(st, jLot, true);
+    jockeys.push(jLot);
+  }
+
+  sr.windowKey = windowKey;
+  sr.kind = kind;
+  sr.horses = horses;
+  sr.jockeys = jockeys;
+  sr.phase = isGrand ? ((st.offSeasonPhase || 0) > 0 ? 'open' : 'preview') : (st.week === 6 ? 'open' : 'preview');
+  return sr;
+}
+
+function getSalesRingVouchAvailability(st = G) {
+  const sr = ensureSalesRingState(st);
+  const rSt = ensureRomanceState(st);
+  const spouseId = rSt && rSt.spouseId;
+  if (spouseId && (Number(sr.spouseVouchSeason) || 0) < (Number(st.season) || 1)) {
+    const spHead = getHouseHead(spouseId);
+    return { available: true, type: 'spouse', label: `Spouse Vouch — ${spHead.name} (FREE 1×/Ssn)`, houseId: spouseId };
+  }
+  const allied = (st.houses || [])
+    .filter(h => h && (Number(h.standing) || 0) >= 60)
+    .sort((a, b) => (b.standing || 0) - (a.standing || 0));
+  if (allied.length) {
+    return { available: true, type: 'ally', label: `Ally Vouch — ${allied[0].name} (-8 Standing)`, houseId: allied[0].id };
+  }
+  return { available: false, type: 'none', label: 'No Spouse / Allied House (60+) Vouch', houseId: null };
+}
+
+function consumeSalesRingVouch(st = G) {
+  const info = getSalesRingVouchAvailability(st);
+  if (!info.available) return { used: false, label: '' };
+  const sr = ensureSalesRingState(st);
+  if (info.type === 'spouse') {
+    sr.spouseVouchSeason = Number(st.season) || 1;
+    return { used: true, label: 'Spouse Vouch (+12%)' };
+  }
+  const h = (st.houses || []).find(x => x.id === info.houseId);
+  if (h) {
+    h.standing = clamp((h.standing || 0) - 8, -100, 100);
+    h.grudgeLog = h.grudgeLog || [];
+    h.grudgeLog.unshift(`S${st.season} W${st.week}: Vouched for Red Hollow in the Sales Ring (-8 Standing).`);
+    return { used: true, label: `${getHouseShortName(h.id)} Vouch (+12%)` };
+  }
+  return { used: false, label: '' };
+}
+
+function resolveHorseLot(lot, playerBidOpts, st = G) {
+  if (!lot || lot.status !== 'open') return;
+  const sr = ensureSalesRingState(st);
+  const winsMap = sr.seasonRivalWins || (sr.seasonRivalWins = {});
+  const envelopes = [];
+  let foldedRivalId = null;
+
+  if (playerBidOpts) {
+    let kickerMult = 1.0;
+    let kickerLabel = 'None';
+    if (playerBidOpts.kicker === 'vouch') {
+      const v = consumeSalesRingVouch(st);
+      if (v.used) {
+        kickerMult = 1.12;
+        kickerLabel = v.label;
+      }
+    } else if (playerBidOpts.kicker === 'whisper' && (st.blackmailFavors || 0) >= 1) {
+      st.blackmailFavors = Math.max(0, (st.blackmailFavors || 0) - 1);
+      const activeInterest = (lot.interest || []).filter(i => (winsMap[i.houseId] || 0) < 2);
+      const target = activeInterest.find(i => i.motive === 'block') || activeInterest[0];
+      if (target) {
+        foldedRivalId = target.houseId;
+        kickerLabel = `Whisper (${getHouseShortName(target.houseId)} folded)`;
+      } else {
+        kickerLabel = 'Whisper Pressure';
+      }
+    }
+    const pHs = evalConsignorHandshake(lot.consignorId, getBarnProfile('player', st));
+    envelopes.push({
+      id: 'player',
+      name: 'Red Hollow (You)',
+      isPlayer: true,
+      cashBid: playerBidOpts.cashBid,
+      hsLabel: pHs.label,
+      hsMult: pHs.mult,
+      kickerLabel,
+      kickerMult,
+      score: Math.round(playerBidOpts.cashBid * pHs.mult * kickerMult),
+      folded: false
+    });
+  }
+
+  (lot.interest || []).forEach(ent => {
+    const h = (st.houses || []).find(x => x.id === ent.houseId);
+    if (!h) return;
+    if ((winsMap[h.id] || 0) >= 2) return;
+    if (h.id === foldedRivalId) {
+      envelopes.push({
+        id: h.id,
+        name: h.name,
+        isPlayer: false,
+        cashBid: 0,
+        hsLabel: 'Folded',
+        hsMult: 1,
+        kickerLabel: 'Whisper Pressure',
+        kickerMult: 1,
+        score: 0,
+        folded: true
+      });
+      return;
+    }
+    const multRange = ent.motive === 'need'
+      ? (1.05 + Math.random() * 0.23)
+      : (0.95 + Math.random() * 0.23);
+    const variance = 0.96 + Math.random() * 0.08;
+    const rawCash = Math.max(Math.round(lot.floor * 0.92), Math.round((lot.floor * multRange * variance) / 25) * 25);
+    const rHs = evalConsignorHandshake(lot.consignorId, getBarnProfile(h, st));
+    envelopes.push({
+      id: h.id,
+      name: h.name,
+      isPlayer: false,
+      cashBid: rawCash,
+      hsLabel: rHs.label,
+      hsMult: rHs.mult,
+      kickerLabel: ent.motive === 'block' ? 'Block Bid' : 'Need Bid',
+      kickerMult: 1.0,
+      score: Math.round(rawCash * rHs.mult),
+      folded: false
+    });
+  });
+
+  const active = envelopes.filter(e => !e.folded);
+  const maxRawCash = active.reduce((mx, e) => Math.max(mx, e.cashBid || 0), 0);
+  if (!active.length || maxRawCash < lot.reserve) {
+    lot.status = 'rna';
+    lot.winnerId = null;
+    lot.winnerName = 'RNA (Reserve Not Attained)';
+    lot.soldPrice = 0;
+    lot.receipt = envelopes.sort((a, b) => b.score - a.score);
+    return;
+  }
+
+  active.sort((a, b) => (b.score - a.score) || (b.cashBid - a.cashBid) || (a.isPlayer ? -1 : 1));
+  const winner = active[0];
+  winner.isWinner = true;
+  lot.winnerId = winner.id;
+  lot.winnerName = winner.name;
+  lot.soldPrice = winner.cashBid;
+  lot.receipt = [...active, ...envelopes.filter(e => e.folded)];
+
+  if (winner.isPlayer) {
+    lot.status = 'won';
+    st.cash = Math.max(0, Math.round((Number(st.cash) || 0) - winner.cashBid));
+    const h = lot.horse;
+    h.houseId = 'player';
+    h.seasonOutlook = null;
+    if (!h.dormant && Math.random() < 0.20) {
+      h.dormant = {
+        awakened: false,
+        trigger: pick(DORMANT_TRIGGERS),
+        traitId: pick(Object.keys(DORMANT_TRAITS))
+      };
+    }
+    st.horses.push(h);
+    pushSalesRingNews(`SALES RING: Red Hollow won sealed-envelope lot ${h.name} (${formatHorseAgeSex(h)}, OVR ${horseOVR(h)}) for ${fmt$(winner.cashBid)}!`, st);
+    if (st === G && typeof SFX !== 'undefined' && SFX.payoutChime) SFX.payoutChime();
+  } else {
+    lot.status = 'sold_rival';
+    const house = (st.houses || []).find(x => x.id === winner.id);
+    if (house) {
+      house.horses = Array.isArray(house.horses) ? house.horses : [];
+      const h = lot.horse;
+      h.houseId = house.id;
+      h.seasonOutlook = null;
+      house.horses.push(h);
+      if (house.horses.length > 4) {
+        house.horses.sort((a, b) => horseOVR(b) - horseOVR(a));
+        house.horses.pop();
+      }
+      winsMap[house.id] = (winsMap[house.id] || 0) + 1;
+      pushSalesRingNews(`SALES RING: ${house.name} claimed ${h.name} (${formatHorseAgeSex(h)}) in sealed bidding (${fmt$(winner.cashBid)}).`, st);
+    }
+  }
+}
+
+function resolveJockeyLot(lot, playerPitchOpts, st = G) {
+  if (!lot || lot.status !== 'open') return;
+  const sr = ensureSalesRingState(st);
+  const winsMap = sr.seasonRivalWins || (sr.seasonRivalWins = {});
+  const suitors = [];
+
+  if (playerPitchOpts && playerPitchOpts.action !== 'pass') {
+    const pFit = evalJockeyFit(lot.jockey, getBarnProfile('player', st));
+    const sweet = playerPitchOpts.action === 'sweetener';
+    let vouchPts = 0;
+    let vouchLbl = '';
+    if (playerPitchOpts.vouch) {
+      const v = consumeSalesRingVouch(st);
+      if (v.used) { vouchPts = 12; vouchLbl = v.label; }
+    }
+    const jitter = rand(0, 8);
+    const total = pFit.score + (sweet ? 14 : 0) + vouchPts + jitter;
+    const fee = lot.baseFee + (sweet ? 300 : 0);
+    suitors.push({
+      id: 'player',
+      name: 'Red Hollow (You)',
+      isPlayer: true,
+      fee,
+      fitLabel: pFit.label,
+      fitTier: pFit.tier,
+      sweetener: sweet,
+      vouchLbl,
+      score: total
+    });
+  }
+
+  (lot.interest || []).forEach(ent => {
+    const h = (st.houses || []).find(x => x.id === ent.houseId);
+    if (!h) return;
+    if ((winsMap[h.id] || 0) >= 2) return;
+    const rFit = evalJockeyFit(lot.jockey, getBarnProfile(h, st));
+    const sweet = Math.random() < (ent.motive === 'need' ? 0.35 : 0.20);
+    const jitter = rand(0, 8);
+    const total = rFit.score + (sweet ? 14 : 0) + jitter;
+    if (rFit.tier === 'cold' && !sweet && Math.random() < 0.55) return; // Rival passes on poor fit
+    suitors.push({
+      id: h.id,
+      name: h.name,
+      isPlayer: false,
+      fee: lot.baseFee + (sweet ? 300 : 0),
+      fitLabel: rFit.label,
+      fitTier: rFit.tier,
+      sweetener: sweet,
+      vouchLbl: ent.motive === 'block' ? 'Block Pitch' : '',
+      score: total
+    });
+  });
+
+  suitors.sort((a, b) => (b.score - a.score) || (a.isPlayer ? -1 : 1));
+  if (!suitors.length || suitors[0].score < 0) {
+    lot.status = 'unsigned';
+    lot.winnerId = null;
+    lot.winnerName = 'Unsigned → Backside Wire (-20% fee)';
+    lot.receipt = suitors;
+    const j = lot.jockey;
+    j.houseId = null;
+    j.salary = Math.max(160, Math.round((Number(j.salary) || 400) * 0.8));
+    j.ringDiscounted = true;
+    ensureJockeySchema(j, null, null);
+    if (Array.isArray(st.freeJockeys) && !st.freeJockeys.some(x => x && x.id === j.id)) {
+      st.freeJockeys.unshift(j);
+    }
+    return;
+  }
+
+  const winner = suitors[0];
+  winner.isWinner = true;
+  lot.winnerId = winner.id;
+  lot.winnerName = winner.name;
+  lot.receipt = suitors;
+
+  if (winner.isPlayer) {
+    lot.status = 'won';
+    st.cash = Math.max(0, Math.round((Number(st.cash) || 0) - winner.fee));
+    const j = lot.jockey;
+    j.houseId = 'player';
+    if (winner.fitTier === 'strong') j.loyalty = clamp((j.loyalty || 55) + 10, 1, 100);
+    else if (winner.fitTier === 'cold') j.loyalty = clamp((j.loyalty || 55) - 8, 1, 100);
+    ensureJockeySchema(j, 'player', st.retainedJockeyId);
+    st.jockeys.push(j);
+    pushSalesRingNews(`SALES RING: Headline rider ${j.name} (OVR ${jockeyOVR(j)}) signed with Red Hollow (${winner.fitLabel})!`, st);
+    if (st === G && typeof SFX !== 'undefined' && SFX.payoutChime) SFX.payoutChime();
+  } else {
+    lot.status = 'sold_rival';
+    const house = (st.houses || []).find(x => x.id === winner.id);
+    if (house) {
+      st.houseJockeys = st.houseJockeys || {};
+      const displaced = st.houseJockeys[house.id];
+      const j = lot.jockey;
+      j.houseId = house.id;
+      ensureJockeySchema(j, house.id, null);
+      st.houseJockeys[house.id] = j;
+      winsMap[house.id] = (winsMap[house.id] || 0) + 1;
+      if (displaced && Array.isArray(st.freeJockeys)) {
+        displaced.houseId = null;
+        displaced.retained = false;
+        ensureJockeySchema(displaced, null, null);
+        if (!st.freeJockeys.some(x => x && x.id === displaced.id)) {
+          st.freeJockeys.unshift(displaced);
+        }
+      }
+      pushSalesRingNews(`SALES RING: ${house.name} signed headline jockey ${j.name} (OVR ${jockeyOVR(j)})${displaced ? ` — veteran ${displaced.name} dropped onto the Backside Wire` : ''}.`, st);
+    }
+  }
+}
+
+function autoResolveSalesRingWindow(st = G) {
+  const sr = ensureSalesRingState(st);
+  if (!sr || sr.phase !== 'open') return;
+  let soldH = 0, rnaH = 0, signedJ = 0, droppedJ = 0;
+  (sr.horses || []).forEach(lot => {
+    if (lot && lot.status === 'open') {
+      resolveHorseLot(lot, null, st);
+      if (lot.status === 'rna') rnaH++;
+      else if (lot.status === 'sold_rival') soldH++;
+    }
+  });
+  (sr.jockeys || []).forEach(lot => {
+    if (lot && lot.status === 'open') {
+      resolveJockeyLot(lot, null, st);
+      if (lot.status === 'sold_rival') signedJ++;
+      else if (lot.status === 'unsigned') droppedJ++;
+    }
+  });
+  sr.phase = 'closed';
+  if (soldH || rnaH || signedJ || droppedJ) {
+    const parts = [];
+    if (soldH) parts.push(`${soldH} horse${soldH > 1 ? 's' : ''} claimed by rivals`);
+    if (rnaH) parts.push(`${rnaH} RNA`);
+    if (signedJ) parts.push(`${signedJ} rider${signedJ > 1 ? 's' : ''} signed by rivals`);
+    if (droppedJ) parts.push(`${droppedJ} rider${droppedJ > 1 ? 's' : ''} dropped to Backside Wire (-20%)`);
+    sr.lastResolvedNote = `Last Ring closed: ${parts.join(' · ')}.`;
+  }
+}
+
+function syncSalesRingCadence(st = G) {
+  const sr = ensureSalesRingState(st);
+  if (!sr) return sr;
+  const season = Number(st.season) || 1;
+  const week = Number(st.week) || 1;
+  const offSeason = (Number(st.offSeasonPhase) || 0) > 0;
+  const flashKey = `S${season}_W6`;
+  const grandKey = `S${season}_OFF`;
+
+  if (offSeason) {
+    if (sr.windowKey === flashKey && sr.phase === 'open') autoResolveSalesRingWindow(st);
+    if (sr.windowKey !== grandKey) {
+      generateSalesRingWindow(st, 'grand');
+    }
+    sr.phase = 'open';
+    return sr;
+  }
+
+  if (week >= 4 && week <= 5) {
+    if (sr.windowKey !== flashKey) generateSalesRingWindow(st, 'flash');
+    sr.phase = 'preview';
+  } else if (week === 6) {
+    if (sr.windowKey !== flashKey) generateSalesRingWindow(st, 'flash');
+    sr.phase = 'open';
+  } else if (week >= 7 && week <= 9) {
+    if (sr.phase === 'open') autoResolveSalesRingWindow(st);
+    sr.phase = 'closed';
+  } else if (week >= 10 && week <= 12) {
+    if (sr.windowKey === flashKey && sr.phase === 'open') autoResolveSalesRingWindow(st);
+    if (sr.windowKey !== grandKey) generateSalesRingWindow(st, 'grand');
+    sr.phase = 'preview';
+  } else {
+    if (sr.phase === 'open') autoResolveSalesRingWindow(st);
+    sr.phase = 'closed';
+  }
+  return sr;
+}
+
+function renderSalesRingBannerButton(st = G, compact = false) {
+  const sr = ensureSalesRingState(st);
+  if (!sr) return '';
+  const openH = (sr.horses || []).filter(l => l && l.status === 'open').length;
+  const openJ = (sr.jockeys || []).filter(l => l && l.status === 'open').length;
+  const totalOpen = openH + openJ;
+  const isGrand = sr.kind === 'grand' || (sr.windowKey && sr.windowKey.endsWith('_OFF'));
+  const opensWhen = isGrand ? 'Off-Season' : 'W6';
+
+  let title = 'The Sales Ring';
+  let sub = '';
+  let badge = 'CLOSED';
+  let badgeCls = '';
+  let cardCls = '';
+
+  if (sr.phase === 'open') {
+    title = isGrand ? '★ Off-Season Grand Sales Ring' : '★ Week 6 Flash Sales Ring';
+    sub = totalOpen > 0
+      ? `${openH} Horse${openH === 1 ? '' : 's'} &amp; ${openJ} Headline Rider${openJ === 1 ? '' : 's'} open for 1-shot sealed envelopes &amp; pitches`
+      : 'All lots in this Ring window are settled — tap to inspect receipts';
+    badge = totalOpen > 0 ? `★ SALES RING OPEN — ${totalOpen} Lot${totalOpen === 1 ? '' : 's'}` : 'RING SETTLED';
+    badgeCls = totalOpen > 0 ? 'badge-gold' : 'badge-green';
+    cardCls = totalOpen > 0 ? 'required' : 'done';
+  } else if (sr.phase === 'preview') {
+    title = isGrand ? 'Sales Ring · Grand Watchlist' : 'Sales Ring · Flash Watchlist';
+    sub = `Watchlist Preview (Opens ${opensWhen}) · ${sr.horses.length} Horses &amp; ${sr.jockeys.length} Rider${sr.jockeys.length === 1 ? '' : 's'} · Inspect Consignors &amp; rival Need/Block tags`;
+    badge = `Preview (Opens ${opensWhen})`;
+    badgeCls = 'badge-teal';
+  } else {
+    const nextPreview = (Number(st.week) || 1) < 4 ? 'W4 Preview / W6 Ring' : 'W10 Preview / Off-Season Ring';
+    title = 'The Sales Ring';
+    sub = sr.lastResolvedNote ? escapeHtml(sr.lastResolvedNote) : `Next market window: ${nextPreview}`;
+    badge = nextPreview;
+  }
+
+  if (compact) {
+    return `
+      <div class="card card-leather" style="padding:10px 12px; margin-bottom:10px;">
+        <div class="between" style="gap:6px;">
+          <div style="min-width:0;">
+            <div class="row wrap" style="gap:5px; align-items:center;">
+              <strong class="gold" style="font-size:13px;">${esIcon('gavel')} ${title}</strong>
+              <span class="badge ${badgeCls}">${badge}</span>
+            </div>
+            <div class="xs muted" style="margin-top:3px;">${sub}</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-gold" style="flex-shrink:0;" onclick="ES.openSalesRingModal()">Open Ring</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <button type="button" class="checklist-card ${cardCls}" onclick="ES.openSalesRingModal()">
+      <div class="check-num">${esIcon('gavel', sr.phase === 'open' ? 'gold' : 'teal')}</div>
+      <div class="check-body">
+        <div class="check-title ${sr.phase === 'open' ? 'gold' : ''}">${title}</div>
+        <div class="check-sub">${sub}</div>
+      </div>
+      <div class="check-right">
+        <span class="badge ${badgeCls}">${badge}</span>
+        <span class="check-chev">›</span>
+      </div>
+    </button>
+  `;
+}
+
+function renderInterestPillsHTML(interestList, st = G) {
+  const knowsBlake = hasTier2IntelOnBlake(st);
+  return (interestList || []).map(ent => {
+    const hideBlake = ent.houseId === 'blake' && ent.motive === 'block' && ent.masked && !knowsBlake;
+    if (hideBlake) {
+      return `<span class="sr-chip sr-tag-block" title="Masked rival bidder — Tier-2 Clocker intel on Blake unmasks">? Unknown Bidder</span>`;
+    }
+    const label = getHouseShortName(ent.houseId);
+    if (ent.motive === 'block') {
+      return `<span class="sr-chip sr-tag-block">🛡️ ${escapeHtml(label)} — Block</span>`;
+    }
+    return `<span class="sr-chip sr-tag-need">🎯 ${escapeHtml(label)} — Need</span>`;
+  }).join('');
+}
+
+function setSalesRingBid(lotId, pct) {
+  const sr = ensureSalesRingState(G);
+  const lot = sr && sr.horses.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  lot.draftBidPct = pct;
+  openSalesRingModal();
+}
+
+function setSalesRingKicker(lotId, kicker) {
+  const sr = ensureSalesRingState(G);
+  const lot = sr && sr.horses.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  lot.draftKicker = kicker;
+  openSalesRingModal();
+}
+
+function submitSalesRingHorseBid(lotId) {
+  const sr = ensureSalesRingState(G);
+  if (!sr || sr.phase !== 'open') return toast('Sales Ring bidding is not open right now.');
+  const lot = sr.horses.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  const maxStalls = 2 + (G.upgrades.stalls || 1);
+  if (G.horses.length >= maxStalls) {
+    return toast(`Barn Full (${G.horses.length}/${maxStalls} Stalls). Retire a horse or upgrade stalls first.`);
+  }
+  const pct = Number(lot.draftBidPct) || 0;
+  const cashBid = Math.round((lot.floor * (1 + pct / 100)) / 25) * 25;
+  if (G.cash < cashBid) return toast(`Need ${fmt$(cashBid)} cash to seal this envelope.`);
+  const kicker = lot.draftKicker || 'none';
+  if (kicker === 'vouch' && !getSalesRingVouchAvailability(G).available) {
+    return toast('No Spouse or Allied House (60+) Vouch available.');
+  }
+  if (kicker === 'whisper' && (G.blackmailFavors || 0) < 1) {
+    return toast('No banked Blackmail Favors available.');
+  }
+  resolveHorseLot(lot, { cashBid, kicker }, G);
+  saveGame(false);
+  renderAll();
+  openSalesRingModal();
+  if (lot.status === 'won') toast(`Won ${lot.horse.name} for ${fmt$(lot.soldPrice)}!`);
+  else if (lot.status === 'rna') toast(`${lot.horse.name} hammered RNA (Reserve Not Attained). Your cash is untouched.`);
+  else toast(`${lot.winnerName} won ${lot.horse.name} (${fmt$(lot.soldPrice)}). Your cash is untouched.`);
+}
+
+function passSalesRingHorseLot(lotId) {
+  const sr = ensureSalesRingState(G);
+  if (!sr || sr.phase !== 'open') return;
+  const lot = sr.horses.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  resolveHorseLot(lot, null, G);
+  saveGame(false);
+  renderAll();
+  openSalesRingModal();
+  toast(lot.status === 'rna' ? `${lot.horse.name} went RNA.` : `${lot.winnerName} claimed ${lot.horse.name}.`);
+}
+
+function toggleSalesRingJockeyVouch(lotId) {
+  const sr = ensureSalesRingState(G);
+  const lot = sr && sr.jockeys.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  if (!lot.draftVouch && !getSalesRingVouchAvailability(G).available) {
+    return toast('No Spouse or Allied House (60+) Vouch available.');
+  }
+  lot.draftVouch = !lot.draftVouch;
+  openSalesRingModal();
+}
+
+function submitSalesRingJockeyPitch(lotId, action) {
+  const sr = ensureSalesRingState(G);
+  if (!sr || sr.phase !== 'open') return toast('Sales Ring jockey pitches are not open right now.');
+  const lot = sr.jockeys.find(l => l.id === lotId);
+  if (!lot || lot.status !== 'open') return;
+  if (action !== 'pass') {
+    const fee = lot.baseFee + (action === 'sweetener' ? 300 : 0);
+    if (G.cash < fee) return toast(`Need ${fmt$(fee)} cash for this rider pitch.`);
+    if (lot.draftVouch && !getSalesRingVouchAvailability(G).available) {
+      lot.draftVouch = false;
+    }
+  }
+  resolveJockeyLot(lot, { action, vouch: Boolean(lot.draftVouch) }, G);
+  saveGame(false);
+  renderAll();
+  openSalesRingModal();
+  if (lot.status === 'won') toast(`Signed headline rider ${lot.jockey.name}!`);
+  else if (lot.status === 'unsigned') toast(`${lot.jockey.name} went unsigned — dropped onto Backside Wire (-20% fee).`);
+  else toast(`${lot.winnerName} signed ${lot.jockey.name}.`);
+}
+
+function openSalesRingModal() {
+  if (!G) return;
+  const sr = ensureSalesRingState(G);
+  const maxStalls = 2 + (G.upgrades.stalls || 1);
+  const barnFull = G.horses.length >= maxStalls;
+  const playerBp = getBarnProfile('player', G);
+  const vouchInfo = getSalesRingVouchAvailability(G);
+  const blackmailCnt = Number(G.blackmailFavors) || 0;
+  const isGrand = sr.kind === 'grand' || (sr.windowKey && sr.windowKey.endsWith('_OFF'));
+  const phaseLbl = sr.phase === 'open' ? '★ RING OPEN' : (sr.phase === 'preview' ? 'WATCHLIST PREVIEW' : 'RING CLOSED');
+  const opensWhen = isGrand ? 'Off-Season' : 'Week 6';
+
+  let body = `
+    ${sheetHeader(`${esIcon('gavel')} The Sales Ring`, `${phaseLbl} · Cash ${fmt$(G.cash)} · ${G.horses.length}/${maxStalls} Stalls`)}
+    <div class="explainer-box xs" style="margin-top:0;">
+      <div class="between" style="gap:6px; flex-wrap:wrap;">
+        <span><strong>Cadence:</strong> W6 Flash Ring (Preview W4) &amp; Off-Season Grand Ring (Preview W10)</span>
+        <span class="badge ${sr.phase === 'open' ? 'badge-gold' : (sr.phase === 'preview' ? 'badge-teal' : '')}">${phaseLbl}</span>
+      </div>
+      <div style="margin-top:4px;" class="muted">
+        <strong>1-Shot Sealed Envelopes:</strong> Score = Cash × Seller’s Handshake (1.20× / 1.00× / 0.85×) × Kicker. Losers keep 100% of cash.
+        ${sr.phase === 'open' ? `<br>Leverage Ready: <strong class="gold">${vouchInfo.available ? escapeHtml(vouchInfo.label) : 'No Vouch'}</strong> · Blackmail Favors: <strong class="teal">${blackmailCnt}</strong>` : ''}
+      </div>
+    </div>
+  `;
+
+  if (sr.phase === 'closed' && !sr.horses.length && !sr.jockeys.length) {
+    body += `
+      <div class="card xs muted" style="margin-top:8px;">
+        The Sales Ring pavilion is dark between windows. The next Watchlist posts in <strong>${(Number(G.week) || 1) < 4 ? 'Week 4 (for Week 6 Flash Ring)' : 'Week 10 (for Off-Season Grand Sales Ring)'}</strong>.
+        ${sr.lastResolvedNote ? `<div style="margin-top:6px; color:var(--cream);">${escapeHtml(sr.lastResolvedNote)}</div>` : ''}
+      </div>
+      <button class="btn btn-block" onclick="closeModal()">Close</button>
+    `;
+    openModal(body);
+    return;
+  }
+
+  if (sr.phase === 'preview') {
+    body += `<div class="card card-leather xs" style="padding:8px 10px; margin:8px 0;"><strong class="teal">Backside Watchlist Preview:</strong> Inspect independent clean lots, your Seller’s Handshake fit, and which rival Houses are circling (<code>🎯 Need</code> vs. <code>🛡️ Block</code>). Bidding opens in <strong>${opensWhen}</strong>.</div>`;
+  } else if (sr.phase === 'closed' && sr.lastResolvedNote) {
+    body += `<div class="card card-leather xs" style="padding:8px 10px; margin:8px 0;"><strong>Window Closed:</strong> ${escapeHtml(sr.lastResolvedNote)}</div>`;
+  }
+
+  // HORSE LOTS
+  if (sr.horses.length) {
+    body += `<div class="section-title"><span>${esIcon('horseshoe', 'gold')} Consigned Bloodstock (${sr.horses.length})</span><span class="xs muted">${barnFull ? `Barn Full (${G.horses.length}/${maxStalls})` : `${maxStalls - G.horses.length} Stall${maxStalls - G.horses.length === 1 ? '' : 's'} Free`}</span></div>`;
+    sr.horses.forEach(lot => {
+      const h = lot.horse;
+      const cons = SALES_RING_CONSIGNORS.find(c => c.id === lot.consignorId) || SALES_RING_CONSIGNORS[0];
+      const hs = evalConsignorHandshake(lot.consignorId, playerBp);
+      const ovr = horseOVR(h);
+      const statusBadge = lot.status === 'open'
+        ? (sr.phase === 'open' ? '<span class="badge badge-gold">OPEN</span>' : `<span class="badge badge-teal">PREVIEW</span>`)
+        : (lot.status === 'won'
+          ? `<span class="badge badge-green">WON · ${fmt$(lot.soldPrice)}</span>`
+          : (lot.status === 'rna'
+            ? `<span class="badge">RNA</span>`
+            : `<span class="badge badge-crimson">SOLD · ${escapeHtml(getHouseShortName(lot.winnerId))}</span>`));
+
+      const bidPct = Number(lot.draftBidPct) || 0;
+      const draftCash = Math.round((lot.floor * (1 + bidPct / 100)) / 25) * 25;
+      const canAfford = G.cash >= draftCash;
+      const kicker = lot.draftKicker || 'none';
+      const kickerMult = kicker === 'vouch' ? 1.12 : 1.0;
+      const estScore = Math.round(draftCash * hs.mult * kickerMult);
+
+      body += `
+        <div class="card" style="padding:11px; margin-bottom:9px;">
+          <div class="entity-card-head">
+            ${renderHorsePortraitSVG(h, 54)}
+            <div class="entity-info">
+              <div class="between" style="gap:5px; align-items:flex-start;">
+                <div class="row wrap" style="gap:4px; align-items:center;">
+                  <strong>${escapeHtml(h.name)}</strong>
+                  <span class="ovr-badge">OVR ${ovr}</span>
+                </div>
+                ${statusBadge}
+              </div>
+              <div class="xs muted" style="margin-top:2px;">${formatHorseAgeSex(h)} · <strong class="gold">${escapeHtml(h.brand)}</strong> · Taint ${h.taint} · Floor <strong class="mono" style="color:var(--cream);">${fmt$(lot.floor)}</strong></div>
+              <div class="xs muted" style="margin-top:2px;">Bst ${h.burst} · Spd ${h.speed} · Sta ${h.stamina} · Grt ${h.grit} · Quirk: <span class="teal">${escapeHtml(h.quirk.name)}</span></div>
+            </div>
+          </div>
+          <div class="row wrap" style="gap:4px; margin-top:7px;">
+            <span class="sr-chip" title="${escapeHtml(cons.likes)} / Dislikes: ${escapeHtml(cons.dislikes)}">${escapeHtml(cons.name)}</span>
+            <span class="sr-chip ${hs.cls}">${hs.label} (${hs.mult.toFixed(2)}×)</span>
+            ${renderInterestPillsHTML(lot.interest, G)}
+          </div>
+          ${sr.phase === 'open' && lot.status === 'open' ? `
+            <div class="explainer-box xs" style="margin:8px 0 0;">
+              <div class="between" style="margin-bottom:5px;">
+                <span><strong>Sealed Bid:</strong> <span class="mono gold">${fmt$(draftCash)}</span></span>
+                <span class="muted">Est. Score: <strong class="mono" style="color:var(--cream);">${estScore.toLocaleString()}</strong></span>
+              </div>
+              <div class="grid4" style="gap:4px; margin-bottom:6px;">
+                ${[0, 15, 30, 50].map(p => {
+                  const val = Math.round((lot.floor * (1 + p / 100)) / 25) * 25;
+                  const lbl = p === 0 ? 'Floor' : `+${p}%`;
+                  const active = bidPct === p;
+                  return `<button type="button" class="btn btn-xs ${active ? 'btn-gold' : ''}" ${G.cash < val ? 'disabled' : ''} onclick="ES.setSalesRingBid('${lot.id}', ${p})">${lbl}<br><span class="mono" style="font-size:9px;">${fmt$(val)}</span></button>`;
+                }).join('')}
+              </div>
+              <div class="xs muted" style="margin-bottom:4px;">Optional Kicker (max 1):</div>
+              <div class="row wrap" style="gap:4px; margin-bottom:7px;">
+                <button type="button" class="btn btn-xs ${kicker === 'none' ? 'btn-teal' : ''}" onclick="ES.setSalesRingKicker('${lot.id}', 'none')">None (1.00×)</button>
+                <button type="button" class="btn btn-xs ${kicker === 'vouch' ? 'btn-teal' : ''}" ${!vouchInfo.available ? 'disabled' : ''} onclick="ES.setSalesRingKicker('${lot.id}', 'vouch')">Vouch +12% (${vouchInfo.type === 'spouse' ? 'Spouse Free' : (vouchInfo.type === 'ally' ? '-8 Stnd' : 'N/A')})</button>
+                <button type="button" class="btn btn-xs ${kicker === 'whisper' ? 'btn-teal' : ''}" ${blackmailCnt < 1 ? 'disabled' : ''} onclick="ES.setSalesRingKicker('${lot.id}', 'whisper')">Whisper Fold (${blackmailCnt} Fav)</button>
+              </div>
+              <div class="grid2" style="gap:6px;">
+                <button type="button" class="btn btn-sm btn-gold" ${(barnFull || !canAfford) ? 'disabled' : ''} onclick="ES.submitSalesRingHorseBid('${lot.id}')">${barnFull ? 'Barn Full' : (!canAfford ? 'Short on Cash' : `Seal Bid (${fmt$(draftCash)})`)}</button>
+                <button type="button" class="btn btn-sm" onclick="ES.passSalesRingHorseLot('${lot.id}')">Pass Lot</button>
+              </div>
+            </div>
+          ` : ''}
+          ${lot.receipt && lot.receipt.length ? `
+            <div class="sr-receipt">
+              <div class="xs gold" style="font-weight:700; margin-bottom:3px;">Unsealed Envelopes Receipt ${lot.status === 'rna' ? '· RNA (Below Reserve ' + fmt$(lot.reserve) + ')' : ''}</div>
+              ${lot.receipt.map(r => `
+                <div class="sr-receipt-row">
+                  <span style="color:${r.isWinner ? '#c8f3d4' : (r.folded ? 'var(--muted)' : 'var(--cream)')};">${r.isWinner ? '★ ' : ''}${escapeHtml(r.name)}${r.folded ? ' (Folded — Whisper)' : ''}</span>
+                  <span class="mono" style="color:${r.isWinner ? '#c8f3d4' : 'var(--muted)'};">${r.folded ? '—' : `${fmt$(r.cashBid)} × ${r.hsMult.toFixed(2)}×${r.kickerMult > 1 ? ` × ${r.kickerMult.toFixed(2)}×` : ''} = <strong>${r.score.toLocaleString()}</strong>`}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    });
+  }
+
+  // HEADLINE JOCKEY LOTS
+  if (sr.jockeys.length) {
+    body += `<div class="section-title"><span>${esIcon('crop', 'gold')} Headline Jockeys (${sr.jockeys.length})</span><span class="xs muted">Resolved by Barn Fit Score</span></div>`;
+    sr.jockeys.forEach(lot => {
+      const j = lot.jockey;
+      const fit = evalJockeyFit(j, playerBp);
+      const ovr = jockeyOVR(j);
+      const statusBadge = lot.status === 'open'
+        ? (sr.phase === 'open' ? '<span class="badge badge-gold">OPEN</span>' : '<span class="badge badge-teal">PREVIEW</span>')
+        : (lot.status === 'won'
+          ? '<span class="badge badge-green">SIGNED</span>'
+          : (lot.status === 'unsigned'
+            ? '<span class="badge">BACKSIDE WIRE -20%</span>'
+            : `<span class="badge badge-crimson">SIGNED · ${escapeHtml(getHouseShortName(lot.winnerId))}</span>`));
+
+      body += `
+        <div class="card" style="padding:11px; margin-bottom:9px;">
+          <div class="entity-card-head">
+            ${renderJockeyPortraitSVG(j, 54)}
+            <div class="entity-info">
+              <div class="between" style="gap:5px; align-items:flex-start;">
+                <div class="row wrap" style="gap:4px; align-items:center;">
+                  <strong>${escapeHtml(j.name)}</strong>
+                  <span class="ovr-badge">OVR ${ovr}</span>
+                  <span class="sr-chip">${escapeHtml(lot.archetype || 'Headline')}</span>
+                </div>
+                ${statusBadge}
+              </div>
+              <div class="xs muted" style="margin-top:2px;">${escapeHtml(j.discipline)} · Age ${j.age} · ${escapeHtml(j.morality)} · Base Fee <strong class="mono gold">${fmt$(lot.baseFee)}</strong></div>
+              <div class="xs muted" style="margin-top:2px;">Hnd ${j.hands} · Nrv ${j.nerve} · Whp ${j.whip} · ${escapeHtml(j.ability.name)}</div>
+            </div>
+          </div>
+          <div class="row wrap" style="gap:4px; margin-top:7px;">
+            ${(j.prefs || []).map(pid => `<span class="sr-chip sr-tag-pref" title="${escapeHtml(JOCKEY_PREFS[pid]?.hint || '')}">${escapeHtml(JOCKEY_PREFS[pid]?.label || pid)}</span>`).join('')}
+            <span class="sr-chip ${fit.cls}">${fit.label} (${fit.score >= 0 ? '+' : ''}${fit.score})</span>
+            ${renderInterestPillsHTML(lot.interest, G)}
+          </div>
+          ${sr.phase === 'open' && lot.status === 'open' ? `
+            <div class="explainer-box xs" style="margin:8px 0 0;">
+              <div class="between" style="margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+                <span class="muted">Strong Barn Fit (+35) beats rival cash sweeteners (+14).</span>
+                <button type="button" class="btn btn-xs ${lot.draftVouch ? 'btn-teal' : ''}" ${!vouchInfo.available ? 'disabled' : ''} onclick="ES.toggleSalesRingJockeyVouch('${lot.id}')">${lot.draftVouch ? '✓ ' : ''}Vouch +12 (${vouchInfo.type === 'spouse' ? 'Spouse Free' : (vouchInfo.type === 'ally' ? '-8 Stnd' : 'N/A')})</button>
+              </div>
+              <div class="grid3" style="gap:5px;">
+                <button type="button" class="btn btn-xs" onclick="ES.submitSalesRingJockeyPitch('${lot.id}', 'pass')">Pass</button>
+                <button type="button" class="btn btn-xs btn-teal" ${G.cash < lot.baseFee ? 'disabled' : ''} onclick="ES.submitSalesRingJockeyPitch('${lot.id}', 'standard')">Standard<br><span class="mono">${fmt$(lot.baseFee)}</span></button>
+                <button type="button" class="btn btn-xs btn-gold" ${G.cash < (lot.baseFee + 300) ? 'disabled' : ''} onclick="ES.submitSalesRingJockeyPitch('${lot.id}', 'sweetener')">Sweetener +14<br><span class="mono">${fmt$(lot.baseFee + 300)}</span></button>
+              </div>
+            </div>
+          ` : ''}
+          ${lot.receipt && lot.receipt.length ? `
+            <div class="sr-receipt">
+              <div class="xs gold" style="font-weight:700; margin-bottom:3px;">Jockey Pitch Decision Receipt</div>
+              ${lot.receipt.map(r => `
+                <div class="sr-receipt-row">
+                  <span style="color:${r.isWinner ? '#c8f3d4' : 'var(--cream)'};">${r.isWinner ? '★ ' : ''}${escapeHtml(r.name)} · ${escapeHtml(r.fitLabel)}${r.sweetener ? ' · Sweetener' : ''}${r.vouchLbl ? ` · ${escapeHtml(r.vouchLbl)}` : ''}</span>
+                  <span class="mono" style="color:${r.isWinner ? '#c8f3d4' : 'var(--muted)'};">Fit <strong>${r.score}</strong></span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    });
+  }
+
+  body += `<button class="btn btn-block" onclick="closeModal()">Done — Back to ${currentTab === 'stable' ? 'Stable' : 'Agenda'}</button>`;
+  openModal(body);
 }
 
 /* ==========================================================================
@@ -10058,6 +11242,8 @@ function migrateState(st) {
     });
   }
   syncPantheon(st);
+  ensureSalesRingState(st);
+  syncSalesRingCadence(st);
 
   // One-time safe global horse-name dedupe sweep: seed player horses first (NEVER rename player horses),
   // then rename any colliding rival or auction horse via pickUniqueHorseName.
@@ -10332,6 +11518,16 @@ function startNewCareer(origin, difficultyOverride = null) {
     weeklyDilemma: null,
     weeklyRace: null,
     auctionLots: [],
+    salesRing: {
+      windowKey: '',
+      phase: 'closed',
+      horses: [],
+      jockeys: [],
+      spouseVouchSeason: 0,
+      lastResolvedNote: '',
+      seasonRivalWins: {},
+      seasonNum: 1
+    },
     scoutBook: { horses: {}, jockeys: {} },
     gameOver: false
   };
@@ -11861,6 +13057,7 @@ function setupRaceWeek() {
     ensureCommissionLobby();
   }
   evaluateCalderaCoalition(false);
+  syncSalesRingCadence(G);
 
   // Light mid-season AI conditioning so rival stables stay dynamic across the 12-week calendar
   if (G.week > 1 && Array.isArray(G.houses)) {
@@ -13515,6 +14712,37 @@ function buildForemanBrief(st) {
     }
   }
 
+  // 7. Sales Ring Watchlist / Open Window Advisory (Normal Mode only)
+  const srState = st.salesRing && (st.salesRing.phase === 'preview' || st.salesRing.phase === 'open') ? st.salesRing : null;
+  if (srState) {
+    const pBp = getBarnProfile('player', st);
+    const openH = (srState.horses || []).filter(l => l && l.status === 'open');
+    const openJ = (srState.jockeys || []).filter(l => l && l.status === 'open');
+    const strongH = openH.filter(l => evalConsignorHandshake(l.consignorId, pBp).tier === 'strong').length;
+    const strongJ = openJ.filter(l => evalJockeyFit(l.jockey, pBp).tier === 'strong').length;
+    const strongTotal = strongH + strongJ;
+    const blockCount = [...openH, ...openJ].filter(l => (l.interest || []).some(ent => ent && ent.motive === 'block')).length;
+    if (openH.length + openJ.length > 0 && (strongTotal > 0 || blockCount > 0 || srState.phase === 'open')) {
+      const isOpen = srState.phase === 'open';
+      const detailParts = [];
+      if (strongTotal > 0) detailParts.push(`${strongTotal} ★ Strong Fit lot${strongTotal > 1 ? 's' : ''}`);
+      if (blockCount > 0) detailParts.push(`${blockCount} rival 🛡️ Block threat${blockCount > 1 ? 's' : ''}`);
+      items.push({
+        id: 'sales_ring_advisory',
+        severity: 'gold',
+        badge: isOpen ? 'SALES RING' : 'WATCHLIST',
+        title: isOpen
+          ? `Sales Ring Open — ${openH.length + openJ.length} Lot${openH.length + openJ.length > 1 ? 's' : ''}${strongTotal ? ` (${strongTotal} ★ Strong Fit)` : ''}`
+          : `Sales Ring Watchlist Posted${strongTotal ? ` (${strongTotal} ★ Strong Fit)` : ''}`,
+        body: detailParts.length
+          ? `Spotted ${detailParts.join(' and ')} on the Sales Ring board. ${isOpen ? 'Seal your 1-shot envelopes before the window closes.' : 'Scout rival Need/Block tags before bidding opens.'}`
+          : `${openH.length} consigned horse${openH.length === 1 ? '' : 's'} and ${openJ.length} headline jockey${openJ.length === 1 ? '' : 's'} ready in the Sales Ring.`,
+        actionLabel: 'Sales Ring →',
+        actionTarget: 'sales-ring'
+      });
+    }
+  }
+
   // Sort red -> amber -> gold and cap at top 5 items
   const sevOrder = { red: 0, amber: 1, gold: 2 };
   const sortedItems = items
@@ -13612,6 +14840,10 @@ function foremanJump(target) {
   }
   if (target === 'stockyards') {
     openStockyardsModal();
+    return;
+  }
+  if (target === 'sales-ring') {
+    openSalesRingModal();
     return;
   }
   if (target === 'stable' || target === 'houses' || target === 'standings') {
@@ -13738,6 +14970,7 @@ function renderAgenda() {
 
   let html = renderForemanStripHTML(G);
   html += renderTracksideContractCardHTML(G);
+  html += renderSalesRingBannerButton(G, false);
 
   if (wr.isDerby && wr.tripleCrownOnTheLine) {
     const tc = wr.tripleCrownOnTheLine;
@@ -16197,6 +17430,8 @@ function renderOffSeasonAgenda() {
       </div>
     </button>
 
+    ${renderSalesRingBannerButton(G, false)}
+
     <button class="checklist-card" onclick="openSheet('os-auction')">
       <div class="check-num">3</div>
       <div class="check-body">
@@ -16674,6 +17909,7 @@ function buildOffSeasonAuctionSheet() {
     ${isMord ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.42);"><strong class="crimson">Mordiggian Blight:</strong> Pureblood sales ring pariah — final horse purchase costs are +15% higher.</div>` : ''}
     ${delaporeActive ? `<div class="explainer-box xs" style="border-color:rgba(78,154,103,0.45);"><strong class="teal">House Delapore Sworn Pact:</strong> 15% discount applied automatically on Delapore bloodline lots!</div>` : ''}
     ${vanceActive ? `<div class="explainer-box xs" style="border-color:rgba(70,168,155,0.45);"><strong class="teal">House Vance Sworn Pact:</strong> 20% discount applied to all Free-Agent Jockey contract signings!</div>` : ''}
+    ${renderSalesRingBannerButton(G, true)}
     <div class="section-title" style="margin-top:2px;"><span>${esIcon('horseshoe', 'gold')} Rookie Bloodstock Lots</span></div>
     ${G.auctionLots.map((lot, i) => {
       const claimCost = getAuctionPurchaseCost(lot.bid, lot.horse);
@@ -16872,6 +18108,8 @@ function renderStable() {
       </div>
     </div>
 
+    ${renderSalesRingBannerButton(G, true)}
+
     <div class="subtabs">
       <button class="subtab ${stableSubTab==='horses'?'active':''}" onclick="stableSubTab='horses'; renderStable();">${esIcon('horseshoe')} Horses (${G.horses.length})</button>
       <button class="subtab ${stableSubTab==='breeding'?'active':''}" onclick="stableSubTab='breeding'; renderStable();">${esIcon('vial')} Stud Barn (${G.breedingBarn.length})</button>
@@ -16890,7 +18128,7 @@ function renderStable() {
   } else if (stableSubTab === 'jockeys') {
     html += `<div class="section-title"><span>${esIcon('crop', 'gold')} Your Contracted Jockeys</span><span class="xs muted">OVR = avg Hands/Nerve/Whip</span></div>`;
     G.jockeys.forEach(j => html += renderJockeyCard(j, true));
-    html += `<div class="section-title"><span>${esIcon('lantern', 'gold')} Free-Agent Circuit Pool</span><span class="xs muted">Sign here or in Off-Season</span></div>`;
+    html += `<div class="section-title"><span>${esIcon('lantern', 'gold')} Backside Wire · Free-Agent Pool</span><span class="xs muted">Instant hire · Fit adjusts Loyalty</span></div>`;
     G.freeJockeys.slice(0, 6).forEach(j => html += renderJockeyCard(j, false));
   } else {
     html += `
@@ -17117,6 +18355,7 @@ function renderJockeyCard(j, owned) {
   const ovr = jockeyOVR(j);
   const retainerCost = getJockeySignCost(j);
   const vanceDisc = !owned && hasHouseFavor('vance');
+  const fit = evalJockeyFit(j, getBarnProfile('player', G));
   const bondedMounts = owned ? getJockeyBondedHorses(j.id) : [];
   const isRetained = Boolean(owned && (j.retained || (G && G.retainedJockeyId === j.id)));
   const retainerSlotOpen = !G.retainedJockeyId;
@@ -17126,6 +18365,10 @@ function renderJockeyCard(j, owned) {
     ? (jOutlook.type === 'breakout'
       ? `<span class="outlook-pill outlook-up" title="Harlan spotted a dawn breakout — major Off-Season craft jump incoming">↗ Finding Another Gear</span>`
       : `<span class="outlook-pill outlook-down" title="Harlan spotted heavy strain — sharp Off-Season slide incoming">↘ Heavy in the Legs</span>`)
+    : '';
+  const prefPills = (j.prefs || []).map(pid => `<span class="sr-chip sr-tag-pref" title="${escapeHtml(JOCKEY_PREFS[pid]?.hint || '')}">${escapeHtml(JOCKEY_PREFS[pid]?.label || pid)}</span>`).join('');
+  const fitLoyaltyHint = !owned
+    ? (fit.tier === 'strong' ? ' · <span class="green">+10 Loyalty</span>' : (fit.tier === 'cold' ? ' · <span class="crimson">-8 Loyalty</span>' : ''))
     : '';
   return `
     <div class="card card-leather ${isRetained ? 'card-gold' : ''}">
@@ -17142,6 +18385,11 @@ function renderJockeyCard(j, owned) {
             <span class="badge ${mCls}">${j.morality}</span>
           </div>
           <div class="xs muted" style="margin-top:2px;">${j.discipline} · Age ${j.age || 28} · ${j.wins || 0}W${j.majorsWon ? ` (${j.majorsWon}M)` : ''} · ${j.seasonsRaced || 0} Ssn</div>
+          <div class="row wrap" style="gap:4px; margin-top:4px;">
+            ${prefPills}
+            <span class="sr-chip ${fit.cls}">${fit.label}</span>
+            ${!owned && j.ringDiscounted ? `<span class="sr-chip sr-tag-need">Ring Drop -20%</span>` : ''}
+          </div>
           <div class="grid3" style="margin-top:6px;">
             <div class="stat-box" style="padding:5px 3px;"><div class="k">Hands</div><div class="v" style="font-size:13px;">${j.hands}</div></div>
             <div class="stat-box" style="padding:5px 3px;"><div class="k">Nerve</div><div class="v" style="font-size:13px;">${j.nerve}</div></div>
@@ -17161,7 +18409,7 @@ function renderJockeyCard(j, owned) {
         <div><strong class="crimson">Flaw (${j.quirk.name}):</strong> ${j.quirk.desc}</div>
       </div>
       <div class="between" style="margin-top:7px; gap:6px; flex-wrap:wrap;">
-        <span class="xs muted">Loyalty: <strong class="${(j.loyalty || 0) >= 70 ? 'teal' : ''}">${j.loyalty}%</strong> · ${owned ? (isRetained ? 'Retained ($1,200/yr)' : ((j.loyalty || 0) < 70 ? 'Needs 70% Loyalty to Retain' : (retainerSlotOpen ? 'Retainer Eligible' : '1/1 Retainer Slot Full'))) : `Signing: ${fmt$(retainerCost)}${vanceDisc ? ' <span class="teal">(Vance -20%)</span>' : ''}`}</span>
+        <span class="xs muted">Loyalty: <strong class="${(j.loyalty || 0) >= 70 ? 'teal' : ''}">${j.loyalty}%</strong> · ${owned ? (isRetained ? 'Retained ($1,200/yr)' : ((j.loyalty || 0) < 70 ? 'Needs 70% Loyalty to Retain' : (retainerSlotOpen ? 'Retainer Eligible' : '1/1 Retainer Slot Full'))) : `Signing: ${fmt$(retainerCost)}${vanceDisc ? ' <span class="teal">(Vance -20%)</span>' : ''}${fitLoyaltyHint}`}</span>
         <div class="row" style="gap:5px;">
           ${owned ? (
             isRetained
@@ -17199,10 +18447,15 @@ function signJockey(id) {
   const j = G.freeJockeys[idx];
   const cost = getJockeySignCost(j);
   if (G.cash < cost) return toast(`Not enough cash for signing retainer (${fmt$(cost)}).`);
+  const fit = evalJockeyFit(j, getBarnProfile('player', G));
   G.cash -= cost; j.houseId = 'player';
+  if (fit.tier === 'strong') j.loyalty = clamp((Number(j.loyalty) || 55) + 10, 1, 100);
+  else if (fit.tier === 'cold') j.loyalty = clamp((Number(j.loyalty) || 55) - 8, 1, 100);
   ensureJockeySchema(j, 'player', G.retainedJockeyId);
   G.jockeys.push(G.freeJockeys.splice(idx, 1)[0]);
-  saveGame(false); renderAll(); refreshActiveSheet(); toast(`Signed ${j.name} for ${fmt$(cost)}.`);
+  saveGame(false); renderAll(); refreshActiveSheet();
+  const fitNote = fit.tier === 'strong' ? ' (★ Strong Fit: +10 Loyalty)' : (fit.tier === 'cold' ? ' (✕ Poor Fit: -8 Loyalty)' : '');
+  toast(`Signed ${j.name} for ${fmt$(cost)}${fitNote}.`);
 }
 
 function releaseJockey(id) {
@@ -18367,7 +19620,22 @@ const ES = {
   evaluateLateSeasonHarlanTells,
   applyBarnVetRehab,
   applyOffSeasonProgression,
-  renderOffSeasonBarnReportHTML
+  renderOffSeasonBarnReportHTML,
+  JOCKEY_PREFS,
+  SALES_RING_CONSIGNORS,
+  evalConsignorHandshake,
+  evalJockeyFit,
+  ensureSalesRingState,
+  generateSalesRingWindow,
+  autoResolveSalesRingWindow,
+  syncSalesRingCadence,
+  openSalesRingModal,
+  setSalesRingBid,
+  setSalesRingKicker,
+  submitSalesRingHorseBid,
+  passSalesRingHorseLot,
+  toggleSalesRingJockeyVouch,
+  submitSalesRingJockeyPitch
 };
 window.ES = ES;
 
@@ -20646,6 +21914,7 @@ function closeRaceOverlay() {
     ensureCommissionLobby();
     currentTab = 'agenda';
     generateAuctionLots();
+    syncSalesRingCadence(G);
   } else {
     G.week++;
     setupRaceWeek();
@@ -21013,6 +22282,7 @@ function startNextSeason() {
   if (!G.offSeasonChecklist || !G.offSeasonChecklist.reckoningDone) {
     return toast('Complete The Reckoning (Land Note & Upkeep) before starting the next season.');
   }
+  autoResolveSalesRingWindow(G);
   G.season++;
   G.week = 1;
   G.seasonHustlesUsed = 0;
