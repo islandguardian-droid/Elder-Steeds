@@ -3056,7 +3056,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.15</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.8.16</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3138,7 +3138,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.8.15';
+const APP_VERSION = 'v1.8.16';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -10237,6 +10237,7 @@ function refreshActiveSheet() {
   else if (activeSheet.type === 'auction-gala') openAuctionGalaModal();
   else if (activeSheet.type === 'marital-ultimatum') openMaritalUltimatumModal();
   else if (activeSheet.type === 'scout') openScoutModal(activeSheet.horseId, activeSheet.jockeyId, activeSheet.lane);
+  else if (activeSheet.type === 'train') openTrainModal(activeSheet.horseId);
   else if (activeSheet.type === 'foreman') openForemanModal();
 }
 
@@ -10245,6 +10246,7 @@ let legendsModalTab = 'derby';
 
 function openSheet(name) {
   if (name === 'foreman') return openForemanModal();
+  if (name === 'train') return openTrainModal();
   activeSheet = name;
   if (name === 'dilemma') {
     dilemmaIntelTab = 'involved';
@@ -10834,10 +10836,23 @@ function buildForemanBrief(st) {
   }
 
   // 2. Weekly Training Open (1x/wk) or 90 Training Ceiling Gold Note
-  if (!offSeason && wr && activeHorse) {
+  if (!offSeason && wr && horses.length > 0) {
     const coreStats = ['burst', 'speed', 'stamina', 'grit'];
-    const allAtCap = coreStats.every(k => (Number(activeHorse[k]) || 0) >= 90);
-    if (allAtCap) {
+    const activeAllAtCap = Boolean(activeHorse && coreStats.every(k => (Number(activeHorse[k]) || 0) >= 90));
+    const preferredTrainHorse = (activeHorse && !activeAllAtCap)
+      ? activeHorse
+      : (horses.find(hh => hh && coreStats.some(k => (Number(hh[k]) || 0) < 90)) || null);
+    if (!st.weeklyTrained && ap >= 1 && cash >= 240 && preferredTrainHorse) {
+      items.push({
+        id: 'weekly_training_open',
+        severity: 'amber',
+        badge: 'TRAINING',
+        title: `Weekly Training Open (1×/wk) — ${preferredTrainHorse.name}`,
+        body: `You have ${ap} AP and cash on hand for a targeted stat drill and -${hasFavorPure('danforth') ? 13 : 10}% fatigue recovery.`,
+        actionLabel: 'Train →',
+        actionTarget: 'train'
+      });
+    } else if (activeHorse && activeAllAtCap) {
       items.push({
         id: 'training_ceiling_90',
         severity: 'gold',
@@ -10846,16 +10861,6 @@ function buildForemanBrief(st) {
         body: `All 4 core stats are 90+. Push 91–99 through Breeding, Crowned Blood, or Rite Cellar Grafts.`,
         actionLabel: 'Stable →',
         actionTarget: 'stable'
-      });
-    } else if (!st.weeklyTrained && ap >= 1 && cash >= 240) {
-      items.push({
-        id: 'weekly_training_open',
-        severity: 'amber',
-        badge: 'TRAINING',
-        title: `Weekly Training Open (1×/wk) — ${activeHorse.name}`,
-        body: `You have ${ap} AP and cash on hand for this week’s training session and -10% fatigue recovery.`,
-        actionLabel: 'Weekly Ops →',
-        actionTarget: 'ops'
       });
     }
   }
@@ -11043,6 +11048,13 @@ function renderForemanStripHTML(st = G) {
 
 function foremanJump(target) {
   closeModal(true);
+  if (target === 'train') {
+    currentTab = 'agenda';
+    renderAll();
+    if (G && G.offSeasonPhase > 0) openSheet('os-reckoning');
+    else openTrainModal();
+    return;
+  }
   if (target === 'ops') {
     currentTab = 'agenda';
     renderAll();
@@ -12283,7 +12295,7 @@ function buildOpsSheet() {
 
     <div class="section-title" style="margin-top:2px;"><span>Legal Prep (${mcActive ? '1 AP · Guards 0 AP' : '1 AP Each'})</span></div>
     <div class="grid2" style="margin-bottom:8px;">
-      <button class="btn btn-sm" ${G.ap<1 || trainedThisWeek || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('train')">${esIcon('horseshoe')} ${trainedThisWeek ? 'Trained This Week' : `Train Runner (${fmt$(trainCost)})`}</button>
+      <button class="btn btn-sm ${(!trainedThisWeek && G.ap >= 1 && G.cash >= trainCost && G.horses.length > 0) ? 'btn-gold' : ''}" ${!G.horses.length ? 'disabled' : ''} onclick="ES.openTrainModal()">${esIcon('horseshoe')} ${trainedThisWeek ? 'Trained This Week (1/1)' : `Train Runner (${fmt$(trainCost)})`}</button>
       <button class="btn btn-sm ${mcActive ? 'btn-teal' : ''}" ${(!mcActive && G.ap<1)?'disabled':''} onclick="doPaddockOp('guards')">${esIcon('shield')} Stall Guards (${fmt$(guardCost)}${mcActive ? ' · 0 AP' : ''})</button>
       <button class="btn btn-sm btn-teal" ${G.ap<1 || wr.weatherTack || wr.playerQualified===false?'disabled':''} onclick="doPaddockOp('tack')">${esIcon('weather')} Weather Tack (${fmt$(tackCost)})</button>
       <button class="btn btn-sm btn-gold" ${G.ap<1 || wr.commissionBribed?'disabled':''} onclick="doPaddockOp('bribe')">${esIcon('gavel')} Bribe Steward (${fmt$(bribeCost)})${castaigneActive?'*':''}</button>
@@ -12918,30 +12930,209 @@ function resolveDilemma(choice) {
   renderAll();
 }
 
+const TRAIN_DRILLS = [
+  { stat: 'burst', name: 'Gate Drills', statLabel: 'Burst', distTag: '6F Sprint' },
+  { stat: 'speed', name: 'Breezing', statLabel: 'Speed', distTag: '6F · 1M' },
+  { stat: 'stamina', name: 'Distance Gallop', statLabel: 'Stamina', distTag: '1M · 1¼M' },
+  { stat: 'grit', name: 'Rail & Mud Work', statLabel: 'Grit', distTag: '1¼M · Wet' }
+];
+
+function getTrainStatStep(curVal) {
+  const v = Math.round(Number(curVal) || 0);
+  if (v >= 90) return 0;
+  const step = v < 72 ? 3 : (v <= 82 ? 2 : 1);
+  return Math.min(90, v + step) - v;
+}
+
+function openTrainModal(selectedHorseId = null) {
+  if (!G || !Array.isArray(G.horses) || !G.horses.length) {
+    return toast('No active horses in the barn to train.');
+  }
+  const horses = G.horses.filter(Boolean);
+  const enteredId = (G.weeklyRace && G.weeklyRace.playerHorseId) || null;
+  const h = (selectedHorseId ? horses.find(x => x.id === selectedHorseId) : null)
+    || (enteredId ? horses.find(x => x.id === enteredId) : null)
+    || horses[0];
+  if (!h) return toast('No active horses in the barn to train.');
+
+  const trainCost = getUpkeepCost(240);
+  const trainedThisWeek = Boolean(G.weeklyTrained);
+  const noAP = (G.ap || 0) < 1;
+  const noCash = (G.cash || 0) < trainCost;
+  const globalBlocked = trainedThisWeek || noAP || noCash;
+  const fatHeal = hasHouseFavor('danforth') ? 13 : 10;
+  const fatNote = fatHeal === 13 ? `-${fatHeal}% Danforth fatigue` : `-${fatHeal}% fatigue`;
+  const allCapped = TRAIN_DRILLS.every(d => (Number(h[d.stat]) || 0) >= 90);
+  const curFat = Math.max(0, Math.round(Number(h.fatigue) || 0));
+
+  let blockReason = '';
+  if (trainedThisWeek) blockReason = 'Trained This Week (1/1) — next drill opens after race day.';
+  else if (noAP) blockReason = 'Out of Action Points (0 / 2 AP left this week).';
+  else if (noCash) blockReason = `Need ${fmt$(trainCost)} cash for a trackside drill (Cash: ${fmt$(G.cash)}).`;
+
+  const selectorHtml = horses.length >= 2 ? `
+    <div style="display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; -webkit-overflow-scrolling:touch;">
+      ${horses.map(hh => {
+        const isSel = hh.id === h.id;
+        const isEnt = Boolean(enteredId && hh.id === enteredId);
+        return `
+          <button type="button" class="btn btn-xs ${isSel ? 'btn-gold' : ''}" style="flex-shrink:0; white-space:nowrap; display:inline-flex; align-items:center; gap:5px;" onclick="ES.openTrainModal('${hh.id}')">
+            <span>${escapeHtml(hh.name)}</span>
+            <span class="mono" style="opacity:0.9;">OVR ${horseOVR(hh)} · ${Math.round(Number(hh.fatigue) || 0)}%</span>
+            ${isEnt ? '<span class="badge badge-teal" style="padding:1px 4px; font-size:8.5px;">Entered</span>' : ''}
+          </button>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  const drillsHtml = TRAIN_DRILLS.map(d => {
+    const curVal = Math.round(Number(h[d.stat]) || 50);
+    const capped = curVal >= 90;
+    const gain = getTrainStatStep(curVal);
+    const nextVal = capped ? curVal : Math.min(90, curVal + gain);
+    const disabled = globalBlocked || capped;
+    return `
+      <button type="button" class="card" style="width:100%; text-align:left; padding:10px 11px; margin-bottom:7px; cursor:${disabled ? 'not-allowed' : 'pointer'}; opacity:${disabled ? '0.62' : '1'}; border:1px solid ${disabled ? 'var(--border)' : 'rgba(212,162,76,0.42)'};" ${disabled ? 'disabled' : ''} onclick="ES.trainRunner('${d.stat}', '${h.id}')">
+        <div class="between" style="gap:6px; align-items:center;">
+          <div class="row wrap" style="gap:6px; align-items:center;">
+            <strong class="small" style="color:var(--cream);">${d.name}</strong>
+            <span class="badge" style="font-size:9px; padding:1px 6px;">${d.distTag}</span>
+          </div>
+          ${capped
+            ? '<span class="badge" style="font-size:9.5px; opacity:0.85;">90 Cap — Breed/Graft Only</span>'
+            : `<span class="badge badge-gold mono" style="font-size:10.5px;">${d.statLabel} ${curVal} → ${nextVal} (+${gain})</span>`}
+        </div>
+        <div class="between xs muted" style="margin-top:5px; gap:6px;">
+          <span>${capped ? `${d.statLabel} ${curVal} (ceiling reached)` : `Targets ${d.statLabel} · ${fatNote}`}</span>
+          <span class="mono">${fmt$(trainCost)} · 1 AP</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  activeSheet = { type: 'train', horseId: h.id };
+  openModal(`
+    ${sheetHeader(`${esIcon('horseshoe', 'gold')} Trackside Training`, `${fmt$(trainCost)} · 1 AP · ${trainedThisWeek ? 'Trained (1/1)' : '0/1 Used This Week'} · Cash ${fmt$(G.cash)}`)}
+    ${selectorHtml}
+    <div class="card card-leather" style="padding:9px 11px; margin-bottom:9px;">
+      <div class="between" style="gap:6px;">
+        <div class="row wrap" style="gap:5px; align-items:center;">
+          <strong class="serif gold" style="font-size:14.5px;">${escapeHtml(h.name)}</strong>
+          ${(enteredId && h.id === enteredId) ? '<span class="badge badge-teal">Entered</span>' : '<span class="badge">Barn</span>'}
+        </div>
+        <span class="xs mono muted">OVR <strong style="color:var(--cream);">${horseOVR(h)}</strong> · Fatigue <strong class="${curFat >= 40 ? 'crimson' : 'green'}">${curFat}%</strong></span>
+      </div>
+      <div class="xs muted" style="margin-top:4px;">Pick one targeted drill (1×/wk max across your barn). Diminishing gains: +3 (&lt;72), +2 (72–82), +1 (83–89), 90 ceiling.</div>
+    </div>
+
+    ${blockReason ? `<div class="explainer-box xs" style="border-color:rgba(184,58,58,0.48); margin:0 0 9px;"><strong class="crimson">${esIcon('alert')} ${blockReason}</strong></div>` : ''}
+    ${allCapped ? `<div class="explainer-box xs" style="border-color:rgba(212,162,76,0.45); margin:0 0 9px;"><strong class="gold">90 Training Ceiling Reached:</strong> All 4 stats reached the 90 training ceiling — 91–99 requires Breeding, Crowned Blood, or Grafts.</div>` : ''}
+
+    ${drillsHtml}
+
+    ${(allCapped && curFat > 0) ? `
+      <button type="button" class="btn btn-sm btn-teal btn-block" style="margin-top:2px; margin-bottom:8px;" ${globalBlocked ? 'disabled' : ''} onclick="ES.trainRunner('recovery', '${h.id}')">
+        ${esIcon('horseshoe')} Light Recovery Gallop (Fatigue Only · -${fatHeal}% Fatigue · ${fmt$(trainCost)} · 1 AP)
+      </button>
+    ` : ''}
+
+    <div class="grid2" style="gap:8px; margin-top:4px;">
+      <button type="button" class="btn btn-sm" onclick="openSheet('ops')">← Weekly Ops</button>
+      <button type="button" class="btn btn-sm" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+function trainRunner(statKey = null, horseId = null) {
+  if (!G || !Array.isArray(G.horses) || !G.horses.length) return false;
+  if (G.weeklyTrained) {
+    toast('Already trained a runner this week (1×/week max).');
+    return false;
+  }
+  if ((G.ap || 0) < 1) {
+    toast('No Action Points left this week.');
+    return false;
+  }
+  const cost = getUpkeepCost(240);
+  if ((G.cash || 0) < cost) {
+    toast(`Need ${fmt$(cost)}.`);
+    return false;
+  }
+  const enteredId = (G.weeklyRace && G.weeklyRace.playerHorseId) || null;
+  const h = horseId
+    ? G.horses.find(x => x && x.id === horseId)
+    : (G.horses.find(x => x && x.id === enteredId) || G.horses[0]);
+  if (!h) return false;
+
+  const coreStats = ['burst', 'speed', 'stamina', 'grit'];
+  const curFat = Math.max(0, Math.round(Number(h.fatigue) || 0));
+  let chosenStat = null;
+
+  if (statKey === 'recovery') {
+    if (curFat <= 0) {
+      toast(`${h.name} is already at 0% fatigue.`);
+      return false;
+    }
+    chosenStat = 'recovery';
+  } else if (statKey !== null && statKey !== undefined && statKey !== '') {
+    if (!coreStats.includes(statKey)) return false;
+    const curVal = Math.round(Number(h[statKey]) || 50);
+    if (curVal >= 90) {
+      toast(`${h.name}’s ${statKey.toUpperCase()} is already at the 90 Training Ceiling — 91–99 requires Breeding, Crowned Blood, or Grafts.`);
+      return false;
+    }
+    chosenStat = statKey;
+  } else {
+    const uncapped = coreStats.filter(k => (Number(h[k]) || 0) < 90);
+    if (uncapped.length > 0) {
+      chosenStat = pick(uncapped);
+    } else if (curFat > 0) {
+      chosenStat = 'recovery';
+    } else {
+      toast(`${h.name} reached the 90 Training Ceiling on all 4 stats (0% fatigue).`);
+      return false;
+    }
+  }
+
+  G.cash -= cost;
+  G.ap--;
+  G.weeklyTrained = true;
+  const fatHeal = hasHouseFavor('danforth') ? 13 : 10;
+  h.fatigue = Math.max(0, curFat - fatHeal);
+  nudgeEthos({ code: (G.week % 2 === 0 ? -1 : 0), ranch: (G.week % 2 === 0 ? -1 : 0) });
+
+  let msg = '';
+  if (chosenStat === 'recovery') {
+    msg = `Light Recovery Gallop: ${h.name} -${fatHeal}% Fatigue (now ${h.fatigue}%)`;
+  } else {
+    const curVal = Math.round(Number(h[chosenStat]) || 50);
+    const gain = getTrainStatStep(curVal);
+    const nextVal = Math.min(90, curVal + gain);
+    h[chosenStat] = nextVal;
+    const drill = TRAIN_DRILLS.find(d => d.stat === chosenStat) || { name: 'Trackside Drill', statLabel: chosenStat.toUpperCase() };
+    msg = `${drill.name}: ${h.name} +${nextVal - curVal} ${drill.statLabel} (${nextVal}), -${fatHeal}% Fatigue`;
+  }
+
+  SFX.ticketPunch();
+  recalcOdds();
+  saveGame(false);
+  if (activeSheet && activeSheet.type === 'train') {
+    closeModal(true);
+    renderAll();
+  } else {
+    renderAll();
+    refreshActiveSheet();
+  }
+  toast(msg);
+  return true;
+}
+
 function doPaddockOp(op) {
+  if (op === 'train') return trainRunner();
   const mcGuardFreeAP = op === 'guards' && hasHouseFavor('mcallister');
   if (!mcGuardFreeAP && G.ap < 1) return toast('No Action Points left this week.');
-  if (op === 'train') {
-    if (G.weeklyTrained) return toast('Already trained a runner this week (1×/week max).');
-    const cost = getUpkeepCost(240);
-    if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
-    const h = G.horses.find(x => x.id === G.weeklyRace.playerHorseId);
-    if (!h) return;
-    G.cash -= cost; G.ap--; G.weeklyTrained = true;
-    const stat = pick(['burst','speed','stamina','grit']);
-    const curVal = h[stat] || 50;
-    const trainCap = 90;
-    const stepGain = curVal < 72 ? 3 : (curVal <= 82 ? 2 : (curVal <= 89 ? 1 : 0));
-    const nextVal = curVal >= trainCap ? curVal : Math.min(trainCap, curVal + stepGain);
-    const actualGain = Math.max(0, nextVal - curVal);
-    h[stat] = nextVal;
-    const fatHeal = hasHouseFavor('danforth') ? 13 : 10;
-    h.fatigue = Math.max(0, h.fatigue - fatHeal);
-    nudgeEthos({ code: (G.week % 2 === 0 ? -1 : 0), ranch: (G.week % 2 === 0 ? -1 : 0) });
-    toast(actualGain > 0
-      ? `${h.name} gained +${actualGain} ${stat.toUpperCase()} (${nextVal}/90 Train Cap) & -${fatHeal}% fatigue!`
-      : `${h.name}’s ${stat.toUpperCase()} reached the 90 Training Ceiling (${curVal}) — recovered -${fatHeal}% fatigue! (91–99 requires Breeding, Crowned Blood, or Grafts.)`);
-  } else if (op === 'guards') {
+  if (op === 'guards') {
     const cost = getStallGuardCost();
     if (G.cash < cost) return toast(`Need ${fmt$(cost)}.`);
     G.cash -= cost;
@@ -15379,7 +15570,9 @@ const ES = {
   confirmPrivateSale,
   getHorseMarketValuation,
   getHorsePrivateSaleOffer,
-  getNoteExtensionInfo
+  getNoteExtensionInfo,
+  openTrainModal,
+  trainRunner
 };
 window.ES = ES;
 
