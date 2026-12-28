@@ -3380,7 +3380,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.2</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.5</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3462,7 +3462,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.2';
+const APP_VERSION = 'v1.9.5';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -3844,7 +3844,7 @@ function renderJockeyPortraitSVG(jockey, size = 56) {
 }
 
 /* ==========================================================================
-   1B. INLINE WEB AUDIO SFX MODULE (ZERO EXTERNAL ASSETS)
+   1B. INLINE WEB AUDIO SFX & RACE SOUNDSCAPES MODULE (ZERO EXTERNAL ASSETS)
    ========================================================================== */
 const SFX = (() => {
   const MUTE_KEY = 'elder_steeds_sfx_muted';
@@ -3854,6 +3854,11 @@ const SFX = (() => {
   let hoofTimer = null;
   let hoofStep = 0;
   let hoofRate = 1;
+  let ambienceSession = null;
+  let lastAmbience = null;
+  let hoofAccum = 0;
+  let hoofStrideIdx = 0;
+  let ambienceClock = 0;
 
   try { muted = localStorage.getItem(MUTE_KEY) === '1'; } catch (e) {}
 
@@ -3867,10 +3872,30 @@ const SFX = (() => {
       }
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (!noiseBuf && ctx) {
-        const len = Math.floor(ctx.sampleRate * 0.25);
+        // Lazily cache ONE reusable 2-second pink/white noise buffer for all beds & hoof thuds
+        const len = Math.floor(ctx.sampleRate * 2.0);
         noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
-        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+          const sample = pink * 0.62 + white * 0.38;
+          data[i] = sample > 1 ? 1 : (sample < -1 ? -1 : sample);
+        }
+        // Seamless loop crossfade to prevent clicks on buffer wrap
+        const fade = Math.min(256, Math.floor(len / 8));
+        for (let i = 0; i < fade; i++) {
+          const k = i / fade;
+          data[len - fade + i] = data[len - fade + i] * (1 - k) + data[i] * k;
+        }
       }
       return ctx;
     } catch (e) {
@@ -3890,17 +3915,302 @@ const SFX = (() => {
     if (!muted) ensureCtx();
   }
 
+  function teardownAmbienceSession(sess, immediate) {
+    if (!sess || sess.stopped) return;
+    sess.stopped = true;
+    const c = ctx;
+    const cleanup = () => {
+      sess.sources.forEach(s => {
+        try { s.stop(); } catch (e) {}
+        try { s.disconnect(); } catch (e) {}
+      });
+      sess.nodes.forEach(n => {
+        try { n.disconnect(); } catch (e) {}
+      });
+      sess.sources.length = 0;
+      sess.nodes.length = 0;
+    };
+    if (c && sess.masterGain && !immediate) {
+      try {
+        const now = c.currentTime;
+        sess.masterGain.gain.cancelScheduledValues(now);
+        sess.masterGain.gain.setValueAtTime(Math.max(0.0001, sess.masterGain.gain.value || 0.0001), now);
+        sess.masterGain.gain.setTargetAtTime(0.0001, now, 0.055);
+        setTimeout(cleanup, 260);
+        return;
+      } catch (e) {}
+    }
+    cleanup();
+  }
+
+  function stopRaceAmbience(clearConfig = true) {
+    stopHoofLoop();
+    if (clearConfig) lastAmbience = null;
+    if (ambienceSession) {
+      const prev = ambienceSession;
+      ambienceSession = null;
+      teardownAmbienceSession(prev, false);
+    }
+  }
+
+  function startRaceAmbience(weather = 'Fast Dirt', isGrudge = false) {
+    const weatherStr = String(weather || 'Fast Dirt');
+    const grudgeFlag = Boolean(isGrudge);
+    lastAmbience = { weather: weatherStr, isGrudge: grudgeFlag };
+    if (ambienceSession) {
+      const prev = ambienceSession;
+      ambienceSession = null;
+      teardownAmbienceSession(prev, false);
+    }
+    hoofAccum = 0;
+    hoofStrideIdx = 0;
+    ambienceClock = 0;
+    if (muted) return;
+
+    const c = ensureCtx();
+    if (!c || !noiseBuf) return;
+
+    try {
+      const now = c.currentTime;
+      const w = weatherStr.toLowerCase();
+      const isRainMud = w.includes('rain') || w.includes('mud');
+      const isFogWind = !isRainMud && (grudgeFlag || w.includes('fog') || w.includes('mist') || w.includes('overcast'));
+      const mode = isRainMud ? 'rain' : (isFogWind ? 'wind' : 'dry');
+
+      const masterGain = c.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.linearRampToValueAtTime(1.0, now + 0.18);
+      masterGain.connect(c.destination);
+
+      const sources = [];
+      const nodes = [masterGain];
+
+      // Layer 1: Ambient Weather & Track Bed
+      const bedSrc = c.createBufferSource();
+      bedSrc.buffer = noiseBuf;
+      bedSrc.loop = true;
+
+      const bedFilter = c.createBiquadFilter();
+      const bedGain = c.createGain();
+      let shimmerGain = null;
+
+      if (mode === 'rain') {
+        bedFilter.type = 'bandpass';
+        bedFilter.frequency.setValueAtTime(1100, now);
+        bedFilter.Q.setValueAtTime(0.85, now);
+        bedGain.gain.setValueAtTime(0.0001, now);
+        bedGain.gain.setTargetAtTime(0.056, now, 0.25);
+
+        const hpFilter = c.createBiquadFilter();
+        hpFilter.type = 'highpass';
+        hpFilter.frequency.setValueAtTime(3200, now);
+        shimmerGain = c.createGain();
+        shimmerGain.gain.setValueAtTime(0.0001, now);
+        shimmerGain.gain.setTargetAtTime(0.014, now, 0.3);
+
+        bedSrc.connect(hpFilter);
+        hpFilter.connect(shimmerGain);
+        shimmerGain.connect(masterGain);
+        nodes.push(hpFilter, shimmerGain);
+      } else if (mode === 'wind') {
+        bedFilter.type = 'lowpass';
+        bedFilter.frequency.setValueAtTime(320, now);
+        bedFilter.Q.setValueAtTime(1.15, now);
+        bedGain.gain.setValueAtTime(0.0001, now);
+        bedGain.gain.setTargetAtTime(0.052, now, 0.35);
+      } else {
+        bedFilter.type = 'bandpass';
+        bedFilter.frequency.setValueAtTime(450, now);
+        bedFilter.Q.setValueAtTime(0.7, now);
+        bedGain.gain.setValueAtTime(0.0001, now);
+        bedGain.gain.setTargetAtTime(0.025, now, 0.3);
+      }
+
+      bedSrc.connect(bedFilter);
+      bedFilter.connect(bedGain);
+      bedGain.connect(masterGain);
+      bedSrc.start(now, Math.random() * 0.8);
+      sources.push(bedSrc);
+      nodes.push(bedFilter, bedGain);
+
+      // Layer 3: Stretch-Drive Grandstand Crowd Roar (initialized silent)
+      const roarSrc = c.createBufferSource();
+      roarSrc.buffer = noiseBuf;
+      roarSrc.loop = true;
+
+      const roarFilter = c.createBiquadFilter();
+      roarFilter.type = 'bandpass';
+      roarFilter.frequency.setValueAtTime(750, now);
+      roarFilter.Q.setValueAtTime(1.1, now);
+
+      const roarGain = c.createGain();
+      roarGain.gain.setValueAtTime(0.0001, now);
+
+      roarSrc.connect(roarFilter);
+      roarFilter.connect(roarGain);
+      roarGain.connect(masterGain);
+      roarSrc.start(now, 0.9 + Math.random() * 0.9);
+      sources.push(roarSrc);
+      nodes.push(roarFilter, roarGain);
+
+      ambienceSession = {
+        stopped: false,
+        mode,
+        isRainMud,
+        masterGain,
+        bedFilter,
+        bedGain,
+        shimmerGain,
+        roarFilter,
+        roarGain,
+        sources,
+        nodes
+      };
+    } catch (e) {
+      ambienceSession = null;
+    }
+  }
+
+  // Layer 2: Soft noise-filtered dirt/mud hoofbeat thud
+  function playDirtHoofThud(isRainMud, accent, taper) {
+    if (muted || !ctx || ctx.state !== 'running' || !noiseBuf || taper <= 0.01) return;
+    try {
+      const c = ctx;
+      const t = c.currentTime;
+      const src = c.createBufferSource();
+      src.buffer = noiseBuf;
+
+      const flt = c.createBiquadFilter();
+      if (isRainMud) {
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(accent ? (325 + Math.random() * 55) : (260 + Math.random() * 45), t);
+        flt.Q.setValueAtTime(1.5, t);
+      } else {
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(accent ? (185 + Math.random() * 35) : (140 + Math.random() * 30), t);
+        flt.Q.setValueAtTime(1.3, t);
+      }
+
+      const g = c.createGain();
+      const peak = (accent ? 0.044 : 0.026) * taper;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(Math.max(0.0002, peak), t + 0.007);
+      g.gain.setTargetAtTime(0.0001, t + 0.014, 0.018);
+
+      src.connect(flt);
+      flt.connect(g);
+      g.connect(c.destination);
+      const offset = Math.random() * 1.6;
+      src.start(t, offset, 0.085);
+    } catch (e) {}
+  }
+
+  function tickRaceAudio(raceState, dt) {
+    if (muted || !raceState || raceState.finished) return;
+    if (!ctx || ctx.state !== 'running' || !noiseBuf) return;
+    const runners = raceState.runners;
+    if (!Array.isArray(runners) || !runners.length) return;
+
+    const rawDt = Math.max(0, Math.min(0.1, Number(dt) || 0));
+    ambienceClock += rawDt;
+    const now = ctx.currentTime;
+
+    // Fast O(N) scan for leader progress, 2nd-place progress, and active runners
+    let top1Prog = 0;
+    let top2Prog = 0;
+    let activeCount = 0;
+    for (let i = 0; i < runners.length; i++) {
+      const r = runners[i];
+      const p = typeof r.progress === 'number' ? r.progress : clamp((r.pos || 0) / 1000, 0, 1);
+      if (p >= top1Prog) {
+        top2Prog = top1Prog;
+        top1Prog = p;
+      } else if (p > top2Prog) {
+        top2Prog = p;
+      }
+      if (!r.finished) activeCount++;
+    }
+
+    const totalCount = runners.length;
+    const isRainMud = ambienceSession ? ambienceSession.isRainMud : false;
+
+    // Subtle weather bed modulation
+    if (ambienceSession && !ambienceSession.stopped) {
+      if (ambienceSession.mode === 'wind' && ambienceSession.bedFilter) {
+        const driftHz = 320 + Math.sin(ambienceClock * 0.42) * 85;
+        ambienceSession.bedFilter.frequency.setTargetAtTime(driftHz, now, 0.18);
+      } else if (ambienceSession.mode === 'rain' && ambienceSession.shimmerGain) {
+        const shimmer = 0.012 + 0.006 * (0.5 + 0.5 * Math.sin(ambienceClock * 1.9 + Math.cos(ambienceClock * 0.7)));
+        ambienceSession.shimmerGain.gain.setTargetAtTime(shimmer, now, 0.12);
+      }
+    }
+
+    // Speed-synced staggered double-beat dirt hoofbeat cadence
+    if (activeCount > 0) {
+      const wireTaper = top1Prog >= 0.995
+        ? (0.2 + 0.8 * (activeCount / totalCount))
+        : 1.0;
+      const speedRate = raceState.photoSlowMo
+        ? 0.38
+        : ((raceState.speedMult || 1) >= 2 ? 1.72 : 1.0);
+      hoofAccum += rawDt * speedRate;
+      const strideGaps = [0.095, 0.145, 0.24];
+      const targetGap = strideGaps[hoofStrideIdx % strideGaps.length];
+      if (hoofAccum >= targetGap) {
+        hoofAccum = Math.min(0.04, hoofAccum - targetGap);
+        const isAccent = (hoofStrideIdx % 3) === 0 || (hoofStrideIdx % 3) === 1;
+        playDirtHoofThud(isRainMud, (hoofStrideIdx % 3) === 1, wireTaper * (isAccent ? 1 : 0.75));
+        hoofStrideIdx++;
+      }
+    }
+
+    // Stretch-drive grandstand crowd roar (leader progress >= 0.72)
+    if (ambienceSession && !ambienceSession.stopped && ambienceSession.roarGain) {
+      let targetRoar = 0.0001;
+      let targetFreq = 750;
+      if (top1Prog >= 0.72) {
+        const stretchT = clamp((top1Prog - 0.72) / 0.28, 0, 1);
+        const leadGap = Math.max(0, top1Prog - top2Prog);
+        const isTight = leadGap < 0.04;
+        const isGrudge = Boolean(raceState.grudgeMode);
+        const wr = (!isGrudge && typeof G !== 'undefined' && G && G.weeklyRace) ? G.weeklyRace : null;
+        const isCrown = Boolean(
+          wr && (wr.crownLeg === 1 || wr.crownLeg === 2 || wr.crownLeg === 3)
+        ) || Boolean(!isGrudge && typeof G !== 'undefined' && G && (G.week === 4 || G.week === 8 || G.week === 12));
+
+        let gain = 0.012 + stretchT * 0.032;
+        if (isTight) gain += 0.024 * stretchT;
+        if (isCrown || isGrudge) gain += 0.022 * stretchT;
+        if (top1Prog >= 1.0) {
+          // Taper smoothly right after the wire
+          gain *= 0.38 * (activeCount / totalCount);
+        }
+        targetRoar = Math.max(0.0001, Math.min(0.092, gain));
+        targetFreq = 740 + stretchT * (isTight || isCrown || isGrudge ? 110 : 55);
+      }
+      ambienceSession.roarGain.gain.setTargetAtTime(targetRoar, now, 0.22);
+      if (ambienceSession.roarFilter) {
+        ambienceSession.roarFilter.frequency.setTargetAtTime(targetFreq, now, 0.25);
+      }
+    }
+  }
+
   function toggle() {
     muted = !muted;
     try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch (e) {}
     syncButtons();
     if (muted) {
-      stopHoofLoop();
+      stopRaceAmbience(false);
     } else {
       ensureCtx();
       ticketPunch();
       if (typeof raceEngine !== 'undefined' && raceEngine && !raceEngine.finished) {
-        startHoofLoop(raceEngine.speedMult || 1);
+        const isGrudge = Boolean(raceEngine.grudgeMode);
+        const wrNow = (isGrudge && raceEngine.grudgeCtx && raceEngine.grudgeCtx.raceCtx)
+          ? raceEngine.grudgeCtx.raceCtx
+          : ((typeof G !== 'undefined' && G && G.weeklyRace) ? G.weeklyRace : null);
+        const weatherNow = (lastAmbience && lastAmbience.weather) || (wrNow && wrNow.weather) || 'Fast Dirt';
+        startRaceAmbience(weatherNow, isGrudge);
       }
     }
   }
@@ -3929,58 +4239,8 @@ const SFX = (() => {
     });
   }
 
-  // Soft low-volume rhythmic dirt hoofbeat pulse
-  function playHoofBeat(accent) {
-    const c = ensureCtx();
-    if (!c || !noiseBuf) return;
-    const t = c.currentTime;
-    const osc = c.createOscillator();
-    const g = c.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(accent ? 92 : 76, t);
-    osc.frequency.exponentialRampToValueAtTime(42, t + 0.065);
-    const vol = accent ? 0.048 : 0.028;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
-    osc.connect(g);
-    g.connect(c.destination);
-    osc.start(t);
-    osc.stop(t + 0.08);
-
-    const src = c.createBufferSource();
-    src.buffer = noiseBuf;
-    const flt = c.createBiquadFilter();
-    flt.type = 'lowpass';
-    flt.frequency.setValueAtTime(accent ? 520 : 380, t);
-    const ng = c.createGain();
-    ng.gain.setValueAtTime(0.0001, t);
-    ng.gain.exponentialRampToValueAtTime(accent ? 0.022 : 0.013, t + 0.006);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
-    src.connect(flt);
-    flt.connect(ng);
-    ng.connect(c.destination);
-    src.start(t);
-    src.stop(t + 0.06);
-  }
-
-  function scheduleHoof() {
-    if (muted || !hoofTimer) return;
-    // 3-beat gallop cadence: da-da-DUM + short stride gap
-    const pattern = [120, 125, 225];
-    const isAccent = (hoofStep % 3) === 2;
-    playHoofBeat(isAccent);
-    const delay = Math.max(55, Math.round(pattern[hoofStep % 3] / Math.max(0.5, hoofRate)));
-    hoofStep++;
-    hoofTimer = setTimeout(scheduleHoof, delay);
-  }
-
   function startHoofLoop(speedMult = 1) {
-    stopHoofLoop();
     hoofRate = speedMult || 1;
-    if (muted) return;
-    hoofStep = 0;
-    hoofTimer = setTimeout(scheduleHoof, 240);
   }
 
   function updateHoofRate(speedMult = 1) {
@@ -4107,6 +4367,7 @@ const SFX = (() => {
 
   return {
     toggle, syncButtons, unlock,
+    startRaceAmbience, tickRaceAudio, stopRaceAmbience,
     postBell, startHoofLoop, updateHoofRate, stopHoofLoop,
     ticketPunch, sabotageThud, mythosChime, inquiryBuzzer, payoutChime
   };
@@ -7468,14 +7729,14 @@ function startGrudgeMatch(opts = {}) {
   canvas.height = Math.round(cssH * dpr);
 
   SFX.postBell();
-  SFX.startHoofLoop(1);
+  SFX.startRaceAmbience(raceCtx.weather || 'Fast Dirt', true);
   raceEngine.lastTs = performance.now();
   raceEngine.rafId = requestAnimationFrame(raceLoop);
   return true;
 }
 
 function settleGrudgeMatchResults(sorted) {
-  SFX.stopHoofLoop();
+  SFX.stopRaceAmbience();
   if (!raceEngine || !raceEngine.grudgeCtx || !Array.isArray(sorted) || !sorted.length) return null;
   const gc = raceEngine.grudgeCtx;
   const winner = sorted[0];
@@ -19827,7 +20088,7 @@ function startRaceBroadcast() {
   canvas.height = Math.round(cssH * dpr);
 
   SFX.postBell();
-  SFX.startHoofLoop(1);
+  SFX.startRaceAmbience(wr.weather || 'Fast Dirt', false);
 
   raceEngine.lastTs = performance.now();
   raceEngine.rafId = requestAnimationFrame(raceLoop);
@@ -19865,6 +20126,7 @@ function raceLoop(ts) {
   raceEngine.elapsed += dt;
 
   updateRacePhysics(dt);
+  SFX.tickRaceAudio(raceEngine, rawDt);
   drawRaceCanvas();
   updateRaceHUD();
 
@@ -19873,6 +20135,7 @@ function raceLoop(ts) {
     raceEngine.rafId = requestAnimationFrame(raceLoop);
   } else if (!raceEngine.finished) {
     raceEngine.finished = true;
+    SFX.stopRaceAmbience();
     if (raceEngine.grudgeMode) {
       settleGrudgeMatchResults(sortRaceRunners(raceEngine.runners));
     } else {
@@ -20396,6 +20659,15 @@ function drawRaceCanvas() {
   re.camX += (targetPos - re.camX) * 0.12;
 
   const wrDraw = (re.grudgeMode && re.grudgeCtx && re.grudgeCtx.raceCtx) ? re.grudgeCtx.raceCtx : (G.weeklyRace || { weather: 'Fast Dirt' });
+  const isGrudge = Boolean(re.grudgeMode);
+  const crownLeg = !isGrudge
+    ? (Number(wrDraw.crownLeg) || ((typeof G !== 'undefined' && G) ? (G.week === 4 ? 1 : G.week === 8 ? 2 : G.week === 12 ? 3 : 0) : 0))
+    : 0;
+  const isRedDirt = crownLeg === 1;
+  const isMiskatonic = crownLeg === 2;
+  const isDerby = crownLeg === 3;
+  const leadProg = sorted.length ? clamp((sorted[0].pos || 0) / 1000, 0, 1) : 0;
+
   const weather = (wrDraw.weather || '').toLowerCase();
   const isRain = weather.includes('rain');
   const isMud = isRain || weather.includes('mud');
@@ -20407,12 +20679,22 @@ function drawRaceCanvas() {
   const pxPerUnit = 3.2;
   const worldToScreen = wx => (wx - re.camX) * pxPerUnit + W * 0.68;
 
-  // 1. Deep Twilight Sky Gradient (Indigo-Amber Dusk during Twilight Grudge Match)
+  // 1. Sky Gradient (Event-specific palettes for Triple Crown & Twilight Grudge)
   const skyGrad = ctx.createLinearGradient(0, 0, 0, trackTop);
-  if (re.grudgeMode) {
+  if (isGrudge) {
     skyGrad.addColorStop(0, dip > 0 ? '#0b0918' : '#131126');
     skyGrad.addColorStop(0.55, dip > 0 ? '#241524' : '#3d2234');
     skyGrad.addColorStop(1, dip > 0 ? '#5c2d1c' : '#a85828');
+  } else if (isRedDirt) {
+    // Week 4 — Red Dirt Stakes: Dusty copper sunset gradient
+    skyGrad.addColorStop(0, dip > 0 ? '#140b10' : '#1e1017');
+    skyGrad.addColorStop(0.52, dip > 0 ? '#3a1a14' : '#652c1d');
+    skyGrad.addColorStop(1, dip > 0 ? '#6e341c' : '#c4652f');
+  } else if (isMiskatonic) {
+    // Week 8 — The Miskatonic: Deep slate-indigo moonlit sky
+    skyGrad.addColorStop(0, dip > 0 ? '#050812' : '#080e1d');
+    skyGrad.addColorStop(0.58, dip > 0 ? '#0e1629' : '#16223b');
+    skyGrad.addColorStop(1, dip > 0 ? '#182438' : '#263652');
   } else {
     skyGrad.addColorStop(0, dip > 0 ? '#09080f' : '#0e1017');
     skyGrad.addColorStop(0.6, dip > 0 ? '#120f19' : '#1b171b');
@@ -20420,6 +20702,29 @@ function drawRaceCanvas() {
   }
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, W, trackTop);
+
+  // Week 8 — Pale moon halo in upper moonlit sky
+  if (isMiskatonic) {
+    const mx = W * 0.81;
+    const my = 16;
+    const moonHalo = ctx.createRadialGradient(mx, my, 3, mx, my, 28);
+    moonHalo.addColorStop(0, `rgba(232, 240, 250, ${dip > 0 ? 0.22 : 0.38})`);
+    moonHalo.addColorStop(0.45, `rgba(176, 198, 228, ${dip > 0 ? 0.08 : 0.14})`);
+    moonHalo.addColorStop(1, 'rgba(176, 198, 228, 0)');
+    ctx.fillStyle = moonHalo;
+    ctx.beginPath();
+    ctx.arc(mx, my, 28, 0, Math.PI * 2);
+    ctx.fill();
+    // Crisp pale moon disc with subtle crescent shadow edge
+    ctx.fillStyle = dip > 0 ? '#b7c4d6' : '#e8eff7';
+    ctx.beginPath();
+    ctx.arc(mx, my, 6.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = dip > 0 ? '#0d1527' : '#142038';
+    ctx.beginPath();
+    ctx.arc(mx + 2.6, my - 1.2, 5.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // 2. Parallax Distant Desert / Mesa Silhouettes
   const drawMesaLayer = (scrollRate, baseH, color, seed) => {
@@ -20442,8 +20747,61 @@ function drawRaceCanvas() {
     ctx.closePath();
     ctx.fill();
   };
-  drawMesaLayer(0.14, 24, '#151214', 1);
-  drawMesaLayer(0.28, 17, '#1d1816', 2);
+  if (isRedDirt) {
+    // Week 4 — Layered crimson-ochre mesa silhouettes
+    drawMesaLayer(0.11, 29, dip > 0 ? '#321613' : '#572219', 1);
+    drawMesaLayer(0.20, 22, dip > 0 ? '#451d14' : '#7b331d', 3);
+    drawMesaLayer(0.32, 15, dip > 0 ? '#2b130f' : '#421a12', 2);
+  } else {
+    drawMesaLayer(0.14, 24, isMiskatonic ? '#101829' : '#151214', 1);
+    drawMesaLayer(0.28, 17, isMiskatonic ? '#162134' : '#1d1816', 2);
+  }
+
+  // Week 12 — Grand Caldera Derby: Grandstand Upper Rail & Gold-and-Burgundy Pennant Bunting
+  if (isDerby) {
+    const railY = 23;
+    ctx.fillStyle = 'rgba(18, 14, 16, 0.72)';
+    ctx.fillRect(0, railY - 2, W, trackTop - (railY - 2));
+    ctx.fillStyle = 'rgba(212, 162, 76, 0.55)';
+    ctx.fillRect(0, railY - 2, W, 1.5);
+
+    const buntSpan = 56;
+    const buntCam = re.camX * pxPerUnit * 0.45;
+    const firstBunt = Math.floor(buntCam / buntSpan) - 1;
+    const buntCount = Math.ceil(W / buntSpan) + 3;
+    for (let bi = 0; bi < buntCount; bi++) {
+      const idx = firstBunt + bi;
+      const bx0 = idx * buntSpan - buntCam;
+      const bx1 = bx0 + buntSpan;
+      const bMid = (bx0 + bx1) * 0.5;
+      // Scalloped cord
+      ctx.strokeStyle = 'rgba(224, 184, 102, 0.7)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(bx0, railY);
+      ctx.quadraticCurveTo(bMid, railY + 7, bx1, railY);
+      ctx.stroke();
+      // 4 crisp alternating gold & burgundy pennants per swag
+      for (let p = 0; p < 4; p++) {
+        const t0 = (p + 0.14) / 4;
+        const t1 = (p + 0.86) / 4;
+        const tm = (t0 + t1) * 0.5;
+        const px0 = bx0 + buntSpan * t0;
+        const px1 = bx0 + buntSpan * t1;
+        const pxm = bx0 + buntSpan * tm;
+        const sag0 = 4 * t0 * (1 - t0) * 3.5;
+        const sag1 = 4 * t1 * (1 - t1) * 3.5;
+        const sagM = 4 * tm * (1 - tm) * 3.5;
+        ctx.fillStyle = ((idx + p) & 1) === 0 ? '#d4a24c' : '#8f2331';
+        ctx.beginPath();
+        ctx.moveTo(px0, railY + sag0);
+        ctx.lineTo(px1, railY + sag1);
+        ctx.lineTo(pxm, railY + sagM + 7.2);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  }
 
   // 3. Distant Floodlight Towers + Soft Warm Light Cones
   const towerSpan = 165;
@@ -20481,6 +20839,10 @@ function drawRaceCanvas() {
     dirtGrad.addColorStop(0, '#221a15');
     dirtGrad.addColorStop(0.5, '#1d1612');
     dirtGrad.addColorStop(1, '#16110e');
+  } else if (isRedDirt) {
+    dirtGrad.addColorStop(0, '#44261a');
+    dirtGrad.addColorStop(0.5, '#381f15');
+    dirtGrad.addColorStop(1, '#29160f');
   } else {
     dirtGrad.addColorStop(0, '#36271d');
     dirtGrad.addColorStop(0.5, '#2d2018');
@@ -20506,7 +20868,7 @@ function drawRaceCanvas() {
   const grainSpan = 32;
   const firstGrain = Math.floor((re.camX * pxPerUnit - W) / grainSpan);
   const lastGrain = Math.ceil((re.camX * pxPerUnit + W) / grainSpan);
-  ctx.fillStyle = isMud ? 'rgba(10, 8, 6, 0.35)' : 'rgba(218, 186, 142, 0.08)';
+  ctx.fillStyle = isMud ? 'rgba(10, 8, 6, 0.35)' : (isRedDirt ? 'rgba(226, 136, 88, 0.11)' : 'rgba(218, 186, 142, 0.08)');
   for (let g = firstGrain; g <= lastGrain; g++) {
     const gx = g * grainSpan - re.camX * pxPerUnit + W * 0.68;
     if (gx < -10 || gx > W + 10) continue;
@@ -20560,22 +20922,29 @@ function drawRaceCanvas() {
     ctx.stroke();
   }
 
-  // 6. Scrolling Inner White Rail (behind runners) + Twilight Grudge Rail Lanterns
+  // 6. Scrolling Inner White Rail (behind runners) + Rail Lanterns (Grudge & Week 8 Miskatonic)
   const postSpan = 34;
-  const postOff = ((re.camX * pxPerUnit) % postSpan + postSpan) % postSpan;
+  const camPx = re.camX * pxPerUnit;
+  const firstPostIdx = Math.floor(camPx / postSpan) - 1;
+  const postCount = Math.ceil(W / postSpan) + 3;
+  const postOff = ((camPx) % postSpan + postSpan) % postSpan;
   ctx.fillStyle = 'rgba(0,0,0,0.35)';
   ctx.fillRect(0, trackTop + 2, W, 2.5);
   ctx.fillStyle = '#ddd6ca';
-  for (let px = -postOff; px <= W + postSpan; px += postSpan) {
+  for (let i = 0; i < postCount; i++) {
+    const postIdx = firstPostIdx + i;
+    const px = postIdx * postSpan - camPx;
     ctx.fillRect(px, trackTop - 4, 2, 7);
-    if (re.grudgeMode) {
-      const lGrad = ctx.createRadialGradient(px + 1, trackTop - 5, 0.5, px + 1, trackTop - 5, 11);
-      lGrad.addColorStop(0, 'rgba(246, 186, 86, 0.78)');
+    const drawLantern = isGrudge || (isMiskatonic && ((postIdx & 1) === 0));
+    if (drawLantern) {
+      const glowR = isMiskatonic ? 12.5 : 11;
+      const lGrad = ctx.createRadialGradient(px + 1, trackTop - 5, 0.5, px + 1, trackTop - 5, glowR);
+      lGrad.addColorStop(0, isMiskatonic ? 'rgba(250, 194, 92, 0.82)' : 'rgba(246, 186, 86, 0.78)');
       lGrad.addColorStop(0.45, 'rgba(218, 128, 46, 0.24)');
       lGrad.addColorStop(1, 'rgba(218, 128, 46, 0)');
       ctx.fillStyle = lGrad;
       ctx.beginPath();
-      ctx.arc(px + 1, trackTop - 5, 11, 0, Math.PI * 2);
+      ctx.arc(px + 1, trackTop - 5, glowR, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#f8d58b';
       ctx.fillRect(px - 0.5, trackTop - 6.5, 3, 2.2);
@@ -20584,6 +20953,29 @@ function drawRaceCanvas() {
   }
   ctx.fillStyle = '#f2ede4';
   ctx.fillRect(0, trackTop - 2, W, 2.6);
+
+  // Week 8 — Slow-drifting low translucent mist ribbons across the infield / upper track
+  if (isMiskatonic) {
+    ctx.save();
+    for (let m = 0; m < 3; m++) {
+      const mY = trackTop - 5 + m * 13;
+      const drift = (re.elapsed * (9 + m * 3.5) + m * 140) % (W + 180);
+      const startX = W + 90 - drift;
+      const rW = 115 + m * 24;
+      const mistGrad = ctx.createLinearGradient(startX - rW, mY, startX + rW, mY);
+      mistGrad.addColorStop(0, 'rgba(196, 214, 232, 0)');
+      mistGrad.addColorStop(0.5, `rgba(196, 214, 232, ${0.095 - m * 0.015})`);
+      mistGrad.addColorStop(1, 'rgba(196, 214, 232, 0)');
+      ctx.strokeStyle = mistGrad;
+      ctx.lineWidth = 7 + m * 2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(startX - rW, mY);
+      ctx.quadraticCurveTo(startX, mY + Math.sin(re.elapsed * 0.7 + m * 2) * 4, startX + rW, mY);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
   // Helper: safe rounded pill path
   const drawPill = (px, py, pw, ph, rad) => {
@@ -20735,18 +21127,35 @@ function drawRaceCanvas() {
     ctx.restore();
   };
 
-  // 7. Trailing Hoof Dust / Mud Spray Particles
+  // 7. Trailing Hoof Dust / Mud Spray Particles (Terracotta puffs on Week 4 Red Dirt Stakes)
   re.particles.forEach(p => {
     const sx = worldToScreen(p.x);
-    if (sx < -10 || sx > W + 10) return;
+    if (sx < -12 || sx > W + 12) return;
     const sy = trackTop + 4 + p.y * laneH + laneH * 0.5 + 6;
     const alpha = clamp(p.life / 0.45, 0, 1);
-    ctx.fillStyle = isMud
-      ? `rgba(18, 13, 10, ${alpha * 0.72})`
-      : `rgba(196, 168, 132, ${alpha * 0.42})`;
-    ctx.beginPath();
-    ctx.arc(sx, sy + (p.vy || 0) * 0.4, isMud ? 1.8 : 2.3, 0, Math.PI * 2);
-    ctx.fill();
+    const py = sy + (p.vy || 0) * 0.4;
+    if (isRedDirt) {
+      const puffR = 2.6 + (1 - alpha) * 2.5;
+      ctx.fillStyle = isMud
+        ? `rgba(116, 54, 34, ${alpha * 0.58})`
+        : `rgba(214, 112, 66, ${alpha * 0.52})`;
+      ctx.beginPath();
+      ctx.arc(sx, py, puffR, 0, Math.PI * 2);
+      ctx.fill();
+      if (!isMud) {
+        ctx.fillStyle = `rgba(238, 158, 106, ${alpha * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(sx - 2.2, py - 1.2, puffR * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = isMud
+        ? `rgba(18, 13, 10, ${alpha * 0.72})`
+        : `rgba(196, 168, 132, ${alpha * 0.42})`;
+      ctx.beginPath();
+      ctx.arc(sx, py, isMud ? 1.8 : 2.3, 0, Math.PI * 2);
+      ctx.fill();
+    }
   });
 
   // 8. Draw Runners & Grounded Visual Tells
@@ -20860,6 +21269,87 @@ function drawRaceCanvas() {
     }
   }
 
+  // 10B. Event-Specific Atmospheric Overlays (Twilight Grudge Spotlights/Embers & Derby Flashbulbs)
+  if (isGrudge) {
+    // Angled warm dusk spotlight beams sweeping smoothly across the rails
+    const beamAlpha = Math.max(0.025, 0.115 * (1 - dip * 0.65));
+    for (let b = 0; b < 3; b++) {
+      const originX = W * (0.18 + b * 0.32);
+      const sweep = Math.sin(re.elapsed * (0.48 + b * 0.11) + b * 2.15) * 74;
+      const targetX = originX + sweep + (b === 1 ? 18 : -18);
+      const bGrad = ctx.createLinearGradient(originX, 6, targetX, trackBot + 4);
+      bGrad.addColorStop(0, `rgba(250, 204, 122, ${beamAlpha})`);
+      bGrad.addColorStop(0.55, `rgba(232, 148, 68, ${beamAlpha * 0.45})`);
+      bGrad.addColorStop(1, 'rgba(232, 148, 68, 0)');
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.moveTo(originX - 5, 6);
+      ctx.lineTo(originX + 5, 6);
+      ctx.lineTo(targetX + 46, trackBot + 4);
+      ctx.lineTo(targetX - 46, trackBot + 4);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Faint drifting warm dust / ember motes in the dusk beams (zero allocations)
+    for (let e = 0; e < 18; e++) {
+      const seedX = ((e * 73.1) % W);
+      const ex = (seedX + Math.sin(re.elapsed * 0.7 + e * 1.9) * 18 - re.elapsed * (8 + (e % 3) * 4) + W * 4) % W;
+      const ey = (H - ((e * 39 + re.elapsed * (10 + (e % 4) * 3)) % (H - 12))) - 6;
+      const pulse = 0.22 + 0.32 * (0.5 + 0.5 * Math.sin(re.elapsed * 2.6 + e * 2.3));
+      ctx.fillStyle = `rgba(252, 206, 124, ${pulse * (1 - dip * 0.5)})`;
+      ctx.beginPath();
+      ctx.arc(ex, ey, (e % 3 === 0) ? 1.5 : 1.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  if (isDerby && (leadProg >= 0.90 || re.photoSlowMo || re.photoFlash > 0)) {
+    // Week 12 — Crisp, brief white camera flashbulb pops along grandstand & finish-wire zone
+    const fxNow = performance.now();
+    const fxDt = Math.min(0.05, Math.max(0.004, (fxNow - (re._lastFxTs || fxNow)) / 1000));
+    re._lastFxTs = fxNow;
+    if (!Array.isArray(re.derbyFlashes)) re.derbyFlashes = [];
+    re._flashSpawnAccum = (re._flashSpawnAccum || 0) + fxDt;
+    const spawnInterval = re.photoSlowMo ? 0.055 : 0.085;
+    if (re._flashSpawnAccum >= spawnInterval && re.derbyFlashes.length < 8) {
+      re._flashSpawnAccum = 0;
+      const nearWire = wireX >= 10 && wireX <= W - 10 && Math.random() < 0.55;
+      const fx = nearWire
+        ? clamp(wireX + (Math.random() - 0.5) * 120, 12, W - 12)
+        : (14 + Math.random() * Math.max(20, W - 28));
+      const fy = nearWire && Math.random() < 0.45
+        ? (trackTop - 16 + Math.random() * 22)
+        : (9 + Math.random() * 34);
+      const maxLife = 0.14 + Math.random() * 0.10;
+      re.derbyFlashes.push({ x: fx, y: fy, life: maxLife, maxLife, r: 8 + Math.random() * 7 });
+    }
+    for (let fi = re.derbyFlashes.length - 1; fi >= 0; fi--) {
+      const fl = re.derbyFlashes[fi];
+      fl.life -= fxDt;
+      if (fl.life <= 0) {
+        re.derbyFlashes.splice(fi, 1);
+        continue;
+      }
+      const a = clamp(fl.life / fl.maxLife, 0, 1);
+      const fg = ctx.createRadialGradient(fl.x, fl.y, 0.5, fl.x, fl.y, fl.r);
+      fg.addColorStop(0, `rgba(255, 255, 252, ${a * 0.95})`);
+      fg.addColorStop(0.4, `rgba(255, 246, 224, ${a * 0.45})`);
+      fg.addColorStop(1, 'rgba(255, 246, 224, 0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+      ctx.fill();
+      // Crisp 4-point flashbulb glint
+      ctx.strokeStyle = `rgba(255, 255, 255, ${a * 0.85})`;
+      ctx.lineWidth = 1;
+      const arm = fl.r * 0.72 * a;
+      ctx.beginPath();
+      ctx.moveTo(fl.x - arm, fl.y); ctx.lineTo(fl.x + arm, fl.y);
+      ctx.moveTo(fl.x, fl.y - arm); ctx.lineTo(fl.x, fl.y + arm);
+      ctx.stroke();
+    }
+  }
+
   // 11. Sepia Photo Finish Flash & Freeze-Frame Framing
   if (re.photoFlash > 0 || re.photoSlowMo) {
     if (re.photoFlash > 0) {
@@ -20948,7 +21438,7 @@ function updateRaceHUD() {
 }
 
 function triggerPostRaceInquiry() {
-  SFX.stopHoofLoop();
+  SFX.stopRaceAmbience();
   const re = raceEngine;
   const wr = G.weeklyRace;
   const sorted = sortRaceRunners(re.runners);
@@ -21862,7 +22352,7 @@ function settleRaceResults(sorted, dqLane = null) {
 }
 
 function closeRaceOverlay() {
-  SFX.stopHoofLoop();
+  SFX.stopRaceAmbience();
   const wasGrudge = Boolean(raceEngine && raceEngine.grudgeMode);
   if (raceEngine && raceEngine.rafId) cancelAnimationFrame(raceEngine.rafId);
   raceEngine = null;
