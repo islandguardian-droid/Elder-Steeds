@@ -3868,6 +3868,107 @@ button.rel-chip:active { transform: scale(0.96); }
   border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
 }
 .pk-receipt-line:last-child { border-bottom: none; }
+.pk-quick-entry-btn {
+  background: linear-gradient(180deg, rgba(46, 35, 24, 0.94), rgba(24, 19, 15, 0.96));
+  border: 1px solid rgba(212, 162, 76, 0.52);
+  color: #f0d28c;
+}
+.pk-quick-entry-btn:hover {
+  border-color: #f3d796;
+  color: #fff2cc;
+}
+.pk-quick-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(68, 184, 174, 0.16);
+  border: 1px solid rgba(68, 184, 174, 0.55);
+  color: #82e6dd;
+  vertical-align: middle;
+  font-family: inherit;
+}
+.pk-sandbox-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 8px;
+  margin-bottom: 9px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: rgba(68, 184, 174, 0.13);
+  border: 1px solid rgba(68, 184, 174, 0.45);
+  color: #82e6dd;
+}
+.pk-setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(20, 16, 13, 0.86);
+  border: 1px solid rgba(212, 162, 76, 0.22);
+}
+.pk-setup-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pk-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pk-opt-pill {
+  flex: 1 1 auto;
+  min-width: 58px;
+  padding: 6px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(31, 25, 21, 0.9);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.pk-opt-pill:hover:not(:disabled) {
+  border-color: rgba(212, 162, 76, 0.55);
+}
+.pk-opt-pill.active {
+  background: linear-gradient(180deg, rgba(212, 162, 76, 0.26), rgba(140, 96, 32, 0.28));
+  border-color: #e4be6c;
+  color: #fff1c9;
+  font-weight: 700;
+}
+.pk-opt-pill:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.pk-setup-select {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(212, 162, 76, 0.36);
+  background: #1a1512;
+  color: var(--cream);
+  font-size: 12px;
+  font-family: inherit;
+}
 </style>
 </head>
 <body>
@@ -3875,7 +3976,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.6</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.9</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -3957,7 +4058,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.8';
+const APP_VERSION = 'v1.9.9';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -15072,6 +15173,13 @@ function openEditOwnerModal() {
         </div>
         <input id="setting-show-foreman" type="checkbox" ${showForeman ? 'checked' : ''} ${isHard ? 'disabled' : ''} aria-label="Show Foreman's Brief" onchange="ES.setShowForeman(this.checked)">
       </div>
+      <div class="settings-toggle-row" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
+        <div style="min-width:0;">
+          <div class="small" style="font-weight:700;">Quick Poker Night</div>
+          <div class="xs muted">Standalone sandbox table · Zero career impact</div>
+        </div>
+        <button type="button" class="btn btn-xs pk-quick-entry-btn" style="white-space:nowrap;" onclick="openQuickPokerSetup()">♠ Quick Poker Night</button>
+      </div>
     </div>
     ${renderEthosBarsHTML(G)}
     ${renderOwnerPickerHTML('modal')}
@@ -15127,7 +15235,8 @@ function renderTitleScreen() {
         Breed forbidden bloodlines. Rig the betting window. Outlast 10 ruthless ranching Houses in the valley of Caldera Downs.
       </p>
     </div>
-    ${hasSave ? `<button class="btn btn-gold btn-block" style="margin-bottom:14px;" onclick="loadGame(); currentTab='agenda'; renderAll();">Continue Saved Dynasty</button>` : ''}
+    ${hasSave ? `<button class="btn btn-gold btn-block" style="margin-bottom:10px;" onclick="loadGame(); currentTab='agenda'; renderAll();">Continue Saved Dynasty</button>` : ''}
+    <button type="button" class="btn btn-block pk-quick-entry-btn" style="margin-bottom:14px;" onclick="openQuickPokerSetup()">♠ Quick Poker Night</button>
 
     <div class="section-title">1. Name Your Red Hollow Proprietor</div>
     <div class="card card-gold owner-picker-card">
@@ -23527,6 +23636,12 @@ function openModal(html) {
 }
 function closeModal(silent = false) {
   if (typeof clearPokerTimers === 'function') clearPokerTimers();
+  if (typeof activePokerSession !== 'undefined' && activePokerSession && activePokerSession.isSandbox) {
+    activePokerSession = (typeof _pausedCareerPokerSession !== 'undefined' && _pausedCareerPokerSession)
+      ? _pausedCareerPokerSession
+      : null;
+    if (typeof _pausedCareerPokerSession !== 'undefined') _pausedCareerPokerSession = null;
+  }
   activeSheet = null;
   document.getElementById('modal-backdrop').classList.remove('open');
   if (!silent && G && G.started) renderAll();
@@ -24455,10 +24570,8 @@ function scorePostflopStrength(hole, board) {
   return { ev, dr, madeEq, drawEq, equity };
 }
 
-function getRedHollowPokerEdge(st = G) {
-  const e = ensureEthosState(st) || { blood: 0 };
-  const blood = Number(e.blood) || 0;
-  if (blood <= -25) {
+function getPokerEdgeById(edgeId, st = G) {
+  if (edgeId === 'honest_ledger') {
     return {
       id: 'honest_ledger',
       name: 'The Honest Ledger',
@@ -24468,7 +24581,7 @@ function getRedHollowPokerEdge(st = G) {
       activeDesc: 'Gauge if an active rival bet leans Value vs. Air from sizing & range (never peeks cards).'
     };
   }
-  if (blood >= 25) {
+  if (edgeId === 'pale_hunch') {
     return {
       id: 'pale_hunch',
       name: 'The Pale Hunch',
@@ -24490,19 +24603,28 @@ function getRedHollowPokerEdge(st = G) {
   };
 }
 
+function getRedHollowPokerEdge(st = G) {
+  const e = ensureEthosState(st) || { blood: 0 };
+  const blood = Number(e.blood) || 0;
+  if (blood <= -25) return getPokerEdgeById('honest_ledger', st);
+  if (blood >= 25) return getPokerEdgeById('pale_hunch', st);
+  return getPokerEdgeById('railbird_eye', st);
+}
+
 function getAvailableMarkersForIssuer(sess, issuerSeat, targetHouseId) {
   const maxTier = sess.stake.maxTier || 2;
   const maxPerSeat = sess.stake.maxMarkersPerSeat || 1;
   if (issuerSeat.marker || (issuerSeat.markersUsedSession || 0) >= maxPerSeat) return [];
-  const targetHouse = (G && G.houses) ? G.houses.find(h => h.id === targetHouseId) : null;
+  const ctx = (sess && sess.isSandbox) ? sess.sandboxCtx : G;
+  const targetHouse = (ctx && Array.isArray(ctx.houses)) ? ctx.houses.find(h => h.id === targetHouseId) : null;
   const isBloodFeud = Boolean(targetHouse && (Number(targetHouse.standing) || 0) <= -55);
-  const pm = ensurePokerState(G);
+  const pm = ensurePokerState(ctx);
+  const sideList = pm ? (issuerSeat.isPlayer ? pm.owed : pm.won) : [];
 
   return POKER_MARKER_CATALOG.filter(m => {
     if (m.tier > maxTier) return false;
     if (m.bloodFeudOnly && !isBloodFeud) return false;
     // Prevent already-capped duplicate stacking (3-season cap)
-    const sideList = issuerSeat.isPlayer ? pm.owed : pm.won;
     const existing = sideList.find(x => x && x.type === m.type && x.houseId === targetHouseId && (Number(x.seasonsLeft) || 0) >= 3);
     if (existing) return false;
     return true;
@@ -24537,7 +24659,8 @@ function decideAiPokerAction(sess, seat) {
   }
 
   // Live context modifiers: Blood Feud spite, Orbit 6 desperation, Tilt
-  const houseObj = (G && G.houses) ? G.houses.find(h => h.id === seat.id) : null;
+  const ctx = (sess && sess.isSandbox) ? sess.sandboxCtx : G;
+  const houseObj = (ctx && Array.isArray(ctx.houses)) ? ctx.houses.find(h => h.id === seat.id) : null;
   const isFeud = Boolean(houseObj && (Number(houseObj.standing) || 0) <= -55);
   const playerActiveInPot = !sess.seats[0].folded && sess.seats[0].totalCashIn > 0;
   const feudAgg = (isFeud && playerActiveInPot) ? 0.08 : 0;
@@ -24668,6 +24791,7 @@ function decideAiPokerAction(sess, seat) {
 
 /* --- 14D. HOST SELECTION, SIDELINE COMMENTARY & LIVE TABLE CONTROLLER --- */
 let activePokerSession = null;
+let _pausedCareerPokerSession = null;
 let _pokerTimers = [];
 
 function clearPokerTimers() {
@@ -24747,14 +24871,22 @@ function generateSidelineCommentary(sess, trigger = 'hand', extra = '') {
   }
 
   const lines = [];
-  const ranked = getRankedStandings();
+  const isSandbox = Boolean(sess && sess.isSandbox);
+  const ctx = isSandbox ? sess.sandboxCtx : G;
+  const ranked = isSandbox
+    ? ((ctx && Array.isArray(ctx.rankedStandings)) ? ctx.rankedStandings : [])
+    : (typeof getRankedStandings === 'function' ? getRankedStandings() : []);
   const leader = ranked[0];
-  const spouseId = G && G.romance && G.romance.spouseId;
-  const feudSeat = sess.seats.find(s => !s.isPlayer && !s.busted && !s.cashedOut && G.houses.some(h => h.id === s.id && (h.standing || 0) <= -55));
-  const hotHorse = (G.horses || []).find(h => (h.winStreak || 0) >= 2);
+  const spouseId = ctx && ctx.romance && ctx.romance.spouseId;
+  const ctxHouses = (ctx && Array.isArray(ctx.houses)) ? ctx.houses : [];
+  const feudSeat = sess.seats.find(s => !s.isPlayer && !s.busted && !s.cashedOut && ctxHouses.some(h => h.id === s.id && (h.standing || 0) <= -55));
+  const hotHorse = (ctx && Array.isArray(ctx.horses)) ? ctx.horses.find(h => (h.winStreak || 0) >= 2) : null;
 
   if (leader) {
     lines.push(`“${leader.name} sits atop the Circuit standings heading into tomorrow’s Derby — half this table’s already sweating post positions.”`);
+  }
+  if (ctx && ctx.derbyFavoriteName) {
+    lines.push(`“Morning line has ${ctx.derbyFavoriteName} favored for tomorrow’s Caldera Derby — half the rail’s already hedging their markers.”`);
   }
   if (feudSeat) {
     lines.push(`“Cold blood between Red Hollow and ${feudSeat.houseName} tonight. Watch ${feudSeat.name}’s hands whenever you reach for a raise.”`);
@@ -24775,7 +24907,7 @@ function renderDerbyEveAgendaCardHTML(st = G) {
   if (!st || (Number(st.offSeasonPhase) || 0) > 0 || Number(st.week) !== 11) return '';
   ensurePokerState(st);
   const played = (Number(st.pokerPlayedSeason) || 0) >= (Number(st.season) || 1);
-  const inProgress = Boolean(activePokerSession && !activePokerSession.finished && Number(activePokerSession.season) === Number(st.season));
+  const inProgress = Boolean(activePokerSession && !activePokerSession.isSandbox && !activePokerSession.finished && Number(activePokerSession.season) === Number(st.season));
   const tbl = getOrRollSeasonPokerTable(st);
   const theme = POKER_HOST_THEMES[tbl.hostId] || POKER_HOST_THEMES.player;
   const stakeTxt = (Number(st.season) || 1) >= 3 ? '$500–$2,000 Stakes' : '$500 Barn Floor';
@@ -24804,7 +24936,7 @@ function openPokerModal() {
   activeSheet = { type: 'poker' };
 
   // Resume live session if already seated this season
-  if (activePokerSession && Number(activePokerSession.season) === Number(G.season)) {
+  if (activePokerSession && !activePokerSession.isSandbox && Number(activePokerSession.season) === Number(G.season)) {
     if (activePokerSession.finished) return renderPokerReceiptModal(activePokerSession);
     return renderPokerTableModal();
   }
@@ -24991,6 +25123,326 @@ function startPokerSession(stakeId) {
   dealNextPokerHand();
 }
 
+/* --- 14E. QUICK POKER NIGHT (v1.9.9) — 100% ISOLATED STANDALONE SANDBOX --- */
+const QUICK_POKER_HOT_HORSES = [
+  'Cinder Crown', 'Red Hollow Ghost', 'Caldera Reckoning',
+  'Iron Mesquite', 'Ash & Brimstone', 'Sovereign Dust'
+];
+const QUICK_POKER_DERBY_FAVS = [
+  'Gilded Brimstone', 'Cross-Bar Sovereign', 'Pale Mesa King',
+  'Yellow Ledger', 'High-Pass Phantom', 'Blackwater Bell'
+];
+let quickPokerPrefs = {
+  stakeId: 'random',
+  hostId: 'random',
+  hostSeatMode: 'random',
+  ethosId: 'random'
+};
+
+function buildQuickPokerSandboxContext() {
+  const owner = (typeof G !== 'undefined' && G && G.owner)
+    ? normalizeOwner(G.owner)
+    : normalizeOwner(typeof ownerDraft !== 'undefined' ? ownerDraft : null);
+
+  const rivalIds = HOUSES_DEF.map(h => h.id);
+  const feudId = pick(rivalIds);
+  const allyPool = rivalIds.filter(id => id !== feudId);
+  const allyId = pick(allyPool);
+
+  const houses = HOUSES_DEF.map(hDef => {
+    let standing = Math.floor(Math.random() * 81) - 35; // -35 .. +45
+    if (hDef.id === feudId) standing = -(58 + Math.floor(Math.random() * 23)); // -58 .. -80 (Blood Feud)
+    else if (hDef.id === allyId) standing = 62 + Math.floor(Math.random() * 21); // +62 .. +82 (Ally/Spouse)
+    return {
+      id: hDef.id,
+      name: hDef.name,
+      headName: hDef.headName,
+      brand: hDef.brand || 'Caldera Line',
+      standing,
+      horses: [],
+      grudgeLog: []
+    };
+  });
+
+  const rankedPool = [
+    ...houses.map(h => ({ id: h.id, name: h.name, isPlayer: false, pts: 40 + Math.floor(Math.random() * 65) })),
+    { id: 'player', name: 'Red Hollow Ranch', isPlayer: true, pts: 45 + Math.floor(Math.random() * 60) }
+  ].sort((a, b) => b.pts - a.pts);
+
+  return {
+    isSandboxCtx: true,
+    season: 3,
+    week: 11,
+    difficulty: 'normal',
+    owner,
+    houses,
+    romance: { spouseId: allyId },
+    horses: [
+      { id: 'qpk_hot_1', name: pick(QUICK_POKER_HOT_HORSES), winStreak: 3 }
+    ],
+    derbyFavoriteName: pick(QUICK_POKER_DERBY_FAVS),
+    rankedStandings: rankedPool,
+    feudHouseId: feudId,
+    allyHouseId: allyId,
+    pokerMarkers: { won: [], owed: [] },
+    forcedBreedingRights: [],
+    blackmailFavors: 0,
+    whisperWire: []
+  };
+}
+
+function rollQuickPokerTable(sandboxCtx, prefs) {
+  const allHostIds = [...HOUSES_DEF.map(h => h.id), 'player'];
+  const hostId = (prefs.hostId && prefs.hostId !== 'random' && POKER_HOST_THEMES[prefs.hostId])
+    ? prefs.hostId
+    : pick(allHostIds);
+
+  let hostSeated = true;
+  if (hostId !== 'player') {
+    if (prefs.hostSeatMode === 'seated') hostSeated = true;
+    else if (prefs.hostSeatMode === 'sideline') hostSeated = false;
+    else hostSeated = Math.random() < 0.5;
+  }
+
+  const top3Ids = new Set((sandboxCtx.rankedStandings || []).slice(0, 3).filter(r => !r.isPlayer).map(r => r.id));
+  const spouseId = sandboxCtx.romance && sandboxCtx.romance.spouseId;
+
+  const seatedRivals = [];
+  if (hostId !== 'player' && hostSeated) seatedRivals.push(hostId);
+
+  const pool = HOUSES_DEF.filter(h => !seatedRivals.includes(h.id) && !(hostId === h.id && !hostSeated));
+  while (seatedRivals.length < 4 && pool.length) {
+    const weighted = pool.map(hDef => {
+      const hObj = sandboxCtx.houses.find(x => x.id === hDef.id);
+      let w = 15;
+      if (hObj && (Number(hObj.standing) || 0) <= -55) w += 55;
+      if (spouseId && spouseId === hDef.id) w += 40;
+      if (top3Ids.has(hDef.id)) w += 25;
+      return { id: hDef.id, w };
+    });
+    const totalW = weighted.reduce((s, x) => s + x.w, 0);
+    let roll = Math.random() * totalW;
+    let chosen = weighted[0].id;
+    for (const item of weighted) {
+      roll -= item.w;
+      if (roll <= 0) { chosen = item.id; break; }
+    }
+    seatedRivals.push(chosen);
+    const rmIdx = pool.findIndex(x => x.id === chosen);
+    if (rmIdx >= 0) pool.splice(rmIdx, 1);
+  }
+
+  return { hostId, hostSeated, rivalIds: seatedRivals };
+}
+
+function setQuickPokerPref(key, val) {
+  if (!['stakeId', 'hostId', 'hostSeatMode', 'ethosId'].includes(key)) return;
+  quickPokerPrefs[key] = val;
+  openQuickPokerSetup();
+}
+
+function openQuickPokerSetup() {
+  clearPokerTimers();
+  if (activePokerSession && activePokerSession.isSandbox) {
+    activePokerSession = _pausedCareerPokerSession || null;
+    _pausedCareerPokerSession = null;
+  }
+  activeSheet = { type: 'quick-poker-setup' };
+
+  const p = quickPokerPrefs;
+  const isPlayerHost = p.hostId === 'player';
+  const previewHostId = (p.hostId !== 'random' && POKER_HOST_THEMES[p.hostId]) ? p.hostId : 'player';
+  const previewTheme = POKER_HOST_THEMES[previewHostId] || POKER_HOST_THEMES.player;
+
+  const stakeOpts = [
+    { id: 'random', label: 'Random' },
+    { id: 'barn', label: '$500' },
+    { id: 'parlor', label: '$1,000' },
+    { id: 'syndicate', label: '$1,500' },
+    { id: 'vault', label: '$2,000' }
+  ];
+  const seatOpts = [
+    { id: 'random', label: '50/50 Random' },
+    { id: 'seated', label: 'Force Seated' },
+    { id: 'sideline', label: 'Force Sideline' }
+  ];
+  const ethosOpts = [
+    { id: 'random', label: 'Random' },
+    { id: 'honest_ledger', label: 'Pureblood (Honest Ledger)' },
+    { id: 'pale_hunch', label: 'Occult (Pale Hunch)' },
+    { id: 'railbird_eye', label: 'Backside (Railbird’s Eye)' }
+  ];
+
+  const hostOptionsHtml = [
+    `<option value="random" ${p.hostId === 'random' ? 'selected' : ''}>Random (All 11 Estates)</option>`,
+    `<option value="player" ${p.hostId === 'player' ? 'selected' : ''}>Red Hollow Ranch (Player Host · Harlan Sideline)</option>`,
+    ...HOUSES_DEF.map(h => {
+      const th = POKER_HOST_THEMES[h.id];
+      const lbl = th ? `${th.estate} (${th.houseName})` : h.name;
+      return `<option value="${h.id}" ${p.hostId === h.id ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
+    })
+  ].join('');
+
+  openModal(`
+    ${sheetHeader('♠ Quick Poker Night', 'Standalone Sandbox · Zero Career Impact')}
+    <div class="pk-wrap" style="--pk-felt:${previewTheme.felt}; --pk-felt-dark:${previewTheme.feltDark}; --pk-rail:${previewTheme.rail}; --pk-accent:${previewTheme.accent};">
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Stakes (50 BB · T1–4 Unlocked)</span><span class="xs muted" style="text-transform:none; font-weight:500;">6 Orbits</span></div>
+        <div class="pk-pill-row">
+          ${stakeOpts.map(o => `<button type="button" class="pk-opt-pill ${p.stakeId === o.id ? 'active' : ''}" onclick="setQuickPokerPref('stakeId','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Host Estate &amp; Deck</span><span class="xs muted" style="text-transform:none; font-weight:500;">${p.hostId === 'random' ? '11 Themes' : escapeHtml(previewTheme.houseName)}</span></div>
+        <div class="row" style="gap:8px; align-items:center;">
+          <div style="flex:1; min-width:0;">
+            <select id="qpk-host-select" class="pk-setup-select" aria-label="Host Estate" onchange="setQuickPokerPref('hostId', this.value)">
+              ${hostOptionsHtml}
+            </select>
+          </div>
+          <div style="flex-shrink:0;" title="${p.hostId === 'random' ? 'Random House Deck' : escapeHtml(previewTheme.estate)}">${renderPokerCardBackSVG(previewHostId, 28, 39)}</div>
+        </div>
+      </div>
+
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Host Seating</span><span class="xs muted" style="text-transform:none; font-weight:500;">${isPlayerHost ? 'Red Hollow Rule' : 'Rival Host'}</span></div>
+        <div class="pk-pill-row">
+          ${seatOpts.map(o => `<button type="button" class="pk-opt-pill ${!isPlayerHost && p.hostSeatMode === o.id ? 'active' : ''}" ${isPlayerHost ? 'disabled' : ''} onclick="setQuickPokerPref('hostSeatMode','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
+        </div>
+        ${isPlayerHost ? `<div class="xs muted" style="font-size:10px;">Red Hollow always seats you with Harlan calling the sideline.</div>` : ''}
+      </div>
+
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Your Ethos Edge</span><span class="xs muted" style="text-transform:none; font-weight:500;">1× Active + Passive</span></div>
+        <div class="pk-pill-row">
+          ${ethosOpts.map(o => `<button type="button" class="pk-opt-pill ${p.ethosId === o.id ? 'active' : ''}" onclick="setQuickPokerPref('ethosId','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="xs muted" style="text-align:center; line-height:1.35; padding:2px 4px;">
+        100% isolated sandbox table with fresh mock standings (1 Blood Feud, 1 Ally/Spouse) &amp; Derby favorites. Never touches your saved dynasty or localStorage.
+      </div>
+
+      <button type="button" class="btn btn-gold btn-block" onclick="startQuickPokerSession()">♠ Deal the Cards</button>
+      <button type="button" class="btn btn-block" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function startQuickPokerSession() {
+  clearPokerTimers();
+  if (activePokerSession && !activePokerSession.isSandbox) {
+    _pausedCareerPokerSession = activePokerSession;
+  }
+
+  const sandboxCtx = buildQuickPokerSandboxContext();
+  const tbl = rollQuickPokerTable(sandboxCtx, quickPokerPrefs);
+  const stake = (quickPokerPrefs.stakeId && quickPokerPrefs.stakeId !== 'random')
+    ? (POKER_STAKES.find(s => s.id === quickPokerPrefs.stakeId) || pick(POKER_STAKES))
+    : pick(POKER_STAKES);
+
+  const edgeChoices = ['honest_ledger', 'pale_hunch', 'railbird_eye'];
+  const chosenEdgeId = (quickPokerPrefs.ethosId && quickPokerPrefs.ethosId !== 'random')
+    ? quickPokerPrefs.ethosId
+    : pick(edgeChoices);
+  const edge = getPokerEdgeById(chosenEdgeId, sandboxCtx);
+
+  const owner = sandboxCtx.owner;
+  const ownerPort = PLAYER_PORTRAITS.find(p => p.id === owner.portraitId) || PLAYER_PORTRAITS[0];
+
+  const seats = [
+    {
+      idx: 0, id: 'player', isPlayer: true, name: owner.name || 'You', houseName: 'Red Hollow',
+      img: ownerPort ? ownerPort.img : '', accent: '#d4a24c',
+      stack: stake.buyIn, hole: [], streetBet: 0, totalCashIn: 0,
+      folded: false, allIn: false, busted: false, cashedOut: false,
+      actedThisStreet: false, checkedThisStreet: false,
+      lastAction: '', lastActionCls: '', buttonsPlayed: 0,
+      marker: null, markerCommitLevel: 0, markersUsedSession: 0, tiltScore: 0
+    }
+  ];
+
+  tbl.rivalIds.forEach((hid, i) => {
+    const hd = getHouseHead(hid);
+    const th = POKER_HOST_THEMES[hid] || POKER_HOST_THEMES.callahan;
+    seats.push({
+      idx: i + 1, id: hid, isPlayer: false, name: hd.name, houseName: th.houseName,
+      img: hd.img, accent: hd.accent || th.accent,
+      stack: stake.buyIn, hole: [], streetBet: 0, totalCashIn: 0,
+      folded: false, allIn: false, busted: false, cashedOut: false,
+      actedThisStreet: false, checkedThisStreet: false,
+      lastAction: '', lastActionCls: '', buttonsPlayed: 0,
+      marker: null, markerCommitLevel: 0, markersUsedSession: 0, tiltScore: 0,
+      lastBetWasBluff: false
+    });
+  });
+
+  const sandboxSess = {
+    isSandbox: true,
+    sandboxCtx,
+    season: 3,
+    hostId: tbl.hostId,
+    hostSeated: tbl.hostSeated,
+    stake,
+    edge,
+    edgeUsed: false,
+    edgeNote: '',
+    seats,
+    buttonIdx: Math.floor(Math.random() * seats.length),
+    sbSeatIdx: -1,
+    bbSeatIdx: -1,
+    handNum: 0,
+    orbit: 1,
+    phase: 'between',
+    street: 0,
+    deck: [],
+    community: [],
+    pot: 0,
+    currentBet: 0,
+    minRaiseDelta: stake.bb,
+    raisesThisStreet: 0,
+    turnIdx: -1,
+    draftRaiseTo: stake.bb * 2,
+    markerPickerOpen: false,
+    fastForward: false,
+    statusLine: `Quick Play · ${fmt$(stake.buyIn)} chips (${fmt$(stake.sb)}/${fmt$(stake.bb)} blinds).`,
+    commentary: null,
+    showdownWinners: [],
+    showdownBestIds: [],
+    markersWon: [],
+    markersOwed: [],
+    lastMarkerWonHand: -10,
+    lastMarkerWonHouseId: null,
+    lastManStanding: false,
+    hitAndRunPenaltyHouse: null,
+    endReason: '',
+    finished: false
+  };
+
+  if (!tbl.hostSeated || tbl.hostId === 'player') {
+    sandboxSess.commentary = generateSidelineCommentary(sandboxSess, 'hand');
+  }
+
+  activePokerSession = sandboxSess;
+  activeSheet = { type: 'quick-poker' };
+  SFX.chipClack();
+  dealNextPokerHand();
+}
+
+function exitQuickPokerSandbox() {
+  closeModal();
+}
+
+function dealAnotherQuickPokerNight() {
+  clearPokerTimers();
+  if (activePokerSession && activePokerSession.isSandbox) {
+    activePokerSession = _pausedCareerPokerSession || null;
+    _pausedCareerPokerSession = null;
+  }
+  openQuickPokerSetup();
+}
+
 function getActiveSeatedIndices(sess) {
   return sess.seats.filter(s => !s.busted && !s.cashedOut).map(s => s.idx);
 }
@@ -25013,7 +25465,7 @@ function dealNextPokerHand() {
 
   // Check if session should conclude before dealing
   const activeIdxs = getActiveSeatedIndices(sess);
-  if (sess.seats[0].busted || sess.seats[0].cashedOut) return finishPokerSession('Busted out of Derby Eve Hold’em.');
+  if (sess.seats[0].busted || sess.seats[0].cashedOut) return finishPokerSession(sess.isSandbox ? 'Busted out of Quick Poker Night.' : 'Busted out of Derby Eve Hold’em.');
   if (activeIdxs.length <= 1) {
     sess.lastManStanding = true;
     return finishPokerSession('Last Man Standing!');
@@ -25422,7 +25874,7 @@ function resolvePokerShowdown(uncontested = false) {
   const doneNow = sess.seats[0].busted || activeIdxs.length <= 1 || activeIdxs.every(i => sess.seats[i].buttonsPlayed >= 6);
   if (doneNow) {
     schedulePoker(() => {
-      if (sess.seats[0].busted) finishPokerSession('You busted out of Derby Eve Hold’em.');
+      if (sess.seats[0].busted) finishPokerSession(sess.isSandbox ? 'You busted out of Quick Poker Night.' : 'You busted out of Derby Eve Hold’em.');
       else if (activeIdxs.length <= 1) { sess.lastManStanding = true; finishPokerSession('Last Man Standing!'); }
       else finishPokerSession('All 6 Orbits Completed');
     }, sess.fastForward ? 1150 : 1400);
@@ -25517,12 +25969,22 @@ function cashOutPokerEarly() {
 
   // Hit-and-run check: cashing out in Orbits 2-3 right after winning a rival's Marker gives -2 Standing with that House
   if (sess.orbit <= 3 && sess.lastMarkerWonHouseId && (sess.handNum - sess.lastMarkerWonHand) <= 2) {
-    const h = G.houses.find(x => x.id === sess.lastMarkerWonHouseId);
-    if (h) {
-      h.standing = clamp((Number(h.standing) || 0) - 2, -100, 100);
-      h.grudgeLog = h.grudgeLog || [];
-      h.grudgeLog.unshift(`S${G.season} W11: Hit-and-run cash-out right after taking their Derby Eve Marker (-2 Standing).`);
-      sess.hitAndRunPenaltyHouse = h.name;
+    if (sess.isSandbox) {
+      const sh = (sess.sandboxCtx && Array.isArray(sess.sandboxCtx.houses))
+        ? sess.sandboxCtx.houses.find(x => x.id === sess.lastMarkerWonHouseId)
+        : null;
+      if (sh) {
+        sh.standing = clamp((Number(sh.standing) || 0) - 2, -100, 100);
+        sess.hitAndRunPenaltyHouse = sh.name;
+      }
+    } else if (G && Array.isArray(G.houses)) {
+      const h = G.houses.find(x => x.id === sess.lastMarkerWonHouseId);
+      if (h) {
+        h.standing = clamp((Number(h.standing) || 0) - 2, -100, 100);
+        h.grudgeLog = h.grudgeLog || [];
+        h.grudgeLog.unshift(`S${G.season} W11: Hit-and-run cash-out right after taking their Derby Eve Marker (-2 Standing).`);
+        sess.hitAndRunPenaltyHouse = h.name;
+      }
     }
   }
   finishPokerSession(`Cashed out after Orbit ${sess.orbit}`);
@@ -25537,6 +25999,15 @@ function finishPokerSession(reason) {
   sess.endReason = reason;
 
   const finalStack = Math.max(0, Math.round(Number(sess.seats[0].stack) || 0));
+
+  if (sess.isSandbox) {
+    // STRICT SANDBOX ISOLATION: never touch G, localStorage, or saveGame()
+    sess.settledWonNotes = sess.markersWon.map(m => grantOrExtendPokerMarker('won', m, sess.sandboxCtx));
+    sess.settledOwedNotes = sess.markersOwed.map(m => grantOrExtendPokerMarker('owed', m, sess.sandboxCtx));
+    renderPokerReceiptModal(sess);
+    return;
+  }
+
   G.cash = Math.round((Number(G.cash) || 0) + finalStack);
 
   if (sess.lastManStanding) {
@@ -25559,6 +26030,7 @@ function finishPokerSession(reason) {
 }
 
 function renderPokerReceiptModal(sess) {
+  const isSandbox = Boolean(sess.isSandbox);
   const theme = POKER_HOST_THEMES[sess.hostId] || POKER_HOST_THEMES.player;
   const finalStack = Math.max(0, Math.round(Number(sess.seats[0].stack) || 0));
   const net = finalStack - sess.stake.buyIn;
@@ -25566,18 +26038,19 @@ function renderPokerReceiptModal(sess) {
   const netStr = net >= 0 ? `+${fmt$(net)}` : `-${fmt$(Math.abs(net))}`;
 
   openModal(`
-    ${sheetHeader(`♠ Derby Eve Ledger Receipt`, `${theme.estate} · Season ${sess.season}`)}
+    ${sheetHeader(isSandbox ? '♠ Quick Play Ledger Receipt' : '♠ Derby Eve Ledger Receipt', isSandbox ? `${theme.estate} · QUICK PLAY · NO CAREER IMPACT` : `${theme.estate} · Season ${sess.season}`)}
     <div class="pk-receipt-card">
+      ${isSandbox ? `<div class="pk-sandbox-banner">♠ QUICK PLAY · NO CAREER IMPACT</div>` : ''}
       <div class="between" style="margin-bottom:8px;">
         <strong class="serif gold" style="font-size:15px;">${escapeHtml(sess.endReason || 'Session Complete')}</strong>
         <span class="badge ${net >= 0 ? 'badge-green' : 'badge-crimson'}">${netStr} NET</span>
       </div>
       <div class="pk-receipt-line"><span class="muted">Buy-In (${escapeHtml(sess.stake.label)})</span><span class="mono">${fmt$(sess.stake.buyIn)}</span></div>
-      <div class="pk-receipt-line"><span class="muted">Final Stack Returned</span><span class="mono gold">${fmt$(finalStack)}</span></div>
-      <div class="pk-receipt-line"><span class="muted">Net Cash Result</span><span class="mono ${netCls}"><strong>${netStr}</strong></span></div>
+      <div class="pk-receipt-line"><span class="muted">${isSandbox ? 'Final Chip Stack' : 'Final Stack Returned'}</span><span class="mono gold">${fmt$(finalStack)}</span></div>
+      <div class="pk-receipt-line"><span class="muted">${isSandbox ? 'Net Chips' : 'Net Cash Result'}</span><span class="mono ${netCls}"><strong>${netStr}</strong></span></div>
       <div class="pk-receipt-line"><span class="muted">Hands / Orbits Played</span><span class="mono">${sess.handNum} hands · Orbit ${sess.orbit}/6</span></div>
-      ${sess.lastManStanding ? `<div class="pk-receipt-line"><span class="gold">★ Last Man Standing Bonus</span><span class="badge badge-gold">+3 Prestige</span></div>` : ''}
-      ${sess.hitAndRunPenaltyHouse ? `<div class="pk-receipt-line"><span class="crimson">Hit-and-Run Cash-Out</span><span class="crimson">-2 Standing (${escapeHtml(sess.hitAndRunPenaltyHouse)})</span></div>` : ''}
+      ${sess.lastManStanding ? `<div class="pk-receipt-line"><span class="gold">★ Last Man Standing Bonus</span><span class="badge badge-gold">${isSandbox ? '+3 Prestige (Sandbox)' : '+3 Prestige'}</span></div>` : ''}
+      ${sess.hitAndRunPenaltyHouse ? `<div class="pk-receipt-line"><span class="crimson">Hit-and-Run Cash-Out</span><span class="crimson">-2 Standing (${escapeHtml(sess.hitAndRunPenaltyHouse)})${isSandbox ? ' · Sandbox' : ''}</span></div>` : ''}
 
       <div class="xs gold" style="font-weight:700; margin:10px 0 4px;">Circuit Markers Won (${(sess.settledWonNotes || []).length})</div>
       ${(sess.settledWonNotes && sess.settledWonNotes.length)
@@ -25589,7 +26062,14 @@ function renderPokerReceiptModal(sess) {
         ? sess.settledOwedNotes.map(n => `<div class="pk-receipt-line"><span class="crimson">✕ ${escapeHtml(n)}</span></div>`).join('')
         : `<div class="xs muted">None owed tonight.</div>`}
     </div>
-    <button type="button" class="btn btn-gold btn-block" style="margin-top:10px;" onclick="activePokerSession=null; closeModal();">Settle &amp; Return to Agenda</button>
+    ${isSandbox ? `
+      <div class="grid2" style="margin-top:10px; gap:8px;">
+        <button type="button" class="btn btn-gold" onclick="dealAnotherQuickPokerNight()">Deal Another Night</button>
+        <button type="button" class="btn" onclick="exitQuickPokerSandbox()">Return</button>
+      </div>
+    ` : `
+      <button type="button" class="btn btn-gold btn-block" style="margin-top:10px;" onclick="activePokerSession=null; closeModal();">Settle &amp; Return to Agenda</button>
+    `}
   `);
 }
 
@@ -25614,8 +26094,9 @@ function renderPokerTableModal() {
   const pEval = (p.hole.length === 2 && sess.community.length >= 3)
     ? evaluate7CardHand([...p.hole, ...sess.community])
     : null;
+  const ctx = sess.isSandbox ? sess.sandboxCtx : G;
   let railbirdCue = '';
-  if (sess.edge.id === 'railbird_eye' && G.difficulty !== 'hard' && isPlayerTurn) {
+  if (sess.edge.id === 'railbird_eye' && (!ctx || ctx.difficulty !== 'hard') && isPlayerTurn) {
     const poPct = toCall > 0 ? Math.round((toCall / Math.max(1, sess.pot + toCall)) * 100) : 0;
     const dr = estimateDrawOuts(p.hole, sess.community);
     const parts = [];
@@ -25694,7 +26175,7 @@ function renderPokerTableModal() {
     <div class="pk-wrap" style="--pk-felt:${theme.felt}; --pk-felt-dark:${theme.feltDark}; --pk-rail:${theme.rail}; --pk-accent:${theme.accent};">
       <div class="pk-topbar">
         <div style="min-width:0; flex:1;">
-          <div class="pk-host-title">${escapeHtml(theme.estate)} <span>· House Deck</span></div>
+          <div class="pk-host-title">${escapeHtml(theme.estate)} <span>· House Deck</span>${sess.isSandbox ? ` <span class="pk-quick-tag">QUICK PLAY</span>` : ''}</div>
           <div class="row wrap" style="gap:4px; margin-top:2px;">
             <span class="pk-orbit-pill">ORBIT ${sess.orbit} / 6</span>
             ${sess.orbit === 6 ? `<span class="pk-last-orbit">LAST ORBIT</span>` : ''}
@@ -25703,7 +26184,7 @@ function renderPokerTableModal() {
         </div>
         <div class="row" style="gap:4px; flex-shrink:0;">
           <button type="button" class="btn btn-xs ${canCashOut ? 'btn-teal' : ''}" ${!canCashOut ? 'disabled' : ''} onclick="cashOutPokerEarly()" title="${sess.orbit <= 1 ? 'Locked during Orbit 1' : 'Cash out between hands'}">Cash Out</button>
-          <button type="button" class="sheet-close" onclick="closeModal()" aria-label="Pause Table">✕</button>
+          <button type="button" class="sheet-close" onclick="${sess.isSandbox ? 'exitQuickPokerSandbox()' : 'closeModal()'}" aria-label="${sess.isSandbox ? 'Exit Quick Play' : 'Pause Table'}">✕</button>
         </div>
       </div>
 
@@ -25846,6 +26327,7 @@ function installPokerNonAggressionGuards() {
   }
   if (window.ES) {
     window.ES.openPokerModal = openPokerModal;
+    window.ES.openQuickPokerSetup = openQuickPokerSetup;
   }
 }
 
