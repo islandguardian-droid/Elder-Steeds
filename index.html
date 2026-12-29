@@ -3375,7 +3375,7 @@ button.rel-chip:active { transform: scale(0.96); }
 .sr-receipt-row:last-child { border-bottom: none; }
 
 /* ==========================================================================
-   DERBY EVE HOLD'EM (v1.9.7) — PORTRAIT TABLE, 11 HOST PALETTES & CARDS
+   DERBY EVE HOLD'EM (v1.9.8) — CLOCKWISE PORTRAIT OVAL TABLE, PODS & PUCKS
    ========================================================================== */
 .pk-wrap {
   --pk-felt: #183a2a;
@@ -3384,108 +3384,138 @@ button.rel-chip:active { transform: scale(0.96); }
   --pk-accent: #e2bd68;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 .pk-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 6px 9px;
+  padding: 5px 8px;
   border-radius: 8px;
-  background: rgba(14, 12, 10, 0.78);
+  background: rgba(14, 12, 10, 0.82);
   border: 1px solid rgba(212, 162, 76, 0.28);
   font-size: 11px;
+}
+.pk-host-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--gold);
+}
+.pk-host-title span {
+  font-weight: 600;
+  color: var(--muted);
 }
 .pk-orbit-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
+  gap: 3px;
+  padding: 1px 7px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 800;
   letter-spacing: 0.05em;
+  white-space: nowrap;
   background: rgba(212, 162, 76, 0.18);
   border: 1px solid rgba(212, 162, 76, 0.55);
   color: #f3d796;
 }
 .pk-last-orbit {
-  padding: 2px 6px;
+  padding: 1px 6px;
   border-radius: 4px;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
   background: rgba(184, 48, 48, 0.32);
   border: 1px solid rgba(235, 92, 92, 0.72);
   color: #ffd0cb;
 }
-.pk-table {
+
+/* Portrait Oval Felt Stage (Seats 0..4 positioned clockwise around perimeter) */
+.pk-table-stage {
   position: relative;
-  border-radius: 26px;
-  padding: 10px 8px 10px;
-  background: radial-gradient(ellipse at 50% 46%, var(--pk-felt) 0%, var(--pk-felt-dark) 88%);
-  border: 4px solid var(--pk-rail);
-  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.68), 0 6px 20px rgba(0, 0, 0, 0.55);
-  overflow: hidden;
+  width: 100%;
+  height: 316px;
+  user-select: none;
 }
-.pk-table::before {
+.pk-oval-rail {
+  position: absolute;
+  top: 22px;
+  bottom: 24px;
+  left: 10px;
+  right: 10px;
+  border-radius: 132px / 118px;
+  background: radial-gradient(ellipse at 50% 48%, var(--pk-felt) 0%, var(--pk-felt-dark) 88%);
+  border: 4px solid var(--pk-rail);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.72), 0 6px 20px rgba(0, 0, 0, 0.58);
+  overflow: hidden;
+  z-index: 0;
+}
+.pk-oval-rail::before {
   content: '';
   position: absolute;
   inset: 5px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 125px / 112px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   pointer-events: none;
 }
 .pk-watermark {
   position: absolute;
-  top: 50%;
+  top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   opacity: 0.13;
   pointer-events: none;
   z-index: 0;
 }
-.pk-rivals-top {
+
+/* Clockwise Perimeter Seat Anchors (Seat 0 = 6:00, Seat 1 = 9:00, Seat 2 = 11:00, Seat 3 = 1:00, Seat 4 = 3:00) */
+.pk-pos-1 { position: absolute; left: 0; top: 152px; z-index: 3; }
+.pk-pos-2 { position: absolute; left: 12%; top: 0; z-index: 3; }
+.pk-pos-3 { position: absolute; right: 12%; top: 0; z-index: 3; }
+.pk-pos-4 { position: absolute; right: 0; top: 152px; z-index: 3; }
+.pk-pos-0 { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 84%; max-width: 282px; z-index: 4; }
+
+/* Compact Vertical Rival Seat Pods */
+.pk-pod {
   position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 82px;
+  padding: 4px 4px 5px;
+  border-radius: 11px;
+  background: rgba(12, 10, 9, 0.86);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.52);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
-.pk-rivals-mid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-bottom: 8px;
+.pk-pod.active-turn {
+  border-color: #f6d36b;
+  box-shadow: 0 0 0 1.5px #f6d36b, 0 0 14px rgba(246, 211, 107, 0.65);
 }
-.pk-seat {
+.pk-pod.active-turn .pk-avatar-img {
+  border-color: #f6d36b;
+  box-shadow: 0 0 8px rgba(246, 211, 107, 0.65);
+}
+.pk-pod.folded, .pk-pod.out {
+  opacity: 0.48;
+}
+.pk-pod.winner-glow {
+  border-color: #7ee2a8;
+  box-shadow: 0 0 0 1.5px #7ee2a8, 0 0 14px rgba(126, 226, 168, 0.6);
+}
+.pk-pod-head {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 6px;
-  border-radius: 10px;
-  background: rgba(12, 10, 9, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
-  min-width: 0;
-}
-.pk-seat.active-turn {
-  border-color: var(--pk-accent);
-  box-shadow: 0 0 0 1px var(--pk-accent), 0 0 12px rgba(240, 198, 102, 0.45);
-}
-.pk-seat.folded, .pk-seat.out {
-  opacity: 0.48;
-}
-.pk-seat.winner-glow {
-  border-color: #7ee2a8;
-  box-shadow: 0 0 0 1px #7ee2a8, 0 0 14px rgba(126, 226, 168, 0.55);
+  justify-content: center;
+  width: 100%;
+  min-height: 34px;
 }
 .pk-avatar-wrap {
   position: relative;
@@ -3498,53 +3528,104 @@ button.rel-chip:active { transform: scale(0.96); }
   height: 34px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
   background: #1b1715;
   display: block;
 }
-.pk-dealer-chip {
-  position: absolute;
-  bottom: -3px;
-  right: -3px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #fff6da, #d4a24c);
-  color: #1a1207;
-  font-size: 9px;
-  font-weight: 900;
+.pk-pod-cards {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid #3d2a08;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  margin-left: -6px;
+  z-index: 2;
 }
-.pk-seat-info {
-  flex: 1;
-  min-width: 0;
+.pk-pod-cards .pk-card-svg:nth-child(2) {
+  margin-left: -7px;
 }
-.pk-seat-name {
+.pk-pod-name {
+  margin-top: 2px;
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--cream);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.2;
+  line-height: 1.15;
+  text-align: center;
 }
-.pk-seat-stack {
+.pk-pod-stack {
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   color: #f3d796;
   line-height: 1.2;
+  white-space: nowrap;
 }
-.pk-seat-meta {
+.pk-pod-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px;
+  justify-content: center;
+  gap: 2px;
   margin-top: 2px;
+  min-height: 13px;
+}
+
+/* Casino Pucks: Dealer (D), Small Blind (SB), Big Blind (BB) */
+.pk-puck-row {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  z-index: 6;
+}
+.pk-puck-row.player-pucks {
+  top: -9px;
+  left: 8px;
+  right: auto;
+}
+.pk-puck {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  line-height: 1;
+}
+.pk-puck-d {
+  background: linear-gradient(145deg, #fffdf6, #efe3c2);
+  color: #191208;
+  border: 1.5px solid #d4a24c;
+}
+.pk-puck-sb {
+  background: linear-gradient(145deg, #32bdd0, #167a8c);
+  color: #ffffff;
+  border: 1.5px solid #9df2fb;
+}
+.pk-puck-bb {
+  background: linear-gradient(145deg, #f59e0b, #b45309);
+  color: #fffbeb;
+  border: 1.5px solid #fde68a;
+}
+
+.pk-bet-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgba(212, 162, 76, 0.24);
+  border: 1px solid rgba(246, 211, 107, 0.65);
+  color: #ffe8a8;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
 }
 .pk-act-badge {
   display: inline-block;
@@ -3552,173 +3633,215 @@ button.rel-chip:active { transform: scale(0.96); }
   border-radius: 3px;
   font-size: 8.5px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   line-height: 1.45;
-  background: rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.11);
   color: var(--cream);
 }
-.pk-act-badge.raise { background: rgba(212, 162, 76, 0.28); color: #ffe09a; border: 1px solid rgba(212, 162, 76, 0.5); }
-.pk-act-badge.call { background: rgba(65, 165, 152, 0.24); color: #aef0e6; border: 1px solid rgba(65, 165, 152, 0.45); }
+.pk-act-badge.raise { background: rgba(212, 162, 76, 0.3); color: #ffe09a; border: 1px solid rgba(212, 162, 76, 0.52); }
+.pk-act-badge.call { background: rgba(65, 165, 152, 0.25); color: #aef0e6; border: 1px solid rgba(65, 165, 152, 0.45); }
 .pk-act-badge.fold { background: rgba(140, 130, 124, 0.22); color: #bbb1aa; }
-.pk-act-badge.marker { background: rgba(164, 52, 52, 0.38); color: #ffd0c8; border: 1px solid rgba(235, 102, 92, 0.65); }
-.pk-act-badge.allin { background: rgba(186, 48, 48, 0.42); color: #ffe2dc; border: 1px solid rgba(242, 112, 98, 0.72); }
-.pk-seat-cards {
-  display: flex;
-  gap: 2px;
-  flex-shrink: 0;
-}
+.pk-act-badge.marker { background: rgba(164, 52, 52, 0.4); color: #ffd0c8; border: 1px solid rgba(235, 102, 92, 0.65); }
+.pk-act-badge.allin { background: rgba(186, 48, 48, 0.44); color: #ffe2dc; border: 1px solid rgba(242, 112, 98, 0.72); }
+
+/* Center Pot + Community Board inside the Oval */
 .pk-board-zone {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 248px;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 8px 4px;
-  margin: 2px 0 8px;
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 5px;
+  padding: 5px 4px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 .pk-pot-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
 }
 .pk-pot-pill {
-  padding: 3px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(14, 11, 8, 0.85);
+  background: rgba(14, 11, 8, 0.88);
   border: 1px solid var(--pk-accent);
   color: #ffe3a3;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
+  white-space: nowrap;
 }
 .pk-marker-pill {
-  padding: 2px 7px;
+  padding: 1px 6px;
   border-radius: 999px;
-  background: rgba(145, 34, 34, 0.84);
+  background: rgba(145, 34, 34, 0.86);
   border: 1px solid rgba(242, 130, 110, 0.75);
   color: #ffe6df;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
+  white-space: nowrap;
 }
 .pk-community-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 60px;
+  gap: 3px;
+  min-height: 46px;
 }
 .pk-card-slot {
-  width: 40px;
-  height: 56px;
-  border-radius: 5px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
-  background: rgba(0, 0, 0, 0.18);
+  width: 32px;
+  height: 45px;
+  border-radius: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  background: rgba(0, 0, 0, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 .pk-card-svg {
   display: block;
-  border-radius: 5px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
 }
 .pk-card-svg.hl {
-  box-shadow: 0 0 0 2px #f6d36b, 0 0 10px rgba(246, 211, 107, 0.72);
+  box-shadow: 0 0 0 2px #f6d36b, 0 0 9px rgba(246, 211, 107, 0.72);
   transform: translateY(-2px);
 }
+
+/* Seat 0 (Player) Bottom Center Anchor */
 .pk-player-seat {
   position: relative;
-  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 7px 9px;
+  gap: 6px;
+  padding: 6px 8px;
   border-radius: 12px;
-  background: rgba(12, 10, 9, 0.86);
-  border: 1.5px solid rgba(212, 162, 76, 0.45);
+  background: rgba(12, 10, 9, 0.92);
+  border: 1.5px solid rgba(212, 162, 76, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
 }
 .pk-player-seat.active-turn {
   border-color: #f6d36b;
-  box-shadow: 0 0 0 1px #f6d36b, 0 0 14px rgba(246, 211, 107, 0.45);
+  box-shadow: 0 0 0 1.5px #f6d36b, 0 0 14px rgba(246, 211, 107, 0.58);
+}
+.pk-player-seat.winner-glow {
+  border-color: #7ee2a8;
+  box-shadow: 0 0 0 1.5px #7ee2a8, 0 0 14px rgba(126, 226, 168, 0.6);
+}
+.pk-seat-cards {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
 }
 .pk-hand-label {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   color: #b7e4dc;
-  margin-top: 2px;
 }
 .pk-commentary {
-  padding: 6px 9px;
-  border-radius: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
   background: rgba(20, 17, 14, 0.85);
   border-left: 3px solid var(--pk-accent);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--cream);
-  line-height: 1.38;
+  line-height: 1.32;
 }
 .pk-edge-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border-radius: 7px;
-  background: rgba(24, 20, 30, 0.72);
+  background: rgba(24, 20, 30, 0.74);
   border: 1px solid rgba(164, 132, 224, 0.35);
-  font-size: 10.5px;
+  font-size: 10px;
 }
 .pk-controls {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
+  gap: 5px;
+  padding: 7px;
   border-radius: 10px;
-  background: rgba(15, 13, 11, 0.88);
+  background: rgba(15, 13, 11, 0.9);
   border: 1px solid var(--border);
 }
 .pk-sizing-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr) auto auto;
-  gap: 4px;
+  display: flex;
   align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.pk-size-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 28px;
+  padding: 0 4px !important;
+  font-size: 10.5px !important;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .pk-step-btn {
-  min-width: 30px;
-  padding: 5px 7px;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  font-size: 13px !important;
   font-weight: 800;
+  white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .pk-action-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
+  gap: 4px;
+}
+.pk-action-row .btn {
+  padding: 7px 3px;
+  font-size: 11px;
+  white-space: nowrap;
 }
 .pk-log-strip {
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--muted);
   text-align: center;
-  min-height: 16px;
-  line-height: 1.35;
+  min-height: 14px;
+  line-height: 1.3;
 }
 .pk-marker-pick-list {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .pk-marker-opt {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 9px;
+  padding: 6px 8px;
   border-radius: 8px;
   background: rgba(28, 22, 19, 0.92);
   border: 1px solid rgba(212, 162, 76, 0.36);
@@ -3834,7 +3957,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.7';
+const APP_VERSION = 'v1.9.8';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -24833,6 +24956,8 @@ function startPokerSession(stakeId) {
     edgeNote: '',
     seats,
     buttonIdx: Math.floor(Math.random() * seats.length),
+    sbSeatIdx: -1,
+    bbSeatIdx: -1,
     handNum: 0,
     orbit: 1,
     phase: 'between', // betting | showdown | between | finished
@@ -24947,6 +25072,8 @@ function dealNextPokerHand() {
   // Post Blinds (heads-up rule: Button posts SB; 3+ seats: left of Button posts SB)
   const sbIdx = activeIdxs.length === 2 ? sess.buttonIdx : nextActiveSeatIdx(sess, sess.buttonIdx);
   const bbIdx = nextActiveSeatIdx(sess, sbIdx);
+  sess.sbSeatIdx = sbIdx;
+  sess.bbSeatIdx = bbIdx;
 
   const postBlind = (seatIdx, amt, lbl) => {
     const s = sess.seats[seatIdx];
@@ -25466,6 +25593,12 @@ function renderPokerReceiptModal(sess) {
   `);
 }
 
+const POKER_HOUSE_SURNAMES = {
+  callahan: 'Callahan', whateley: 'Whateley', vance: 'Vance', mcallister: 'McAllister',
+  marsh: 'Marsh', delapore: 'Delapore', blake: 'Blake', castaigne: 'Castaigne',
+  danforth: 'Danforth', zamacona: 'Zamacona'
+};
+
 function renderPokerTableModal() {
   const sess = activePokerSession;
   if (!sess) return;
@@ -25494,36 +25627,48 @@ function renderPokerTableModal() {
   // Active Markers on the felt
   const potMarkers = sess.seats.filter(s => s.marker).map(s => ({ seat: s, mk: s.marker }));
 
-  const renderRivalSeat = s => {
-    const isBtn = sess.buttonIdx === s.idx;
+  const renderPucks = (seatIdx, isPlayer = false) => {
+    const pucks = [];
+    if (sess.buttonIdx === seatIdx) pucks.push(`<span class="pk-puck pk-puck-d" title="Dealer Button">D</span>`);
+    if (sess.sbSeatIdx === seatIdx) pucks.push(`<span class="pk-puck pk-puck-sb" title="Small Blind">SB</span>`);
+    if (sess.bbSeatIdx === seatIdx) pucks.push(`<span class="pk-puck pk-puck-bb" title="Big Blind">BB</span>`);
+    if (!pucks.length) return '';
+    return `<div class="pk-puck-row${isPlayer ? ' player-pucks' : ''}">${pucks.join('')}</div>`;
+  };
+
+  // Clockwise perimeter rival pod (Seat 1 = 9:00, Seat 2 = 11:00, Seat 3 = 1:00, Seat 4 = 3:00)
+  const renderRivalPod = (s, posNum) => {
     const isTurn = sess.phase === 'betting' && sess.turnIdx === s.idx;
     const isWin = sess.showdownWinners.includes(s.idx);
     const showFace = revealAll && !s.folded && !s.busted && !s.cashedOut && s.hole.length === 2;
     const cardsHtml = (!s.busted && !s.cashedOut && s.hole.length === 2)
       ? (showFace
-        ? s.hole.map(c => renderPokerCardFaceSVG(c, 28, 39, showHL(c.id))).join('')
-        : renderPokerCardBackSVG(sess.hostId, 26, 36) + renderPokerCardBackSVG(sess.hostId, 26, 36))
+        ? s.hole.map(c => renderPokerCardFaceSVG(c, 22, 31, showHL(c.id))).join('')
+        : renderPokerCardBackSVG(sess.hostId, 20, 28) + renderPokerCardBackSVG(sess.hostId, 20, 28))
       : '';
     // Marsh Dread Silence / Castaigne Gilded Glare fuzz tell badge unless Pureblood Honest Ledger
     const fuzzed = (s.id === 'marsh' || s.id === 'castaigne') && sess.edge.id !== 'honest_ledger';
-    const actText = (fuzzed && s.lastAction && !['FOLD', 'BUSTED', 'CASHED OUT'].includes(s.lastAction) && !s.lastAction.startsWith('MARKER'))
-      ? s.lastAction.replace(/\$\d+/, '···')
+    const actText = (fuzzed && s.lastAction && !['FOLD', 'BUST', 'BUSTED', 'CASHED', 'CASHED OUT'].includes(s.lastAction) && !/^(MARKER|SB |BB )/.test(s.lastAction))
+      ? s.lastAction.replace(/\s*\$\d+/, '')
       : s.lastAction;
+    const surname = POKER_HOUSE_SURNAMES[s.id] || getHouseShortName(s.id) || s.name.split(' ').slice(-1)[0];
+    const showStreetBetChip = sess.phase === 'betting' && s.streetBet > 0 && (!actText || !actText.includes('$'));
     return `
-      <div class="pk-seat ${isTurn ? 'active-turn' : ''} ${s.folded ? 'folded' : ''} ${(s.busted || s.cashedOut) ? 'out' : ''} ${isWin ? 'winner-glow' : ''}">
-        <div class="pk-avatar-wrap">
-          ${renderPokerPortrait(s)}
-          ${isBtn ? `<span class="pk-dealer-chip">D</span>` : ''}
-        </div>
-        <div class="pk-seat-info">
-          <div class="pk-seat-name">${escapeHtml(s.name)}</div>
-          <div class="pk-seat-stack">${fmt$(s.stack)}</div>
-          <div class="pk-seat-meta">
+      <div class="pk-pos-${posNum}">
+        <div class="pk-pod ${isTurn ? 'active-turn' : ''} ${s.folded ? 'folded' : ''} ${(s.busted || s.cashedOut) ? 'out' : ''} ${isWin ? 'winner-glow' : ''}">
+          ${renderPucks(s.idx, false)}
+          <div class="pk-pod-head">
+            <div class="pk-avatar-wrap">${renderPokerPortrait(s)}</div>
+            ${cardsHtml ? `<div class="pk-pod-cards">${cardsHtml}</div>` : ''}
+          </div>
+          <div class="pk-pod-name">${escapeHtml(surname)}</div>
+          <div class="pk-pod-stack">${fmt$(s.stack)}</div>
+          <div class="pk-pod-meta">
             ${actText ? `<span class="pk-act-badge ${s.lastActionCls}">${escapeHtml(actText)}</span>` : ''}
+            ${showStreetBetChip ? `<span class="pk-bet-chip">$${s.streetBet}</span>` : ''}
             ${s.marker ? `<span class="pk-act-badge marker">${escapeHtml(s.marker.short)}</span>` : ''}
           </div>
         </div>
-        <div class="pk-seat-cards">${cardsHtml}</div>
       </div>
     `;
   };
@@ -25538,18 +25683,19 @@ function renderPokerTableModal() {
 
   const commSlots = [0, 1, 2, 3, 4].map(i =>
     sess.community[i]
-      ? renderPokerCardFaceSVG(sess.community[i], 40, 56, showHL(sess.community[i].id))
+      ? renderPokerCardFaceSVG(sess.community[i], 32, 45, showHL(sess.community[i].id))
       : `<div class="pk-card-slot"></div>`
   ).join('');
 
   const canCashOut = sess.phase === 'between' && sess.orbit >= 2 && !p.busted;
+  const showPlayerStreetBet = sess.phase === 'betting' && p.streetBet > 0 && (!p.lastAction || !p.lastAction.includes('$'));
 
   openModal(`
     <div class="pk-wrap" style="--pk-felt:${theme.felt}; --pk-felt-dark:${theme.feltDark}; --pk-rail:${theme.rail}; --pk-accent:${theme.accent};">
       <div class="pk-topbar">
-        <div style="min-width:0;">
-          <div class="xs gold" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hosted at ${escapeHtml(theme.estate)} · House Deck in Play</div>
-          <div class="row wrap" style="gap:5px; margin-top:3px;">
+        <div style="min-width:0; flex:1;">
+          <div class="pk-host-title">${escapeHtml(theme.estate)} <span>· House Deck</span></div>
+          <div class="row wrap" style="gap:4px; margin-top:2px;">
             <span class="pk-orbit-pill">ORBIT ${sess.orbit} / 6</span>
             ${sess.orbit === 6 ? `<span class="pk-last-orbit">LAST ORBIT</span>` : ''}
             <span class="xs muted">$${sess.stake.sb}/$${sess.stake.bb} · H#${sess.handNum}</span>
@@ -25561,49 +25707,53 @@ function renderPokerTableModal() {
         </div>
       </div>
 
-      <div class="pk-table">
-        ${renderPokerHostCrestSVG(sess.hostId)}
-        <div class="pk-rivals-top">
-          ${rivals[0] ? renderRivalSeat(rivals[0]) : ''}
-          ${rivals[1] ? renderRivalSeat(rivals[1]) : ''}
+      <div class="pk-table-stage">
+        <div class="pk-oval-rail">
+          ${renderPokerHostCrestSVG(sess.hostId)}
         </div>
-        <div class="pk-rivals-mid">
-          ${rivals[2] ? renderRivalSeat(rivals[2]) : ''}
-          ${rivals[3] ? renderRivalSeat(rivals[3]) : ''}
-        </div>
+
+        <!-- Clockwise 5-Seat Perimeter: Seat 1 (9:00), Seat 2 (11:00), Seat 3 (1:00), Seat 4 (3:00), Seat 0 (6:00) -->
+        ${sess.seats[2] ? renderRivalPod(sess.seats[2], 2) : ''}
+        ${sess.seats[3] ? renderRivalPod(sess.seats[3], 3) : ''}
+        ${sess.seats[1] ? renderRivalPod(sess.seats[1], 1) : ''}
+        ${sess.seats[4] ? renderRivalPod(sess.seats[4], 4) : ''}
 
         <div class="pk-board-zone">
           <div class="pk-pot-row">
             <span class="pk-pot-pill">POT ${fmt$(sess.pot)}</span>
-            ${potMarkers.map(pm => `<span class="pk-marker-pill">♦ ${escapeHtml(pm.seat.name.split(' ')[0])}: ${escapeHtml(pm.mk.short)} ($${pm.mk.feltValue})</span>`).join('')}
+            ${potMarkers.map(pm => {
+              const mkOwner = pm.seat.isPlayer ? 'You' : (POKER_HOUSE_SURNAMES[pm.seat.id] || pm.seat.name.split(' ')[0]);
+              return `<span class="pk-marker-pill">♦ ${escapeHtml(mkOwner)}: ${escapeHtml(pm.mk.short)} ($${pm.mk.feltValue})</span>`;
+            }).join('')}
           </div>
           <div class="pk-community-row">
-            <div style="margin-right:3px; opacity:0.92;" title="House Deck Stub">${renderPokerCardBackSVG(sess.hostId, 30, 42)}</div>
+            <div style="margin-right:2px; opacity:0.92;" title="House Deck Stub">${renderPokerCardBackSVG(sess.hostId, 24, 34)}</div>
             ${commSlots}
           </div>
         </div>
 
-        <div class="pk-player-seat ${isPlayerTurn ? 'active-turn' : ''} ${sess.showdownWinners.includes(0) ? 'winner-glow' : ''}">
-          <div class="row" style="gap:8px; min-width:0; flex:1;">
-            <div class="pk-avatar-wrap">
-              ${renderPokerPortrait(p)}
-              ${sess.buttonIdx === 0 ? `<span class="pk-dealer-chip">D</span>` : ''}
-            </div>
-            <div style="min-width:0;">
-              <div class="row wrap" style="gap:4px; align-items:center;">
-                <strong style="font-size:12px; color:var(--cream);">${escapeHtml(p.name)}</strong>
-                <span class="mono gold" style="font-size:12px; font-weight:800;">${fmt$(p.stack)}</span>
-                ${p.lastAction ? `<span class="pk-act-badge ${p.lastActionCls}">${escapeHtml(p.lastAction)}</span>` : ''}
-                ${p.marker ? `<span class="pk-act-badge marker">${escapeHtml(p.marker.short)}</span>` : ''}
+        <div class="pk-pos-0">
+          <div class="pk-player-seat ${isPlayerTurn ? 'active-turn' : ''} ${sess.showdownWinners.includes(0) ? 'winner-glow' : ''}">
+            ${renderPucks(0, true)}
+            <div class="row" style="gap:7px; min-width:0; flex:1;">
+              <div class="pk-avatar-wrap">${renderPokerPortrait(p)}</div>
+              <div style="min-width:0;">
+                <div class="row wrap" style="gap:4px; align-items:center;">
+                  <strong style="font-size:11.5px; color:var(--cream); white-space:nowrap;">${escapeHtml(p.name)}</strong>
+                  <span class="mono gold" style="font-size:11.5px; font-weight:800;">${fmt$(p.stack)}</span>
+                </div>
+                <div class="row wrap" style="gap:3px; align-items:center; margin-top:2px;">
+                  ${p.lastAction ? `<span class="pk-act-badge ${p.lastActionCls}">${escapeHtml(p.lastAction)}</span>` : ''}
+                  ${showPlayerStreetBet ? `<span class="pk-bet-chip">$${p.streetBet}</span>` : ''}
+                  ${p.marker ? `<span class="pk-act-badge marker">${escapeHtml(p.marker.short)}</span>` : ''}
+                  <span class="pk-hand-label">${pEval ? escapeHtml(pEval.label) : (p.folded ? 'Folded' : '')}</span>
+                  ${railbirdCue}
+                </div>
               </div>
-              <div class="row wrap" style="gap:4px; align-items:center; margin-top:2px;">
-                <span class="pk-hand-label">${pEval ? escapeHtml(pEval.label) : (p.folded ? 'Folded' : 'Hole Cards')}</span>
-                ${railbirdCue}
-              </div>
             </div>
-          </div>
-          <div class="pk-seat-cards" style="gap:4px;">
-            ${p.hole.map(c => renderPokerCardFaceSVG(c, 38, 53, showHL(c.id))).join('')}
+            <div class="pk-seat-cards">
+              ${p.hole.map(c => renderPokerCardFaceSVG(c, 34, 48, showHL(c.id))).join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -25619,7 +25769,7 @@ function renderPokerTableModal() {
           <strong class="violet">${escapeHtml(sess.edge.name)}</strong>
           <div class="xs muted" style="font-size:9.5px;">${sess.edgeNote ? `<span style="color:var(--cream);">${escapeHtml(sess.edgeNote)}</span>` : escapeHtml(sess.edge.passive)}</div>
         </div>
-        <button type="button" class="btn btn-xs btn-violet" ${(sess.edgeUsed || !isPlayerTurn) ? 'disabled' : ''} onclick="usePokerEthosEdge()">${sess.edgeUsed ? 'Used' : escapeHtml(sess.edge.activeName)}</button>
+        <button type="button" class="btn btn-xs btn-violet" style="white-space:nowrap;" ${(sess.edgeUsed || !isPlayerTurn) ? 'disabled' : ''} onclick="usePokerEthosEdge()">${sess.edgeUsed ? 'Used' : escapeHtml(sess.edge.activeName)}</button>
       </div>
 
       <div class="pk-controls">
@@ -25632,10 +25782,10 @@ function renderPokerTableModal() {
           </div>
         ` : `
           <div class="pk-sizing-row">
-            <button type="button" class="btn btn-xs" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('min')">Min</button>
-            <button type="button" class="btn btn-xs" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('half')">½ Pot</button>
-            <button type="button" class="btn btn-xs" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('pot')">Pot</button>
-            <button type="button" class="btn btn-xs" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('allin')">All-In</button>
+            <button type="button" class="btn btn-xs pk-size-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('min')">Min</button>
+            <button type="button" class="btn btn-xs pk-size-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('half')">½ Pot</button>
+            <button type="button" class="btn btn-xs pk-size-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('pot')">Pot</button>
+            <button type="button" class="btn btn-xs pk-size-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('allin')">All-In</button>
             <button type="button" class="btn btn-xs pk-step-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('minus')">−</button>
             <button type="button" class="btn btn-xs pk-step-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('plus')">+</button>
           </div>
