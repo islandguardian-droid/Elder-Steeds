@@ -3969,6 +3969,118 @@ button.rel-chip:active { transform: scale(0.96); }
   font-size: 12px;
   font-family: inherit;
 }
+.pk-tourney-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(212, 162, 76, 0.18);
+  border: 1px solid rgba(212, 162, 76, 0.58);
+  color: #f3d285;
+  vertical-align: middle;
+  font-family: inherit;
+}
+.pk-tourney-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(212, 162, 76, 0.16);
+  border: 1px solid rgba(212, 162, 76, 0.55);
+  color: #f5d88f;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pk-tourney-pill:hover {
+  background: rgba(212, 162, 76, 0.26);
+  border-color: #f6dc9b;
+}
+.pk-tourney-pill.ft {
+  background: linear-gradient(90deg, rgba(212, 162, 76, 0.28), rgba(180, 92, 34, 0.28));
+  border-color: #f3cb6c;
+  color: #fff0c2;
+}
+.pk-ft-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(168, 118, 32, 0.28), rgba(212, 162, 76, 0.34), rgba(168, 118, 32, 0.28));
+  border: 1px solid rgba(244, 203, 108, 0.72);
+  color: #fff2c8;
+  text-align: center;
+}
+.pk-ticker-strip {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(28, 20, 17, 0.9);
+  border: 1px solid rgba(212, 162, 76, 0.26);
+  color: #e6d6b8;
+  font-size: 10.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pk-action-row.tourney-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.pk-standings-overlay {
+  position: relative;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: rgba(16, 13, 11, 0.96);
+  border: 1px solid rgba(212, 162, 76, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pk-standings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pk-standings-row.is-me {
+  background: rgba(212, 162, 76, 0.14);
+  border-color: rgba(212, 162, 76, 0.42);
+}
+.pk-standings-row.is-out {
+  opacity: 0.56;
+}
+.pk-tbl-tag {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+}
+.pk-tbl-tag.tbl-a { background: rgba(68, 184, 174, 0.16); color: #8be6de; }
+.pk-tbl-tag.tbl-b { background: rgba(154, 128, 224, 0.18); color: #c7b4f7; }
+.pk-tbl-tag.tbl-ft { background: rgba(212, 162, 76, 0.22); color: #f6d88a; }
+.pk-tbl-tag.tbl-out { background: rgba(196, 68, 68, 0.18); color: #ef9a9a; }
 </style>
 </head>
 <body>
@@ -3976,7 +4088,7 @@ button.rel-chip:active { transform: scale(0.96); }
   <!-- TOP HUD -->
   <header id="hud" style="display:none;">
     <div class="hud-top">
-      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.9</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
+      <div class="hud-brand">Elder Steeds <span id="hud-sw" class="mono small muted" style="font-weight:400;">S1 · W1</span><span id="hud-ver" class="hud-ver">v1.9.10</span><span id="hud-iron-dirt" class="iron-dirt-stamp" style="display:none;">★ IRON DIRT</span></div>
       <div class="row" style="gap:4px;">
         <button id="hud-sfx" class="btn btn-xs sfx-btn" onclick="SFX.toggle()" title="Toggle sound" aria-label="Toggle sound"><svg class="es-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg></button>
         <button class="btn btn-xs" onclick="saveGame(true)">Save</button>
@@ -4058,7 +4170,7 @@ button.rel-chip:active { transform: scale(0.96); }
 /* ==========================================================================
    1. STATIC WORLD DATA — 10 RIVAL HOUSES, CRESTS, TRAITS, TINCTURES
    ========================================================================== */
-const APP_VERSION = 'v1.9.9';
+const APP_VERSION = 'v1.9.10';
 const SAVE_KEY = 'elder_steeds_v1_save';
 
 /* ==========================================================================
@@ -15173,12 +15285,22 @@ function openEditOwnerModal() {
         </div>
         <input id="setting-show-foreman" type="checkbox" ${showForeman ? 'checked' : ''} ${isHard ? 'disabled' : ''} aria-label="Show Foreman's Brief" onchange="ES.setShowForeman(this.checked)">
       </div>
-      <div class="settings-toggle-row" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
-        <div style="min-width:0;">
-          <div class="small" style="font-weight:700;">Quick Poker Night</div>
-          <div class="xs muted">Standalone sandbox table · Zero career impact</div>
+      <div class="settings-toggle-row" style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08); align-items:center; gap:8px;">
+        <div style="min-width:0; flex:1;">
+          <div class="small" style="font-weight:700;">Caldera Hold’em Classic</div>
+          <div class="xs muted">10-Player, 2-Table Tournament · Zero career impact</div>
         </div>
-        <button type="button" class="btn btn-xs pk-quick-entry-btn" style="white-space:nowrap;" onclick="openQuickPokerSetup()">♠ Quick Poker Night</button>
+        ${(() => {
+          const st = (typeof loadTourneySave === 'function') ? loadTourneySave() : null;
+          if (st) {
+            const rem = st.tableA.length + st.tableB.length;
+            return `<div class="row" style="gap:5px; flex-shrink:0;">
+              <button type="button" class="btn btn-xs pk-quick-entry-btn" style="white-space:nowrap;" onclick="resumePokerTournament()">♠ Resume Poker Tournament (${rem}/10 · Lvl ${st.level})</button>
+              <button type="button" class="btn btn-xs" style="white-space:nowrap;" onclick="openQuickPokerSetup(true)" title="Start a new tournament">New</button>
+            </div>`;
+          }
+          return `<button type="button" class="btn btn-xs pk-quick-entry-btn" style="white-space:nowrap;" onclick="openQuickPokerSetup()">♠ Poker Tournament</button>`;
+        })()}
       </div>
     </div>
     ${renderEthosBarsHTML(G)}
@@ -15225,6 +15347,8 @@ function saveOwnerProfile() {
 
 function renderTitleScreen() {
   const hasSave = !!localStorage.getItem(SAVE_KEY);
+  const savedTourney = (typeof loadTourneySave === 'function') ? loadTourneySave() : null;
+  const tourneyRem = savedTourney ? (savedTourney.tableA.length + savedTourney.tableB.length) : 0;
   ownerDraft = normalizeOwner(ownerDraft);
   const diff = newGameDifficulty === 'hard' ? 'hard' : 'normal';
   document.getElementById('main').innerHTML = `
@@ -15236,7 +15360,14 @@ function renderTitleScreen() {
       </p>
     </div>
     ${hasSave ? `<button class="btn btn-gold btn-block" style="margin-bottom:10px;" onclick="loadGame(); currentTab='agenda'; renderAll();">Continue Saved Dynasty</button>` : ''}
-    <button type="button" class="btn btn-block pk-quick-entry-btn" style="margin-bottom:14px;" onclick="openQuickPokerSetup()">♠ Quick Poker Night</button>
+    ${savedTourney ? `
+      <div class="row" style="gap:6px; margin-bottom:14px;">
+        <button type="button" class="btn pk-quick-entry-btn" style="flex:1;" onclick="resumePokerTournament()">♠ Resume Poker Tournament (${tourneyRem}/10 · Lvl ${savedTourney.level})</button>
+        <button type="button" class="btn" style="white-space:nowrap;" onclick="openQuickPokerSetup(true)">New Tourney</button>
+      </div>
+    ` : `
+      <button type="button" class="btn btn-block pk-quick-entry-btn" style="margin-bottom:14px;" onclick="openQuickPokerSetup()">♠ Poker Tournament (10-Player)</button>
+    `}
 
     <div class="section-title">1. Name Your Red Hollow Proprietor</div>
     <div class="card card-gold owner-picker-card">
@@ -23636,7 +23767,8 @@ function openModal(html) {
 }
 function closeModal(silent = false) {
   if (typeof clearPokerTimers === 'function') clearPokerTimers();
-  if (typeof activePokerSession !== 'undefined' && activePokerSession && activePokerSession.isSandbox) {
+  const wasTourney = typeof activePokerSession !== 'undefined' && activePokerSession && activePokerSession.mode === 'tournament';
+  if (typeof activePokerSession !== 'undefined' && activePokerSession && (activePokerSession.isSandbox || wasTourney)) {
     activePokerSession = (typeof _pausedCareerPokerSession !== 'undefined' && _pausedCareerPokerSession)
       ? _pausedCareerPokerSession
       : null;
@@ -23644,7 +23776,10 @@ function closeModal(silent = false) {
   }
   activeSheet = null;
   document.getElementById('modal-backdrop').classList.remove('open');
-  if (!silent && G && G.started) renderAll();
+  if (!silent) {
+    if (G && G.started) renderAll();
+    else if (wasTourney && typeof renderTitleScreen === 'function') renderTitleScreen();
+  }
 }
 let toastTimer = null;
 function toast(msg) {
@@ -24644,32 +24779,47 @@ function pickBestAiMarker(sess, aiSeat) {
 }
 
 function decideAiPokerAction(sess, seat) {
+  const isTourney = Boolean(sess && sess.mode === 'tournament');
   const profBase = POKER_AI_PROFILES[seat.id] || POKER_AI_PROFILES.callahan;
   const prof = { ...profBase };
 
-  // Blake: Thousand Masks shifts Nit <-> Maniac mid-session
-  if (seat.id === 'blake') {
-    const maniac = Math.floor((sess.orbit - 1) / 2) % 2 === 1;
-    if (maniac) { prof.vpip = 0.46; prof.pfr = 0.34; prof.bluffFreq = 0.35; prof.foldToPressure = 0.28; }
-    else { prof.vpip = 0.19; prof.pfr = 0.16; prof.bluffFreq = 0.09; prof.foldToPressure = 0.46; }
-  }
-  // Danforth: Wind-Burned tightens on Orbits 5-6
-  if (seat.id === 'danforth' && sess.orbit >= 5) {
-    prof.vpip = 0.18; prof.bluffFreq = 0.05; prof.foldToPressure = 0.44;
+  if (isTourney) {
+    // Pure Hold'em Tournament: no Patron/Pureblood gimmicks; Vera Blake plays steady LAG maniac DNA
+    if (seat.id === 'blake') {
+      prof.vpip = 0.42;
+      prof.pfr = 0.32;
+      prof.af = 3.1;
+      prof.bluffFreq = 0.30;
+      prof.trapFreq = 0.16;
+      prof.foldToPressure = 0.30;
+      prof.tilt = 0.25;
+    }
+  } else {
+    // Blake: Thousand Masks shifts Nit <-> Maniac mid-session
+    if (seat.id === 'blake') {
+      const maniac = Math.floor((sess.orbit - 1) / 2) % 2 === 1;
+      if (maniac) { prof.vpip = 0.46; prof.pfr = 0.34; prof.bluffFreq = 0.35; prof.foldToPressure = 0.28; }
+      else { prof.vpip = 0.19; prof.pfr = 0.16; prof.bluffFreq = 0.09; prof.foldToPressure = 0.46; }
+    }
+    // Danforth: Wind-Burned tightens on Orbits 5-6
+    if (seat.id === 'danforth' && sess.orbit >= 5) {
+      prof.vpip = 0.18; prof.bluffFreq = 0.05; prof.foldToPressure = 0.44;
+    }
   }
 
-  // Live context modifiers: Blood Feud spite, Orbit 6 desperation, Tilt
+  // Live context modifiers: Blood Feud spite, Orbit 6 desperation (Career only), Tilt, Short-stack tourney urgency
   const ctx = (sess && sess.isSandbox) ? sess.sandboxCtx : G;
-  const houseObj = (ctx && Array.isArray(ctx.houses)) ? ctx.houses.find(h => h.id === seat.id) : null;
+  const houseObj = (!isTourney && ctx && Array.isArray(ctx.houses)) ? ctx.houses.find(h => h.id === seat.id) : null;
   const isFeud = Boolean(houseObj && (Number(houseObj.standing) || 0) <= -55);
-  const playerActiveInPot = !sess.seats[0].folded && sess.seats[0].totalCashIn > 0;
+  const playerActiveInPot = !isTourney && sess.seats[0] && !sess.seats[0].folded && sess.seats[0].totalCashIn > 0;
   const feudAgg = (isFeud && playerActiveInPot) ? 0.08 : 0;
-  const orbit6Desp = (sess.orbit >= 6 && seat.stack < sess.stake.buyIn * 0.45) ? 0.12 : 0;
+  const orbit6Desp = (!isTourney && sess.orbit >= 6 && seat.stack < sess.stake.buyIn * 0.45) ? 0.12 : 0;
+  const bb = sess.stake.bb;
+  const tourneyShortUrgency = (isTourney && seat.stack <= bb * 6) ? 0.10 : 0;
   const tiltFactor = (seat.tiltScore || 0) * prof.tilt;
 
   const toCall = Math.max(0, sess.currentBet - seat.streetBet);
   const potOdds = toCall > 0 ? toCall / Math.max(1, sess.pot + toCall) : 0;
-  const bb = sess.stake.bb;
   const posDist = (seat.idx - sess.buttonIdx + sess.seats.length) % sess.seats.length;
   const isLatePos = posDist === 0 || posDist === sess.seats.length - 1;
 
@@ -24679,8 +24829,8 @@ function decideAiPokerAction(sess, seat) {
   let isWetBoard = false;
   if (sess.street === 0) {
     strength = scorePreflopHand(seat.hole, isLatePos ? 6 : 0);
-    // Delapore: Deep-stack set mining calls wider with pocket pairs & suited connectors
-    if (seat.id === 'delapore' && seat.stack >= bb * 30 && (seat.hole[0].r === seat.hole[1].r || (seat.hole[0].s === seat.hole[1].s && Math.abs(seat.hole[0].r - seat.hole[1].r) <= 2))) {
+    // Delapore: Deep-stack set mining calls wider with pocket pairs & suited connectors (Career cash game only)
+    if (!isTourney && seat.id === 'delapore' && seat.stack >= bb * 30 && (seat.hole[0].r === seat.hole[1].r || (seat.hole[0].s === seat.hole[1].s && Math.abs(seat.hole[0].r - seat.hole[1].r) <= 2))) {
       strength += 12;
     }
   } else {
@@ -24691,16 +24841,16 @@ function decideAiPokerAction(sess, seat) {
     const sc = [0, 0, 0, 0];
     sess.community.forEach(c => sc[c.s]++);
     isWetBoard = sc.some(v => v >= 3);
-    if (seat.id === 'marsh' && isWetBoard) strength += 8;
+    if (!isTourney && seat.id === 'marsh' && isWetBoard) strength += 8;
   }
 
-  // Occult Red Hollow River Marker fold-equity edge vs Pureblood seats
+  // Occult Red Hollow River Marker fold-equity edge vs Pureblood seats (Career only)
   const isPureSeat = ['callahan', 'vance', 'mcallister'].includes(seat.id);
-  const playerRiverMarker = sess.street === 3 && Boolean(sess.seats[0].marker) && sess.edge.id === 'pale_hunch';
+  const playerRiverMarker = !isTourney && sess.street === 3 && Boolean(sess.seats[0] && sess.seats[0].marker) && sess.edge && sess.edge.id === 'pale_hunch';
   const occultMarkerFear = (isPureSeat && playerRiverMarker && toCall > 0) ? 0.10 : 0;
 
-  // AI Marker trigger check (held Orbit 1; Orbit 2+ Swagger on Turn/River or Orbit 4-6 Desperation Cover)
-  const canMarker = sess.orbit >= 2 && !seat.marker && (seat.markersUsedSession || 0) < sess.stake.maxMarkersPerSeat;
+  // AI Marker trigger check (disabled completely in Tournament mode)
+  const canMarker = !isTourney && sess.orbit >= 2 && !seat.marker && (seat.markersUsedSession || 0) < sess.stake.maxMarkersPerSeat;
   if (canMarker) {
     const markerChoice = pickBestAiMarker(sess, seat);
     if (markerChoice) {
@@ -24717,27 +24867,27 @@ function decideAiPokerAction(sess, seat) {
     }
   }
 
-  const effStrength = clamp(strength + (feudAgg + orbit6Desp + tiltFactor) * 40, 5, 99);
+  const effStrength = clamp(strength + (feudAgg + orbit6Desp + tourneyShortUrgency + tiltFactor) * 40, 5, 99);
   const equityFrac = effStrength / 100;
 
   // Check if free to check
   if (toCall === 0) {
-    // Whateley Thin Veil slow-play trap on Flop/Turn
+    // Slow-play trap on Flop/Turn using authentic trapFreq DNA
     if (sess.street >= 1 && sess.street <= 2 && madeCat >= 2 && Math.random() < prof.trapFreq) {
       return { type: 'check' };
     }
-    // Zamacona Venom Timing: check to induce on Flop/Turn sometimes
-    if (seat.id === 'zamacona' && sess.street >= 1 && sess.street <= 2 && madeCat >= 2 && Math.random() < 0.35) {
+    // Zamacona Venom Timing: check to induce on Flop/Turn sometimes (Career only)
+    if (!isTourney && seat.id === 'zamacona' && sess.street >= 1 && sess.street <= 2 && madeCat >= 2 && Math.random() < 0.35) {
       return { type: 'check' };
     }
     const betThreshold = sess.street === 0 ? (1 - prof.pfr) * 82 : 54;
     const wantsValue = effStrength >= betThreshold;
     const wantsBluff = Math.random() < (prof.bluffFreq + feudAgg + tiltFactor * 0.18);
     if ((wantsValue || wantsBluff) && seat.stack > 0) {
-      let frac = 0.6;
-      if (seat.id === 'castaigne' && Math.random() < 0.45) frac = 1.15; // Gilded Glare overbet
-      else if (seat.id === 'callahan' && sess.street <= 1) frac = 0.72; // Commission Weight C-bet
-      else if (madeCat >= 3) frac = 0.8;
+      let frac = isTourney ? clamp(0.42 + (prof.af || 2.2) * 0.11, 0.55, 0.90) : 0.6;
+      if (!isTourney && seat.id === 'castaigne' && Math.random() < 0.45) frac = 1.15; // Gilded Glare overbet
+      else if (!isTourney && seat.id === 'callahan' && sess.street <= 1) frac = 0.72; // Commission Weight C-bet
+      else if (madeCat >= 3) frac = Math.max(frac, 0.8);
       const amt = computePotRaiseTo({
         pot: sess.pot, currentBet: sess.currentBet, seatCommitted: seat.streetBet,
         sb: sess.stake.sb, bb, stack: seat.stack, minRaiseDelta: sess.minRaiseDelta, fraction: frac
@@ -24749,11 +24899,11 @@ function decideAiPokerAction(sess, seat) {
 
   // Facing a bet/raise (toCall > 0)
   const pressure = toCall / Math.max(1, sess.pot);
-  const foldPenalty = (prof.foldToPressure - feudAgg - tiltFactor * 0.25 + occultMarkerFear) * Math.min(0.45, pressure * 0.32);
+  const foldPenalty = (prof.foldToPressure - feudAgg - tourneyShortUrgency * 0.5 - tiltFactor * 0.25 + occultMarkerFear) * Math.min(0.45, pressure * 0.32);
   const neededEq = clamp(potOdds + foldPenalty - (sess.street === 0 ? prof.vpip * 0.26 : 0.04), 0.14, 0.85);
 
-  // Zamacona Flop/Turn Check-Raise Ambush
-  if (seat.id === 'zamacona' && sess.street >= 1 && sess.street <= 2 && seat.checkedThisStreet && (madeCat >= 2 || Math.random() < 0.22) && seat.stack > toCall) {
+  // Zamacona Flop/Turn Check-Raise Ambush (Career only)
+  if (!isTourney && seat.id === 'zamacona' && sess.street >= 1 && sess.street <= 2 && seat.checkedThisStreet && (madeCat >= 2 || Math.random() < 0.22) && seat.stack > toCall) {
     const amt = computePotRaiseTo({
       pot: sess.pot, currentBet: sess.currentBet, seatCommitted: seat.streetBet,
       sb: sess.stake.sb, bb, stack: seat.stack, minRaiseDelta: sess.minRaiseDelta, fraction: 0.95
@@ -24765,7 +24915,7 @@ function decideAiPokerAction(sess, seat) {
   const raiseThresh = sess.street === 0 ? 78 : 70;
   if (effStrength >= raiseThresh && seat.stack > toCall && sess.raisesThisStreet < 3) {
     if (!(sess.street <= 2 && Math.random() < prof.trapFreq * 0.7)) {
-      const frac = seat.id === 'castaigne' ? 1.05 : 0.75;
+      const frac = (!isTourney && seat.id === 'castaigne') ? 1.05 : clamp(0.55 + (prof.af || 2.2) * 0.08, 0.65, 0.95);
       const amt = computePotRaiseTo({
         pot: sess.pot, currentBet: sess.currentBet, seatCommitted: seat.streetBet,
         sb: sess.stake.sb, bb, stack: seat.stack, minRaiseDelta: sess.minRaiseDelta, fraction: frac
@@ -25123,276 +25273,667 @@ function startPokerSession(stakeId) {
   dealNextPokerHand();
 }
 
-/* --- 14E. QUICK POKER NIGHT (v1.9.9) — 100% ISOLATED STANDALONE SANDBOX --- */
-const QUICK_POKER_HOT_HORSES = [
-  'Cinder Crown', 'Red Hollow Ghost', 'Caldera Reckoning',
-  'Iron Mesquite', 'Ash & Brimstone', 'Sovereign Dust'
+/* --- 14E. CALDERA HOLD'EM CLASSIC (v1.9.10) — 2-TABLE, 10-PLAYER PERSISTENT TOURNAMENT --- */
+const POKER_TOURNEY_SAVE_KEY = 'elder_steeds_v1_poker_tourney';
+const POKER_TOURNEY_STATS_KEY = 'elder_steeds_v1_tourney_stats';
+const POKER_TOURNEY_START_STACK = 5000;
+const POKER_TOURNEY_HANDS_PER_LEVEL = 8;
+const POKER_TOURNEY_BLINDS = [
+  { level: 1,  sb: 25,   bb: 50 },
+  { level: 2,  sb: 40,   bb: 80 },
+  { level: 3,  sb: 60,   bb: 120 },
+  { level: 4,  sb: 100,  bb: 200 },
+  { level: 5,  sb: 150,  bb: 300 },
+  { level: 6,  sb: 200,  bb: 400 },
+  { level: 7,  sb: 300,  bb: 600 },
+  { level: 8,  sb: 400,  bb: 800 },
+  { level: 9,  sb: 600,  bb: 1200 },
+  { level: 10, sb: 1000, bb: 2000 },
+  { level: 11, sb: 1500, bb: 3000 },
+  { level: 12, sb: 2500, bb: 5000 }
 ];
-const QUICK_POKER_DERBY_FAVS = [
-  'Gilded Brimstone', 'Cross-Bar Sovereign', 'Pale Mesa King',
-  'Yellow Ledger', 'High-Pass Phantom', 'Blackwater Bell'
-];
+
 let quickPokerPrefs = {
-  stakeId: 'random',
   hostId: 'random',
-  hostSeatMode: 'random',
-  ethosId: 'random'
+  confirmOverwrite: false
 };
 
-function buildQuickPokerSandboxContext() {
-  const owner = (typeof G !== 'undefined' && G && G.owner)
-    ? normalizeOwner(G.owner)
-    : normalizeOwner(typeof ownerDraft !== 'undefined' ? ownerDraft : null);
+function formatTourneyOrdinal(n) {
+  const v = Number(n) || 1;
+  const mod100 = v % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${v}th`;
+  const mod10 = v % 10;
+  if (mod10 === 1) return `${v}st`;
+  if (mod10 === 2) return `${v}nd`;
+  if (mod10 === 3) return `${v}rd`;
+  return `${v}th`;
+}
 
-  const rivalIds = HOUSES_DEF.map(h => h.id);
-  const feudId = pick(rivalIds);
-  const allyPool = rivalIds.filter(id => id !== feudId);
-  const allyId = pick(allyPool);
+function getTourneyBlindSpec(level) {
+  const idx = clamp(Math.round(Number(level) || 1), 1, POKER_TOURNEY_BLINDS.length) - 1;
+  return POKER_TOURNEY_BLINDS[idx];
+}
 
-  const houses = HOUSES_DEF.map(hDef => {
-    let standing = Math.floor(Math.random() * 81) - 35; // -35 .. +45
-    if (hDef.id === feudId) standing = -(58 + Math.floor(Math.random() * 23)); // -58 .. -80 (Blood Feud)
-    else if (hDef.id === allyId) standing = 62 + Math.floor(Math.random() * 21); // +62 .. +82 (Ally/Spouse)
-    return {
-      id: hDef.id,
-      name: hDef.name,
-      headName: hDef.headName,
-      brand: hDef.brand || 'Caldera Line',
-      standing,
-      horses: [],
-      grudgeLog: []
-    };
-  });
+function getTourneyLevelForHands(completedHands, handsPerLevel = POKER_TOURNEY_HANDS_PER_LEVEL) {
+  const per = Math.max(1, Number(handsPerLevel) || POKER_TOURNEY_HANDS_PER_LEVEL);
+  const done = Math.max(0, Math.floor(Number(completedHands) || 0));
+  return Math.min(POKER_TOURNEY_BLINDS.length, Math.floor(done / per) + 1);
+}
 
-  const rankedPool = [
-    ...houses.map(h => ({ id: h.id, name: h.name, isPlayer: false, pts: 40 + Math.floor(Math.random() * 65) })),
-    { id: 'player', name: 'Red Hollow Ranch', isPlayer: true, pts: 45 + Math.floor(Math.random() * 60) }
-  ].sort((a, b) => b.pts - a.pts);
+function getTourneyHandsUntilNextLevel(sess) {
+  const per = Math.max(1, Number(sess.handsPerLevel) || POKER_TOURNEY_HANDS_PER_LEVEL);
+  if ((Number(sess.level) || 1) >= POKER_TOURNEY_BLINDS.length) return 0;
+  if (sess.phase === 'between') {
+    const rem = per - ((Number(sess.handNum) || 0) % per);
+    return rem === 0 ? per : rem;
+  }
+  const playedBeforeCurrent = Math.max(0, (Number(sess.handNum) || 1) - 1);
+  return per - (playedBeforeCurrent % per);
+}
 
+function getTourneyShortName(seatOrId) {
+  if (!seatOrId) return 'Rival';
+  const id = typeof seatOrId === 'string' ? seatOrId : seatOrId.id;
+  if (id === 'player') {
+    return (typeof seatOrId === 'object' && seatOrId.name) ? seatOrId.name : 'You';
+  }
+  if (typeof POKER_HOUSE_SURNAMES !== 'undefined' && POKER_HOUSE_SURNAMES[id]) return POKER_HOUSE_SURNAMES[id];
+  if (typeof getHouseShortName === 'function') {
+    const s = getHouseShortName(id);
+    if (s) return s;
+  }
+  return (typeof seatOrId === 'object' && seatOrId.name) ? seatOrId.name.split(' ').slice(-1)[0] : String(id);
+}
+
+function shuffleArrayFY(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+function getTourneyPlayerProfile() {
+  // Strictly READ-ONLY: never writes to SAVE_KEY or mutates G
+  let rawOwner = null;
+  if (typeof G !== 'undefined' && G && G.owner) {
+    rawOwner = { name: G.owner.name, portraitId: G.owner.portraitId };
+  } else {
+    try {
+      const savedRaw = localStorage.getItem(SAVE_KEY);
+      if (savedRaw) {
+        const parsed = JSON.parse(savedRaw);
+        if (parsed && parsed.owner) rawOwner = { name: parsed.owner.name, portraitId: parsed.owner.portraitId };
+      }
+    } catch (_) {}
+  }
+  if (!rawOwner && typeof ownerDraft !== 'undefined' && ownerDraft) {
+    rawOwner = { name: ownerDraft.name, portraitId: ownerDraft.portraitId };
+  }
+  const owner = (typeof normalizeOwner === 'function')
+    ? normalizeOwner(rawOwner || { name: 'Red Hollow', portraitId: 'p1' })
+    : { name: (rawOwner && rawOwner.name) || 'Red Hollow', portraitId: (rawOwner && rawOwner.portraitId) || 'p1' };
+  const portraits = (typeof PLAYER_PORTRAITS !== 'undefined' && Array.isArray(PLAYER_PORTRAITS)) ? PLAYER_PORTRAITS : [];
+  const port = portraits.find(p => p.id === owner.portraitId) || portraits[0] || null;
   return {
-    isSandboxCtx: true,
-    season: 3,
-    week: 11,
-    difficulty: 'normal',
-    owner,
-    houses,
-    romance: { spouseId: allyId },
-    horses: [
-      { id: 'qpk_hot_1', name: pick(QUICK_POKER_HOT_HORSES), winStreak: 3 }
-    ],
-    derbyFavoriteName: pick(QUICK_POKER_DERBY_FAVS),
-    rankedStandings: rankedPool,
-    feudHouseId: feudId,
-    allyHouseId: allyId,
-    pokerMarkers: { won: [], owed: [] },
-    forcedBreedingRights: [],
-    blackmailFavors: 0,
-    whisperWire: []
+    name: owner.name || 'Red Hollow',
+    portraitId: owner.portraitId || (port ? port.id : 'p1'),
+    img: port ? port.img : ''
   };
 }
 
-function rollQuickPokerTable(sandboxCtx, prefs) {
-  const allHostIds = [...HOUSES_DEF.map(h => h.id), 'player'];
-  const hostId = (prefs.hostId && prefs.hostId !== 'random' && POKER_HOST_THEMES[prefs.hostId])
-    ? prefs.hostId
-    : pick(allHostIds);
-
-  let hostSeated = true;
-  if (hostId !== 'player') {
-    if (prefs.hostSeatMode === 'seated') hostSeated = true;
-    else if (prefs.hostSeatMode === 'sideline') hostSeated = false;
-    else hostSeated = Math.random() < 0.5;
+function loadTourneySave() {
+  try {
+    const raw = localStorage.getItem(POKER_TOURNEY_SAVE_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || data.mode !== 'tournament') return null;
+    if (!Array.isArray(data.tableA) || !Array.isArray(data.tableB)) return null;
+    if (!data.tableA.length || !data.hostId || !POKER_HOST_THEMES[data.hostId]) return null;
+    const playerAlive = data.tableA.some(s => s && s.id === 'player' && (Number(s.stack) || 0) > 0);
+    if (!playerAlive) return null;
+    if ((data.tableA.length + data.tableB.length) <= 1) return null;
+    return data;
+  } catch (_) {
+    return null;
   }
+}
 
-  const top3Ids = new Set((sandboxCtx.rankedStandings || []).slice(0, 3).filter(r => !r.isPlayer).map(r => r.id));
-  const spouseId = sandboxCtx.romance && sandboxCtx.romance.spouseId;
+function saveTourneyCheckpoint(snapshot) {
+  try {
+    localStorage.setItem(POKER_TOURNEY_SAVE_KEY, JSON.stringify(snapshot));
+  } catch (_) {}
+}
 
-  const seatedRivals = [];
-  if (hostId !== 'player' && hostSeated) seatedRivals.push(hostId);
+function clearTourneySave() {
+  try {
+    localStorage.removeItem(POKER_TOURNEY_SAVE_KEY);
+  } catch (_) {}
+}
 
-  const pool = HOUSES_DEF.filter(h => !seatedRivals.includes(h.id) && !(hostId === h.id && !hostSeated));
-  while (seatedRivals.length < 4 && pool.length) {
-    const weighted = pool.map(hDef => {
-      const hObj = sandboxCtx.houses.find(x => x.id === hDef.id);
-      let w = 15;
-      if (hObj && (Number(hObj.standing) || 0) <= -55) w += 55;
-      if (spouseId && spouseId === hDef.id) w += 40;
-      if (top3Ids.has(hDef.id)) w += 25;
-      return { id: hDef.id, w };
-    });
-    const totalW = weighted.reduce((s, x) => s + x.w, 0);
-    let roll = Math.random() * totalW;
-    let chosen = weighted[0].id;
-    for (const item of weighted) {
-      roll -= item.w;
-      if (roll <= 0) { chosen = item.id; break; }
+function loadTourneyStats() {
+  const def = { played: 0, wins: 0, finalTables: 0, bestFinish: null };
+  try {
+    const raw = localStorage.getItem(POKER_TOURNEY_STATS_KEY);
+    if (!raw) return def;
+    const parsed = JSON.parse(raw);
+    return {
+      played: Math.max(0, Number(parsed.played) || 0),
+      wins: Math.max(0, Number(parsed.wins) || 0),
+      finalTables: Math.max(0, Number(parsed.finalTables) || 0),
+      bestFinish: parsed.bestFinish ? clamp(Number(parsed.bestFinish) || 10, 1, 10) : null
+    };
+  } catch (_) {
+    return def;
+  }
+}
+
+function recordTourneyStats(place) {
+  const p = clamp(Math.round(Number(place) || 10), 1, 10);
+  const st = loadTourneyStats();
+  st.played++;
+  if (p === 1) st.wins++;
+  if (p <= 5) st.finalTables++;
+  st.bestFinish = st.bestFinish ? Math.min(st.bestFinish, p) : p;
+  try {
+    localStorage.setItem(POKER_TOURNEY_STATS_KEY, JSON.stringify(st));
+  } catch (_) {}
+  return st;
+}
+
+function serializeTourneySeat(s) {
+  return {
+    id: s.id,
+    isPlayer: Boolean(s.isPlayer || s.id === 'player'),
+    name: s.name,
+    houseName: s.houseName || (s.isPlayer ? 'Red Hollow' : ''),
+    img: s.img || '',
+    accent: s.accent || '#d4a24c',
+    stack: Math.max(0, Math.round(Number(s.stack) || 0)),
+    tiltScore: Number(s.tiltScore) || 0,
+    knockouts: Math.max(0, Number(s.knockouts) || 0)
+  };
+}
+
+function hydrateTourneySeat(raw, idx) {
+  const isPlayer = Boolean(raw.isPlayer || raw.id === 'player');
+  let img = raw.img || '';
+  let accent = raw.accent || '#d4a24c';
+  let name = raw.name || 'Player';
+  let houseName = raw.houseName || (isPlayer ? 'Red Hollow' : '');
+  if (!isPlayer && typeof getHouseHead === 'function') {
+    const hd = getHouseHead(raw.id);
+    const th = POKER_HOST_THEMES[raw.id] || POKER_HOST_THEMES.callahan;
+    if (hd) {
+      name = raw.name || hd.name;
+      img = raw.img || hd.img || '';
+      accent = raw.accent || hd.accent || th.accent;
     }
-    seatedRivals.push(chosen);
-    const rmIdx = pool.findIndex(x => x.id === chosen);
-    if (rmIdx >= 0) pool.splice(rmIdx, 1);
+    houseName = raw.houseName || th.houseName;
   }
-
-  return { hostId, hostSeated, rivalIds: seatedRivals };
+  const stack = Math.max(0, Math.round(Number(raw.stack) || 0));
+  return {
+    idx,
+    id: raw.id,
+    isPlayer,
+    name,
+    houseName,
+    img,
+    accent,
+    stack,
+    handStartStack: stack,
+    hole: [],
+    streetBet: 0,
+    totalCashIn: 0,
+    folded: false,
+    allIn: false,
+    busted: stack <= 0,
+    cashedOut: false,
+    actedThisStreet: false,
+    checkedThisStreet: false,
+    lastAction: '',
+    lastActionCls: '',
+    buttonsPlayed: 0,
+    marker: null,
+    markerCommitLevel: 0,
+    markersUsedSession: 0,
+    tiltScore: Number(raw.tiltScore) || 0,
+    lastBetWasBluff: false,
+    knockouts: Math.max(0, Number(raw.knockouts) || 0)
+  };
 }
 
-function setQuickPokerPref(key, val) {
-  if (!['stakeId', 'hostId', 'hostSeatMode', 'ethosId'].includes(key)) return;
-  quickPokerPrefs[key] = val;
-  openQuickPokerSetup();
+function buildTourneySnapshot(params) {
+  return {
+    v: 1,
+    mode: 'tournament',
+    hostId: params.hostId,
+    level: clamp(Math.round(Number(params.level) || 1), 1, POKER_TOURNEY_BLINDS.length),
+    handNum: Math.max(0, Math.round(Number(params.handNum) || 0)),
+    handsPerLevel: Math.max(1, Math.round(Number(params.handsPerLevel) || POKER_TOURNEY_HANDS_PER_LEVEL)),
+    tableA: (params.tableA || []).map(serializeTourneySeat),
+    tableB: (params.tableB || []).map(serializeTourneySeat),
+    isFinalTable: Boolean(params.isFinalTable),
+    eliminated: (params.eliminated || []).map(e => ({ ...e })),
+    buttonIdxA: Math.max(0, Number(params.buttonIdxA) || 0),
+    buttonIdxB: Math.max(0, Number(params.buttonIdxB) || 0),
+    playerName: params.playerName || 'Red Hollow',
+    playerPortrait: params.playerPortrait || 'p1',
+    playerImg: params.playerImg || '',
+    playerKnockouts: Math.max(0, Number(params.playerKnockouts) || 0),
+    recentTicker: (params.recentTicker || []).slice(0, 6),
+    savedAt: Date.now()
+  };
 }
 
-function openQuickPokerSetup() {
-  clearPokerTimers();
-  if (activePokerSession && activePokerSession.isSandbox) {
-    activePokerSession = _pausedCareerPokerSession || null;
-    _pausedCareerPokerSession = null;
-  }
-  activeSheet = { type: 'quick-poker-setup' };
+function createNewTourneyState(hostChoice = 'random', profileOverride = null) {
+  const rivalIds = HOUSES_DEF.map(h => h.id);
+  const hostId = (hostChoice && hostChoice !== 'random' && rivalIds.includes(hostChoice))
+    ? hostChoice
+    : pick(rivalIds);
 
-  const p = quickPokerPrefs;
-  const isPlayerHost = p.hostId === 'player';
-  const previewHostId = (p.hostId !== 'random' && POKER_HOST_THEMES[p.hostId]) ? p.hostId : 'player';
-  const previewTheme = POKER_HOST_THEMES[previewHostId] || POKER_HOST_THEMES.player;
+  const entrantsRival = shuffleArrayFY(rivalIds.filter(id => id !== hostId));
+  const prof = profileOverride || getTourneyPlayerProfile();
 
-  const stakeOpts = [
-    { id: 'random', label: 'Random' },
-    { id: 'barn', label: '$500' },
-    { id: 'parlor', label: '$1,000' },
-    { id: 'syndicate', label: '$1,500' },
-    { id: 'vault', label: '$2,000' }
-  ];
-  const seatOpts = [
-    { id: 'random', label: '50/50 Random' },
-    { id: 'seated', label: 'Force Seated' },
-    { id: 'sideline', label: 'Force Sideline' }
-  ];
-  const ethosOpts = [
-    { id: 'random', label: 'Random' },
-    { id: 'honest_ledger', label: 'Pureblood (Honest Ledger)' },
-    { id: 'pale_hunch', label: 'Occult (Pale Hunch)' },
-    { id: 'railbird_eye', label: 'Backside (Railbird’s Eye)' }
-  ];
-
-  const hostOptionsHtml = [
-    `<option value="random" ${p.hostId === 'random' ? 'selected' : ''}>Random (All 11 Estates)</option>`,
-    `<option value="player" ${p.hostId === 'player' ? 'selected' : ''}>Red Hollow Ranch (Player Host · Harlan Sideline)</option>`,
-    ...HOUSES_DEF.map(h => {
-      const th = POKER_HOST_THEMES[h.id];
-      const lbl = th ? `${th.estate} (${th.houseName})` : h.name;
-      return `<option value="${h.id}" ${p.hostId === h.id ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
-    })
-  ].join('');
-
-  openModal(`
-    ${sheetHeader('♠ Quick Poker Night', 'Standalone Sandbox · Zero Career Impact')}
-    <div class="pk-wrap" style="--pk-felt:${previewTheme.felt}; --pk-felt-dark:${previewTheme.feltDark}; --pk-rail:${previewTheme.rail}; --pk-accent:${previewTheme.accent};">
-      <div class="pk-setup-group">
-        <div class="pk-setup-label"><span>Stakes (50 BB · T1–4 Unlocked)</span><span class="xs muted" style="text-transform:none; font-weight:500;">6 Orbits</span></div>
-        <div class="pk-pill-row">
-          ${stakeOpts.map(o => `<button type="button" class="pk-opt-pill ${p.stakeId === o.id ? 'active' : ''}" onclick="setQuickPokerPref('stakeId','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
-        </div>
-      </div>
-
-      <div class="pk-setup-group">
-        <div class="pk-setup-label"><span>Host Estate &amp; Deck</span><span class="xs muted" style="text-transform:none; font-weight:500;">${p.hostId === 'random' ? '11 Themes' : escapeHtml(previewTheme.houseName)}</span></div>
-        <div class="row" style="gap:8px; align-items:center;">
-          <div style="flex:1; min-width:0;">
-            <select id="qpk-host-select" class="pk-setup-select" aria-label="Host Estate" onchange="setQuickPokerPref('hostId', this.value)">
-              ${hostOptionsHtml}
-            </select>
-          </div>
-          <div style="flex-shrink:0;" title="${p.hostId === 'random' ? 'Random House Deck' : escapeHtml(previewTheme.estate)}">${renderPokerCardBackSVG(previewHostId, 28, 39)}</div>
-        </div>
-      </div>
-
-      <div class="pk-setup-group">
-        <div class="pk-setup-label"><span>Host Seating</span><span class="xs muted" style="text-transform:none; font-weight:500;">${isPlayerHost ? 'Red Hollow Rule' : 'Rival Host'}</span></div>
-        <div class="pk-pill-row">
-          ${seatOpts.map(o => `<button type="button" class="pk-opt-pill ${!isPlayerHost && p.hostSeatMode === o.id ? 'active' : ''}" ${isPlayerHost ? 'disabled' : ''} onclick="setQuickPokerPref('hostSeatMode','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
-        </div>
-        ${isPlayerHost ? `<div class="xs muted" style="font-size:10px;">Red Hollow always seats you with Harlan calling the sideline.</div>` : ''}
-      </div>
-
-      <div class="pk-setup-group">
-        <div class="pk-setup-label"><span>Your Ethos Edge</span><span class="xs muted" style="text-transform:none; font-weight:500;">1× Active + Passive</span></div>
-        <div class="pk-pill-row">
-          ${ethosOpts.map(o => `<button type="button" class="pk-opt-pill ${p.ethosId === o.id ? 'active' : ''}" onclick="setQuickPokerPref('ethosId','${o.id}')">${escapeHtml(o.label)}</button>`).join('')}
-        </div>
-      </div>
-
-      <div class="xs muted" style="text-align:center; line-height:1.35; padding:2px 4px;">
-        100% isolated sandbox table with fresh mock standings (1 Blood Feud, 1 Ally/Spouse) &amp; Derby favorites. Never touches your saved dynasty or localStorage.
-      </div>
-
-      <button type="button" class="btn btn-gold btn-block" onclick="startQuickPokerSession()">♠ Deal the Cards</button>
-      <button type="button" class="btn btn-block" onclick="closeModal()">Cancel</button>
-    </div>
-  `);
-}
-
-function startQuickPokerSession() {
-  clearPokerTimers();
-  if (activePokerSession && !activePokerSession.isSandbox) {
-    _pausedCareerPokerSession = activePokerSession;
-  }
-
-  const sandboxCtx = buildQuickPokerSandboxContext();
-  const tbl = rollQuickPokerTable(sandboxCtx, quickPokerPrefs);
-  const stake = (quickPokerPrefs.stakeId && quickPokerPrefs.stakeId !== 'random')
-    ? (POKER_STAKES.find(s => s.id === quickPokerPrefs.stakeId) || pick(POKER_STAKES))
-    : pick(POKER_STAKES);
-
-  const edgeChoices = ['honest_ledger', 'pale_hunch', 'railbird_eye'];
-  const chosenEdgeId = (quickPokerPrefs.ethosId && quickPokerPrefs.ethosId !== 'random')
-    ? quickPokerPrefs.ethosId
-    : pick(edgeChoices);
-  const edge = getPokerEdgeById(chosenEdgeId, sandboxCtx);
-
-  const owner = sandboxCtx.owner;
-  const ownerPort = PLAYER_PORTRAITS.find(p => p.id === owner.portraitId) || PLAYER_PORTRAITS[0];
-
-  const seats = [
-    {
-      idx: 0, id: 'player', isPlayer: true, name: owner.name || 'You', houseName: 'Red Hollow',
-      img: ownerPort ? ownerPort.img : '', accent: '#d4a24c',
-      stack: stake.buyIn, hole: [], streetBet: 0, totalCashIn: 0,
-      folded: false, allIn: false, busted: false, cashedOut: false,
-      actedThisStreet: false, checkedThisStreet: false,
-      lastAction: '', lastActionCls: '', buttonsPlayed: 0,
-      marker: null, markerCommitLevel: 0, markersUsedSession: 0, tiltScore: 0
-    }
-  ];
-
-  tbl.rivalIds.forEach((hid, i) => {
-    const hd = getHouseHead(hid);
+  const makeRival = (hid) => {
+    const hd = (typeof getHouseHead === 'function') ? getHouseHead(hid) : null;
+    const hDef = HOUSES_DEF.find(h => h.id === hid);
     const th = POKER_HOST_THEMES[hid] || POKER_HOST_THEMES.callahan;
-    seats.push({
-      idx: i + 1, id: hid, isPlayer: false, name: hd.name, houseName: th.houseName,
-      img: hd.img, accent: hd.accent || th.accent,
-      stack: stake.buyIn, hole: [], streetBet: 0, totalCashIn: 0,
-      folded: false, allIn: false, busted: false, cashedOut: false,
-      actedThisStreet: false, checkedThisStreet: false,
-      lastAction: '', lastActionCls: '', buttonsPlayed: 0,
-      marker: null, markerCommitLevel: 0, markersUsedSession: 0, tiltScore: 0,
-      lastBetWasBluff: false
-    });
+    return {
+      id: hid,
+      isPlayer: false,
+      name: (hd && hd.name) || (hDef && hDef.headName) || th.houseName,
+      houseName: th.houseName,
+      img: (hd && hd.img) || (hDef && hDef.headImg) || '',
+      accent: (hd && hd.accent) || th.accent,
+      stack: POKER_TOURNEY_START_STACK,
+      tiltScore: 0,
+      knockouts: 0
+    };
+  };
+
+  const playerEntry = {
+    id: 'player',
+    isPlayer: true,
+    name: prof.name || 'Red Hollow',
+    houseName: 'Red Hollow',
+    img: prof.img || '',
+    accent: '#d4a24c',
+    stack: POKER_TOURNEY_START_STACK,
+    tiltScore: 0,
+    knockouts: 0
+  };
+
+  const tableA = [playerEntry, ...entrantsRival.slice(0, 4).map(makeRival)];
+  const tableB = entrantsRival.slice(4, 9).map(makeRival);
+
+  return buildTourneySnapshot({
+    hostId,
+    level: 1,
+    handNum: 0,
+    handsPerLevel: POKER_TOURNEY_HANDS_PER_LEVEL,
+    tableA,
+    tableB,
+    isFinalTable: false,
+    eliminated: [],
+    buttonIdxA: Math.floor(Math.random() * tableA.length),
+    buttonIdxB: Math.floor(Math.random() * tableB.length),
+    playerName: prof.name || 'Red Hollow',
+    playerPortrait: prof.portraitId || 'p1',
+    playerImg: prof.img || '',
+    playerKnockouts: 0,
+    recentTicker: []
+  });
+}
+
+function simulateHeadlessPokerHand(roster, opts = {}) {
+  const activeInput = (roster || []).filter(s => s && (Number(s.stack) || 0) > 0);
+  const n = activeInput.length;
+  if (n <= 1) {
+    return {
+      survivors: activeInput.map((s, i) => hydrateTourneySeat(s, i)),
+      busts: [],
+      winners: [],
+      nextButtonIdx: 0,
+      pot: 0
+    };
+  }
+
+  const sb = Math.max(1, Math.round(Number(opts.sb) || 25));
+  const bb = Math.max(sb, Math.round(Number(opts.bb) || 50));
+  const btnIdx = ((Number(opts.buttonIdx) || 0) % n + n) % n;
+  const handNum = Math.max(1, Math.round(Number(opts.handNum) || 1));
+
+  const seats = activeInput.map((s, i) => hydrateTourneySeat(s, i));
+  const simSess = {
+    mode: 'tournament',
+    isSandbox: true,
+    seats,
+    stake: { id: 'tourney', label: 'Caldera Classic', buyIn: POKER_TOURNEY_START_STACK, sb, bb, maxMarkersPerSeat: 0 },
+    edge: { id: 'none', name: '', passive: '', activeName: '' },
+    buttonIdx: btnIdx,
+    handNum,
+    orbit: 1,
+    street: 0,
+    deck: shuffleDeckFisherYates(createPokerDeck()),
+    community: [],
+    pot: 0,
+    currentBet: 0,
+    minRaiseDelta: bb,
+    raisesThisStreet: 0
+  };
+
+  // Deal 2 hole cards to each active seat
+  for (let c = 0; c < 2; c++) {
+    for (let i = 0; i < n; i++) seats[i].hole.push(simSess.deck.pop());
+  }
+
+  // Post blinds (heads-up: Button is SB; 3+: left of Button is SB)
+  const sbIdx = n === 2 ? btnIdx : (btnIdx + 1) % n;
+  const bbIdx = (sbIdx + 1) % n;
+  const postBlind = (idx, amt) => {
+    const s = seats[idx];
+    const put = Math.min(s.stack, amt);
+    s.stack -= put;
+    s.streetBet += put;
+    s.totalCashIn += put;
+    simSess.pot += put;
+    if (s.stack === 0) s.allIn = true;
+  };
+  postBlind(sbIdx, sb);
+  postBlind(bbIdx, bb);
+  simSess.currentBet = Math.max(seats[sbIdx].streetBet, seats[bbIdx].streetBet);
+
+  const findNextActor = (fromIdx, pred) => {
+    for (let step = 1; step <= n; step++) {
+      const idx = (fromIdx + step) % n;
+      const s = seats[idx];
+      if (!s.folded && !s.allIn && (!pred || pred(s))) return idx;
+    }
+    return -1;
+  };
+
+  // Streets 0=Pre-Flop, 1=Flop, 2=Turn, 3=River
+  let uncontested = false;
+  for (let street = 0; street <= 3; street++) {
+    simSess.street = street;
+    if (street === 1) {
+      simSess.community.push(simSess.deck.pop(), simSess.deck.pop(), simSess.deck.pop());
+    } else if (street >= 2) {
+      simSess.community.push(simSess.deck.pop());
+    }
+    if (street > 0) {
+      simSess.currentBet = 0;
+      simSess.minRaiseDelta = bb;
+      simSess.raisesThisStreet = 0;
+      seats.forEach(s => {
+        s.streetBet = 0;
+        s.actedThisStreet = false;
+        s.checkedThisStreet = false;
+      });
+    }
+
+    const aliveNow = seats.filter(s => !s.folded);
+    if (aliveNow.length <= 1) { uncontested = true; break; }
+
+    const canActCount = seats.filter(s => !s.folded && !s.allIn).length;
+    if (canActCount <= 1) continue; // Run out board cards
+
+    let turnIdx = street === 0
+      ? findNextActor(bbIdx, s => !s.actedThisStreet || s.streetBet < simSess.currentBet)
+      : findNextActor(btnIdx, s => !s.actedThisStreet || s.streetBet < simSess.currentBet);
+
+    let guard = 0;
+    while (turnIdx >= 0 && guard < 64) {
+      guard++;
+      const s = seats[turnIdx];
+      const toCall = Math.max(0, simSess.currentBet - s.streetBet);
+      let act = decideAiPokerAction(simSess, s);
+      if (!act || act.type === 'marker') act = { type: toCall === 0 ? 'check' : 'call' };
+      if (act.type === 'fold' && toCall === 0) act = { type: 'check' };
+      if (act.type === 'check' && toCall > 0) act = { type: 'call' };
+
+      if (act.type === 'fold') {
+        s.folded = true;
+        s.actedThisStreet = true;
+      } else if (act.type === 'check') {
+        s.actedThisStreet = true;
+        s.checkedThisStreet = true;
+      } else if (act.type === 'call') {
+        const pay = Math.min(s.stack, toCall);
+        s.stack -= pay;
+        s.streetBet += pay;
+        s.totalCashIn += pay;
+        simSess.pot += pay;
+        s.actedThisStreet = true;
+        if (s.stack === 0) s.allIn = true;
+      } else if (act.type === 'raise') {
+        const maxTo = s.streetBet + s.stack;
+        const targetTo = clamp(Math.round(Number(act.amount) || maxTo), s.streetBet, maxTo);
+        const added = targetTo - s.streetBet;
+        const prevBet = simSess.currentBet;
+        s.stack -= added;
+        s.streetBet = targetTo;
+        s.totalCashIn += added;
+        simSess.pot += added;
+        s.actedThisStreet = true;
+        if (targetTo > prevBet) {
+          const delta = targetTo - prevBet;
+          if (delta >= simSess.minRaiseDelta) simSess.minRaiseDelta = delta;
+          simSess.currentBet = targetTo;
+          simSess.raisesThisStreet++;
+          seats.forEach(o => { if (o.idx !== turnIdx && !o.folded && !o.allIn) o.actedThisStreet = false; });
+        }
+        if (s.stack === 0) s.allIn = true;
+      }
+
+      if (seats.filter(x => !x.folded).length <= 1) {
+        uncontested = true;
+        break;
+      }
+      turnIdx = findNextActor(turnIdx, o => !o.actedThisStreet || o.streetBet < simSess.currentBet);
+    }
+    if (uncontested) break;
+  }
+
+  // Resolve cash side pots using the exact same evaluator & side-pot rules
+  const res = resolveSidePotsAndMarkers(seats, simSess.community, btnIdx);
+  const winners = [];
+  seats.forEach((s, i) => {
+    const gain = (res.cashWon[i] || 0) + (res.uncalledRefund[i] || 0);
+    if (gain > 0) s.stack += gain;
+    if ((res.cashWon[i] || 0) > 0) {
+      winners.push({ seat: s, cash: res.cashWon[i], ev: res.evals[i] });
+    } else if (s.totalCashIn >= bb * 6) {
+      s.tiltScore = clamp((s.tiltScore || 0) + 0.35, 0, 1);
+    }
   });
 
-  const sandboxSess = {
+  // Sort winners descending by cashWon so primary eliminator is clear
+  winners.sort((a, b) => b.cash - a.cash);
+  const primaryWinner = (winners[0] && winners[0].seat) || seats.find(s => s.stack > 0) || seats[0];
+
+  // Simultaneous busts ordered ascending by handStartStack (smaller starting stack busts out worse)
+  const bustedSeats = seats
+    .filter(s => s.stack <= 0)
+    .sort((a, b) => (a.handStartStack - b.handStartStack) || (a.idx - b.idx));
+
+  const busts = bustedSeats.map(bs => {
+    if (primaryWinner && primaryWinner.id !== bs.id) {
+      primaryWinner.knockouts = (primaryWinner.knockouts || 0) + 1;
+    }
+    return {
+      seat: bs,
+      eliminatorId: primaryWinner ? primaryWinner.id : null,
+      eliminatorName: primaryWinner ? getTourneyShortName(primaryWinner) : 'Table'
+    };
+  });
+
+  const survivorsRaw = seats.filter(s => s.stack > 0);
+  // Next clockwise button among survivors
+  let nextBtnTargetId = survivorsRaw[0] ? survivorsRaw[0].id : null;
+  for (let step = 1; step <= n; step++) {
+    const cand = seats[(btnIdx + step) % n];
+    if (cand.stack > 0) { nextBtnTargetId = cand.id; break; }
+  }
+  const survivors = survivorsRaw.map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+  const nextButtonIdx = Math.max(0, survivors.findIndex(s => s.id === nextBtnTargetId));
+
+  return {
+    survivors,
+    busts,
+    winners,
+    nextButtonIdx,
+    pot: simSess.pot
+  };
+}
+
+function balanceAndMergeTourneyTables(tableAIn, tableBIn, isFinalTableIn, buttonIdxAIn, buttonIdxBIn) {
+  let tableA = (tableAIn || []).filter(s => s && (Number(s.stack) || 0) > 0).map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+  let tableB = (tableBIn || []).filter(s => s && (Number(s.stack) || 0) > 0).map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+  let isFinalTable = Boolean(isFinalTableIn);
+  let buttonIdxA = tableA.length ? ((Number(buttonIdxAIn) || 0) % tableA.length + tableA.length) % tableA.length : 0;
+  let buttonIdxB = tableB.length ? ((Number(buttonIdxBIn) || 0) % tableB.length + tableB.length) % tableB.length : 0;
+  const moveNotes = [];
+  let mergedNow = false;
+
+  const totalRemaining = tableA.length + tableB.length;
+
+  // 5-Player Final Table Merge when totalRemaining <= 5
+  if (!isFinalTable && totalRemaining <= 5 && totalRemaining > 1) {
+    // Keep player at Seat 0 if alive; place survivors cleanly around Seats 1-4 preserving exact stacks
+    const playerSeat = tableA.find(s => s.isPlayer) || tableB.find(s => s.isPlayer) || null;
+    const rivals = [
+      ...tableA.filter(s => !s.isPlayer),
+      ...tableB.filter(s => !s.isPlayer)
+    ];
+    const merged = playerSeat ? [playerSeat, ...rivals] : rivals;
+    tableA = merged.map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+    tableB = [];
+    isFinalTable = true;
+    mergedNow = true;
+    buttonIdxA = Math.floor(Math.random() * tableA.length);
+    buttonIdxB = 0;
+    moveNotes.push(`★ FINAL TABLE — ${tableA.length} LEFT! Table B broken & merged onto Table A.`);
+    return { tableA, tableB, isFinalTable, buttonIdxA, buttonIdxB, moveNotes, mergedNow };
+  }
+
+  // Automatic Table Balancing when totalRemaining > 5 and |A - B| >= 2
+  if (!isFinalTable && totalRemaining > 5) {
+    let guard = 0;
+    while (Math.abs(tableA.length - tableB.length) >= 2 && guard < 10) {
+      guard++;
+      if (tableB.length > tableA.length) {
+        // Move 1 active AI from Table B to Table A
+        const btnIdB = tableB[buttonIdxB] ? tableB[buttonIdxB].id : null;
+        const moveIdx = (buttonIdxB + 1) % tableB.length;
+        const [mover] = tableB.splice(moveIdx, 1);
+        tableA.push(mover);
+        moveNotes.push(`${getTourneyShortName(mover)} moved from Table B to Table A to balance tables.`);
+        if (tableB.length) {
+          const foundB = tableB.findIndex(s => s.id === btnIdB);
+          buttonIdxB = foundB >= 0 ? foundB : (buttonIdxB % tableB.length);
+        } else {
+          buttonIdxB = 0;
+        }
+      } else {
+        // Move 1 active AI from Table A to Table B — NEVER move the human player out of Table A
+        const btnIdA = tableA[buttonIdxA] ? tableA[buttonIdxA].id : null;
+        const candidates = tableA.map((s, i) => ({ s, i })).filter(x => !x.s.isPlayer);
+        if (!candidates.length) break;
+        const pickCand = candidates[candidates.length - 1];
+        const [mover] = tableA.splice(pickCand.i, 1);
+        tableB.push(mover);
+        moveNotes.push(`${getTourneyShortName(mover)} moved from Table A to Table B to balance tables.`);
+        if (tableA.length) {
+          const foundA = tableA.findIndex(s => s.id === btnIdA);
+          buttonIdxA = foundA >= 0 ? foundA : (buttonIdxA % tableA.length);
+        } else {
+          buttonIdxA = 0;
+        }
+      }
+    }
+    tableA = tableA.map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+    tableB = tableB.map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+    buttonIdxA = tableA.length ? (buttonIdxA % tableA.length) : 0;
+    buttonIdxB = tableB.length ? (buttonIdxB % tableB.length) : 0;
+  }
+
+  return { tableA, tableB, isFinalTable, buttonIdxA, buttonIdxB, moveNotes, mergedNow };
+}
+
+function generateTourneyCommentary(sess, trigger = 'hand', extra = '') {
+  const hd = (typeof getHouseHead === 'function') ? getHouseHead(sess.hostId) : null;
+  const th = POKER_HOST_THEMES[sess.hostId] || POKER_HOST_THEMES.callahan;
+  const speakerName = (hd && hd.name) || th.houseName;
+
+  if (trigger === 'final_table') {
+    return {
+      speaker: speakerName,
+      text: `“Table B is broken—five chairs left under ${th.estate} lanterns! Pure Hold’em from here until one House takes the Caldera Classic.”`
+    };
+  }
+  if (trigger === 'bust' && extra) {
+    return {
+      speaker: speakerName,
+      text: `“${extra} Another stack folded into the valley pot. Keep your nerve tight.”`
+    };
+  }
+  if (trigger === 'level_up' && extra) {
+    return {
+      speaker: speakerName,
+      text: `“Blinds climb to ${extra}! No markers, no parlor tricks—just cold chips and brass.”`
+    };
+  }
+  const rem = (sess._nextHandRoster
+    ? (sess._nextHandRoster.tableA.length + sess._nextHandRoster.tableB.length)
+    : (sess.seats.filter(s => !s.busted).length + (sess.tableB || []).filter(s => !s.busted).length));
+  const lines = [
+    `“Welcome to the Caldera Hold’em Classic at ${th.estate}—ten Houses entered, ${rem} still breathing.”`,
+    `“No wax markers and no bloodline tricks tonight. Pure No-Limit Hold’em separates the sharks from the talkers.”`,
+    `“Blinds climb every eight hands—watch the short stacks when the pressure turns at Level ${sess.level}.”`,
+    `“Keep an eye on Table ${sess.isFinalTable ? 'A—every survivor is right in front of you now' : 'B—stacks are flying across the room'}.”`,
+    `“Ten thousand miles of dust and ten stubborn Houses. Only one walks off ${th.estate} with all 50,000 chips.”`
+  ];
+  return { speaker: speakerName, text: pick(lines) };
+}
+
+function hydrateTourneySession(snap) {
+  const blind = getTourneyBlindSpec(snap.level);
+  const tableA = (snap.tableA || []).map((s, i) => hydrateTourneySeat(s, i));
+  const tableB = (snap.tableB || []).map((s, i) => hydrateTourneySeat(s, i));
+  const sess = {
+    mode: 'tournament',
     isSandbox: true,
-    sandboxCtx,
-    season: 3,
-    hostId: tbl.hostId,
-    hostSeated: tbl.hostSeated,
-    stake,
-    edge,
-    edgeUsed: false,
+    sandboxCtx: null,
+    season: 0,
+    hostId: snap.hostId,
+    hostSeated: false,
+    level: clamp(Math.round(Number(snap.level) || 1), 1, POKER_TOURNEY_BLINDS.length),
+    handsPerLevel: Math.max(1, Number(snap.handsPerLevel) || POKER_TOURNEY_HANDS_PER_LEVEL),
+    stake: {
+      id: 'tourney',
+      label: 'Caldera Hold’em Classic',
+      buyIn: POKER_TOURNEY_START_STACK,
+      sb: blind.sb,
+      bb: blind.bb,
+      maxMarkersPerSeat: 0
+    },
+    edge: { id: 'none', name: '', passive: '', activeName: '' },
+    edgeUsed: true,
     edgeNote: '',
-    seats,
-    buttonIdx: Math.floor(Math.random() * seats.length),
+    seats: tableA,
+    tableB,
+    isFinalTable: Boolean(snap.isFinalTable),
+    eliminated: (snap.eliminated || []).map(e => ({ ...e })),
+    buttonIdx: tableA.length ? ((Number(snap.buttonIdxA) || 0) % tableA.length) : 0,
+    buttonIdxB: tableB.length ? ((Number(snap.buttonIdxB) || 0) % tableB.length) : 0,
     sbSeatIdx: -1,
     bbSeatIdx: -1,
-    handNum: 0,
+    handNum: Math.max(0, Number(snap.handNum) || 0),
     orbit: 1,
     phase: 'between',
     street: 0,
@@ -25400,13 +25941,13 @@ function startQuickPokerSession() {
     community: [],
     pot: 0,
     currentBet: 0,
-    minRaiseDelta: stake.bb,
+    minRaiseDelta: blind.bb,
     raisesThisStreet: 0,
     turnIdx: -1,
-    draftRaiseTo: stake.bb * 2,
+    draftRaiseTo: blind.bb * 2,
     markerPickerOpen: false,
     fastForward: false,
-    statusLine: `Quick Play · ${fmt$(stake.buyIn)} chips (${fmt$(stake.sb)}/${fmt$(stake.bb)} blinds).`,
+    statusLine: `Caldera Hold’em Classic · Level ${snap.level} (${blind.sb}/${blind.bb}).`,
     commentary: null,
     showdownWinners: [],
     showdownBestIds: [],
@@ -25417,30 +25958,556 @@ function startQuickPokerSession() {
     lastManStanding: false,
     hitAndRunPenaltyHouse: null,
     endReason: '',
-    finished: false
+    finished: false,
+    playerName: snap.playerName || 'Red Hollow',
+    playerPortrait: snap.playerPortrait || 'p1',
+    playerImg: snap.playerImg || '',
+    playerKnockouts: Math.max(0, Number(snap.playerKnockouts) || 0),
+    recentTicker: (snap.recentTicker || []).slice(0, 6),
+    latestTicker: (snap.recentTicker && snap.recentTicker[0]) || '',
+    standingsOpen: false,
+    showFinalTableBanner: Boolean(snap.isFinalTable && snap.handNum > 0),
+    _nextHandRoster: null,
+    statsRecorded: false,
+    simCompleted: false,
+    champion: null
   };
+  sess.commentary = generateTourneyCommentary(sess, 'hand');
+  return sess;
+}
 
-  if (!tbl.hostSeated || tbl.hostId === 'player') {
-    sandboxSess.commentary = generateSidelineCommentary(sandboxSess, 'hand');
+function onTourneyHandComplete(sess, winners) {
+  const newTicker = [];
+  const tableLabel = sess.isFinalTable ? 'Final Table' : 'Table A';
+
+  // 1. Primary Table A winner for knockout attribution
+  const sortedWin = (winners || []).slice().sort((a, b) => (b.cash || 0) - (a.cash || 0));
+  const primaryWinSeat = (sortedWin[0] && sortedWin[0].seat) || sess.seats.find(s => !s.busted && s.stack > 0) || null;
+
+  // 2. Process Table A busts (ascending by handStartStack so smaller starting stack takes worse place)
+  const newlyBustedA = sess.seats
+    .filter(s => !s.busted && s.stack <= 0)
+    .sort((a, b) => ((a.handStartStack || 0) - (b.handStartStack || 0)) || (a.idx - b.idx));
+
+  let playerBusted = false;
+  newlyBustedA.forEach(s => {
+    s.busted = true;
+    s.lastAction = 'BUSTED';
+    s.lastActionCls = 'fold';
+    const place = Math.max(2, 10 - sess.eliminated.length);
+    const elimId = (primaryWinSeat && primaryWinSeat.id !== s.id) ? primaryWinSeat.id : null;
+    const elimName = (primaryWinSeat && primaryWinSeat.id !== s.id)
+      ? (primaryWinSeat.isPlayer ? 'You' : getTourneyShortName(primaryWinSeat))
+      : tableLabel;
+    if (primaryWinSeat && primaryWinSeat.isPlayer && !s.isPlayer) {
+      sess.playerKnockouts = (sess.playerKnockouts || 0) + 1;
+      primaryWinSeat.knockouts = (primaryWinSeat.knockouts || 0) + 1;
+    } else if (primaryWinSeat && primaryWinSeat.id !== s.id) {
+      primaryWinSeat.knockouts = (primaryWinSeat.knockouts || 0) + 1;
+    }
+    sess.eliminated.push({
+      id: s.id,
+      name: s.name,
+      houseName: s.houseName,
+      place,
+      eliminatorId: elimId,
+      eliminatorName: elimName,
+      table: tableLabel,
+      handNum: sess.handNum
+    });
+    if (s.isPlayer) {
+      playerBusted = true;
+      newTicker.push(`You busted in ${formatTourneyOrdinal(place)} at ${tableLabel} (eliminated by ${elimName})`);
+    } else {
+      newTicker.push(`${getTourneyShortName(s)} busted in ${formatTourneyOrdinal(place)} at ${tableLabel} (eliminated by ${elimName})`);
+    }
+  });
+
+  // 3. Simulate 1 REAL Hold'em hand on Table B (if tournament still active, not Final Table, and >= 2 on Table B)
+  if (!playerBusted && !sess.isFinalTable && Array.isArray(sess.tableB) && sess.tableB.length >= 2) {
+    const resB = simulateHeadlessPokerHand(sess.tableB, {
+      sb: sess.stake.sb,
+      bb: sess.stake.bb,
+      buttonIdx: sess.buttonIdxB,
+      handNum: sess.handNum
+    });
+    sess.tableB = resB.survivors;
+    sess.buttonIdxB = resB.nextButtonIdx;
+
+    resB.busts.forEach(b => {
+      const place = Math.max(2, 10 - sess.eliminated.length);
+      const bShort = getTourneyShortName(b.seat);
+      sess.eliminated.push({
+        id: b.seat.id,
+        name: b.seat.name,
+        houseName: b.seat.houseName,
+        place,
+        eliminatorId: b.eliminatorId,
+        eliminatorName: b.eliminatorName,
+        table: 'Table B',
+        handNum: sess.handNum
+      });
+      newTicker.push(`${bShort} busted in ${formatTourneyOrdinal(place)} at Table B (eliminated by ${b.eliminatorName})`);
+    });
   }
 
-  activePokerSession = sandboxSess;
+  // 4. Compute remaining active players across both tables
+  const activeA = sess.seats.filter(s => !s.busted && s.stack > 0);
+  const activeB = (sess.tableB || []).filter(s => !s.busted && s.stack > 0);
+  const totalRemaining = activeA.length + activeB.length;
+
+  // Check if tournament ended for the player
+  if (playerBusted) {
+    const pElim = sess.eliminated.find(e => e.id === 'player');
+    const pPlace = pElim ? pElim.place : Math.max(2, totalRemaining + 1);
+    if (!sess.statsRecorded) {
+      sess.statsRecorded = true;
+      sess.lifetimeStats = recordTourneyStats(pPlace);
+    }
+    clearTourneySave();
+    // If only 1 rival left (player busted in 2nd!), champion is already known
+    if (totalRemaining === 1) {
+      const champ = activeA[0] || activeB[0];
+      sess.champion = champ ? serializeTourneySeat(champ) : null;
+      sess.simCompleted = true;
+    }
+    if (newTicker.length) {
+      sess.recentTicker = [...newTicker, ...(sess.recentTicker || [])].slice(0, 6);
+      sess.latestTicker = newTicker[0];
+      sess.commentary = generateTourneyCommentary(sess, 'bust', newTicker[0]);
+    }
+    return { doneNow: true, mergedNow: false, playerBusted: true, playerWon: false };
+  }
+
+  if (totalRemaining <= 1) {
+    // Player is sole survivor — 1st / 10 Champion!
+    sess.champion = serializeTourneySeat(activeA[0] || sess.seats[0]);
+    sess.simCompleted = true;
+    if (!sess.statsRecorded) {
+      sess.statsRecorded = true;
+      sess.lifetimeStats = recordTourneyStats(1);
+    }
+    clearTourneySave();
+    if (newTicker.length) {
+      sess.recentTicker = [...newTicker, ...(sess.recentTicker || [])].slice(0, 6);
+      sess.latestTicker = newTicker[0];
+    }
+    return { doneNow: true, mergedNow: false, playerBusted: false, playerWon: true };
+  }
+
+  // 5. Compute next clockwise Dealer button on Table A before balancing/merging
+  let nextBtnIdA = activeA[0] ? activeA[0].id : null;
+  for (let step = 1; step <= sess.seats.length; step++) {
+    const cand = sess.seats[(sess.buttonIdx + step) % sess.seats.length];
+    if (cand && !cand.busted && cand.stack > 0) {
+      nextBtnIdA = cand.id;
+      break;
+    }
+  }
+  const rawNextBtnIdxA = Math.max(0, activeA.findIndex(s => s.id === nextBtnIdA));
+
+  // 6. Auto-Balance Tables & Check 5-Player Final Table Merge
+  const bal = balanceAndMergeTourneyTables(activeA, activeB, sess.isFinalTable, rawNextBtnIdxA, sess.buttonIdxB);
+  bal.moveNotes.forEach(n => newTicker.push(n));
+
+  // 7. Blind Escalation (every 8 hands)
+  const prevLevel = sess.level;
+  const nextLevel = getTourneyLevelForHands(sess.handNum, sess.handsPerLevel);
+  if (nextLevel > prevLevel) {
+    const bSpec = getTourneyBlindSpec(nextLevel);
+    newTicker.push(`Blinds increased to Level ${nextLevel} (${bSpec.sb}/${bSpec.bb})!`);
+  }
+
+  if (newTicker.length) {
+    sess.recentTicker = [...newTicker, ...(sess.recentTicker || [])].slice(0, 6);
+    sess.latestTicker = newTicker[0];
+  } else {
+    sess.latestTicker = '';
+  }
+
+  if (bal.mergedNow) {
+    sess.showFinalTableBanner = true;
+    sess.commentary = generateTourneyCommentary(sess, 'final_table');
+  } else if (newTicker.some(t => t.includes('busted'))) {
+    sess.commentary = generateTourneyCommentary(sess, 'bust', newTicker.find(t => t.includes('busted')));
+  } else if (nextLevel > prevLevel) {
+    const bSpec = getTourneyBlindSpec(nextLevel);
+    sess.commentary = generateTourneyCommentary(sess, 'level_up', `${bSpec.sb}/${bSpec.bb}`);
+  }
+
+  // Stage clean post-hand roster for dealNextPokerHand() so showdown view stays intact until Next Hand
+  sess._nextHandRoster = {
+    tableA: bal.tableA,
+    tableB: bal.tableB,
+    isFinalTable: bal.isFinalTable,
+    buttonIdxA: bal.buttonIdxA,
+    buttonIdxB: bal.buttonIdxB,
+    level: nextLevel,
+    mergedNow: bal.mergedNow
+  };
+
+  // Bulletproof Hand-Boundary Auto-Save (immediately after every completed hand)
+  const snap = buildTourneySnapshot({
+    hostId: sess.hostId,
+    level: nextLevel,
+    handNum: sess.handNum,
+    handsPerLevel: sess.handsPerLevel,
+    tableA: bal.tableA,
+    tableB: bal.tableB,
+    isFinalTable: bal.isFinalTable,
+    eliminated: sess.eliminated,
+    buttonIdxA: bal.buttonIdxA,
+    buttonIdxB: bal.buttonIdxB,
+    playerName: sess.playerName,
+    playerPortrait: sess.playerPortrait,
+    playerImg: sess.playerImg,
+    playerKnockouts: sess.playerKnockouts,
+    recentTicker: sess.recentTicker
+  });
+  saveTourneyCheckpoint(snap);
+
+  return { doneNow: false, mergedNow: bal.mergedNow, playerBusted: false, playerWon: false };
+}
+
+function simRemainingTourneyHands() {
+  const sess = activePokerSession;
+  if (!sess || sess.mode !== 'tournament' || sess.simCompleted) return;
+
+  let tableA = sess.seats.filter(s => !s.busted && !s.isPlayer && s.stack > 0).map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+  let tableB = (sess.tableB || []).filter(s => !s.busted && s.stack > 0).map((s, i) => hydrateTourneySeat(serializeTourneySeat(s), i));
+  let isFinalTable = Boolean(sess.isFinalTable);
+  let btnA = tableA.length ? (sess.buttonIdx % tableA.length) : 0;
+  let btnB = tableB.length ? (sess.buttonIdxB % tableB.length) : 0;
+  let handNum = Number(sess.handNum) || 0;
+  let level = Number(sess.level) || 1;
+  const per = sess.handsPerLevel || POKER_TOURNEY_HANDS_PER_LEVEL;
+
+  // Balance/merge immediately if needed before running hands
+  const initBal = balanceAndMergeTourneyTables(tableA, tableB, isFinalTable, btnA, btnB);
+  tableA = initBal.tableA;
+  tableB = initBal.tableB;
+  isFinalTable = initBal.isFinalTable;
+  btnA = initBal.buttonIdxA;
+  btnB = initBal.buttonIdxB;
+
+  let guard = 0;
+  while ((tableA.length + tableB.length) > 1 && guard < 600) {
+    guard++;
+    handNum++;
+    level = getTourneyLevelForHands(handNum - 1, per);
+    const blind = getTourneyBlindSpec(level);
+
+    if (tableA.length >= 2) {
+      const resA = simulateHeadlessPokerHand(tableA, { sb: blind.sb, bb: blind.bb, buttonIdx: btnA, handNum });
+      tableA = resA.survivors;
+      btnA = resA.nextButtonIdx;
+      resA.busts.forEach(b => {
+        const place = Math.max(2, 10 - sess.eliminated.length);
+        sess.eliminated.push({
+          id: b.seat.id,
+          name: b.seat.name,
+          houseName: b.seat.houseName,
+          place,
+          eliminatorId: b.eliminatorId,
+          eliminatorName: b.eliminatorName,
+          table: isFinalTable ? 'Final Table' : 'Table A',
+          handNum
+        });
+      });
+    }
+
+    if (!isFinalTable && tableB.length >= 2 && (tableA.length + tableB.length) > 1) {
+      const resB = simulateHeadlessPokerHand(tableB, { sb: blind.sb, bb: blind.bb, buttonIdx: btnB, handNum });
+      tableB = resB.survivors;
+      btnB = resB.nextButtonIdx;
+      resB.busts.forEach(b => {
+        const place = Math.max(2, 10 - sess.eliminated.length);
+        sess.eliminated.push({
+          id: b.seat.id,
+          name: b.seat.name,
+          houseName: b.seat.houseName,
+          place,
+          eliminatorId: b.eliminatorId,
+          eliminatorName: b.eliminatorName,
+          table: 'Table B',
+          handNum
+        });
+      });
+    }
+
+    if ((tableA.length + tableB.length) > 1) {
+      const bal = balanceAndMergeTourneyTables(tableA, tableB, isFinalTable, btnA, btnB);
+      tableA = bal.tableA;
+      tableB = bal.tableB;
+      isFinalTable = bal.isFinalTable;
+      btnA = bal.buttonIdxA;
+      btnB = bal.buttonIdxB;
+    }
+  }
+
+  // Fallback if 600-hand guard reached with 2+ remaining: resolve by highest chip stack
+  const leftovers = [...tableA, ...tableB].sort((a, b) => b.stack - a.stack);
+  while (leftovers.length > 1) {
+    const lowest = leftovers.pop();
+    const place = Math.max(2, 10 - sess.eliminated.length);
+    sess.eliminated.push({
+      id: lowest.id,
+      name: lowest.name,
+      houseName: lowest.houseName,
+      place,
+      eliminatorId: leftovers[0] ? leftovers[0].id : null,
+      eliminatorName: leftovers[0] ? getTourneyShortName(leftovers[0]) : 'Blinds',
+      table: 'Final Table',
+      handNum
+    });
+  }
+
+  sess.champion = leftovers[0] ? serializeTourneySeat(leftovers[0]) : null;
+  sess.simTotalHands = handNum;
+  sess.simFinalLevel = level;
+  sess.simCompleted = true;
+  SFX.payoutChime();
+  renderTourneyReceiptModal(sess);
+}
+
+function setQuickPokerPref(key, val) {
+  if (key !== 'hostId') return;
+  quickPokerPrefs.hostId = val;
+  quickPokerPrefs.confirmOverwrite = false;
+  openQuickPokerSetup();
+}
+
+function openQuickPokerSetup(askOverwrite = false) {
+  clearPokerTimers();
+  if (activePokerSession && (activePokerSession.isSandbox || activePokerSession.mode === 'tournament')) {
+    activePokerSession = _pausedCareerPokerSession || null;
+    _pausedCareerPokerSession = null;
+  }
+  activeSheet = { type: 'quick-poker-setup' };
+
+  const saved = loadTourneySave();
+  const stats = loadTourneyStats();
+  if (!saved) quickPokerPrefs.confirmOverwrite = false;
+  else if (askOverwrite) quickPokerPrefs.confirmOverwrite = true;
+
+  const p = quickPokerPrefs;
+  const previewHostId = (p.hostId !== 'random' && POKER_HOST_THEMES[p.hostId] && p.hostId !== 'player') ? p.hostId : 'callahan';
+  const previewTheme = POKER_HOST_THEMES[previewHostId] || POKER_HOST_THEMES.callahan;
+
+  const hostOptionsHtml = [
+    `<option value="random" ${p.hostId === 'random' ? 'selected' : ''}>Random Rival Estate (All 10 Rival Houses)</option>`,
+    ...HOUSES_DEF.map(h => {
+      const th = POKER_HOST_THEMES[h.id];
+      const lbl = th ? `${th.estate} (${th.houseName})` : h.name;
+      return `<option value="${h.id}" ${p.hostId === h.id ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
+    })
+  ].join('');
+
+  const savedRem = saved ? (saved.tableA.length + saved.tableB.length) : 0;
+  const savedHostTheme = saved ? (POKER_HOST_THEMES[saved.hostId] || POKER_HOST_THEMES.callahan) : null;
+  const savedPlayer = saved ? saved.tableA.find(s => s.id === 'player') : null;
+
+  openModal(`
+    ${sheetHeader('♠ Caldera Hold’em Classic', '2-Table, 10-Player Tournament · Zero Career Impact')}
+    <div class="pk-wrap" style="--pk-felt:${previewTheme.felt}; --pk-felt-dark:${previewTheme.feltDark}; --pk-rail:${previewTheme.rail}; --pk-accent:${previewTheme.accent};">
+      ${saved ? `
+        <div class="pk-setup-group" style="border-color:rgba(244,203,108,0.58); background:rgba(38,29,18,0.92);">
+          <div class="pk-setup-label"><span>Active Saved Tournament</span><span class="badge badge-gold">${savedRem}/10 Left · Lvl ${saved.level}</span></div>
+          <div class="xs" style="color:var(--cream); line-height:1.35;">
+            ${escapeHtml(savedHostTheme.estate)} · Hand #${saved.handNum} · Your Stack: <strong class="mono gold">${fmt$(savedPlayer ? savedPlayer.stack : 0)}</strong>${saved.isFinalTable ? ' · <strong class="gold">★ FINAL TABLE</strong>' : ''}
+          </div>
+          <button type="button" class="btn btn-gold btn-block" onclick="resumePokerTournament()">♠ Resume Poker Tournament (${savedRem}/10 · Lvl ${saved.level})</button>
+        </div>
+      ` : ''}
+
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Host Estate &amp; Deck (Non-Playing)</span><span class="xs muted" style="text-transform:none; font-weight:500;">${p.hostId === 'random' ? '10 Rival Estates' : escapeHtml(previewTheme.houseName)}</span></div>
+        <div class="row" style="gap:8px; align-items:center;">
+          <div style="flex:1; min-width:0;">
+            <select id="qpk-host-select" class="pk-setup-select" aria-label="Host Estate" onchange="setQuickPokerPref('hostId', this.value)">
+              ${hostOptionsHtml}
+            </select>
+          </div>
+          <div style="flex-shrink:0;" title="${p.hostId === 'random' ? 'Random Rival Deck' : escapeHtml(previewTheme.estate)}">${renderPokerCardBackSVG(previewHostId, 28, 39)}</div>
+        </div>
+        <div class="xs muted" style="font-size:10px; line-height:1.35;">
+          The chosen Rival House hosts on the sideline (felt, crest, SVG deck &amp; commentary). Red Hollow + the other 9 House Heads split across Table A (5) &amp; Table B (5).
+        </div>
+      </div>
+
+      <div class="pk-setup-group">
+        <div class="pk-setup-label"><span>Tournament Structure</span><span class="xs muted" style="text-transform:none; font-weight:500;">Pure Hold’em</span></div>
+        <div class="pk-receipt-line"><span class="muted">Format</span><span class="mono">10 Players · 2 Tables → 5-Seat Final Table</span></div>
+        <div class="pk-receipt-line"><span class="muted">Starting Stack</span><span class="mono gold">5,000 chips (100 BB) · Freezeout</span></div>
+        <div class="pk-receipt-line"><span class="muted">Blind Ladder</span><span class="mono">12 Levels (25/50 → 2500/5000) · /8 hands</span></div>
+        <div class="pk-receipt-line"><span class="muted">Ruleset</span><span class="mono">No Markers · No Abilities · Authentic AI DNA</span></div>
+      </div>
+
+      ${stats.played > 0 ? `
+        <div class="xs muted" style="text-align:center; padding:2px 4px;">
+          Lifetime Classic Record: <strong style="color:var(--cream);">${stats.wins} Wins</strong> · ${stats.finalTables} Final Tables · ${stats.played} Played · Best: <strong class="gold">${formatTourneyOrdinal(stats.bestFinish)}</strong>
+        </div>
+      ` : ''}
+
+      ${saved && quickPokerPrefs.confirmOverwrite ? `
+        <div class="xs crimson" style="text-align:center; font-weight:700; padding:2px 4px;">
+          Starting a new tournament will overwrite your saved ${savedRem}/10 run.
+        </div>
+        <button type="button" class="btn btn-crimson btn-block" onclick="startQuickPokerSession(true)">Confirm Overwrite &amp; Start New Tournament</button>
+      ` : `
+        <button type="button" class="btn ${saved ? '' : 'btn-gold'} btn-block" onclick="startQuickPokerSession(false)">♠ ${saved ? 'Start New Tournament (Overwrite Save)' : 'Start 10-Player Tournament'}</button>
+      `}
+      <button type="button" class="btn btn-block" onclick="closeModal()">Cancel</button>
+    </div>
+  `);
+}
+
+function startQuickPokerSession(forceOverwrite = false) {
+  const existing = loadTourneySave();
+  if (existing && !forceOverwrite) {
+    quickPokerPrefs.confirmOverwrite = true;
+    openQuickPokerSetup(true);
+    return;
+  }
+  quickPokerPrefs.confirmOverwrite = false;
+
+  clearPokerTimers();
+  if (activePokerSession && !activePokerSession.isSandbox && activePokerSession.mode !== 'tournament') {
+    _pausedCareerPokerSession = activePokerSession;
+  }
+
+  const initSnap = createNewTourneyState(quickPokerPrefs.hostId);
+  saveTourneyCheckpoint(initSnap);
+
+  const sess = hydrateTourneySession(initSnap);
+  activePokerSession = sess;
   activeSheet = { type: 'quick-poker' };
   SFX.chipClack();
   dealNextPokerHand();
 }
 
-function exitQuickPokerSandbox() {
+function resumePokerTournament() {
+  const saved = loadTourneySave();
+  if (!saved) {
+    toast('No saved tournament found.');
+    return openQuickPokerSetup();
+  }
+  clearPokerTimers();
+  if (activePokerSession && !activePokerSession.isSandbox && activePokerSession.mode !== 'tournament') {
+    _pausedCareerPokerSession = activePokerSession;
+  }
+  const sess = hydrateTourneySession(saved);
+  activePokerSession = sess;
+  activeSheet = { type: 'quick-poker' };
+  SFX.chipClack();
+  dealNextPokerHand();
+}
+
+function saveAndExitPokerTourney(fromCloseX = false) {
+  const sess = activePokerSession;
+  if (!sess || sess.mode !== 'tournament') return closeModal();
+  clearPokerTimers();
+  const midHand = sess.phase === 'betting';
+  // Checkpoint is already saved atomically at tournament start and after every completed hand.
+  // Never overwrite the hand-boundary checkpoint with mid-hand half-dealt stacks.
+  if (midHand) {
+    toast('Saved at hand boundary — unfinished hand resets cleanly to the deal on resume.');
+  } else if (!sess.finished) {
+    toast('Tournament saved — resume anytime from Title or Settings.');
+  }
   closeModal();
+}
+
+function toggleTourneyStandings() {
+  const sess = activePokerSession;
+  if (!sess || sess.mode !== 'tournament') return;
+  sess.standingsOpen = !sess.standingsOpen;
+  renderPokerTableModal();
+}
+
+function exitQuickPokerSandbox() {
+  saveAndExitPokerTourney(true);
 }
 
 function dealAnotherQuickPokerNight() {
   clearPokerTimers();
-  if (activePokerSession && activePokerSession.isSandbox) {
+  if (activePokerSession && (activePokerSession.isSandbox || activePokerSession.mode === 'tournament')) {
     activePokerSession = _pausedCareerPokerSession || null;
     _pausedCareerPokerSession = null;
   }
   openQuickPokerSetup();
+}
+
+function renderTourneyReceiptModal(sess) {
+  const theme = POKER_HOST_THEMES[sess.hostId] || POKER_HOST_THEMES.callahan;
+  const stats = sess.lifetimeStats || loadTourneyStats();
+  const pElim = (sess.eliminated || []).find(e => e.id === 'player');
+  const playerWon = !pElim && sess.champion && sess.champion.id === 'player';
+  const playerPlace = playerWon ? 1 : (pElim ? pElim.place : 10);
+  const totalHands = sess.simTotalHands || sess.handNum;
+  const finalLvl = sess.simFinalLevel || sess.level;
+  const finalBlind = getTourneyBlindSpec(finalLvl);
+
+  // Build 1st–10th leaderboard if complete
+  let leaderboardHtml = '';
+  if (sess.simCompleted || playerWon) {
+    const rows = [];
+    if (sess.champion) {
+      rows.push({
+        place: 1,
+        name: sess.champion.name,
+        isPlayer: sess.champion.id === 'player',
+        note: 'CHAMPION · 50,000 chips'
+      });
+    }
+    const elimsSorted = (sess.eliminated || []).slice().sort((a, b) => a.place - b.place);
+    elimsSorted.forEach(e => {
+      rows.push({
+        place: e.place,
+        name: e.name,
+        isPlayer: e.id === 'player',
+        note: `Eliminated by ${e.eliminatorName} (H#${e.handNum})`
+      });
+    });
+    leaderboardHtml = `
+      <div class="xs gold" style="font-weight:700; margin:10px 0 5px;">Final 1st–10th Standings</div>
+      <div style="display:flex; flex-direction:column; gap:3px; max-height:210px; overflow-y:auto;">
+        ${rows.map(r => `
+          <div class="pk-standings-row ${r.isPlayer ? 'is-me' : ''}">
+            <div class="row" style="gap:6px; min-width:0;">
+              <span class="mono ${r.place === 1 ? 'gold' : 'muted'}" style="width:28px; font-weight:800;">${formatTourneyOrdinal(r.place)}</span>
+              <span style="font-weight:${r.isPlayer ? '800' : '600'}; color:${r.isPlayer ? '#fff2c8' : 'var(--cream)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.name)}${r.isPlayer ? ' (You)' : ''}</span>
+            </div>
+            <span class="xs muted" style="white-space:nowrap;">${escapeHtml(r.note)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  openModal(`
+    ${sheetHeader(playerWon ? '★ Caldera Classic Champion' : '♠ Caldera Classic Result', `${theme.estate} · 10-Player Tournament`)}
+    <div class="pk-receipt-card">
+      ${playerWon
+        ? `<div class="pk-ft-banner" style="margin-bottom:9px;">★ TOURNAMENT WINNER — 1ST / 10 ★</div>`
+        : `<div class="pk-sandbox-banner" style="margin-bottom:9px;">FINISHED ${formatTourneyOrdinal(playerPlace).toUpperCase()} / 10</div>`}
+      <div class="pk-receipt-line"><span class="muted">Host Estate</span><span class="mono">${escapeHtml(theme.estate)}</span></div>
+      <div class="pk-receipt-line"><span class="muted">Finish Place</span><span class="mono ${playerWon ? 'gold' : ''}"><strong>${formatTourneyOrdinal(playerPlace)} / 10</strong></span></div>
+      ${!playerWon && pElim ? `<div class="pk-receipt-line"><span class="muted">Eliminated By</span><span class="crimson">${escapeHtml(pElim.eliminatorName)} (${escapeHtml(pElim.table)})</span></div>` : ''}
+      <div class="pk-receipt-line"><span class="muted">Total Hands Played</span><span class="mono">${totalHands}</span></div>
+      <div class="pk-receipt-line"><span class="muted">Final Blind Level</span><span class="mono">LVL ${finalLvl} (${finalBlind.sb}/${finalBlind.bb})</span></div>
+      <div class="pk-receipt-line"><span class="muted">Your Knockouts</span><span class="mono gold">${sess.playerKnockouts || 0}</span></div>
+      <div class="pk-receipt-line"><span class="muted">Lifetime Tourney Wins</span><span class="mono">${stats.wins} / ${stats.played} (${stats.finalTables} Final Tables · Best ${stats.bestFinish ? formatTourneyOrdinal(stats.bestFinish) : '—'})</span></div>
+      ${leaderboardHtml}
+    </div>
+    ${(!playerWon && !sess.simCompleted) ? `
+      <button type="button" class="btn btn-teal btn-block" style="margin-top:8px;" onclick="simRemainingTourneyHands()">Sim Remaining Hands (1st–10th Leaderboard)</button>
+    ` : ''}
+    <div class="grid2" style="margin-top:8px; gap:8px;">
+      <button type="button" class="btn btn-gold" onclick="openQuickPokerSetup()">New Tournament</button>
+      <button type="button" class="btn" onclick="closeModal()">Return</button>
+    </div>
+  `);
 }
 
 function getActiveSeatedIndices(sess) {
@@ -25463,14 +26530,42 @@ function dealNextPokerHand() {
   if (!sess || sess.finished) return;
   clearPokerTimers();
 
+  const isTourney = sess.mode === 'tournament';
+
+  if (isTourney) {
+    // Apply staged post-hand balanced/merged roster and escalated blind level
+    if (sess._nextHandRoster) {
+      const nr = sess._nextHandRoster;
+      sess.seats = nr.tableA;
+      sess.tableB = nr.tableB;
+      sess.isFinalTable = nr.isFinalTable;
+      sess.buttonIdx = nr.buttonIdxA;
+      sess.buttonIdxB = nr.buttonIdxB;
+      sess.level = nr.level;
+      sess._nextHandRoster = null;
+    }
+    const blind = getTourneyBlindSpec(sess.level);
+    sess.stake.sb = blind.sb;
+    sess.stake.bb = blind.bb;
+
+    const activeIdxsT = getActiveSeatedIndices(sess);
+    const totalRem = activeIdxsT.length + (sess.tableB || []).filter(s => !s.busted && s.stack > 0).length;
+    if (!sess.seats[0] || sess.seats[0].busted || sess.seats[0].stack <= 0) {
+      return finishPokerSession('Eliminated from Caldera Hold’em Classic.');
+    }
+    if (totalRem <= 1) {
+      return finishPokerSession('Caldera Hold’em Classic Champion!');
+    }
+  }
+
   // Check if session should conclude before dealing
   const activeIdxs = getActiveSeatedIndices(sess);
-  if (sess.seats[0].busted || sess.seats[0].cashedOut) return finishPokerSession(sess.isSandbox ? 'Busted out of Quick Poker Night.' : 'Busted out of Derby Eve Hold’em.');
-  if (activeIdxs.length <= 1) {
+  if (sess.seats[0].busted || sess.seats[0].cashedOut) return finishPokerSession(isTourney ? 'Eliminated from Caldera Hold’em Classic.' : (sess.isSandbox ? 'Busted out of Quick Poker Night.' : 'Busted out of Derby Eve Hold’em.'));
+  if (!isTourney && activeIdxs.length <= 1) {
     sess.lastManStanding = true;
     return finishPokerSession('Last Man Standing!');
   }
-  if (activeIdxs.every(i => sess.seats[i].buttonsPlayed >= 6)) {
+  if (!isTourney && activeIdxs.every(i => sess.seats[i].buttonsPlayed >= 6)) {
     return finishPokerSession('All 6 Orbits Completed');
   }
 
@@ -25488,20 +26583,29 @@ function dealNextPokerHand() {
   sess.showdownBestIds = [];
   sess.edgeNote = '';
 
-  // Advance Dealer Button to next active seat with fewest buttonsPlayed (clockwise)
-  if (sess.handNum > 1) {
-    sess.buttonIdx = nextActiveSeatIdx(sess, sess.buttonIdx);
-  } else if (sess.seats[sess.buttonIdx].busted || sess.seats[sess.buttonIdx].cashedOut) {
-    sess.buttonIdx = nextActiveSeatIdx(sess, sess.buttonIdx);
+  if (isTourney) {
+    // In tournament mode, buttonIdx already points to the exact button for this hand (set at start, resume, or post-hand)
+    sess.buttonIdx = sess.seats.length ? ((Number(sess.buttonIdx) || 0) % sess.seats.length + sess.seats.length) % sess.seats.length : 0;
+    if (sess.seats[sess.buttonIdx].busted || sess.seats[sess.buttonIdx].cashedOut) {
+      sess.buttonIdx = nextActiveSeatIdx(sess, sess.buttonIdx);
+    }
+  } else {
+    // Advance Dealer Button to next active seat with fewest buttonsPlayed (clockwise)
+    if (sess.handNum > 1) {
+      sess.buttonIdx = nextActiveSeatIdx(sess, sess.buttonIdx);
+    } else if (sess.seats[sess.buttonIdx].busted || sess.seats[sess.buttonIdx].cashedOut) {
+      sess.buttonIdx = nextActiveSeatIdx(sess, sess.buttonIdx);
+    }
   }
   const btnSeat = sess.seats[sess.buttonIdx];
   btnSeat.buttonsPlayed = (btnSeat.buttonsPlayed || 0) + 1;
-  sess.orbit = clamp(btnSeat.buttonsPlayed, 1, 6);
+  sess.orbit = isTourney ? 1 : clamp(btnSeat.buttonsPlayed, 1, 6);
 
   // Fair Fisher-Yates 52-card shuffle
   sess.deck = shuffleDeckFisherYates(createPokerDeck());
 
   sess.seats.forEach(s => {
+    s.handStartStack = s.stack;
     s.hole = [];
     s.streetBet = 0;
     s.totalCashIn = 0;
@@ -25542,14 +26646,20 @@ function dealNextPokerHand() {
   postBlind(bbIdx, sess.stake.bb, 'BB');
   sess.currentBet = Math.max(sess.seats[sbIdx].streetBet, sess.seats[bbIdx].streetBet);
 
-  // Occasional Sideline Commentary (~1 in 3 hands when host sits out or Red Hollow hosts)
-  if ((!sess.hostSeated || sess.hostId === 'player') && (sess.handNum === 1 || Math.random() < 0.34)) {
+  // Occasional Sideline Commentary (~1 in 3 hands)
+  if (isTourney) {
+    if (sess.handNum === 1 || Math.random() < 0.34) {
+      sess.commentary = generateTourneyCommentary(sess, 'hand');
+    }
+  } else if ((!sess.hostSeated || sess.hostId === 'player') && (sess.handNum === 1 || Math.random() < 0.34)) {
     sess.commentary = generateSidelineCommentary(sess, 'hand');
   }
 
   SFX.cardSnap();
   sess.turnIdx = nextActiveSeatIdx(sess, bbIdx, s => !s.folded && !s.allIn);
-  sess.statusLine = `Hand #${sess.handNum} · Orbit ${sess.orbit}/6 · ${btnSeat.name} on the Button.`;
+  sess.statusLine = isTourney
+    ? `Hand #${sess.handNum} · LVL ${sess.level} (${sess.stake.sb}/${sess.stake.bb}) · ${btnSeat.name} on the Button.`
+    : `Hand #${sess.handNum} · Orbit ${sess.orbit}/6 · ${btnSeat.name} on the Button.`;
   syncPlayerDraftRaise(sess);
   renderPokerTableModal();
 
@@ -25783,6 +26893,7 @@ function resolvePokerShowdown(uncontested = false) {
   sess.turnIdx = -1;
   sess.markerPickerOpen = false;
 
+  const isTourney = sess.mode === 'tournament';
   const res = resolveSidePotsAndMarkers(sess.seats, sess.community, sess.buttonIdx);
   const winners = [];
   let bestHighlightIds = [];
@@ -25799,6 +26910,29 @@ function resolvePokerShowdown(uncontested = false) {
       s.tiltScore = clamp((s.tiltScore || 0) + 0.35, 0, 1);
     }
   });
+
+  if (isTourney) {
+    const tRes = onTourneyHandComplete(sess, winners);
+    sess.showdownWinners = winners.map(w => w.seat.idx);
+    sess.showdownBestIds = bestHighlightIds;
+    const winSummary = winners.map(w => `${w.seat.name} wins ${fmt$(w.cash)}${!uncontested && w.ev ? ` (${w.ev.label})` : ''}`).join(' · ');
+    sess.statusLine = winSummary || 'Hand complete.';
+
+    if (winners.some(w => w.seat.isPlayer)) SFX.payoutChime();
+    else SFX.chipClack();
+
+    sess.phase = 'between';
+    renderPokerTableModal();
+
+    if (tRes.doneNow) {
+      schedulePoker(() => {
+        finishPokerSession(tRes.playerWon ? 'Caldera Hold’em Classic Champion!' : 'Eliminated from Caldera Hold’em Classic.');
+      }, sess.fastForward ? 1150 : 1400);
+    } else if (sess.fastForward && !tRes.mergedNow) {
+      schedulePoker(() => dealNextPokerHand(), 1150);
+    }
+    return;
+  }
 
   const markerNotes = [];
   res.markerOutcomes.forEach(mo => {
@@ -25899,14 +27033,14 @@ function playerPokerAction(type) {
 
 function togglePokerMarkerPicker() {
   const sess = activePokerSession;
-  if (!sess || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
+  if (!sess || sess.mode === 'tournament' || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
   sess.markerPickerOpen = !sess.markerPickerOpen;
   renderPokerTableModal();
 }
 
 function playerThrowPokerMarker(markerKey) {
   const sess = activePokerSession;
-  if (!sess || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
+  if (!sess || sess.mode === 'tournament' || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
   const p = sess.seats[0];
   const mk = POKER_MARKER_CATALOG.find(m => m.key === markerKey);
   if (!mk) return;
@@ -25918,7 +27052,7 @@ function playerThrowPokerMarker(markerKey) {
 
 function usePokerEthosEdge() {
   const sess = activePokerSession;
-  if (!sess || sess.edgeUsed || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
+  if (!sess || sess.mode === 'tournament' || sess.edgeUsed || sess.phase !== 'betting' || sess.turnIdx !== 0) return;
   const p = sess.seats[0];
   const edge = sess.edge;
 
@@ -25964,6 +27098,7 @@ function usePokerEthosEdge() {
 function cashOutPokerEarly() {
   const sess = activePokerSession;
   if (!sess || sess.finished) return;
+  if (sess.mode === 'tournament') return saveAndExitPokerTourney();
   if (sess.orbit <= 1) return toast('Cash-out is locked during Orbit 1.');
   if (sess.phase !== 'between') return toast('Finish the current hand before cashing out.');
 
@@ -25998,6 +27133,13 @@ function finishPokerSession(reason) {
   sess.phase = 'finished';
   sess.endReason = reason;
 
+  if (sess.mode === 'tournament') {
+    // STRICT TOURNAMENT ISOLATION: clear active tourney save, NEVER touch G or saveGame()
+    clearTourneySave();
+    renderTourneyReceiptModal(sess);
+    return;
+  }
+
   const finalStack = Math.max(0, Math.round(Number(sess.seats[0].stack) || 0));
 
   if (sess.isSandbox) {
@@ -26030,6 +27172,7 @@ function finishPokerSession(reason) {
 }
 
 function renderPokerReceiptModal(sess) {
+  if (sess && sess.mode === 'tournament') return renderTourneyReceiptModal(sess);
   const isSandbox = Boolean(sess.isSandbox);
   const theme = POKER_HOST_THEMES[sess.hostId] || POKER_HOST_THEMES.player;
   const finalStack = Math.max(0, Math.round(Number(sess.seats[0].stack) || 0));
@@ -26082,6 +27225,7 @@ const POKER_HOUSE_SURNAMES = {
 function renderPokerTableModal() {
   const sess = activePokerSession;
   if (!sess) return;
+  const isTourney = sess.mode === 'tournament';
   const theme = POKER_HOST_THEMES[sess.hostId] || POKER_HOST_THEMES.player;
   const p = sess.seats[0];
   const rivals = sess.seats.slice(1);
@@ -26090,13 +27234,13 @@ function renderPokerTableModal() {
   const revealAll = sess.phase === 'showdown' || sess.phase === 'between';
   const showHL = id => sess.showdownBestIds.includes(id);
 
-  // Player live made hand + Railbird's Eye pot-odds helper (hidden on Iron Dirt)
+  // Player live made hand + Railbird's Eye pot-odds helper (Career only; disabled in pure Tournament)
   const pEval = (p.hole.length === 2 && sess.community.length >= 3)
     ? evaluate7CardHand([...p.hole, ...sess.community])
     : null;
   const ctx = sess.isSandbox ? sess.sandboxCtx : G;
   let railbirdCue = '';
-  if (sess.edge.id === 'railbird_eye' && (!ctx || ctx.difficulty !== 'hard') && isPlayerTurn) {
+  if (!isTourney && sess.edge.id === 'railbird_eye' && (!ctx || ctx.difficulty !== 'hard') && isPlayerTurn) {
     const poPct = toCall > 0 ? Math.round((toCall / Math.max(1, sess.pot + toCall)) * 100) : 0;
     const dr = estimateDrawOuts(p.hole, sess.community);
     const parts = [];
@@ -26105,8 +27249,8 @@ function renderPokerTableModal() {
     if (parts.length) railbirdCue = `<span class="badge badge-teal" style="font-size:9px; padding:1px 5px;">${parts.join(' · ')}</span>`;
   }
 
-  // Active Markers on the felt
-  const potMarkers = sess.seats.filter(s => s.marker).map(s => ({ seat: s, mk: s.marker }));
+  // Active Markers on the felt (disabled in Tournament mode)
+  const potMarkers = isTourney ? [] : sess.seats.filter(s => s.marker).map(s => ({ seat: s, mk: s.marker }));
 
   const renderPucks = (seatIdx, isPlayer = false) => {
     const pucks = [];
@@ -26127,8 +27271,8 @@ function renderPokerTableModal() {
         ? s.hole.map(c => renderPokerCardFaceSVG(c, 22, 31, showHL(c.id))).join('')
         : renderPokerCardBackSVG(sess.hostId, 20, 28) + renderPokerCardBackSVG(sess.hostId, 20, 28))
       : '';
-    // Marsh Dread Silence / Castaigne Gilded Glare fuzz tell badge unless Pureblood Honest Ledger
-    const fuzzed = (s.id === 'marsh' || s.id === 'castaigne') && sess.edge.id !== 'honest_ledger';
+    // Marsh Dread Silence / Castaigne Gilded Glare fuzz tell badge (Career only; disabled in pure Tournament)
+    const fuzzed = !isTourney && (s.id === 'marsh' || s.id === 'castaigne') && sess.edge.id !== 'honest_ledger';
     const actText = (fuzzed && s.lastAction && !['FOLD', 'BUST', 'BUSTED', 'CASHED', 'CASHED OUT'].includes(s.lastAction) && !/^(MARKER|SB |BB )/.test(s.lastAction))
       ? s.lastAction.replace(/\s*\$\d+/, '')
       : s.lastAction;
@@ -26147,16 +27291,16 @@ function renderPokerTableModal() {
           <div class="pk-pod-meta">
             ${actText ? `<span class="pk-act-badge ${s.lastActionCls}">${escapeHtml(actText)}</span>` : ''}
             ${showStreetBetChip ? `<span class="pk-bet-chip">$${s.streetBet}</span>` : ''}
-            ${s.marker ? `<span class="pk-act-badge marker">${escapeHtml(s.marker.short)}</span>` : ''}
+            ${(!isTourney && s.marker) ? `<span class="pk-act-badge marker">${escapeHtml(s.marker.short)}</span>` : ''}
           </div>
         </div>
       </div>
     `;
   };
 
-  // Player available markers for picker
+  // Player available markers for picker (disabled in Tournament mode)
   const activeRivalForMarker = rivals.find(r => !r.folded && !r.busted && !r.cashedOut) || rivals[0];
-  const playerMarkersAvail = isPlayerTurn && activeRivalForMarker
+  const playerMarkersAvail = (!isTourney && isPlayerTurn && activeRivalForMarker)
     ? getAvailableMarkersForIssuer(sess, p, activeRivalForMarker.id)
     : [];
   const canRaise = isPlayerTurn && p.stack > toCall;
@@ -26168,25 +27312,115 @@ function renderPokerTableModal() {
       : `<div class="pk-card-slot"></div>`
   ).join('');
 
-  const canCashOut = sess.phase === 'between' && sess.orbit >= 2 && !p.busted;
+  const canCashOut = !isTourney && sess.phase === 'between' && sess.orbit >= 2 && !p.busted;
   const showPlayerStreetBet = sess.phase === 'betting' && p.streetBet > 0 && (!p.lastAction || !p.lastAction.includes('$'));
+
+  // Tournament live standings snapshot & header info
+  let tourneyLiveA = [];
+  let tourneyLiveB = [];
+  let tourneyFT = false;
+  let tourneyLvl = 1;
+  let tourneyBlind = getTourneyBlindSpec(1);
+  let tourneyRem = 10;
+  let tourneyNextIn = 8;
+  let standingsHtml = '';
+  if (isTourney) {
+    tourneyLiveA = sess._nextHandRoster
+      ? sess._nextHandRoster.tableA
+      : sess.seats.filter(s => !s.busted && s.stack > 0);
+    tourneyLiveB = sess._nextHandRoster
+      ? sess._nextHandRoster.tableB
+      : (sess.tableB || []).filter(s => !s.busted && s.stack > 0);
+    tourneyFT = sess._nextHandRoster ? Boolean(sess._nextHandRoster.isFinalTable) : Boolean(sess.isFinalTable);
+    tourneyLvl = sess._nextHandRoster ? sess._nextHandRoster.level : sess.level;
+    tourneyBlind = getTourneyBlindSpec(tourneyLvl);
+    tourneyRem = tourneyLiveA.length + tourneyLiveB.length;
+    tourneyNextIn = getTourneyHandsUntilNextLevel({
+      level: tourneyLvl,
+      handNum: sess.handNum,
+      handsPerLevel: sess.handsPerLevel,
+      phase: sess.phase
+    });
+
+    if (sess.standingsOpen) {
+      const aliveRows = [
+        ...tourneyLiveA.map(s => ({
+          id: s.id, name: s.name, isPlayer: s.isPlayer, stack: s.stack,
+          tag: tourneyFT ? 'Final Table' : 'Table A',
+          tagCls: tourneyFT ? 'tbl-ft' : 'tbl-a'
+        })),
+        ...tourneyLiveB.map(s => ({
+          id: s.id, name: s.name, isPlayer: false, stack: s.stack,
+          tag: 'Table B', tagCls: 'tbl-b'
+        }))
+      ].sort((a, b) => b.stack - a.stack);
+      const outRows = (sess.eliminated || []).slice().sort((a, b) => a.place - b.place);
+      standingsHtml = `
+        <div class="pk-standings-overlay">
+          <div class="between" style="margin-bottom:2px;">
+            <strong class="xs gold" style="letter-spacing:0.06em; text-transform:uppercase;">Standings · ${tourneyRem}/10 Alive · Host: ${escapeHtml(theme.houseName)}</strong>
+            <button type="button" class="btn btn-xs" onclick="toggleTourneyStandings()">Close</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:3px; max-height:240px; overflow-y:auto;">
+            ${aliveRows.map((r, idx) => `
+              <div class="pk-standings-row ${r.isPlayer ? 'is-me' : ''}">
+                <div class="row" style="gap:5px; min-width:0;">
+                  <span class="mono muted" style="width:18px;">#${idx + 1}</span>
+                  <span style="font-weight:${r.isPlayer ? '800' : '600'}; color:${r.isPlayer ? '#fff2c8' : 'var(--cream)'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.name)}${r.isPlayer ? ' (You)' : ''}</span>
+                </div>
+                <div class="row" style="gap:6px; flex-shrink:0;">
+                  <span class="pk-tbl-tag ${r.tagCls}">${escapeHtml(r.tag)}</span>
+                  <span class="mono gold" style="font-weight:700; min-width:52px; text-align:right;">${fmt$(r.stack)}</span>
+                </div>
+              </div>
+            `).join('')}
+            ${outRows.map(e => `
+              <div class="pk-standings-row is-out ${e.id === 'player' ? 'is-me' : ''}">
+                <div class="row" style="gap:5px; min-width:0;">
+                  <span class="pk-tbl-tag tbl-out">OUT #${e.place}</span>
+                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(e.name)}</span>
+                </div>
+                <span class="xs muted" style="white-space:nowrap;">by ${escapeHtml(e.eliminatorName)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+  }
 
   openModal(`
     <div class="pk-wrap" style="--pk-felt:${theme.felt}; --pk-felt-dark:${theme.feltDark}; --pk-rail:${theme.rail}; --pk-accent:${theme.accent};">
       <div class="pk-topbar">
         <div style="min-width:0; flex:1;">
-          <div class="pk-host-title">${escapeHtml(theme.estate)} <span>· House Deck</span>${sess.isSandbox ? ` <span class="pk-quick-tag">QUICK PLAY</span>` : ''}</div>
-          <div class="row wrap" style="gap:4px; margin-top:2px;">
-            <span class="pk-orbit-pill">ORBIT ${sess.orbit} / 6</span>
-            ${sess.orbit === 6 ? `<span class="pk-last-orbit">LAST ORBIT</span>` : ''}
-            <span class="xs muted">$${sess.stake.sb}/$${sess.stake.bb} · H#${sess.handNum}</span>
+          <div class="pk-host-title">${escapeHtml(theme.estate)} <span>· House Deck</span>${isTourney ? ` <span class="pk-tourney-tag">CLASSIC</span>` : (sess.isSandbox ? ` <span class="pk-quick-tag">QUICK PLAY</span>` : '')}</div>
+          <div class="row wrap" style="gap:4px; margin-top:2px; align-items:center;">
+            ${isTourney ? `
+              <span class="pk-orbit-pill">LVL ${tourneyLvl} · ${tourneyBlind.sb}/${tourneyBlind.bb} (${tourneyLvl >= 12 ? 'MAX' : `Next in ${tourneyNextIn}`})</span>
+              <button type="button" class="pk-tourney-pill ${tourneyFT ? 'ft' : ''}" onclick="toggleTourneyStandings()" title="Tap to view all 10 tournament entrants">
+                ${tourneyFT ? `★ FINAL TABLE · ${tourneyRem}/10 Left` : `${tourneyRem}/10 Left · Tbl B: ${tourneyLiveB.length}`} ▾
+              </button>
+            ` : `
+              <span class="pk-orbit-pill">ORBIT ${sess.orbit} / 6</span>
+              ${sess.orbit === 6 ? `<span class="pk-last-orbit">LAST ORBIT</span>` : ''}
+              <span class="xs muted">$${sess.stake.sb}/$${sess.stake.bb} · H#${sess.handNum}</span>
+            `}
           </div>
         </div>
         <div class="row" style="gap:4px; flex-shrink:0;">
-          <button type="button" class="btn btn-xs ${canCashOut ? 'btn-teal' : ''}" ${!canCashOut ? 'disabled' : ''} onclick="cashOutPokerEarly()" title="${sess.orbit <= 1 ? 'Locked during Orbit 1' : 'Cash out between hands'}">Cash Out</button>
-          <button type="button" class="sheet-close" onclick="${sess.isSandbox ? 'exitQuickPokerSandbox()' : 'closeModal()'}" aria-label="${sess.isSandbox ? 'Exit Quick Play' : 'Pause Table'}">✕</button>
+          ${isTourney ? `
+            <button type="button" class="btn btn-xs btn-teal" onclick="saveAndExitPokerTourney()" title="Save tournament at hand boundary &amp; exit">Save &amp; Exit</button>
+            <button type="button" class="sheet-close" onclick="saveAndExitPokerTourney(true)" aria-label="Save &amp; Exit Tournament">✕</button>
+          ` : `
+            <button type="button" class="btn btn-xs ${canCashOut ? 'btn-teal' : ''}" ${!canCashOut ? 'disabled' : ''} onclick="cashOutPokerEarly()" title="${sess.orbit <= 1 ? 'Locked during Orbit 1' : 'Cash out between hands'}">Cash Out</button>
+            <button type="button" class="sheet-close" onclick="${sess.isSandbox ? 'exitQuickPokerSandbox()' : 'closeModal()'}" aria-label="${sess.isSandbox ? 'Exit Quick Play' : 'Pause Table'}">✕</button>
+          `}
         </div>
       </div>
+
+      ${isTourney && tourneyFT ? `<div class="pk-ft-banner">★ FINAL TABLE — ${tourneyRem} LEFT</div>` : ''}
+      ${isTourney && sess.latestTicker ? `<div class="pk-ticker-strip" title="${escapeHtml(sess.latestTicker)}">${escapeHtml(sess.latestTicker)}</div>` : ''}
+      ${standingsHtml}
 
       <div class="pk-table-stage">
         <div class="pk-oval-rail">
@@ -26226,7 +27460,7 @@ function renderPokerTableModal() {
                 <div class="row wrap" style="gap:3px; align-items:center; margin-top:2px;">
                   ${p.lastAction ? `<span class="pk-act-badge ${p.lastActionCls}">${escapeHtml(p.lastAction)}</span>` : ''}
                   ${showPlayerStreetBet ? `<span class="pk-bet-chip">$${p.streetBet}</span>` : ''}
-                  ${p.marker ? `<span class="pk-act-badge marker">${escapeHtml(p.marker.short)}</span>` : ''}
+                  ${(!isTourney && p.marker) ? `<span class="pk-act-badge marker">${escapeHtml(p.marker.short)}</span>` : ''}
                   <span class="pk-hand-label">${pEval ? escapeHtml(pEval.label) : (p.folded ? 'Folded' : '')}</span>
                   ${railbirdCue}
                 </div>
@@ -26245,13 +27479,15 @@ function renderPokerTableModal() {
         </div>
       ` : ''}
 
-      <div class="pk-edge-bar">
-        <div style="min-width:0; flex:1;">
-          <strong class="violet">${escapeHtml(sess.edge.name)}</strong>
-          <div class="xs muted" style="font-size:9.5px;">${sess.edgeNote ? `<span style="color:var(--cream);">${escapeHtml(sess.edgeNote)}</span>` : escapeHtml(sess.edge.passive)}</div>
+      ${!isTourney ? `
+        <div class="pk-edge-bar">
+          <div style="min-width:0; flex:1;">
+            <strong class="violet">${escapeHtml(sess.edge.name)}</strong>
+            <div class="xs muted" style="font-size:9.5px;">${sess.edgeNote ? `<span style="color:var(--cream);">${escapeHtml(sess.edgeNote)}</span>` : escapeHtml(sess.edge.passive)}</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-violet" style="white-space:nowrap;" ${(sess.edgeUsed || !isPlayerTurn) ? 'disabled' : ''} onclick="usePokerEthosEdge()">${sess.edgeUsed ? 'Used' : escapeHtml(sess.edge.activeName)}</button>
         </div>
-        <button type="button" class="btn btn-xs btn-violet" style="white-space:nowrap;" ${(sess.edgeUsed || !isPlayerTurn) ? 'disabled' : ''} onclick="usePokerEthosEdge()">${sess.edgeUsed ? 'Used' : escapeHtml(sess.edge.activeName)}</button>
-      </div>
+      ` : ''}
 
       <div class="pk-controls">
         <div class="pk-log-strip">${escapeHtml(sess.statusLine)}</div>
@@ -26259,7 +27495,11 @@ function renderPokerTableModal() {
         ${sess.phase === 'between' ? `
           <div class="grid2" style="gap:6px;">
             <button type="button" class="btn btn-gold" onclick="dealNextPokerHand()">Deal Next Hand</button>
-            <button type="button" class="btn ${canCashOut ? 'btn-teal' : ''}" ${!canCashOut ? 'disabled' : ''} onclick="cashOutPokerEarly()">${sess.orbit <= 1 ? 'Cash Out (Orbit 2+)' : `Cash Out (${fmt$(p.stack)})`}</button>
+            ${isTourney ? `
+              <button type="button" class="btn btn-teal" onclick="saveAndExitPokerTourney()">Save &amp; Exit</button>
+            ` : `
+              <button type="button" class="btn ${canCashOut ? 'btn-teal' : ''}" ${!canCashOut ? 'disabled' : ''} onclick="cashOutPokerEarly()">${sess.orbit <= 1 ? 'Cash Out (Orbit 2+)' : `Cash Out (${fmt$(p.stack)})`}</button>
+            `}
           </div>
         ` : `
           <div class="pk-sizing-row">
@@ -26270,15 +27510,15 @@ function renderPokerTableModal() {
             <button type="button" class="btn btn-xs pk-step-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('minus')">−</button>
             <button type="button" class="btn btn-xs pk-step-btn" ${!canRaise ? 'disabled' : ''} onclick="setPokerSizingPreset('plus')">+</button>
           </div>
-          <div class="pk-action-row">
+          <div class="pk-action-row ${isTourney ? 'tourney-3' : ''}">
             <button type="button" class="btn btn-sm" ${!isPlayerTurn ? 'disabled' : ''} onclick="playerPokerAction('fold')">Fold</button>
             <button type="button" class="btn btn-sm btn-teal" ${!isPlayerTurn ? 'disabled' : ''} onclick="playerPokerAction('checkcall')">${toCall === 0 ? 'Check' : `Call $${Math.min(p.stack, toCall)}`}</button>
             <button type="button" class="btn btn-sm btn-gold" ${!canRaise ? 'disabled' : ''} onclick="playerPokerAction('raise')">${sess.currentBet === 0 ? 'Bet' : (sess.draftRaiseTo >= maxTo ? 'All-In' : 'Raise')} $${sess.draftRaiseTo}</button>
-            <button type="button" class="btn btn-sm btn-crimson" ${(!isPlayerTurn || !playerMarkersAvail.length) ? 'disabled' : ''} onclick="togglePokerMarkerPicker()">Marker</button>
+            ${!isTourney ? `<button type="button" class="btn btn-sm btn-crimson" ${(!isPlayerTurn || !playerMarkersAvail.length) ? 'disabled' : ''} onclick="togglePokerMarkerPicker()">Marker</button>` : ''}
           </div>
         `}
 
-        ${sess.markerPickerOpen && playerMarkersAvail.length ? `
+        ${(!isTourney && sess.markerPickerOpen && playerMarkersAvail.length) ? `
           <div class="pk-marker-pick-list">
             <div class="xs gold" style="font-weight:700;">Select Circuit Marker to Slam on the Felt (Max ${sess.stake.maxMarkersPerSeat}/session):</div>
             ${playerMarkersAvail.map(m => `
@@ -26328,6 +27568,8 @@ function installPokerNonAggressionGuards() {
   if (window.ES) {
     window.ES.openPokerModal = openPokerModal;
     window.ES.openQuickPokerSetup = openQuickPokerSetup;
+    window.ES.resumePokerTournament = resumePokerTournament;
+    window.ES.saveAndExitPokerTourney = saveAndExitPokerTourney;
   }
 }
 
